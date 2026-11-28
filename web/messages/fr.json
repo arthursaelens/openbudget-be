@@ -27,7 +27,9 @@
     "not_found_text": "Cette page n'existe pas (ou plus). Retournez à l'accueil :",
     "root_tagline": "Les finances publiques belges en chiffres : le budget par fonction, comparé à d'autres pays, et un registre neutre des propositions des partis et de leur coût.",
     "root_title": "Belgische begroting · Budget belge · Belgian budget",
-    "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgian public finances in numbers. Kies je taal · Choisissez · Choose."
+    "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgian public finances in numbers. Kies je taal · Choisissez · Choose.",
+    "unverified_title": "Propositions en cours de vérification manuelle",
+    "unverified_desc": "Propositions dont les sources ou chiffres sont encore vérifiés manuellement, avec la raison pour chacune et ce que la vérification automatique contrôle ou non."
   },
   "nav": {
     "label": "Navigation principale",
@@ -52,7 +54,8 @@
     "generated": "Données compilées le {date}",
     "data_updated": "Données compilées le {date}.",
     "opensource": "Open source",
-    "privacy": "Vie privée & mentions légales"
+    "privacy": "Vie privée & mentions légales",
+    "unverified": "Vérification manuelle"
   },
   "source": {
     "label": "Source",
@@ -320,5 +323,44 @@
     "colophon_source": "Code source et suivi des tickets",
     "colophon_data": "Licences des données",
     "colophon_data_p": "Les données budgétaires proviennent d'Eurostat (réutilisation selon la politique d'ouverture de la Commission, décision 2011/833/UE, avec mention de la source) et de la Banque nationale de Belgique (NBB.Stat). Chaque chiffre du site renvoie à sa source d'origine ; voir la page méthodologie pour plus de détails."
+  },
+  "review": {
+    "badge": "Vérification manuelle en cours",
+    "title": "Cette proposition est encore en cours de vérification manuelle. Cliquez pour en savoir plus.",
+    "count_one": "{n} proposition est encore en cours de vérification manuelle",
+    "count": "{n} propositions sont encore en cours de vérification manuelle",
+    "see": "Voir lesquelles et pourquoi"
+  },
+  "unverified": {
+    "title": "Propositions en cours de vérification manuelle",
+    "intro_1": "Pour chaque proposition, un script vérifie automatiquement que le signe du montant correspond à la direction (économie ou dépense), que l'unité est bien lue, que le montant est plausible par rapport au poste budgétaire concerné, que la citation figure bien dans la source et contient le montant, qu'il y a au moins deux sources d'éditeurs différents et que la date de relecture n'est pas trop ancienne.",
+    "intro_2": "Ce que ce contrôle ne vérifie pas : si le chiffre retenu est le plus représentatif (brut ou net, quelle année, statique ou dynamique), si une source décrit réellement la proposition, et si l'estimateur est indépendant. Une relecture humaine reste nécessaire.",
+    "intro_3": "Les propositions ci-dessous restent visibles sur le site, mais sont signalées parce qu'un contrôle automatique demande une vérification manuelle ou qu'une relecture a donné lieu à une remarque. Le traitement est identique pour tous les partis.",
+    "reasons": "Pourquoi",
+    "notes": "Remarques de la relecture",
+    "machine": "Message automatique",
+    "none": "Aucune proposition n'est en cours de vérification manuelle pour le moment.",
+    "help": "Une erreur repérée, ou envie d'aider à relire ? Ouvrez une issue ou une pull request sur {link}.",
+    "help_link": "GitHub",
+    "status_manual": "vérification manuelle requise",
+    "status_fail": "échec",
+    "check": {
+      "sign": "Signe du montant",
+      "units": "Unité du montant",
+      "magnitude": "Ordre de grandeur",
+      "quote": "Citation dans la source",
+      "quote-number": "Montant dans la citation",
+      "two-sources": "Deux sources indépendantes",
+      "staleness": "Actualité",
+      "other": "Contrôle"
+    },
+    "note_check": {
+      "magnitude": "Ordre de grandeur",
+      "figure-choice": "Choix du chiffre",
+      "classification": "Classement",
+      "independence": "Indépendance",
+      "source-support": "Appui dans la source",
+      "other": "Relecture"
+    }
   }
 }

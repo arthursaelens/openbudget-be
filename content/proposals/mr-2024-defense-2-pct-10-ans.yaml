@@ -49,3 +49,9 @@ sources:
   accessed: '2026-11-28'
 last_reviewed: '2026-11-28'
 review_status: draft
+review_notes:
+  - check: source-support
+    text:
+      nl: "De tweede bron (algemeen programma van MR) bevestigt de maatregel (defensie-uitgaven naar 2% van het bbp, conform de NAVO-verbintenissen), maar spreekt van 'zo snel mogelijk' en vermeldt de termijn van 10 jaar niet. Die termijn in titel en samenvatting is dus niet door deze bron gestaafd."
+      fr: "La deuxième source (programme général du MR) confirme la mesure (dépenses de Défense à 2 % du PIB, conformément aux engagements envers l'OTAN), mais parle de « le plus rapidement possible » et ne mentionne pas l'horizon de 10 ans. Cet horizon figurant dans le titre et le résumé n'est donc pas étayé par cette source."
+      en: "The second source (the MR general programme) confirms the measure (Defence spending at 2% of GDP, in line with NATO commitments) but says 'as quickly as possible' and does not mention the 10-year horizon. That horizon in the title and summary is therefore not supported by this source."

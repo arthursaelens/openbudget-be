@@ -19,6 +19,11 @@ export function ProposalCard({ p, heading: H = "h3" }: { p: ProposalItem; headin
         ))}
         <Badge>{t(`status.${p.status}`)}</Badge>
         <Badge>{t(`level.${p.level}`)}</Badge>
+        {p.needsReview && (
+          <Link href={`/${locale}/unverified/`} className="no-underline">
+            <Badge tone="warn" title={t("review.title")}>{t("review.badge")}</Badge>
+          </Link>
+        )}
         {p.hasIndependent ? <Badge tone="ok">{t("estimate.has_independent")}</Badge> : <Badge tone="warn">{t("estimate.none_independent")}</Badge>}
       </div>
       <p className="mt-2 text-xs text-muted">

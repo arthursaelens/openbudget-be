@@ -135,6 +135,19 @@ export interface Actor {
   website?: string;
   members_of?: string[];
 }
+export type VerifyStatus = "pass" | "manual" | "fail" | string;
+export interface VerifyCheck {
+  id: string;
+  status: VerifyStatus;
+  message: string;
+  estimate?: number;
+}
+export interface VerificationEntry {
+  /** "pass" | "needs-manual-check" | "fail" */
+  status: string;
+  checks: VerifyCheck[];
+}
+export type Verification = Record<string, VerificationEntry>;
 export interface ProposalsData {
   proposals: Proposal[];
   actors: Actor[];
@@ -192,6 +205,10 @@ export function getRevenue(geo: string): Revenue | null {
 }
 export function getFiscal(geo: string): Fiscal | null {
   return readJson<Fiscal>(`fiscal/${geo}.json`, true);
+}
+/** Verification results keyed by proposal id ({} when the file is absent). */
+export function getVerification(): Verification {
+  return readJson<Verification>("verification.json", true) ?? {};
 }
 export function getSubsectors(): Subsectors | null {
   return readJson<Subsectors>("subsectors/BE.json", true);

@@ -27,7 +27,9 @@
     "dataset_budget": "Belgische overheidsuitgaven per functie (COFOG), overheidsinkomsten, begrotingstekort en schuld, met vergelijking met NL, DK, AT, DE, SE en de EU-27. Bron: Eurostat, bewerkt door openbudget-be.",
     "not_found_title": "Pagina niet gevonden",
     "not_found_text": "Deze pagina bestaat niet (meer). Ga naar de startpagina:",
-    "root_tagline": "Belgische overheidsfinanciën in cijfers: de begroting per domein, vergeleken met andere landen, en een neutraal overzicht van partijvoorstellen en hun kostprijs."
+    "root_tagline": "Belgische overheidsfinanciën in cijfers: de begroting per domein, vergeleken met andere landen, en een neutraal overzicht van partijvoorstellen en hun kostprijs.",
+    "unverified_title": "Voorstellen die nog manueel worden nagekeken",
+    "unverified_desc": "Voorstellen waarvan bronnen of cijfers nog manueel worden gecontroleerd, met de reden per voorstel en wat de automatische verificatie wel en niet nagaat."
   },
   "nav": {
     "label": "Hoofdnavigatie",
@@ -52,7 +54,8 @@
     "generated": "Data samengesteld op {date}",
     "data_updated": "Data samengesteld op {date}.",
     "opensource": "Open source",
-    "privacy": "Privacy & colofon"
+    "privacy": "Privacy & colofon",
+    "unverified": "Manueel nazicht"
   },
   "source": {
     "label": "Bron",
@@ -320,5 +323,44 @@
     "colophon_source": "Broncode en issue tracker",
     "colophon_data": "Gegevenslicenties",
     "colophon_data_p": "De begrotingsgegevens komen van Eurostat (hergebruik onder het open hergebruiksbeleid van de Commissie, Besluit 2011/833/EU, met bronvermelding) en de Nationale Bank van België (NBB.Stat). Elk cijfer op de site linkt naar de oorspronkelijke bron; zie de methodologiepagina voor meer uitleg."
+  },
+  "review": {
+    "badge": "Wordt nog manueel nagekeken",
+    "title": "Dit voorstel wordt nog manueel nagekeken. Klik voor uitleg.",
+    "count_one": "{n} voorstel wordt nog manueel nagekeken",
+    "count": "{n} voorstellen worden nog manueel nagekeken",
+    "see": "Bekijk welke en waarom"
+  },
+  "unverified": {
+    "title": "Voorstellen die nog manueel worden nagekeken",
+    "intro_1": "Voor elk voorstel controleert een script automatisch of het teken van het bedrag klopt met de richting (besparing of uitgave), of de eenheid juist is ingelezen, of het bedrag in de grootteorde van de betrokken begrotingspost past, of het citaat echt in de bron staat en het bedrag bevat, of er minstens twee bronnen van verschillende uitgevers zijn en of de nazichtdatum niet te oud is.",
+    "intro_2": "Wat die controle niet nagaat: of het gekozen cijfer het meest representatieve is (bruto of netto, welk jaar, statisch of dynamisch), of een bron het voorstel echt beschrijft, en of de ramer onafhankelijk is. Daarvoor blijft menselijk nazicht nodig.",
+    "intro_3": "De voorstellen hieronder blijven zichtbaar op de site, maar zijn gemarkeerd omdat een automatische controle een manuele check vraagt of omdat een nazicht een kanttekening opleverde. De behandeling is voor alle partijen dezelfde.",
+    "reasons": "Waarom",
+    "notes": "Kanttekeningen bij het nazicht",
+    "machine": "Automatisch bericht",
+    "none": "Op dit moment worden geen voorstellen manueel nagekeken.",
+    "help": "Fout gevonden of wil je helpen met nakijken? Open een issue of pull request op {link}.",
+    "help_link": "GitHub",
+    "status_manual": "manueel nazicht nodig",
+    "status_fail": "mislukt",
+    "check": {
+      "sign": "Teken van het bedrag",
+      "units": "Eenheid van het bedrag",
+      "magnitude": "Grootteorde",
+      "quote": "Citaat in de bron",
+      "quote-number": "Bedrag in het citaat",
+      "two-sources": "Twee onafhankelijke bronnen",
+      "staleness": "Actualiteit",
+      "other": "Controle"
+    },
+    "note_check": {
+      "magnitude": "Grootteorde",
+      "figure-choice": "Keuze van het cijfer",
+      "classification": "Indeling",
+      "independence": "Onafhankelijkheid",
+      "source-support": "Steun in de bron",
+      "other": "Nazicht"
+    }
   }
 }

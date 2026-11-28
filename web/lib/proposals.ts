@@ -14,6 +14,7 @@ export interface ProposalItem {
   direction?: string;
   hasIndependent: boolean;
   estimateCount: number;
+  needsReview: boolean;
 }
 
 export function actorName(a: Actor | undefined, id: string, locale: Locale, short = false): string {
@@ -21,7 +22,7 @@ export function actorName(a: Actor | undefined, id: string, locale: Locale, shor
   return pick(short ? (a.short ?? a.name) : a.name, locale) || id;
 }
 
-export function toProposalItem(p: Proposal, actors: Map<string, Actor>, locale: Locale): ProposalItem {
+export function toProposalItem(p: Proposal, actors: Map<string, Actor>, locale: Locale, needsReview = false): ProposalItem {
   return {
     id: p.id,
     title: pick(p.title, locale),
@@ -40,6 +41,7 @@ export function toProposalItem(p: Proposal, actors: Map<string, Actor>, locale: 
     direction: p.direction,
     hasIndependent: p.estimates.some((e) => e.independent),
     estimateCount: p.estimates.length,
+    needsReview,
   };
 }
 

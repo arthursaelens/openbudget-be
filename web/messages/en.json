@@ -27,7 +27,9 @@
     "not_found_text": "This page does not exist (any more). Go to the home page:",
     "root_tagline": "Belgian public finances in numbers: the budget by function, compared with other countries, and a neutral register of party proposals and what they cost.",
     "root_title": "Belgische begroting · Budget belge · Belgian budget",
-    "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgian public finances in numbers. Kies je taal · Choisissez · Choose."
+    "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgian public finances in numbers. Kies je taal · Choisissez · Choose.",
+    "unverified_title": "Proposals still under manual review",
+    "unverified_desc": "Proposals whose sources or figures are still being checked by hand, with the reason for each and what the automatic verification does and does not check."
   },
   "nav": {
     "label": "Main navigation",
@@ -52,7 +54,8 @@
     "generated": "Data built on {date}",
     "data_updated": "Data built on {date}.",
     "opensource": "Open source",
-    "privacy": "Privacy & legal"
+    "privacy": "Privacy & legal",
+    "unverified": "Manual review"
   },
   "source": {
     "label": "Source",
@@ -320,5 +323,44 @@
     "colophon_source": "Source code and issue tracker",
     "colophon_data": "Data licences",
     "colophon_data_p": "Budget data comes from Eurostat (reuse under the Commission's open reuse policy, Decision 2011/833/EU, with attribution) and the National Bank of Belgium (NBB.Stat). Each figure on the site links to its original source; see the methodology page for details."
+  },
+  "review": {
+    "badge": "Under manual review",
+    "title": "This proposal is still under manual review. Click for details.",
+    "count_one": "{n} proposal is still under manual review",
+    "count": "{n} proposals are still under manual review",
+    "see": "See which and why"
+  },
+  "unverified": {
+    "title": "Proposals under manual review",
+    "intro_1": "For every proposal a script automatically checks that the sign of the amount matches the direction (saving or spending), that the unit was parsed correctly, that the amount is plausible against the relevant budget item, that the quote really appears in the source and contains the amount, that there are at least two sources from distinct publishers, and that the review date is not too old.",
+    "intro_2": "What this check does not establish: whether the chosen figure is the most representative one (gross or net, which year, static or dynamic), whether a source really describes the proposal, and whether the estimator is independent. That still needs human review.",
+    "intro_3": "The proposals below stay visible on the site but are flagged, either because an automatic check asks for a manual look or because a review produced a caveat. Every party is treated the same way.",
+    "reasons": "Why",
+    "notes": "Review notes",
+    "machine": "Automatic message",
+    "none": "No proposals are under manual review at the moment.",
+    "help": "Spotted an error, or want to help review? Open an issue or pull request on {link}.",
+    "help_link": "GitHub",
+    "status_manual": "manual check needed",
+    "status_fail": "failed",
+    "check": {
+      "sign": "Sign of the amount",
+      "units": "Unit of the amount",
+      "magnitude": "Order of magnitude",
+      "quote": "Quote in the source",
+      "quote-number": "Amount in the quote",
+      "two-sources": "Two independent sources",
+      "staleness": "Freshness",
+      "other": "Check"
+    },
+    "note_check": {
+      "magnitude": "Order of magnitude",
+      "figure-choice": "Choice of figure",
+      "classification": "Classification",
+      "independence": "Independence",
+      "source-support": "Support in the source",
+      "other": "Review"
+    }
   }
 }

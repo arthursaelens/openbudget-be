@@ -62,6 +62,30 @@ These rules apply to every new page or feature. CI (`.github/workflows/web.yml`)
 - Security headers and CSP are in `web/customHttp.yml`; a new external origin must be
   added to the CSP explicitly.
 
+### Review mode (dev only)
+
+Internal review tooling is **never in production**. It shows:
+
+- `/[locale]/unverified/`: proposals that still need a manual check, with the reasons
+  (verifier status `needs-manual-check`/`fail`, or `review_notes` in the YAML);
+- an "under manual review" badge on those proposals, and the `review_notes` callouts;
+- links to the page from `/proposals` and the footer.
+
+How it is switched on (`web/lib/review.ts` → `reviewMode()`, and `web/next.config.ts`):
+
+| Where | Review mode |
+|---|---|
+| `npm run dev` (local) | on, automatically |
+| `npm run build` (local, CI, Amplify `main` = openbudget.be) | off |
+| Amplify `dev` branch with `NEXT_PUBLIC_REVIEW_MODE=1` (branch-scoped!) | on |
+
+The page file is `unverified/page.review.tsx`; the `review.tsx` page extension is only enabled in
+review mode, so a production build does not contain the route at all. CI fails if a production
+build contains `/unverified/`. To add more review-only UI, wrap it in `reviewMode() && …`.
+
+Workflow: work on branch `dev` → Amplify deploys the password-protected review site → merge to
+`main` → production (openbudget.be). Never set `NEXT_PUBLIC_REVIEW_MODE` for "All branches".
+
 ### Content and neutrality
 
 See [CLAUDE.md](CLAUDE.md) and [docs/METHODOLOGY.md](docs/METHODOLOGY.md): a source for every

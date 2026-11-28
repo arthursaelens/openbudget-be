@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActorBadge, Badge, Callout } from "@/components/ui";
-import { getLabels, getProposalIds, getProposalsData, type Estimate, type Proposal } from "@/lib/data";
+import { getLabels, getProposalIds, getProposalsData, getVerification, type Estimate, type Proposal } from "@/lib/data";
 import { label } from "@/lib/budget";
 import { formatDate, formatSignedAmount, isLocale, LOCALES, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { actorName } from "@/lib/proposals";
+import { needsManualCheck, reviewMode } from "@/lib/review";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { localeUrl, pageMetadata, truncate, MAX_TITLE, MAX_DESCRIPTION } from "@/lib/seo";
@@ -112,6 +113,11 @@ export default async function ProposalPage({ params }: { params: Promise<{ local
           <Badge>{t(`level.${p.government_level}`)}</Badge>
           <Badge>{t(`type.${p.type}`)}</Badge>
           {p.direction && <Badge>{t(`direction.${p.direction}`)}</Badge>}
+          {reviewMode() && needsManualCheck(p, getVerification()) && (
+            <Link href={`/${locale}/unverified/`} className="no-underline">
+              <Badge tone="warn" title={t("review.title")}>{t("review.badge")}</Badge>
+            </Link>
+          )}
         </div>
       </header>
 
@@ -141,7 +147,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ local
         </dl>
       </section>
 
-      {p.review_notes && p.review_notes.length > 0 && (
+      {reviewMode() && p.review_notes && p.review_notes.length > 0 && (
         <section aria-label={t("proposal.review_notes")}>
           <Callout title={t("proposal.review_notes")}>
             <p className="mb-1">{t("proposal.review_notes_intro")}</p>

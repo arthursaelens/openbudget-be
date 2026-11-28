@@ -30,6 +30,11 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Review tooling must not be in the production build
+        run: |
+          if [ -e out/nl/unverified ] || grep -rqs "/unverified/" out --include=*.html --include=*.xml; then
+            echo "::error::/unverified or review links found in production build (NEXT_PUBLIC_REVIEW_MODE leaked?)"; exit 1
+          fi
       - name: HTML size budget (warn-only)
         run: node scripts/check-html-size.mjs
       - name: Lighthouse CI

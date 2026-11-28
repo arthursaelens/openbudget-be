@@ -1,0 +1,9 @@
+{
+  "fixture-defence-1": {
+    "status": "needs-manual-check",
+    "checks": [
+      { "id": "sign", "status": "pass", "message": "spending-increase with amount -100 is consistent", "estimate": 0 },
+      { "id": "magnitude", "status": "manual", "message": "implausibly large: 60% of linked COFOG spending GF02 (> 50%)", "estimate": 0 }
+    ]
+  }
+}

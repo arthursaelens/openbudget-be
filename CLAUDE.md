@@ -168,12 +168,14 @@ Examples found in this session:
       2025-01-31 came from a search snippet; MR/Les Engagés programme dates guessed from upload paths.
 - [ ] Web: /budget page is ≈ 1.3 MB HTML per locale (data embedded); subsectors/BE.json unused;
       proposal filters not in URL; no 404 page or favicon; dark mode and keyboard navigation untested.
-- [ ] **Proposals only in dev, not in prod** (until human-reviewed): build flag (e.g.
-      `NEXT_PUBLIC_SHOW_PROPOSALS`, off in Amplify) that drops /proposals, /proposals/[id],
-      /actors/[id], nav links, proposal blocks on domain pages, sitemap entries and proposal
-      JSON-LD/SEO keys from the prod build. Later: per-proposal gate on `review_status`
-      (only *-verified in prod). Must land before Google indexes proposal URLs.
-- [ ] **Google Search Console**: after the proposals flag is live, submit
+- [x] Proposals needing a manual check (verify status needs-manual-check/fail, or review_notes;
+      helper web/lib/review.ts) get an "under manual review" badge and are listed on
+      /[locale]/unverified/. 6 flagged; the 3 source-support cases now have review_notes.
+      **Review mode only** (dev + Amplify `dev` branch with NEXT_PUBLIC_REVIEW_MODE=1); never in
+      prod, incl. review_notes callouts. See README "Review mode".
+- [ ] Amplify: connect branch `dev`, set NEXT_PUBLIC_REVIEW_MODE=1 scoped to `dev`, enable
+      Access control (password) on `dev`.
+- [ ] **Google Search Console**: submit
       `https://openbudget.be/sitemap.xml` (property via DNS TXT at Cloudflare = domain property),
       request indexing for /nl/, /fr/, /en/ and /nl/budget/; check Coverage + hreflang errors
       after ~1 week; re-rank keyword priorities on real query data after ~4 weeks.
