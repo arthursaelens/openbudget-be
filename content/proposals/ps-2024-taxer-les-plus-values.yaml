@@ -1,0 +1,51 @@
+id: ps-2024-taxer-les-plus-values
+title:
+  nl: Meerwaarden belasten
+  fr: Taxer les plus-values
+  en: '"Taxing capital gains" (PS)'
+summary:
+  nl: Plus-values worden belast tegen 30% via een wijziging van het Wetboek van de inkomstenbelastingen.
+  fr: Les plus-values seraient soumises à une imposition de 30%, par modification du Code des impôts sur les revenus.
+  en: Capital gains would be taxed at 30%, by amending the Income Tax Code.
+proposers:
+- actor: ps
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D51
+direction: revenue-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 2889
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-ps
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire (mio €) 2889 2889 2889 2889 2889
+  source_location: Measure fiche 103, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 2889 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-ps
+  title: 'DC2024 - Maatregelen/Mesures: PS (fiches, measure 103)'
+  url: https://www.dc2024.be/uploaded/downloads/PS.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-lalibre-fpb-chiffrage
+  title: 'La Libre: ce qu''il faut retenir du chiffrage des promesses électorales des partis politiques'
+  url: https://www.lalibre.be/belgique/elections-belges/2024/05/07/du-gouffre-budgetaire-du-mr-a-lomission-de-lecologie-ce-quil-faut-retenir-du-chiffrage-des-promesses-electorales-des-partis-politiques-ZUQDBKSLLFF7DKTMCGI7UZPVJA/
+  publisher: La Libre Belgique
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

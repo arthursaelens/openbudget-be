@@ -1,0 +1,37 @@
+{
+ "fixture": true,
+ "generated_at": "2026-11-28T12:00:00Z",
+ "latest_year": "2025",
+ "geos": [
+  "BE",
+  "NL",
+  "DK",
+  "AT",
+  "DE",
+  "SE",
+  "EU27_2020"
+ ],
+ "sources": [
+  {
+   "id": "eurostat_gov_10a_exp",
+   "name": "Eurostat gov_10a_exp (fixture)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table",
+   "updated": "2026-10-21",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "id": "eurostat_gov_10a_main",
+   "name": "Eurostat gov_10a_main (fixture)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table",
+   "updated": "2026-10-21",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "id": "eurostat_gov_10dd_edpt1",
+   "name": "Eurostat gov_10dd_edpt1 (fixture)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
+   "updated": "2026-10-21",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

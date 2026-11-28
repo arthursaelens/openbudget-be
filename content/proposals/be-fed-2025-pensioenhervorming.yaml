@@ -1,0 +1,61 @@
+id: be-fed-2025-pensioenhervorming
+title:
+  nl: Pensioenhervorming (loopbaanvoorwaarde, bonus-malus, afbouw preferentiële stelsels)
+  fr: Réforme des pensions (condition de carrière, bonus-malus, extinction des régimes préférentiels)
+  en: Pension reform (career condition, bonus-malus, phasing out preferential regimes) (federal government agreement)
+summary:
+  nl: Pakket met o.a. harmonisering van de loopbaanvoorwaarde voor vervroegd pensioen, een bonus-malus vanaf 2026, afbouw van preferentiële ambtenarenstelsels en beperking van de indexering van de hoogste ambtenarenpensioenen.
+  fr: Ensemble comprenant l'harmonisation de la condition de carrière pour la pension anticipée, un bonus-malus dès 2026, l'extinction de régimes préférentiels de fonctionnaires et une indexation limitée des plus hautes pensions de fonctionnaires.
+  en: Package including harmonised career conditions for early retirement, a bonus-malus from 2026, phasing out preferential civil-servant regimes and limited indexation of the highest civil-servant pensions.
+proposers:
+- actor: federal-government
+  role: government
+- actor: n-va
+  role: supporter
+- actor: mr
+  role: supporter
+- actor: les-engages
+  role: supporter
+- actor: vooruit
+  role: supporter
+- actor: cd-v
+  role: supporter
+government_level: federal
+type: government-agreement
+date: '2025-01-31'
+status: in-government-agreement
+cofog:
+- GF1002
+revenue_codes: []
+direction: spending-decrease
+estimates:
+- estimator: federal-government
+  independent: false
+  amount_mio_eur: 2416
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-rekenhof-begroting-2025
+  note:
+    nl: Raming van de regering, gebaseerd op analyses van het FPB en de Federale Pensioendienst; houdt geen rekening met effecten op andere ontvangsten of uitgaven. Inclusief -500 miljoen euro overgangsmaatregelen. De besparing neemt nog toe na 2029.
+    fr: Estimation du gouvernement, basée sur des analyses du BFP et du Service fédéral des Pensions; ne tient pas compte des effets sur d'autres recettes ou dépenses. Inclut -500 millions d'euros de mesures transitoires. L'économie augmente encore après 2029.
+    en: Government estimate, based on analyses by the FPB and the Federal Pension Service; does not account for effects on other revenue or spending. Includes -EUR 500 million of transitional measures. Savings keep growing after 2029.
+  quote: 2029 leiden tot een geraamde besparing van ongeveer 2.416 miljoen euro
+  source_location: Section 5.2 Pensioenen, printed p. 27 (DOC 56 0853/004)
+  amount_in_source: 2.416 miljoen euro
+  one_off: false
+sources:
+- id: src-rekenhof-begroting-2025
+  title: 'Rekenhof: Commentaar en opmerkingen bij de ontwerpen van staatsbegroting voor het begrotingsjaar 2025 (DOC 56 0853/004)'
+  url: https://www.dekamer.be/FLWB/pdf/56/0853/56K0853004.pdf
+  publisher: Rekenhof / Kamer van volksvertegenwoordigers
+  date: '2025-05-16'
+  accessed: '2026-11-28'
+- id: src-vrt-pensioenen-2025-07
+  title: 'VRT NWS: Pensioenen worden geharmoniseerd met een verzacht bonus-malus'
+  url: https://www.vrt.be/vrtnws/nl/2025/07/21/pensioenen-worden-geharmoniseerd-met-een-verzacht-bonus-malus/
+  publisher: VRT NWS
+  date: '2025-07-21'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

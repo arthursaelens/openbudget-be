@@ -1,0 +1,51 @@
+id: defi-2024-globalisation-revenus-financiers
+title:
+  nl: Globalisering van financiële inkomsten en belasting op reële huurinkomsten
+  fr: Globalisation des revenus financiers et taxation des loyers réels
+  en: '"Globalisation of financial income and taxation of actual rents" (DéFI)'
+summary:
+  nl: Globalisering van inkomsten voor de belasting met reële huurinkomsten en aftrek van eigenaarslasten; het FPB past het tarief van 49% enkel toe op interesten en dividenden.
+  fr: Globalisation des revenus pour le calcul de l'impôt avec prise en compte des loyers réels et d'une déduction des charges de propriétaire; le BFP applique le taux de 49% aux seuls intérêts et dividendes.
+  en: Globalisation of income for tax purposes, including actual rents and a deduction for owner's costs; the FPB applies the 49% rate to interest and dividends only.
+proposers:
+- actor: defi
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D51
+direction: revenue-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 6369
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-defi
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire (mio €) 6369 6369 6369 6369 6369
+  source_location: Measure fiche 105, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 6369 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-defi
+  title: 'DC2024 - Maatregelen/Mesures: DéFI (fiches, measure 105)'
+  url: https://www.dc2024.be/uploaded/downloads/DEFI.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-defi-2023-vers-2024
+  title: 'DéFI - Rendre le contrat social plus juste (Vers 2024), fiscalité: globalisation des revenus du patrimoine, taxation des loyers réels'
+  url: https://www.defi.be/wp-content/uploads/livret_axe-_4_corr2024_bd.pdf
+  publisher: DéFI
+  date: '2023-05'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

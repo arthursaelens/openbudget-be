@@ -1,0 +1,263 @@
+/**
+ * Build-time data loader. Reads data/generated/*.json (or web/fixtures/ when the real
+ * data is not there yet). Only import this module from server code (pages, layouts).
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+export type Locale = "nl" | "fr" | "en";
+export type L10n = Partial<Record<Locale, string>>;
+export type Unit = "pc_gdp" | "mio_eur" | "pc_tot";
+
+export interface SourceInfo {
+  id: string;
+  name: string;
+  url: string;
+  updated?: string;
+  licence?: string;
+}
+export interface Meta {
+  fixture?: boolean;
+  generated_at: string;
+  latest_year: string;
+  latest_year_by_geo?: Record<string, string>;
+  geos: string[];
+  sources: SourceInfo[];
+}
+export type LabelGroup = Record<string, L10n>;
+export interface Labels {
+  cofog: LabelGroup;
+  sector: LabelGroup;
+  revenue: LabelGroup;
+  na_item: LabelGroup;
+  geo: LabelGroup;
+  [k: string]: LabelGroup;
+}
+
+export interface Cell {
+  mio_eur: number | null;
+  pc_gdp: number | null;
+  pc_tot?: number | null;
+}
+/** sector -> code -> year -> value */
+export type CellTree = Record<string, Record<string, Record<string, Cell>>>;
+export interface CofogNode {
+  code: string;
+  parent: string | null;
+  level: number;
+}
+export type FlagTree = Record<string, Record<string, Record<string, string>>>;
+export interface Expenditure {
+  geo: string;
+  source: string;
+  nodes: CofogNode[];
+  values: CellTree;
+  by_nature?: Record<string, Record<string, Record<string, Record<string, number | null>>>>;
+  /** sector -> code -> year -> flag ("p" = provisional) */
+  flags?: FlagTree;
+}
+export interface Revenue {
+  geo: string;
+  source: string;
+  items: { code: string; parent: string | null }[];
+  values: CellTree;
+  flags?: FlagTree;
+}
+export interface Fiscal {
+  geo: string;
+  source: string;
+  values: CellTree;
+  flags?: FlagTree;
+}
+export interface Subsectors {
+  source: string;
+  entities: { id: string; sector: string; label: L10n }[];
+  values: Record<string, Record<string, Record<string, number | null>>>;
+}
+
+export type Direction =
+  | "revenue-increase"
+  | "revenue-decrease"
+  | "spending-increase"
+  | "spending-decrease"
+  | "mixed";
+export type Status =
+  | "proposed"
+  | "in-government-agreement"
+  | "tabled"
+  | "adopted"
+  | "implemented"
+  | "rejected"
+  | "withdrawn";
+export interface Estimate {
+  estimator: string;
+  independent: boolean;
+  amount_mio_eur: number | null;
+  horizon_year?: string | null;
+  basis?: "static" | "dynamic" | "unknown" | null;
+  confidence?: "high" | "medium" | "low" | null;
+  source?: string | null;
+  note?: L10n | null;
+}
+export interface ProposalSource {
+  id: string;
+  title: string;
+  url: string;
+  publisher?: string;
+  date?: string;
+  accessed?: string;
+}
+export interface Proposal {
+  id: string;
+  title: L10n;
+  summary: L10n;
+  proposers: { actor: string; role: string }[];
+  government_level: string;
+  type: string;
+  date?: string;
+  status: Status | string;
+  cofog: string[];
+  revenue_codes: string[];
+  direction?: Direction | string;
+  estimates: Estimate[];
+  sources: ProposalSource[];
+  claims?: { by: string; text: L10n; source?: string }[];
+  last_reviewed?: string;
+  review_notes?: { check: string; text: L10n }[];
+}
+export interface Actor {
+  id: string;
+  type: string;
+  name: string | L10n;
+  short?: string | L10n;
+  language_community?: string;
+  color?: string;
+  website?: string;
+  members_of?: string[];
+}
+export interface ProposalsData {
+  proposals: Proposal[];
+  actors: Actor[];
+  index: { by_cofog: Record<string, string[]>; by_actor: Record<string, string[]> };
+}
+
+// ---------------------------------------------------------------- locations
+
+export function dataLocation(): { dir: string; fixture: boolean } {
+  const root = process.cwd();
+  const override = process.env.OPENBUDGET_DATA_DIR;
+  const real = override ?? path.resolve(root, "..", "data", "generated");
+  const forceFixtures = process.env.OPENBUDGET_FORCE_FIXTURES === "1";
+  if (!forceFixtures && fs.existsSync(path.join(real, "meta.json"))) {
+    return { dir: real, fixture: false };
+  }
+  return { dir: path.resolve(root, "fixtures"), fixture: true };
+}
+
+const cache = new Map<string, unknown>();
+
+function readJson<T>(rel: string, optional: true): T | null;
+function readJson<T>(rel: string, optional?: false): T;
+function readJson<T>(rel: string, optional = false): T | null {
+  const { dir } = dataLocation();
+  const file = path.join(dir, rel);
+  if (cache.has(file)) return cache.get(file) as T | null;
+  let value: T | null = null;
+  if (fs.existsSync(file)) {
+    value = JSON.parse(fs.readFileSync(file, "utf8")) as T;
+  } else if (!optional) {
+    throw new Error(`openbudget: required data file missing: ${file}`);
+  }
+  cache.set(file, value);
+  return value;
+}
+
+export function isFixtureData(): boolean {
+  return dataLocation().fixture;
+}
+
+export function getMeta(): Meta {
+  const m = readJson<Meta>("meta.json");
+  return { ...m, fixture: m.fixture ?? dataLocation().fixture };
+}
+export function getLabels(): Labels {
+  const raw = readJson<Partial<Labels>>("labels.json");
+  return { cofog: {}, sector: {}, revenue: {}, na_item: {}, geo: {}, ...raw } as Labels;
+}
+export function getExpenditure(geo: string): Expenditure | null {
+  return readJson<Expenditure>(`expenditure/${geo}.json`, true);
+}
+export function getRevenue(geo: string): Revenue | null {
+  return readJson<Revenue>(`revenue/${geo}.json`, true);
+}
+export function getFiscal(geo: string): Fiscal | null {
+  return readJson<Fiscal>(`fiscal/${geo}.json`, true);
+}
+export function getSubsectors(): Subsectors | null {
+  return readJson<Subsectors>("subsectors/BE.json", true);
+}
+
+type RawProposals =
+  | Proposal[]
+  | Partial<{
+      proposals: Proposal[];
+      actors: Actor[] | Record<string, Actor>;
+      index: ProposalsData["index"];
+    }>;
+
+/** Tolerates `{proposals, actors, index}` or a bare array of proposals. */
+export function getProposalsData(): ProposalsData {
+  const raw = readJson<RawProposals>("proposals.json", true);
+  const list = Array.isArray(raw) ? raw : (raw?.proposals ?? []);
+  const proposals: Proposal[] = list.map((p) => ({
+    ...p,
+    proposers: p.proposers ?? [],
+    cofog: p.cofog ?? [],
+    revenue_codes: p.revenue_codes ?? [],
+    estimates: p.estimates ?? [],
+    sources: p.sources ?? [],
+  }));
+  const rawActors = Array.isArray(raw) ? [] : (raw?.actors ?? []);
+  const actors: Actor[] = Array.isArray(rawActors)
+    ? [...rawActors]
+    : Object.entries(rawActors).map(([id, a]) => ({ ...a, id: a.id ?? id }));
+  const known = new Set(actors.map((a) => a.id));
+  const ensure = (id: string) => {
+    if (!known.has(id)) {
+      known.add(id);
+      actors.push({ id, type: "unknown", name: id });
+    }
+  };
+  for (const p of proposals) {
+    p.proposers.forEach((x) => ensure(x.actor));
+    p.estimates.forEach((e) => ensure(e.estimator));
+  }
+  const by_cofog: Record<string, string[]> = {};
+  const by_actor: Record<string, string[]> = {};
+  for (const p of proposals) {
+    for (const c of p.cofog) (by_cofog[c] ??= []).push(p.id);
+    for (const a of p.proposers) (by_actor[a.actor] ??= []).push(p.id);
+  }
+  return { proposals, actors, index: { by_cofog, by_actor } };
+}
+
+// ---------------------------------------------------------------- derived lists
+
+/** All COFOG codes (L1 + L2) known for Belgium: the set of domain pages. */
+export function getCofogCodes(): string[] {
+  const be = getExpenditure("BE");
+  return be ? be.nodes.filter((n) => n.code !== "TOTAL").map((n) => n.code) : [];
+}
+export function getActorIds(): string[] {
+  return getProposalsData().actors.map((a) => a.id);
+}
+export function getProposalIds(): string[] {
+  return getProposalsData().proposals.map((p) => p.id);
+}
+export function getSource(id: string): SourceInfo | undefined {
+  return getMeta().sources.find((s) => s.id === id);
+}
+
+export function clearDataCache(): void {
+  cache.clear();
+}

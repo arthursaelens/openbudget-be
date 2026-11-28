@@ -1,0 +1,8 @@
+id: wrong-id
+title: { en: "Bad" }
+proposers:
+  - { actor: nobody, role: author }
+cofog: [GF99]
+estimates:
+  - { estimator: fpb, source: src-missing }
+sources: []

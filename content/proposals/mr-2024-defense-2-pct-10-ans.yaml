@@ -1,0 +1,51 @@
+id: mr-2024-defense-2-pct-10-ans
+title:
+  nl: Defensie-uitgaven verhogen om binnen 10 jaar 2% van het bbp te bereiken
+  fr: Accroissement des dépenses de Défense afin d'atteindre 2% du PIB dans un horizon de 10 ans
+  en: '"Raising Defence spending to reach 2% of GDP within 10 years" (MR)'
+summary:
+  nl: De defensie-uitgaven stijgen jaarlijks vanaf 2025 om in 2034 2% van het bbp te bereiken; het FPB nam de door de partij voorgestelde enveloppe over.
+  fr: Les dépenses de Défense augmentent chaque année dès 2025 pour atteindre 2% du PIB en 2034; le BFP a repris l'enveloppe proposée par le parti.
+  en: Defence spending rises each year from 2025 to reach 2% of GDP in 2034; the FPB adopted the envelope proposed by the party.
+proposers:
+- actor: mr
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF02
+revenue_codes: []
+direction: spending-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -1385
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-mr
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire (mio €) -277 -554 -831 -1108 -1385
+  source_location: Measure fiche 702, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -1385 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-mr
+  title: 'DC2024 - Maatregelen/Mesures: MR (fiches, measure 702)'
+  url: https://www.dc2024.be/uploaded/downloads/MR.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-mr-programme-2024
+  title: "MR - Programme général 2024, 6.3.1 L'augmentation de nos dépenses militaires (2 % du PIB)"
+  url: https://www.mr.be/wp-content/uploads/2024/02/PROGRAMME-GENERAL-2024.pdf
+  publisher: Mouvement Réformateur
+  date: '2024-02'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

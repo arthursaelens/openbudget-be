@@ -1,0 +1,51 @@
+id: mr-2024-chomage-deux-ans
+title:
+  nl: Werkloosheidsuitkeringen beperkt tot twee jaar
+  fr: Des allocations de chômage limitées à deux ans
+  en: '"Unemployment benefits limited to two years" (MR)'
+summary:
+  nl: De uitkeringen voor werkloosheid worden beperkt tot maximaal twee jaar, behalve voor werkzoekenden van 55 jaar en ouder; invoering op 1 januari 2026.
+  fr: Le versement des allocations de chômage serait limité à deux ans maximum, sauf pour les demandeurs d'emploi de 55 ans et plus; entrée en vigueur au 1er janvier 2026.
+  en: Unemployment benefits would be paid for at most two years, except for jobseekers aged 55 and over; start on 1 January 2026.
+proposers:
+- actor: mr
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF1005
+revenue_codes: []
+direction: spending-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 1478
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-mr
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire (mio €) 0 1478 1478 1478 1478
+  source_location: Measure fiche 201, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 1478 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-mr
+  title: 'DC2024 - Maatregelen/Mesures: MR (fiches, measure 201)'
+  url: https://www.dc2024.be/uploaded/downloads/MR.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-mr-programme-2024
+  title: 'MR - Programme général 2024, 1.4.1.3 Des allocations de chômage limitées à deux ans'
+  url: https://www.mr.be/wp-content/uploads/2024/02/PROGRAMME-GENERAL-2024.pdf
+  publisher: Mouvement Réformateur
+  date: '2024-02'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

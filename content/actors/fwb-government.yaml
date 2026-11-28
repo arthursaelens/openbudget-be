@@ -1,0 +1,10 @@
+id: fwb-government
+type: government
+name: Government of the French Community (Fédération Wallonie-Bruxelles, 2024-)
+short: FWB gov.
+language_community: fr
+color: '#A08C6A'
+website: https://www.federation-wallonie-bruxelles.be
+members_of:
+- mr
+- les-engages

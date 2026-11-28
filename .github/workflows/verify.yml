@@ -1,0 +1,27 @@
+name: verify-content
+
+on:
+  pull_request:
+    paths:
+      - "content/**"
+      - "pipeline/**"
+      - ".github/workflows/verify.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install
+        working-directory: pipeline
+        run: uv sync
+      - name: Test
+        working-directory: pipeline
+        run: uv run pytest -q
+      - name: Compile content (schema + reference checks)
+        working-directory: pipeline
+        run: uv run python -m openbudget compile-content
+      - name: Verify proposals (non-zero exit on fail; needs-manual-check does not fail)
+        working-directory: pipeline
+        run: uv run python -m openbudget verify

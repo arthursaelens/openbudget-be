@@ -1,0 +1,51 @@
+id: le-2024-creches-places
+title:
+  nl: 'Kinderdagverblijven: meer opvangplaatsen'
+  fr: 'Crèches : Augmentation des places d''accueil'
+  en: '"Crèches: increasing childcare places" (Les Engagés)'
+summary:
+  nl: 'Verdubbeling van het aantal gesubsidieerde kinderopvangplaatsen: 35.000 extra plaatsen tegen 2030.'
+  fr: 'Doublement du nombre de places subventionnées en crèche: 35.000 places supplémentaires d''ici 2030.'
+  en: 'Doubling the number of subsidised childcare places: 35,000 additional places by 2030.'
+proposers:
+- actor: les-engages
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF1004
+revenue_codes: []
+direction: spending-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -805
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-les-engages
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire (mio €) -489 -568 -647 -726 -805
+  source_location: Measure fiche 202, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -805 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-les-engages
+  title: 'DC2024 - Maatregelen/Mesures: Les Engagés (fiches, measure 202)'
+  url: https://www.dc2024.be/uploaded/downloads/LE.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-le-programme-2024
+  title: 'Les Engagés - Programme 2024 (droit à la crèche; une place gratuite pour toutes les familles demandeuses en 2030)'
+  url: https://www.lesengages.be/wp-content/uploads/2024/02/lesengages_programme2024_complet_2_v2.pdf
+  publisher: Les Engagés
+  date: '2024-02'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

@@ -1,0 +1,51 @@
+id: pvda-2024-accijnsverhoging-ongedaan
+title:
+  nl: Ongedaan maken van de accijnsverhoging op elektriciteit en aardgas
+  fr: Annulation de l'augmentation des accises sur l'électricité et le gaz
+  en: '"Undoing the excise increase on electricity and natural gas" (PVDA-PTB)'
+summary:
+  nl: De federale accijnsverhoging van april 2023 op elektriciteit en aardgas wordt ongedaan gemaakt; het btw-tarief van 6% blijft behouden.
+  fr: L'augmentation des accises fédérales d'avril 2023 sur l'électricité et le gaz serait annulée; la TVA de 6% est maintenue.
+  en: The federal excise increase of April 2023 on electricity and natural gas would be reversed; the 6% VAT rate is kept.
+proposers:
+- actor: pvda-ptb
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D214
+direction: revenue-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -840
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-pvda-ptb
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire / Budgettaire impuls (mio €) -835 -837 -838 -839 -840
+  source_location: Measure fiche 804, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -840 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-pvda-ptb
+  title: 'DC2024 - Maatregelen/Mesures: PVDA-PTB (fiches, measure 804)'
+  url: https://www.dc2024.be/uploaded/downloads/PVDAPTB.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

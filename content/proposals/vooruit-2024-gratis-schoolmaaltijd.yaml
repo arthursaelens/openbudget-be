@@ -1,0 +1,51 @@
+id: vooruit-2024-gratis-schoolmaaltijd
+title:
+  nl: Gratis gezonde schoolmaaltijd in het kleuter- en lager onderwijs
+  fr: Repas scolaire sain gratuit dans l'enseignement maternel et primaire (Vooruit)
+  en: '"Free healthy school meal in nursery and primary education" (Vooruit)'
+summary:
+  nl: Een gratis gezonde maaltijd in kleuter- en lager onderwijs, uitgaande van 85% deelname en 4 dagen per week; start 1 september 2024.
+  fr: Un repas sain gratuit dans l'enseignement maternel et primaire, sur base de 85% de participation et 4 jours par semaine; début le 1er septembre 2024.
+  en: A free healthy meal in nursery and primary school, assuming 85% take-up and 4 days a week; start 1 September 2024.
+proposers:
+- actor: vooruit
+  role: author
+government_level: flemish
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF09
+revenue_codes: []
+direction: spending-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -260
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-vooruit
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) -260 -260 -260 -260 -260
+  source_location: Measure fiche 301, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -260 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-vooruit
+  title: 'DC2024 - Maatregelen/Mesures: Vooruit (fiches, measure 301)'
+  url: https://www.dc2024.be/uploaded/downloads/VOORUIT.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

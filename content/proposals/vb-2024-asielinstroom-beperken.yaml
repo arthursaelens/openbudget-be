@@ -1,0 +1,51 @@
+id: vb-2024-asielinstroom-beperken
+title:
+  nl: Migratiekosten beperken door de afbouw van de asielinstroom en de verhoging van de asieluitstroom
+  fr: Limiter les coûts de la migration par la réduction de l'afflux de demandeurs d'asile et l'augmentation des sorties (Vlaams Belang)
+  en: '"Limiting migration costs by reducing asylum inflow and increasing asylum outflow" (Vlaams Belang)'
+summary:
+  nl: Asielbeleid naar Deens model met 12 maatregelen (o.a. kortere procedures, strikte opvolging van terugkeerbeslissingen, afschaffing van leefloon voor asielzoekers) gericht op maximaal 40 asielzoekers per 100.000 inwoners.
+  fr: Politique d'asile inspirée du modèle danois avec 12 mesures (procédures raccourcies, suivi strict des retours, suppression du revenu d'intégration pour demandeurs d'asile) visant 40 demandeurs d'asile maximum par 100.000 habitants.
+  en: Asylum policy modelled on Denmark with 12 measures (shorter procedures, strict follow-up of return decisions, no living wage for asylum seekers) aiming at at most 40 asylum seekers per 100,000 inhabitants.
+proposers:
+- actor: vlaams-belang
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF1007
+revenue_codes: []
+direction: spending-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 716
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-vlaams-belang
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) 716 716 716 716 716
+  source_location: Measure fiche 401, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 716 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-vlaams-belang
+  title: 'DC2024 - Maatregelen/Mesures: Vlaams Belang (fiches, measure 401)'
+  url: https://www.dc2024.be/uploaded/downloads/VB.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

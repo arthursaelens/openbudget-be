@@ -1,0 +1,51 @@
+id: nva-2024-kinderopvang-aftrek-100
+title:
+  nl: De aftrek voor kinderopvang gaat naar 100%
+  fr: La déduction pour frais de garde d'enfants passe à 100% (N-VA)
+  en: '"The childcare deduction goes to 100%" (N-VA)'
+summary:
+  nl: De fiscale aftrekbaarheid van kosten voor kinderopvang wordt opgetrokken van 45% naar 100%, gefaseerd 2025-2027.
+  fr: La déductibilité fiscale des frais de garde d'enfants passerait de 45% à 100%, progressivement sur 2025-2027.
+  en: The tax deductibility of childcare costs would rise from 45% to 100%, phased over 2025-2027.
+proposers:
+- actor: n-va
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D51
+direction: revenue-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -241
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-n-va
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) -22 -131 -241 -241 -241
+  source_location: Measure fiche 102, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -241 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-n-va
+  title: 'DC2024 - Maatregelen/Mesures: N-VA (fiches, measure 102)'
+  url: https://www.dc2024.be/uploaded/downloads/NVA.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

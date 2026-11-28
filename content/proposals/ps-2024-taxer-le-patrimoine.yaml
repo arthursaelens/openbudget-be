@@ -1,0 +1,57 @@
+id: ps-2024-taxer-le-patrimoine
+title:
+  nl: Het vermogen belasten
+  fr: Taxer le patrimoine
+  en: '"Taxing wealth" (PS)'
+summary:
+  nl: Progressieve belasting op nettovermogen vanaf 1,25 miljoen euro (tarieven van 0,40% tot 1,50%), zonder eigen woning en beroepsactiva.
+  fr: Impôt progressif sur les patrimoines nets à partir de 1,25 million d'euros (taux de 0,40% à 1,50%), hors habitation et biens professionnels.
+  en: Progressive tax on net wealth from EUR 1.25 million (rates from 0.40% to 1.50%), excluding the home and professional assets.
+proposers:
+- actor: ps
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D59
+direction: revenue-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 7558
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-ps
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire (mio €) 7558 7558 7558 7558 7558
+  source_location: Measure fiche 102, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 7558 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-ps
+  title: 'DC2024 - Maatregelen/Mesures: PS (fiches, measure 102)'
+  url: https://www.dc2024.be/uploaded/downloads/PS.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-lalibre-fpb-chiffrage
+  title: 'La Libre: ce qu''il faut retenir du chiffrage des promesses électorales des partis politiques'
+  url: https://www.lalibre.be/belgique/elections-belges/2024/05/07/du-gouffre-budgetaire-du-mr-a-lomission-de-lecologie-ce-quil-faut-retenir-du-chiffrage-des-promesses-electorales-des-partis-politiques-ZUQDBKSLLFF7DKTMCGI7UZPVJA/
+  publisher: La Libre Belgique
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-doorrekening
+  title: 'VRT NWS: Doorrekening verkiezingsprogramma''s Federaal Planbureau'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/06/doorrekening-verkiezingsprogramma-s-federaal-planbureau-kosten-i/
+  publisher: VRT NWS
+  date: '2024-05-06'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

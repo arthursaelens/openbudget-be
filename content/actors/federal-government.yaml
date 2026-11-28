@@ -1,0 +1,13 @@
+id: federal-government
+type: government
+name: Federal government (De Wever government, 2025-)
+short: Federal gov.
+language_community: national
+color: '#4A5A6A'
+website: https://www.belgium.be
+members_of:
+- n-va
+- mr
+- les-engages
+- vooruit
+- cd-v

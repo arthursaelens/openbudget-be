@@ -1,0 +1,10 @@
+id: test-proposal
+title: { en: "Test" }
+date: 2024-03-01
+proposers:
+  - { actor: vooruit, role: author }
+cofog: [GF1002, GF07]
+estimates:
+  - { estimator: fpb, independent: true, amount_mio_eur: 1000, source: src-1 }
+sources:
+  - { id: src-1, title: "x", url: "https://example.org" }

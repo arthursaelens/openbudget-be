@@ -1,0 +1,51 @@
+id: ecolo-2024-contribution-gros-patrimoines
+title:
+  nl: Bijdrage op grote nettovermogens boven 1 miljoen euro
+  fr: Contribution des gros patrimoines nets supérieurs à 1 million d'euros
+  en: '"Contribution on large net fortunes above EUR 1 million" (Ecolo)'
+summary:
+  nl: Belasting van 0,5% tot 2% op nettovermogen boven 1 miljoen euro, met vrijstelling van de hoofdwoning, beroepsactiva en landbouwgrond en -uitrusting; vanaf 2025.
+  fr: Imposition de 0,5% à 2% des patrimoines nets supérieurs à 1 million d'euros, avec exonération de l'habitation principale, des biens professionnels et des terres et outils des agriculteurs; dès 2025.
+  en: Tax of 0.5% to 2% on net wealth above EUR 1 million, exempting the main home, professional assets and farmers' land and tools; from 2025.
+proposers:
+- actor: ecolo
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D59
+direction: revenue-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 3658
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-ecolo
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire (mio €) 3658 3658 3658 3658 3658
+  source_location: Measure fiche 103, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 3658 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-ecolo
+  title: 'DC2024 - Maatregelen/Mesures: Ecolo (fiches, measure 103)'
+  url: https://www.dc2024.be/uploaded/downloads/ECOLO.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-lalibre-fpb-chiffrage
+  title: 'La Libre: ce qu''il faut retenir du chiffrage des promesses électorales des partis politiques'
+  url: https://www.lalibre.be/belgique/elections-belges/2024/05/07/du-gouffre-budgetaire-du-mr-a-lomission-de-lecologie-ce-quil-faut-retenir-du-chiffrage-des-promesses-electorales-des-partis-politiques-ZUQDBKSLLFF7DKTMCGI7UZPVJA/
+  publisher: La Libre Belgique
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

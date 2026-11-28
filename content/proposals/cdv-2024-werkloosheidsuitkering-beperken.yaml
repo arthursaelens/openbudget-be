@@ -1,0 +1,51 @@
+id: cdv-2024-werkloosheidsuitkering-beperken
+title:
+  nl: Beperking langdurige werkloosheidsuitkering
+  fr: Limitation des allocations de chômage de longue durée (CD&V)
+  en: '"Limiting long-term unemployment benefit" (CD&V)'
+summary:
+  nl: Beperking van de werkloosheidsuitkering in de tijd na 36 maanden, of 48 maanden indien 20 jaar gewerkt.
+  fr: Limitation des allocations de chômage dans le temps après 36 mois, ou 48 mois en cas de 20 ans de travail.
+  en: Unemployment benefit limited in time after 36 months, or 48 months for those with 20 years of work.
+proposers:
+- actor: cd-v
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF1005
+revenue_codes: []
+direction: spending-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 1596
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-cd-v
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde. De pers (VRT) meldt 1,5 miljard euro voor deze maatregel.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé. La presse (VRT) rapporte 1,5 milliard d'euros pour cette mesure.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated. Press (VRT) reports EUR 1.5 billion for this measure.
+  quote: Budgettaire impuls (mio €) 1596 1596 1596 1596 1596
+  source_location: Measure fiche 201, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 1596 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-cd-v
+  title: 'DC2024 - Maatregelen/Mesures: CD&V (fiches, measure 201)'
+  url: https://www.dc2024.be/uploaded/downloads/CDV.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

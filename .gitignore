@@ -1,0 +1,19 @@
+# data
+data/raw/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+.ruff_cache/
+
+# node / web
+node_modules/
+.next/
+out/
+
+# misc
+.DS_Store
+.env

@@ -1,0 +1,51 @@
+id: ovld-2024-groeinorm-gezondheidszorg-1-5
+title:
+  nl: We maken onze gezondheidszorg financieel houdbaar op lange termijn door de groeinorm te verlagen naar 1,5% (boven op de index)
+  fr: Rendre notre soins de santé financièrement soutenables en abaissant la norme de croissance à 1,5% (hors index) (Open Vld)
+  en: '"Making healthcare financially sustainable by lowering the growth norm to 1.5% (on top of indexation)" (Open Vld)'
+summary:
+  nl: De reële groeinorm voor de RIZIV-uitgaven wordt verlaagd naar 1,5% boven op de index; het FPB meet tegen zijn eigen projectie van 3,3% reële groei.
+  fr: La norme de croissance réelle des dépenses INAMI serait abaissée à 1,5% hors index; le BFP mesure par rapport à sa projection de 3,3% de croissance réelle.
+  en: The real growth norm for RIZIV/INAMI spending is lowered to 1.5% on top of indexation; the FPB measures against its own projection of 3.3% real growth.
+proposers:
+- actor: open-vld
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF07
+revenue_codes: []
+direction: spending-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 3253
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-open-vld
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) 304 1018 1782 2529 3253
+  source_location: Measure fiche 402, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 3253 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-open-vld
+  title: 'DC2024 - Maatregelen/Mesures: Open Vld (fiches, measure 402)'
+  url: https://www.dc2024.be/uploaded/downloads/OPENVLD.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

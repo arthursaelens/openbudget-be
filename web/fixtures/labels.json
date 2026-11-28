@@ -1,0 +1,252 @@
+{
+ "cofog": {
+  "GF01": {
+   "nl": "Algemene overheidsdiensten",
+   "fr": "Services publics généraux",
+   "en": "General public services"
+  },
+  "GF02": {
+   "nl": "Defensie",
+   "fr": "Défense",
+   "en": "Defence"
+  },
+  "GF03": {
+   "nl": "Openbare orde en veiligheid",
+   "fr": "Ordre et sécurité publics",
+   "en": "Public order and safety"
+  },
+  "GF04": {
+   "nl": "Economische zaken",
+   "fr": "Affaires économiques",
+   "en": "Economic affairs"
+  },
+  "GF05": {
+   "nl": "Milieubescherming",
+   "fr": "Protection de l'environnement",
+   "en": "Environmental protection"
+  },
+  "GF06": {
+   "nl": "Huisvesting en gemeenschapsvoorzieningen",
+   "fr": "Logements et équipements collectifs",
+   "en": "Housing and community amenities"
+  },
+  "GF07": {
+   "nl": "Gezondheid",
+   "fr": "Santé",
+   "en": "Health"
+  },
+  "GF08": {
+   "nl": "Recreatie, cultuur en religie",
+   "fr": "Loisirs, culture et culte",
+   "en": "Recreation, culture and religion"
+  },
+  "GF09": {
+   "nl": "Onderwijs",
+   "fr": "Enseignement",
+   "en": "Education"
+  },
+  "GF10": {
+   "nl": "Sociale bescherming",
+   "fr": "Protection sociale",
+   "en": "Social protection"
+  },
+  "GF0701": {
+   "nl": "Medische producten en uitrusting",
+   "fr": "Produits, appareils et matériels médicaux",
+   "en": "Medical products, appliances and equipment"
+  },
+  "GF0702": {
+   "nl": "Ambulante diensten",
+   "fr": "Services ambulatoires",
+   "en": "Outpatient services"
+  },
+  "GF0703": {
+   "nl": "Ziekenhuisdiensten",
+   "fr": "Services hospitaliers",
+   "en": "Hospital services"
+  },
+  "GF0901": {
+   "nl": "Voor- en basisonderwijs",
+   "fr": "Enseignement préscolaire et primaire",
+   "en": "Pre-primary and primary education"
+  },
+  "GF0902": {
+   "nl": "Secundair onderwijs",
+   "fr": "Enseignement secondaire",
+   "en": "Secondary education"
+  },
+  "GF1001": {
+   "nl": "Ziekte en invaliditeit",
+   "fr": "Maladie et invalidité",
+   "en": "Sickness and disability"
+  },
+  "GF1002": {
+   "nl": "Ouderdom",
+   "fr": "Vieillesse",
+   "en": "Old age"
+  },
+  "GF1004": {
+   "nl": "Gezin en kinderen",
+   "fr": "Famille et enfants",
+   "en": "Family and children"
+  },
+  "GF1005": {
+   "nl": "Werkloosheid",
+   "fr": "Chômage",
+   "en": "Unemployment"
+  }
+ },
+ "sector": {
+  "S13": {
+   "nl": "Overheid (geconsolideerd)",
+   "fr": "Administrations publiques (consolidé)",
+   "en": "General government (consolidated)"
+  },
+  "S1311": {
+   "nl": "Federale overheid",
+   "fr": "Pouvoir fédéral",
+   "en": "Central government"
+  },
+  "S1312": {
+   "nl": "Deelstaten (gemeenschappen en gewesten)",
+   "fr": "Entités fédérées (communautés et régions)",
+   "en": "State government (communities and regions)"
+  },
+  "S1313": {
+   "nl": "Lokale overheden",
+   "fr": "Pouvoirs locaux",
+   "en": "Local government"
+  },
+  "S1314": {
+   "nl": "Sociale zekerheid",
+   "fr": "Sécurité sociale",
+   "en": "Social security funds"
+  }
+ },
+ "revenue": {
+  "TR": {
+   "nl": "Totale ontvangsten",
+   "fr": "Recettes totales",
+   "en": "Total revenue"
+  },
+  "D2": {
+   "nl": "Belastingen op productie en invoer",
+   "fr": "Impôts sur la production et les importations",
+   "en": "Taxes on production and imports"
+  },
+  "D211": {
+   "nl": "BTW",
+   "fr": "TVA",
+   "en": "VAT"
+  },
+  "D5": {
+   "nl": "Belastingen op inkomen en vermogen",
+   "fr": "Impôts courants sur le revenu et le patrimoine",
+   "en": "Taxes on income and wealth"
+  },
+  "D51": {
+   "nl": "Inkomstenbelastingen",
+   "fr": "Impôts sur le revenu",
+   "en": "Income taxes"
+  },
+  "D61": {
+   "nl": "Sociale bijdragen",
+   "fr": "Cotisations sociales",
+   "en": "Social contributions"
+  },
+  "D4": {
+   "nl": "Vermogensinkomen",
+   "fr": "Revenus de la propriété",
+   "en": "Property income"
+  },
+  "OTH": {
+   "nl": "Overige ontvangsten",
+   "fr": "Autres recettes",
+   "en": "Other revenue"
+  }
+ },
+ "na_item": {
+  "D1": {
+   "nl": "Loonkosten",
+   "fr": "Rémunération des salariés",
+   "en": "Compensation of employees"
+  },
+  "D62": {
+   "nl": "Sociale uitkeringen (in geld)",
+   "fr": "Prestations sociales en espèces",
+   "en": "Social benefits in cash"
+  },
+  "D41PAY": {
+   "nl": "Rente-uitgaven",
+   "fr": "Charges d'intérêts",
+   "en": "Interest"
+  },
+  "P51G": {
+   "nl": "Bruto-investeringen",
+   "fr": "Formation brute de capital fixe",
+   "en": "Gross fixed capital formation"
+  },
+  "B9": {
+   "nl": "Overheidssaldo (netto-lenen/uitlenen)",
+   "fr": "Capacité/besoin de financement",
+   "en": "Net lending/borrowing"
+  },
+  "GD": {
+   "nl": "Overheidsschuld",
+   "fr": "Dette publique",
+   "en": "Government debt"
+  },
+  "TE": {
+   "nl": "Totale uitgaven",
+   "fr": "Dépenses totales",
+   "en": "Total expenditure"
+  },
+  "TR": {
+   "nl": "Totale ontvangsten",
+   "fr": "Recettes totales",
+   "en": "Total revenue"
+  },
+  "B1GQ": {
+   "nl": "BBP",
+   "fr": "PIB",
+   "en": "GDP"
+  }
+ },
+ "geo": {
+  "BE": {
+   "nl": "België",
+   "fr": "Belgique",
+   "en": "Belgium"
+  },
+  "NL": {
+   "nl": "Nederland",
+   "fr": "Pays-Bas",
+   "en": "Netherlands"
+  },
+  "DK": {
+   "nl": "Denemarken",
+   "fr": "Danemark",
+   "en": "Denmark"
+  },
+  "AT": {
+   "nl": "Oostenrijk",
+   "fr": "Autriche",
+   "en": "Austria"
+  },
+  "DE": {
+   "nl": "Duitsland",
+   "fr": "Allemagne",
+   "en": "Germany"
+  },
+  "SE": {
+   "nl": "Zweden",
+   "fr": "Suède",
+   "en": "Sweden"
+  },
+  "EU27_2020": {
+   "nl": "EU-27",
+   "fr": "UE-27",
+   "en": "EU-27"
+  }
+ }
+}

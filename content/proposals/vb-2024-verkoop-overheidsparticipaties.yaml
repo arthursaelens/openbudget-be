@@ -1,0 +1,55 @@
+id: vb-2024-verkoop-overheidsparticipaties
+title:
+  nl: Strategisch investeren door de verkoop van niet-strategische overheidsparticipaties
+  fr: Investir stratégiquement par la vente de participations publiques non stratégiques (Vlaams Belang)
+  en: '"Investing strategically by selling non-strategic public holdings" (Vlaams Belang)'
+summary:
+  nl: Verkoop in 2029 van de niet-strategische overheidsparticipaties in Proximus, Belfius, Bpost, Ageas, BNP Paribas en Ethias. Eenmalige opbrengst.
+  fr: Vente en 2029 des participations publiques non stratégiques dans Proximus, Belfius, Bpost, Ageas, BNP Paribas et Ethias. Recette unique.
+  en: Sale in 2029 of the non-strategic public holdings in Proximus, Belfius, Bpost, Ageas, BNP Paribas and Ethias. One-off proceeds.
+proposers:
+- actor: vlaams-belang
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes: []
+direction: revenue-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 15000
+  horizon_year: '2029'
+  basis: static
+  confidence: low
+  source: src-fpb-dc2024-vlaams-belang
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde. Eenmalig; de verkoop van aandelen is een financiële transactie en verbetert het vorderingensaldo (ESA) mogelijk niet.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé. Recette unique; la vente d'actions est une opération financière qui n'améliore pas nécessairement le solde de financement (SEC).
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated. One-off; a share sale is a financial transaction and may not improve the ESA net lending/borrowing.
+  quote: Budgettaire impuls (mio €) 0 0 0 0 15000
+  source_location: Measure fiche 504, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 15000 mio €
+  one_off: true
+sources:
+- id: src-fpb-dc2024-vlaams-belang
+  title: 'DC2024 - Maatregelen/Mesures: Vlaams Belang (fiches, measure 504)'
+  url: https://www.dc2024.be/uploaded/downloads/VB.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-brusselstimes-fpb-costs
+  title: 'Brussels Times: What Belgian parties'' election proposals cost'
+  url: https://www.brusselstimes.com/belgian-elections-2024/1037077/balancing-the-budget-and-a-millionaires-tax-what-belgian-parties-election-proposals-cost
+  publisher: The Brussels Times
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

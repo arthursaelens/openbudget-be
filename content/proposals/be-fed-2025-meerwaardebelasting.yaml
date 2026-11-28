@@ -1,0 +1,61 @@
+id: be-fed-2025-meerwaardebelasting
+title:
+  nl: Solidariteitsbijdrage op meerwaarden op financiële activa (meerwaardebelasting)
+  fr: Contribution de solidarité sur les plus-values d'actifs financiers (taxe sur les plus-values)
+  en: Solidarity contribution on capital gains on financial assets (capital gains tax) (federal government agreement)
+summary:
+  nl: Belasting van 10% (solidariteitsbijdrage) op gerealiseerde meerwaarden op financiële activa, crypto inbegrepen, met vrijstellingen (o.a. 10.000 euro voor kleine beleggers, 1 miljoen euro bij aanmerkelijk belang).
+  fr: Taxe de 10% (contribution de solidarité) sur les plus-values réalisées sur actifs financiers, crypto inclus, avec des exonérations (p. ex. 10.000 euros pour les petits investisseurs, 1 million d'euros en cas de participation substantielle).
+  en: 10% tax (solidarity contribution) on realised capital gains on financial assets, including crypto, with exemptions (e.g. EUR 10,000 for small investors, EUR 1 million for substantial holdings).
+proposers:
+- actor: federal-government
+  role: government
+- actor: n-va
+  role: supporter
+- actor: mr
+  role: supporter
+- actor: les-engages
+  role: supporter
+- actor: vooruit
+  role: supporter
+- actor: cd-v
+  role: supporter
+government_level: federal
+type: government-agreement
+date: '2025-01-31'
+status: in-government-agreement
+cofog: []
+revenue_codes:
+- D51
+direction: revenue-increase
+estimates:
+- estimator: federal-government
+  independent: false
+  amount_mio_eur: 500
+  horizon_year: '2029'
+  basis: static
+  confidence: low
+  source: src-rekenhof-begroting-2025
+  note:
+    nl: Raming van de regering; het Rekenhof had nog geen diepgaande analyse gemaakt omdat het wettelijk of budgettair kader nog niet gekend was.
+    fr: Estimation du gouvernement; la Cour des comptes n'avait pas encore réalisé d'analyse approfondie, le cadre légal ou budgétaire n'étant pas connu.
+    en: Government estimate; the Rekenhof had not yet performed an in-depth analysis because the legal or budgetary framework was not yet known.
+  quote: de opbrengst van de meerwaardebelasting (500 miljoen euro)
+  source_location: Section 1.2, schema "sterkste schouders", printed p. 19 (DOC 56 0853/004)
+  amount_in_source: 500 miljoen euro
+  one_off: false
+sources:
+- id: src-rekenhof-begroting-2025
+  title: 'Rekenhof: Commentaar en opmerkingen bij de ontwerpen van staatsbegroting voor het begrotingsjaar 2025 (DOC 56 0853/004)'
+  url: https://www.dekamer.be/FLWB/pdf/56/0853/56K0853004.pdf
+  publisher: Rekenhof / Kamer van volksvertegenwoordigers
+  date: '2025-05-16'
+  accessed: '2026-11-28'
+- id: src-vrt-meerwaardebelasting-2025-06
+  title: 'VRT NWS: Kernkabinet en meerwaardebelasting'
+  url: https://www.vrt.be/vrtnws/nl/2025/06/16/kernkabinet-federale-regering-de-wever-meerwaardebelasting/
+  publisher: VRT NWS
+  date: '2025-06-16'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

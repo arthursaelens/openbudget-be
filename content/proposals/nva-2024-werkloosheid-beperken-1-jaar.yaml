@@ -1,0 +1,56 @@
+id: nva-2024-werkloosheid-beperken-1-jaar
+title:
+  nl: We beperken de werkloosheidsuitkering in de tijd
+  fr: Nous limitons les allocations de chômage dans le temps (N-VA)
+  en: '"We limit unemployment benefits in time" (N-VA)'
+summary:
+  nl: De duur van werkloosheidsuitkeringen wordt beperkt tot één jaar, met maximaal één jaar verlenging voor wie een opleiding voor een knelpuntberoep volgt. Niet voor oudere werkzoekenden dicht bij hun pensioendatum.
+  fr: La durée des allocations de chômage serait limitée à un an, avec une prolongation maximale d'un an pour les personnes en formation vers un métier en pénurie. Exceptions pour les chômeurs âgés proches de la pension.
+  en: Unemployment benefit duration would be limited to one year, extendable by up to one year for people training for a shortage occupation. Older jobseekers close to their pension date are exempt.
+proposers:
+- actor: n-va
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF1005
+revenue_codes: []
+direction: spending-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 2490
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-n-va
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) 0 2490 2490 2490 2490
+  source_location: Measure fiche 203, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 2490 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-n-va
+  title: 'DC2024 - Maatregelen/Mesures: N-VA (fiches, measure 203)'
+  url: https://www.dc2024.be/uploaded/downloads/NVA.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-brusselstimes-fpb-costs
+  title: 'Brussels Times: What Belgian parties'' election proposals cost'
+  url: https://www.brusselstimes.com/belgian-elections-2024/1037077/balancing-the-budget-and-a-millionaires-tax-what-belgian-parties-election-proposals-cost
+  publisher: The Brussels Times
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-doorrekening
+  title: 'VRT NWS: Doorrekening verkiezingsprogramma''s Federaal Planbureau'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/06/doorrekening-verkiezingsprogramma-s-federaal-planbureau-kosten-i/
+  publisher: VRT NWS
+  date: '2024-05-06'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

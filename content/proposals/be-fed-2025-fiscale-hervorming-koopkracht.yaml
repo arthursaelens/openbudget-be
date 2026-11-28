@@ -1,0 +1,62 @@
+id: be-fed-2025-fiscale-hervorming-koopkracht
+title:
+  nl: Fiscale hervorming om werk te laten lonen (koopkracht werknemers)
+  fr: Réforme fiscale pour valoriser le travail (pouvoir d'achat des travailleurs)
+  en: Tax reform to make work pay (employees' purchasing power) (federal government agreement)
+summary:
+  nl: Maatregelen om de koopkracht van werknemers te verhogen (ongeveer 100 euro per maand voor een alleenstaande), grotendeels pas in 2029 volledig doorgevoerd.
+  fr: Mesures destinées à augmenter le pouvoir d'achat des travailleurs (environ 100 euros par mois pour un isolé), largement concrétisées seulement en 2029.
+  en: Measures to raise employees' purchasing power (about EUR 100 per month for a single person), largely taking full effect only in 2029.
+proposers:
+- actor: federal-government
+  role: government
+- actor: n-va
+  role: supporter
+- actor: mr
+  role: supporter
+- actor: les-engages
+  role: supporter
+- actor: vooruit
+  role: supporter
+- actor: cd-v
+  role: supporter
+government_level: federal
+type: government-agreement
+date: '2025-01-31'
+status: in-government-agreement
+cofog: []
+revenue_codes:
+- D51
+- D61
+direction: revenue-decrease
+estimates:
+- estimator: federal-government
+  independent: false
+  amount_mio_eur: -4600
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-rekenhof-begroting-2025
+  note:
+    nl: 'Raming van de regering: 4,6 van de beoogde 5,5 miljard euro koopkrachtmaatregelen valt in 2029; de maatregelen moesten nog wetgevend bekrachtigd worden.'
+    fr: 'Estimation du gouvernement: 4,6 des 5,5 milliards d''euros prévus pour le pouvoir d''achat tombent en 2029; les mesures devaient encore être consacrées par la loi.'
+    en: 'Government estimate: EUR 4.6 of the targeted EUR 5.5 billion purchasing-power measures falls in 2029; the measures still had to be enacted into law.'
+  quote: worden in 2029 (4,6 van de vooropgestelde 5,5 miljard euro)
+  source_location: Sectie 1.1 (c), printed p. 18 (DOC 56 0853/004)
+  amount_in_source: 4,6 miljard euro
+  one_off: false
+sources:
+- id: src-rekenhof-begroting-2025
+  title: 'Rekenhof: Commentaar en opmerkingen bij de ontwerpen van staatsbegroting voor het begrotingsjaar 2025 (DOC 56 0853/004)'
+  url: https://www.dekamer.be/FLWB/pdf/56/0853/56K0853004.pdf
+  publisher: Rekenhof / Kamer van volksvertegenwoordigers
+  date: '2025-05-16'
+  accessed: '2026-11-28'
+- id: src-vrt-begroting-2025-02
+  title: 'VRT NWS: Regering, begroting, sanering (budgettabellen regeerakkoord)'
+  url: https://www.vrt.be/vrtnws/nl/2025/02/04/regering-begroting-sanering-miljarden-pensioenen-uitkeringen-ste/
+  publisher: VRT NWS
+  date: '2025-02-04'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

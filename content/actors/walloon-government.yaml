@@ -1,0 +1,10 @@
+id: walloon-government
+type: government
+name: Walloon Government (2024-)
+short: Walloon gov.
+language_community: fr
+color: '#7B8A74'
+website: https://www.wallonie.be
+members_of:
+- mr
+- les-engages

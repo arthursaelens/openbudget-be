@@ -1,0 +1,49 @@
+id: nva-2024-bbsz-afschaffen
+title:
+  nl: We vergroten het verschil werken en niet-werken door de belasting op arbeid te verlagen
+  fr: Nous augmentons l'écart entre travailler et ne pas travailler en réduisant la fiscalité sur le travail (N-VA)
+  en: '"We increase the difference between working and not working by lowering the tax on labour" (N-VA)'
+summary:
+  nl: Volledige afschaffing van de bijzondere bijdrage voor de sociale zekerheid (BBSZ) vanaf 2025, volgens het verkiezingsprogramma van N-VA.
+  fr: Suppression complète de la cotisation spéciale de sécurité sociale (CSSS) dès 2025, selon le programme électoral de la N-VA.
+  en: Full abolition of the special social security contribution (BBSZ) from 2025, according to N-VA's election programme.
+proposers:
+- actor: n-va
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes: []
+direction: revenue-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -1234
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-n-va
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) -1234 -1234 -1234 -1234 -1234
+  source_location: Measure fiche 101, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -1234 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-n-va
+  title: 'DC2024 - Maatregelen/Mesures: N-VA (fiches, measure 101)'
+  url: https://www.dc2024.be/uploaded/downloads/NVA.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-brusselstimes-fpb-costs
+  title: 'Brussels Times: What Belgian parties'' election proposals cost'
+  url: https://www.brusselstimes.com/belgian-elections-2024/1037077/balancing-the-budget-and-a-millionaires-tax-what-belgian-parties-election-proposals-cost
+  publisher: The Brussels Times
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

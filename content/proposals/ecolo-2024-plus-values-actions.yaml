@@ -1,0 +1,51 @@
+id: ecolo-2024-plus-values-actions
+title:
+  nl: Belasting op meerwaarden bij verkoop van aandelen
+  fr: Imposition des plus-values sur revente d'actions
+  en: '"Taxation of capital gains on resale of shares" (Ecolo)'
+summary:
+  nl: Meerwaarden gerealiseerd op aandelen van vennootschappen worden belast tegen een proportioneel tarief van 30%, rekening houdend met minwaarden; vanaf 2025.
+  fr: Les plus-values réalisées sur les actions de sociétés seraient imposées à un taux proportionnel de 30%, en tenant compte des moins-values; dès 2025.
+  en: Capital gains realised on company shares would be taxed at a flat 30%, taking losses into account; from 2025.
+proposers:
+- actor: ecolo
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D51
+direction: revenue-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 1754
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-ecolo
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire (mio €) 1754 1754 1754 1754 1754
+  source_location: Measure fiche 104, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 1754 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-ecolo
+  title: 'DC2024 - Maatregelen/Mesures: Ecolo (fiches, measure 104)'
+  url: https://www.dc2024.be/uploaded/downloads/ECOLO.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-lalibre-fpb-chiffrage
+  title: 'La Libre: ce qu''il faut retenir du chiffrage des promesses électorales des partis politiques'
+  url: https://www.lalibre.be/belgique/elections-belges/2024/05/07/du-gouffre-budgetaire-du-mr-a-lomission-de-lecologie-ce-quil-faut-retenir-du-chiffrage-des-promesses-electorales-des-partis-politiques-ZUQDBKSLLFF7DKTMCGI7UZPVJA/
+  publisher: La Libre Belgique
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

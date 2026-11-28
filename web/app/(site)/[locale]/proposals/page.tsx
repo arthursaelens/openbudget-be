@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ProposalList } from "@/components/ProposalList";
+import { getExpenditure, getLabels, getProposalsData } from "@/lib/data";
+import { isLocale } from "@/lib/format";
+import { serverT } from "@/lib/i18n";
+import { actorName, toProposalItem } from "@/lib/proposals";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { title: isLocale(locale) ? serverT(locale)("nav.proposals") : "Proposals" };
+}
+
+export default async function ProposalsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = serverT(locale);
+  const pd = getProposalsData();
+  const actorMap = new Map(pd.actors.map((a) => [a.id, a]));
+  const items = pd.proposals.map((p) => toProposalItem(p, actorMap, locale));
+  const proposerIds = new Set(pd.proposals.flatMap((p) => p.proposers.map((x) => x.actor)));
+  const actors = pd.actors.filter((a) => proposerIds.has(a.id)).map((a) => ({ id: a.id, name: actorName(a, a.id, locale, true) })).sort((a, b) => a.name.localeCompare(b.name, locale));
+  const l1 = (getExpenditure("BE")?.nodes ?? []).filter((n) => n.level === 1).map((n) => n.code);
+  return (
+    <div className="space-y-6">
+      <header>
+        <h1 className="text-2xl font-semibold">{t("proposals.title")}</h1>
+        <p className="mt-2 max-w-3xl text-muted">{t("proposals.intro")}</p>
+      </header>
+      <ProposalList items={items} actors={actors} cofogLabels={getLabels().cofog} cofogCodes={l1} />
+    </div>
+  );
+}

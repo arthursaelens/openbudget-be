@@ -1,0 +1,51 @@
+id: pvda-2024-gratis-de-lijn
+title:
+  nl: Gratis openbaar vervoer (bus, tram en metro)
+  fr: Gratuité des transports publics (bus, tram et métro)
+  en: '"Free public transport (bus, tram and metro)" (PVDA-PTB)'
+summary:
+  nl: Het vervoer georganiseerd door De Lijn (Vlaanderen) wordt gratis.
+  fr: Les transports organisés par De Lijn (Flandre) deviendraient gratuits.
+  en: Transport organised by De Lijn (Flanders) would become free of charge.
+proposers:
+- actor: pvda-ptb
+  role: author
+government_level: flemish
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF0405
+revenue_codes: []
+direction: spending-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -232
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-pvda-ptb
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire / Budgettaire impuls (mio €) -232 -232 -232 -232 -232
+  source_location: Measure fiche 801, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -232 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-pvda-ptb
+  title: 'DC2024 - Maatregelen/Mesures: PVDA-PTB (fiches, measure 801)'
+  url: https://www.dc2024.be/uploaded/downloads/PVDAPTB.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

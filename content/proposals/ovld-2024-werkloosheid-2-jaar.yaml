@@ -1,0 +1,56 @@
+id: ovld-2024-werkloosheid-2-jaar
+title:
+  nl: 'Het verschil tussen werken en niet-werken vergroten: werkloosheid in de tijd beperken tot 2 jaar'
+  fr: 'Accroître l''écart entre travailler et ne pas travailler: limiter le chômage dans le temps à 2 ans (Open Vld)'
+  en: '"Widening the gap between working and not working: limiting unemployment to 2 years" (Open Vld)'
+summary:
+  nl: Een werkloosheidsuitkering wordt voor nieuwe instromers hoogstens 24 maanden uitgekeerd; geen budgettair effect in 2025-2026.
+  fr: Une allocation de chômage serait versée au maximum 24 mois pour les nouveaux entrants; pas d'effet budgétaire en 2025-2026.
+  en: An unemployment benefit would be paid for at most 24 months for new entrants; no budgetary effect in 2025-2026.
+proposers:
+- actor: open-vld
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF1005
+revenue_codes: []
+direction: spending-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 757
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-open-vld
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) 0 0 216 539 757
+  source_location: Measure fiche 201, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 757 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-open-vld
+  title: 'DC2024 - Maatregelen/Mesures: Open Vld (fiches, measure 201)'
+  url: https://www.dc2024.be/uploaded/downloads/OPENVLD.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-doorrekening
+  title: 'VRT NWS: Doorrekening verkiezingsprogramma''s Federaal Planbureau'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/06/doorrekening-verkiezingsprogramma-s-federaal-planbureau-kosten-i/
+  publisher: VRT NWS
+  date: '2024-05-06'
+  accessed: '2026-11-28'
+- id: src-brusselstimes-fpb-costs
+  title: 'Brussels Times: What Belgian parties'' election proposals cost'
+  url: https://www.brusselstimes.com/belgian-elections-2024/1037077/balancing-the-budget-and-a-millionaires-tax-what-belgian-parties-election-proposals-cost
+  publisher: The Brussels Times
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

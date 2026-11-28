@@ -1,0 +1,26 @@
+[project]
+name = "openbudget"
+version = "0.1.0"
+description = "Data pipeline for openbudget-be: Eurostat + NBB government finance data and content compilation"
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.31",
+  "pyyaml>=6.0",
+  "jsonschema>=4.20",
+  "httpx>=0.27",
+  "pypdf>=4.0",
+  "rapidfuzz>=3.6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["openbudget"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

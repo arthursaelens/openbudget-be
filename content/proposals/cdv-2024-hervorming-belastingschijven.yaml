@@ -1,0 +1,51 @@
+id: cdv-2024-hervorming-belastingschijven
+title:
+  nl: Lastenverlaging op arbeid - luik hervorming belastingschijven
+  fr: Baisse des charges sur le travail - volet réforme des tranches d'imposition (CD&V)
+  en: '"Lowering the burden on labour - tax bracket reform" (CD&V)'
+summary:
+  nl: Belastingvrije som naar 13.500 euro, verbreding van de 45%-schijf tot 60.000 euro, en aanpassing van de belastingvermindering voor vervangingsinkomens; gefaseerd 2025-2027.
+  fr: Quotité exemptée portée à 13.500 euros, élargissement de la tranche de 45% jusqu'à 60.000 euros et adaptation de la réduction d'impôt sur les revenus de remplacement; phasage 2025-2027.
+  en: Tax-free allowance raised to EUR 13,500, the 45% bracket widened to EUR 60,000 and the tax reduction for replacement incomes adjusted; phased over 2025-2027.
+proposers:
+- actor: cd-v
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D51
+direction: revenue-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -5649
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-cd-v
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) -4417 -4873 -5649 -5649 -5649
+  source_location: Measure fiche 104, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -5649 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-cd-v
+  title: 'DC2024 - Maatregelen/Mesures: CD&V (fiches, measure 104)'
+  url: https://www.dc2024.be/uploaded/downloads/CDV.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-doorrekening
+  title: 'VRT NWS: Doorrekening verkiezingsprogramma''s Federaal Planbureau'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/06/doorrekening-verkiezingsprogramma-s-federaal-planbureau-kosten-i/
+  publisher: VRT NWS
+  date: '2024-05-06'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

@@ -1,0 +1,62 @@
+id: pvda-2024-miljonairstaks
+title:
+  nl: Miljonairsbelasting
+  fr: Taxe des millionnaires
+  en: '"Millionaire tax" (PVDA-PTB)'
+summary:
+  nl: Belasting van 2% op vermogen boven 5 miljoen euro en 3% boven 10 miljoen euro, vanaf 2025.
+  fr: Impôt de 2% sur les fortunes au-dessus de 5 millions d'euros et de 3% au-dessus de 10 millions d'euros, dès 2025.
+  en: Tax of 2% on wealth above EUR 5 million and 3% above EUR 10 million, from 2025.
+proposers:
+- actor: pvda-ptb
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D59
+direction: revenue-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 3907
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-pvda-ptb
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire / Budgettaire impuls (mio €) 3907 3907 3907 3907 3907
+  source_location: Measure fiche 101, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 3907 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-pvda-ptb
+  title: 'DC2024 - Maatregelen/Mesures: PVDA-PTB (fiches, measure 101)'
+  url: https://www.dc2024.be/uploaded/downloads/PVDAPTB.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-lalibre-fpb-chiffrage
+  title: 'La Libre: ce qu''il faut retenir du chiffrage des promesses électorales des partis politiques'
+  url: https://www.lalibre.be/belgique/elections-belges/2024/05/07/du-gouffre-budgetaire-du-mr-a-lomission-de-lecologie-ce-quil-faut-retenir-du-chiffrage-des-promesses-electorales-des-partis-politiques-ZUQDBKSLLFF7DKTMCGI7UZPVJA/
+  publisher: La Libre Belgique
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-brusselstimes-fpb-costs
+  title: 'Brussels Times: What Belgian parties'' election proposals cost'
+  url: https://www.brusselstimes.com/belgian-elections-2024/1037077/balancing-the-budget-and-a-millionaires-tax-what-belgian-parties-election-proposals-cost
+  publisher: The Brussels Times
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

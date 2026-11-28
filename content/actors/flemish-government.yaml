@@ -1,0 +1,11 @@
+id: flemish-government
+type: government
+name: Flemish Government (Diependaele government, 2024-)
+short: Flemish gov.
+language_community: nl
+color: '#6E7F8D'
+website: https://www.vlaanderen.be
+members_of:
+- n-va
+- vooruit
+- cd-v

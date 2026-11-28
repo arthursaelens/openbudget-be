@@ -1,0 +1,14 @@
+id: brussels-government
+type: government
+name: Brussels-Capital Region Government (2026-)
+short: Brussels gov.
+language_community: national
+color: '#8A7F9B'
+website: https://www.brussels.be
+members_of:
+- mr
+- ps
+- les-engages
+- groen
+- open-vld
+- vooruit

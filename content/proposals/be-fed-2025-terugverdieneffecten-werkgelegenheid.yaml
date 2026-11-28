@@ -1,0 +1,89 @@
+id: be-fed-2025-terugverdieneffecten-werkgelegenheid
+title:
+  nl: Werkgelegenheidsgraad van 78% in 2029 en 80% in 2030, met terugverdieneffecten
+  fr: Taux d'emploi de 78% en 2029 et 80% en 2030, avec effets retour
+  en: Employment rate target of 78% in 2029 and 80% in 2030, with payback effects (federal government agreement)
+summary:
+  nl: De regering mikt op een werkgelegenheidsgraad van 78% in 2029 (80% in 2030) en boekt daarvoor budgettaire terugverdieneffecten in (werklozen en inactieven aan het werk, minder uitkeringen, meer belastingen en bijdragen).
+  fr: Le gouvernement vise un taux d'emploi de 78% en 2029 (80% en 2030) et inscrit à ce titre des effets retour budgétaires (plus de personnes au travail, moins d'allocations, plus d'impôts et cotisations).
+  en: The government targets an employment rate of 78% in 2029 (80% in 2030) and books budgetary payback effects for it (more people in work, fewer benefits, more taxes and contributions).
+proposers:
+- actor: federal-government
+  role: government
+- actor: n-va
+  role: supporter
+- actor: mr
+  role: supporter
+- actor: les-engages
+  role: supporter
+- actor: vooruit
+  role: supporter
+- actor: cd-v
+  role: supporter
+government_level: federal
+type: government-agreement
+date: '2025-01-31'
+status: in-government-agreement
+cofog:
+- GF1005
+revenue_codes:
+- D51
+- D61
+direction: revenue-increase
+estimates:
+- estimator: federal-government
+  independent: false
+  amount_mio_eur: 7886.2
+  horizon_year: '2029'
+  basis: dynamic
+  confidence: low
+  source: src-rekenhof-begroting-2025
+  note:
+    nl: Raming van de regering; het Rekenhof oordeelt dat de raming onvoldoende onderbouwd is en dat het risico zeer groot is dat ze in belangrijke mate overschat is.
+    fr: Estimation du gouvernement; la Cour des comptes juge l'estimation insuffisamment étayée, avec un risque très élevé de surestimation importante.
+    en: Government estimate; the Rekenhof considers it insufficiently substantiated with a very large risk of substantial overestimation.
+  quote: Voor 2029 verwacht de regering een terugverdieneffect van 7.886,2 miljoen euro
+  source_location: Sectie 2.2 "Terugverdieneffecten door de verhoging van de werkgelegenheidsgraad", printed p. 21 (DOC 56 0853/004)
+  amount_in_source: 7.886,2 miljoen euro
+  one_off: false
+- estimator: rekenhof
+  independent: true
+  amount_mio_eur: 7074
+  horizon_year: '2029'
+  basis: dynamic
+  confidence: low
+  source: src-rekenhof-begroting-2025
+  note:
+    nl: Herberekening door het Rekenhof met dezelfde opbrengst per persoon maar de bevolking van 20-64 jaar als basis; de 78%-doelstelling zelf blijft onbewezen.
+    fr: Recalcul de la Cour des comptes avec le même rendement par personne mais la population de 20-64 ans comme base; l'objectif de 78% reste non étayé.
+    en: Recalculation by the Rekenhof using the same yield per person but the 20-64 population as base; the 78% target itself remains unsubstantiated.
+  quote: het bedrag aan terugverdieneffecten 7.074 miljoen euro
+  source_location: Sectie 2.2, tekst vóór de tabel "Aangepaste berekening van het bedrag aan terugverdieneffecten", printed p. 21
+  amount_in_source: 7.074 miljoen euro
+  one_off: false
+sources:
+- id: src-rekenhof-begroting-2025
+  title: 'Rekenhof: Commentaar en opmerkingen bij de ontwerpen van staatsbegroting voor het begrotingsjaar 2025 (DOC 56 0853/004)'
+  url: https://www.dekamer.be/FLWB/pdf/56/0853/56K0853004.pdf
+  publisher: Rekenhof / Kamer van volksvertegenwoordigers
+  date: '2025-05-16'
+  accessed: '2026-11-28'
+- id: src-vrt-rekenhof-terugverdieneffecten-2025-05
+  title: 'VRT NWS: Rekenhof over de terugverdieneffecten van de regering-De Wever'
+  url: https://www.vrt.be/vrtnws/nl/2025/05/16/begroting-terugverdieneffecten-regering-de-wever-rekenhof/
+  publisher: VRT NWS
+  date: '2025-05-16'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft
+review_notes:
+  - check: classification
+    text:
+      nl: "Het bedrag (7.886,2 miljoen euro volgens de regering, 7.074 miljoen euro volgens de herberekening van het Rekenhof) is groter dan de volledige uitgaven voor werkloosheid (COFOG GF1005). De terugverdieneffecten bestaan grotendeels uit extra belastingen en sociale bijdragen, niet enkel uit lagere werkloosheidsuitkeringen; de koppeling aan dit domein is dus slechts gedeeltelijk."
+      fr: "Le montant (7 886,2 millions d'euros selon le gouvernement, 7 074 millions d'euros selon le recalcul de la Cour des comptes) dépasse l'ensemble des dépenses de chômage (COFOG GF1005). Les effets retour proviennent en grande partie d'impôts et de cotisations sociales supplémentaires, pas seulement de la baisse des allocations de chômage ; le lien avec ce domaine n'est donc que partiel."
+      en: "The amount (EUR 7,886.2 million according to the government, EUR 7,074 million according to the Court of Audit's recalculation) exceeds total unemployment spending (COFOG GF1005). The payback effects consist largely of extra taxes and social contributions, not only lower unemployment benefits, so the link to this domain is only partial."
+  - check: independence
+    text:
+      nl: "Het Rekenhof acht de raming van de regering onvoldoende onderbouwd, met een zeer groot risico op een substantiële overschatting. Ook de herberekening van het Rekenhof neemt de doelstelling van 78% werkgelegenheid als gegeven aan."
+      fr: "La Cour des comptes juge l'estimation du gouvernement insuffisamment étayée, avec un risque très élevé de surestimation substantielle. Le recalcul de la Cour prend lui aussi l'objectif de 78 % de taux d'emploi comme donné."
+      en: "The Court of Audit considers the government's estimate insufficiently substantiated, with a very high risk of substantial overestimation. The Court's recalculation also takes the 78% employment target as given."

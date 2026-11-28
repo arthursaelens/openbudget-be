@@ -1,0 +1,51 @@
+id: ps-2024-credit-impot-bas-moyens-salaires
+title:
+  nl: Lage en middelhoge lonen verhogen via een belastingkrediet
+  fr: Augmenter les bas et moyens salaires via un crédit d'impôt
+  en: '"Raising low and middle wages through a tax credit" (PS)'
+summary:
+  nl: Nieuw federaal belastingkrediet van 300 euro per maand voor werknemers tot het mediaanloon, 200 euro voor het 6e en 100 euro voor het 7e inkomensdeciel.
+  fr: Nouveau crédit d'impôt fédéral de 300 euros par mois pour les salariés jusqu'au salaire médian, 200 euros pour le 6e décile et 100 euros pour le 7e décile.
+  en: New federal tax credit of EUR 300 per month for employees up to the median wage, EUR 200 for the 6th and EUR 100 for the 7th income decile.
+proposers:
+- actor: ps
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D51
+direction: revenue-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -7880
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-ps
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire (mio €) -7880 -7880 -7880 -7880 -7880
+  source_location: Measure fiche 201, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -7880 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-ps
+  title: 'DC2024 - Maatregelen/Mesures: PS (fiches, measure 201)'
+  url: https://www.dc2024.be/uploaded/downloads/PS.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-ps-programme-2024
+  title: "Parti Socialiste - Programme 2024 (+300 euros nets par mois pour les bas et moyens salaires via crédit d'impôt)"
+  url: https://assets.nationbuilder.com/psbe/pages/2953/attachments/original/1709026101/Programme_PS_2024.pdf
+  publisher: Parti Socialiste
+  date: '2024-02-27'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

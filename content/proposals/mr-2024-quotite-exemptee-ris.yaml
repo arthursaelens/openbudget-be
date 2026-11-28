@@ -1,0 +1,51 @@
+id: mr-2024-quotite-exemptee-ris
+title:
+  nl: Het belastingvrije inkomen optrekken tot het niveau van het leefloon (RIS)
+  fr: Rehausser la quotité exemptée d'impôt au niveau du revenu d'intégration sociale (RIS)
+  en: '"Raise the tax-exempt threshold to the level of the social integration income (RIS)" (MR)'
+summary:
+  nl: Verhoging van het belastingvrij inkomen tot het niveau van het leefloon (RIS), volgens het programma van MR.
+  fr: Relèvement de la quotité exemptée d'impôt au niveau du revenu d'intégration sociale (RIS), selon le programme du MR.
+  en: Raising the tax-free income threshold to the level of the social integration income (RIS), according to the MR programme.
+proposers:
+- actor: mr
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D51
+direction: revenue-decrease
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -10210
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-mr
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Impulsion budgétaire (mio €) -1979 -4063 -6110 -8158 -10210
+  source_location: Measure fiche 101, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -10210 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-mr
+  title: 'DC2024 - Maatregelen/Mesures: MR (fiches, measure 101)'
+  url: https://www.dc2024.be/uploaded/downloads/MR.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-lalibre-fpb-chiffrage
+  title: 'La Libre: ce qu''il faut retenir du chiffrage des promesses électorales des partis politiques'
+  url: https://www.lalibre.be/belgique/elections-belges/2024/05/07/du-gouffre-budgetaire-du-mr-a-lomission-de-lecologie-ce-quil-faut-retenir-du-chiffrage-des-promesses-electorales-des-partis-politiques-ZUQDBKSLLFF7DKTMCGI7UZPVJA/
+  publisher: La Libre Belgique
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

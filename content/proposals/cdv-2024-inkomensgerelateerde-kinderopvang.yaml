@@ -1,0 +1,51 @@
+id: cdv-2024-inkomensgerelateerde-kinderopvang
+title:
+  nl: Versterking inkomensgerelateerde kinderopvang
+  fr: Renforcement de l'accueil d'enfants lié au revenu (CD&V)
+  en: '"Strengthening income-related childcare" (CD&V)'
+summary:
+  nl: Tegen 2029 alle T1-plaatsen omzetten naar T2-plaatsen (met inkomenstarief), 10.000 extra T2-plaatsen en een lagere kindratio (1 begeleider per 5 kinderen).
+  fr: D'ici 2029, conversion de toutes les places T1 en places T2 (tarif lié au revenu), 10.000 places T2 supplémentaires et réduction du ratio enfants/accompagnant à 1/5.
+  en: By 2029 convert all T1 childcare places to T2 (income-based tariff), create 10,000 extra T2 places and lower the child-staff ratio to 1/5.
+proposers:
+- actor: cd-v
+  role: author
+government_level: flemish
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF1004
+revenue_codes: []
+direction: spending-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -730
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-cd-v
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) -73 -145 -218 -382 -730
+  source_location: Measure fiche 301, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -730 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-cd-v
+  title: 'DC2024 - Maatregelen/Mesures: CD&V (fiches, measure 301)'
+  url: https://www.dc2024.be/uploaded/downloads/CDV.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

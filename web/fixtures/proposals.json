@@ -1,0 +1,280 @@
+{
+ "proposals": [
+  {
+   "id": "fixture-health-1",
+   "title": {
+    "nl": "[FIXTURE] Increase hospital funding",
+    "fr": "[FIXTURE] Increase hospital funding",
+    "en": "[FIXTURE] Increase hospital funding"
+   },
+   "summary": {
+    "nl": "Fictional proposal used only to test the interface.",
+    "fr": "Fictional proposal used only to test the interface.",
+    "en": "Fictional proposal used only to test the interface."
+   },
+   "proposers": [
+    {
+     "actor": "party-a",
+     "role": "author"
+    }
+   ],
+   "government_level": "federal",
+   "type": "election-programme",
+   "date": "2024-03-01",
+   "status": "proposed",
+   "cofog": [
+    "GF07"
+   ],
+   "revenue_codes": [],
+   "direction": "spending-increase",
+   "estimates": [
+    {
+     "estimator": "fpb",
+     "independent": true,
+     "amount_mio_eur": -800,
+     "horizon_year": "2029",
+     "basis": "static",
+     "confidence": "medium",
+     "source": "s1",
+     "note": {
+      "en": "Fictional estimate."
+     }
+    },
+    {
+     "estimator": "party-c-think-tank",
+     "independent": false,
+     "amount_mio_eur": -500,
+     "horizon_year": "2029",
+     "basis": "dynamic",
+     "confidence": "low",
+     "source": "s2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "FPB fixture note",
+     "url": "https://example.org/s1",
+     "publisher": "Federaal Planbureau",
+     "date": "2024-04-15",
+     "accessed": "2026-11-28"
+    },
+    {
+     "id": "s2",
+     "title": "Think tank fixture note",
+     "url": "https://example.org/s2",
+     "publisher": "Think tank",
+     "date": "2024-04-15",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "claims": [],
+   "last_reviewed": "2026-11-28"
+  },
+  {
+   "id": "fixture-tax-1",
+   "title": {
+    "nl": "[FIXTURE] Raise a capital income tax",
+    "fr": "[FIXTURE] Raise a capital income tax",
+    "en": "[FIXTURE] Raise a capital income tax"
+   },
+   "summary": {
+    "nl": "Fictional proposal used only to test the interface.",
+    "fr": "Fictional proposal used only to test the interface.",
+    "en": "Fictional proposal used only to test the interface."
+   },
+   "proposers": [
+    {
+     "actor": "party-b",
+     "role": "author"
+    },
+    {
+     "actor": "party-a",
+     "role": "supporter"
+    }
+   ],
+   "government_level": "federal",
+   "type": "election-programme",
+   "date": "2024-03-01",
+   "status": "in-government-agreement",
+   "cofog": [
+    "GF10"
+   ],
+   "revenue_codes": [
+    "D51"
+   ],
+   "direction": "revenue-increase",
+   "estimates": [
+    {
+     "estimator": "party-c-think-tank",
+     "independent": false,
+     "amount_mio_eur": 1200,
+     "horizon_year": "2029",
+     "basis": "static",
+     "confidence": "low",
+     "source": "s3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "s3",
+     "title": "Think tank fixture note",
+     "url": "https://example.org/s3",
+     "publisher": "Think tank",
+     "date": "2024-04-15",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "claims": [],
+   "last_reviewed": "2026-11-28"
+  },
+  {
+   "id": "fixture-edu-1",
+   "title": {
+    "nl": "[FIXTURE] Hire more teachers",
+    "fr": "[FIXTURE] Hire more teachers",
+    "en": "[FIXTURE] Hire more teachers"
+   },
+   "summary": {
+    "nl": "Fictional proposal used only to test the interface.",
+    "fr": "Fictional proposal used only to test the interface.",
+    "en": "Fictional proposal used only to test the interface."
+   },
+   "proposers": [
+    {
+     "actor": "party-b",
+     "role": "author"
+    }
+   ],
+   "government_level": "french-community",
+   "type": "bill",
+   "date": "2024-03-01",
+   "status": "tabled",
+   "cofog": [
+    "GF09"
+   ],
+   "revenue_codes": [],
+   "direction": "spending-increase",
+   "estimates": [],
+   "sources": [],
+   "claims": [],
+   "last_reviewed": "2026-11-28"
+  },
+  {
+   "id": "fixture-defence-1",
+   "title": {
+    "nl": "[FIXTURE] Raise defence spending",
+    "fr": "[FIXTURE] Raise defence spending",
+    "en": "[FIXTURE] Raise defence spending"
+   },
+   "summary": {
+    "nl": "Fictional proposal used only to test the interface.",
+    "fr": "Fictional proposal used only to test the interface.",
+    "en": "Fictional proposal used only to test the interface."
+   },
+   "proposers": [
+    {
+     "actor": "party-a",
+     "role": "author"
+    }
+   ],
+   "government_level": "federal",
+   "type": "government-agreement",
+   "date": "2024-03-01",
+   "status": "adopted",
+   "cofog": [
+    "GF02"
+   ],
+   "revenue_codes": [],
+   "direction": "spending-increase",
+   "estimates": [
+    {
+     "estimator": "fpb",
+     "independent": true,
+     "amount_mio_eur": -2000,
+     "horizon_year": "2029",
+     "basis": "static",
+     "confidence": "high",
+     "source": "s4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "s4",
+     "title": "FPB fixture note",
+     "url": "https://example.org/s4",
+     "publisher": "Federaal Planbureau",
+     "date": "2024-04-15",
+     "accessed": "2026-11-28"
+    }
+   ],
+   "claims": [],
+   "last_reviewed": "2026-11-28"
+  }
+ ],
+ "actors": [
+  {
+   "id": "party-a",
+   "type": "party",
+   "name": "Example Party A (fixture)",
+   "short": "Party A",
+   "language_community": "nl",
+   "color": "#7a1f1f",
+   "website": "https://example.org/a"
+  },
+  {
+   "id": "party-b",
+   "type": "party",
+   "name": "Example Party B (fixture)",
+   "short": "Party B",
+   "language_community": "fr",
+   "color": "#1f5a7a",
+   "website": "https://example.org/b"
+  },
+  {
+   "id": "fpb",
+   "type": "institution",
+   "name": "Federal Planning Bureau",
+   "short": "FPB",
+   "language_community": "national",
+   "color": "#555555",
+   "website": "https://www.plan.be"
+  },
+  {
+   "id": "party-c-think-tank",
+   "type": "institution",
+   "name": "Example Party C think tank (fixture)",
+   "short": "Think tank C",
+   "language_community": "nl",
+   "color": "#2d6a3a",
+   "website": "https://example.org/c"
+  }
+ ],
+ "index": {
+  "by_cofog": {
+   "GF07": [
+    "fixture-health-1"
+   ],
+   "GF10": [
+    "fixture-tax-1"
+   ],
+   "GF09": [
+    "fixture-edu-1"
+   ],
+   "GF02": [
+    "fixture-defence-1"
+   ]
+  },
+  "by_actor": {
+   "party-a": [
+    "fixture-health-1",
+    "fixture-tax-1",
+    "fixture-defence-1"
+   ],
+   "party-b": [
+    "fixture-tax-1",
+    "fixture-edu-1"
+   ]
+  }
+ }
+}

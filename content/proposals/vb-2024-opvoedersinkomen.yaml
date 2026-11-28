@@ -1,0 +1,51 @@
+id: vb-2024-opvoedersinkomen
+title:
+  nl: Gezinnen steunen door de invoering van een deeltijds opvoedersinkomen
+  fr: Soutenir les familles par l'introduction d'un revenu d'éducateur à temps partiel (Vlaams Belang)
+  en: '"Supporting families through a part-time caregiver''s income" (Vlaams Belang)'
+summary:
+  nl: Een deeltijds opvoedersinkomen ter grootte van een halftijds leefloon voor de ouder die deeltijds werkt en deeltijds voor de kinderen zorgt, uitgekeerd tot het kind 6 jaar is.
+  fr: Un revenu d'éducateur à temps partiel équivalent à un demi-revenu d'intégration pour le parent qui travaille à temps partiel et s'occupe à temps partiel des enfants, jusqu'aux 6 ans de l'enfant.
+  en: A part-time caregiver's income equal to half a living wage (leefloon) for a parent who works part-time and cares for children part-time, paid until the child turns 6.
+proposers:
+- actor: vlaams-belang
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog:
+- GF1004
+revenue_codes: []
+direction: spending-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: -492
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-vlaams-belang
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) -492 -492 -492 -492 -492
+  source_location: Measure fiche 203, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: -492 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-vlaams-belang
+  title: 'DC2024 - Maatregelen/Mesures: Vlaams Belang (fiches, measure 203)'
+  url: https://www.dc2024.be/uploaded/downloads/VB.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

@@ -1,0 +1,56 @@
+id: vooruit-2024-globalisering-financieel-vermogen
+title:
+  nl: 'Globalisering personenbelasting: inkomsten uit financieel vermogen'
+  fr: 'Globalisation de l''impôt des personnes physiques: revenus du patrimoine financier'
+  en: '"Globalisation of personal income tax: income from financial wealth" (Vooruit)'
+summary:
+  nl: Alle inkomsten uit financieel vermogen komen in de grondslag van de personenbelasting; de roerende voorheffing wordt niet langer bevrijdend; pensioenfondsen en -verzekeringen uitgesloten. Vanaf 2025.
+  fr: Tous les revenus du patrimoine financier sont intégrés dans l'impôt des personnes physiques; le précompte mobilier n'est plus libératoire; fonds et assurances pension exclus. Dès 2025.
+  en: All income from financial wealth enters the personal income tax base; withholding tax is no longer final; pension funds and insurance excluded. From 2025.
+proposers:
+- actor: vooruit
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D51
+direction: revenue-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 9695
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-vooruit
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) 9695 9695 9695 9695 9695
+  source_location: Measure fiche 103, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 9695 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-vooruit
+  title: 'DC2024 - Maatregelen/Mesures: Vooruit (fiches, measure 103)'
+  url: https://www.dc2024.be/uploaded/downloads/VOORUIT.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-overview
+  title: 'VRT NWS: Federaal Planbureau rekent verkiezingsprogramma''s door (overzicht)'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/07/federaal-planbureau-doorrekening-verkiezingsprogramma-overzicht/
+  publisher: VRT NWS
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-brusselstimes-fpb-costs
+  title: 'Brussels Times: What Belgian parties'' election proposals cost'
+  url: https://www.brusselstimes.com/belgian-elections-2024/1037077/balancing-the-budget-and-a-millionaires-tax-what-belgian-parties-election-proposals-cost
+  publisher: The Brussels Times
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

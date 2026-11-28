@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbudget.be/schema/proposal.schema.json",
+  "title": "Proposal",
+  "description": "A budget-relevant political proposal (content/proposals/<id>.yaml). See docs/ARCHITECTURE.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "proposers",
+    "government_level",
+    "type",
+    "date",
+    "status",
+    "cofog",
+    "revenue_codes",
+    "direction",
+    "estimates",
+    "sources",
+    "last_reviewed",
+    "review_status"
+  ],
+  "$defs": {
+    "i18n": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nl",
+        "fr",
+        "en"
+      ],
+      "properties": {
+        "nl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "i18nPartial": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "nl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "actorId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$"
+    }
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Equals the filename without .yaml"
+    },
+    "title": {
+      "$ref": "#/$defs/i18n"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nl",
+        "fr",
+        "en"
+      ],
+      "properties": {
+        "nl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        }
+      }
+    },
+    "proposers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "actor",
+          "role"
+        ],
+        "properties": {
+          "actor": {
+            "$ref": "#/$defs/actorId"
+          },
+          "role": {
+            "enum": [
+              "author",
+              "co-author",
+              "supporter",
+              "government"
+            ]
+          }
+        }
+      }
+    },
+    "government_level": {
+      "enum": [
+        "federal",
+        "flemish",
+        "walloon",
+        "brussels",
+        "french-community",
+        "german-community",
+        "local",
+        "eu"
+      ]
+    },
+    "type": {
+      "enum": [
+        "election-programme",
+        "government-agreement",
+        "bill",
+        "budget-measure",
+        "statement"
+      ]
+    },
+    "date": {
+      "$ref": "#/$defs/date"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "in-government-agreement",
+        "tabled",
+        "adopted",
+        "implemented",
+        "rejected",
+        "withdrawn"
+      ]
+    },
+    "cofog": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^GF(0[1-9]|10)([0-9]{2})?$"
+      },
+      "uniqueItems": true
+    },
+    "revenue_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^D[0-9A-Z]+$"
+      },
+      "uniqueItems": true
+    },
+    "direction": {
+      "enum": [
+        "revenue-increase",
+        "revenue-decrease",
+        "spending-increase",
+        "spending-decrease",
+        "mixed"
+      ]
+    },
+    "estimates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "estimator",
+          "independent",
+          "amount_mio_eur",
+          "basis",
+          "confidence",
+          "source",
+          "quote",
+          "source_location",
+          "amount_in_source",
+          "one_off"
+        ],
+        "properties": {
+          "estimator": {
+            "$ref": "#/$defs/actorId"
+          },
+          "independent": {
+            "type": "boolean"
+          },
+          "amount_mio_eur": {
+            "type": "number",
+            "description": "Yearly impact on the budget balance in EUR million. Savings / extra revenue positive; extra spending / tax cuts negative."
+          },
+          "horizon_year": {
+            "type": "string",
+            "pattern": "^\\d{4}$"
+          },
+          "basis": {
+            "enum": [
+              "static",
+              "dynamic",
+              "unknown"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "source": {
+            "$ref": "#/$defs/sourceId",
+            "description": "Id of an entry in this proposal's sources"
+          },
+          "note": {
+            "$ref": "#/$defs/i18nPartial"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Verbatim excerpt from the source that contains the figure."
+          },
+          "source_location": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Page / table / section."
+          },
+          "amount_in_source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Number + unit exactly as written in the source."
+          },
+          "one_off": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "url",
+          "publisher",
+          "accessed"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/sourceId"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "$ref": "#/$defs/date"
+          },
+          "accessed": {
+            "$ref": "#/$defs/date"
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "by",
+          "text",
+          "source"
+        ],
+        "properties": {
+          "by": {
+            "$ref": "#/$defs/actorId"
+          },
+          "text": {
+            "$ref": "#/$defs/i18nPartial"
+          },
+          "source": {
+            "$ref": "#/$defs/sourceId"
+          }
+        }
+      }
+    },
+    "last_reviewed": {
+      "$ref": "#/$defs/date"
+    },
+    "review_status": {
+      "enum": [
+        "draft",
+        "machine-verified",
+        "human-verified"
+      ]
+    },
+    "review_notes": {
+      "type": "array",
+      "description": "Findings from (manual) verification checks, shown on the proposal page.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check",
+          "text"
+        ],
+        "properties": {
+          "check": {
+            "enum": [
+              "magnitude",
+              "figure-choice",
+              "classification",
+              "independence",
+              "source-support"
+            ]
+          },
+          "text": {
+            "$ref": "#/$defs/i18n"
+          }
+        }
+      }
+    }
+  }
+}

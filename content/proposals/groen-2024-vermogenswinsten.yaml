@@ -1,0 +1,56 @@
+id: groen-2024-vermogenswinsten
+title:
+  nl: Een meer rechtvaardige bijdrage op vermogenswinsten
+  fr: Une contribution plus juste sur les gains patrimoniaux (Groen)
+  en: '"A fairer contribution on capital gains" (Groen)'
+summary:
+  nl: Globalisering van dividenden en interesten, belasting op reële netto huurinkomsten, 30% op meerwaarden op aandelen en financiële producten, 25% op inkoop van eigen aandelen.
+  fr: Globalisation des dividendes et intérêts, impôt sur les revenus locatifs nets réels, 30% sur les plus-values sur actions et produits financiers, 25% sur le rachat d'actions propres.
+  en: Globalisation of dividends and interest, tax on actual net rental income, 30% on capital gains on shares and financial products, 25% on share buy-backs.
+proposers:
+- actor: groen
+  role: author
+government_level: federal
+type: election-programme
+date: '2024-05-07'
+status: proposed
+cofog: []
+revenue_codes:
+- D51
+direction: revenue-increase
+estimates:
+- estimator: fpb
+  independent: true
+  amount_mio_eur: 11265
+  horizon_year: '2029'
+  basis: static
+  confidence: medium
+  source: src-fpb-dc2024-groen
+  note:
+    nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
+    fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
+    en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+  quote: Budgettaire impuls (mio €) 11265 11265 11265 11265 11265
+  source_location: Measure fiche 106, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
+  amount_in_source: 11265 mio €
+  one_off: false
+sources:
+- id: src-fpb-dc2024-groen
+  title: 'DC2024 - Maatregelen/Mesures: Groen (fiches, measure 106)'
+  url: https://www.dc2024.be/uploaded/downloads/GROEN.pdf
+  publisher: Federaal Planbureau
+  date: '2024-05-07'
+  accessed: '2026-11-28'
+- id: src-brusselstimes-fpb-costs
+  title: 'Brussels Times: What Belgian parties'' election proposals cost'
+  url: https://www.brusselstimes.com/belgian-elections-2024/1037077/balancing-the-budget-and-a-millionaires-tax-what-belgian-parties-election-proposals-cost
+  publisher: The Brussels Times
+  accessed: '2026-11-28'
+- id: src-vrt-fpb-doorrekening
+  title: 'VRT NWS: Doorrekening verkiezingsprogramma''s Federaal Planbureau'
+  url: https://www.vrt.be/vrtnws/nl/2024/05/06/doorrekening-verkiezingsprogramma-s-federaal-planbureau-kosten-i/
+  publisher: VRT NWS
+  date: '2024-05-06'
+  accessed: '2026-11-28'
+last_reviewed: '2026-11-28'
+review_status: draft

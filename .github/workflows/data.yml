@@ -1,0 +1,40 @@
+name: data
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # monthly, 1st at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install
+        working-directory: pipeline
+        run: uv sync
+      - name: Test
+        working-directory: pipeline
+        run: uv run pytest -q
+      - name: Build (fresh download)
+        working-directory: pipeline
+        run: uv run python -m openbudget build --refresh
+      - name: Validate
+        working-directory: pipeline
+        run: uv run python -m openbudget validate
+      - name: Open PR if data changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          add-paths: data/generated
+          branch: bot/data-update
+          delete-branch: true
+          commit-message: "data: update generated data"
+          title: "data: update generated data"
+          body: |
+            Automated monthly data build (`python -m openbudget build --refresh`).
+            Review the diff of `data/generated/` before merging.
