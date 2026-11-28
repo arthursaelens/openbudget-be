@@ -84,10 +84,11 @@ Notes:
 ```json
 [
   { "source": "https://www.<DOMAIN>", "target": "https://<DOMAIN>", "status": "301", "condition": null },
-  { "source": "/<*>", "target": "/404.html", "status": "404", "condition": null }
+  { "source": "/<*>", "target": "/404.html", "status": "404-200", "condition": null }
 ]
 ```
 
+- Status must be `404-200` ("404 rewrite": serves 404.html at the requested URL with HTTP 404). `404` is a *redirect* (302 to /404.html, which then returns 200 = soft 404 for Google).
 - The 404 rule must be last: an unknown path returns the exported `404.html` with HTTP status 404 (not 200).
 - Trailing slash: the export produces `/nl/budget/index.html`; Amplify serves `/nl/budget` and `/nl/budget/` both. Internal links and canonical URLs use the trailing slash. No extra rule is needed; do not add a catch-all SPA rewrite to `/index.html`.
 - www to apex is a placeholder; replace `<DOMAIN>` (or reverse it if you prefer www) and attach both domains in Domain management.
