@@ -168,6 +168,17 @@ Examples found in this session:
       2025-01-31 came from a search snippet; MR/Les Engagés programme dates guessed from upload paths.
 - [ ] Web: /budget page is ≈ 1.3 MB HTML per locale (data embedded); subsectors/BE.json unused;
       proposal filters not in URL; no 404 page or favicon; dark mode and keyboard navigation untested.
+- [ ] **Proposals only in dev, not in prod** (until human-reviewed): build flag (e.g.
+      `NEXT_PUBLIC_SHOW_PROPOSALS`, off in Amplify) that drops /proposals, /proposals/[id],
+      /actors/[id], nav links, proposal blocks on domain pages, sitemap entries and proposal
+      JSON-LD/SEO keys from the prod build. Later: per-proposal gate on `review_status`
+      (only *-verified in prod). Must land before Google indexes proposal URLs.
+- [ ] **Google Search Console**: after the proposals flag is live, submit
+      `https://openbudget.be/sitemap.xml` (property via DNS TXT at Cloudflare = domain property),
+      request indexing for /nl/, /fr/, /en/ and /nl/budget/; check Coverage + hreflang errors
+      after ~1 week; re-rank keyword priorities on real query data after ~4 weeks.
+- [ ] **Amplify console**: paste web/customHttp.yml (security headers not live yet) and add the
+      404 rewrite from docs/DEPLOYMENT.md.
 - [ ] **Overview page with real text** (SEO: "belgische begroting overzicht", "budget belge"):
       server-rendered explanation answering the query itself, incl. the split across levels of
       government (federal, social security, communities/regions, local; NBB subsectors/BE.json,
