@@ -7,7 +7,8 @@ import { formatEurBn, formatPct } from "@/lib/format";
 import { useI18n } from "./I18nProvider";
 import { Track } from "./Track";
 import { TrendChart } from "./TrendChart";
-import { Callout, DataTable, Provisional, Segmented, SelectField, SourceNote } from "./ui";
+import { Callout, DataTable, Segmented, SelectField } from "./ui";
+import { Provisional, SourceNote } from "./uiClient";
 
 export interface DomainData {
   code: string;

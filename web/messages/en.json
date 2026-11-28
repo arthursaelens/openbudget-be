@@ -1,14 +1,58 @@
 {
-  "site": { "name": "openbudget-be", "tagline": "The Belgian public budget, top-down, compared with peer countries, and a neutral register of budget-related political proposals and what they cost according to whom." , "lang_name": "English"},
-  "nav": { "label": "Main navigation", "language": "Language", "home": "Home", "budget": "Budget", "proposals": "Proposals", "methodology": "Methodology" },
-  "theme": { "dark": "Dark mode", "light": "Light mode" },
-  "a11y": { "skip": "Skip to main content" },
-  "fixture": { "banner": "Sample data: the real dataset was not available at build time. Figures shown are placeholders." },
+  "site": {
+    "name": "openbudget-be",
+    "tagline": "The Belgian public budget, top-down, compared with peer countries, and a neutral register of budget-related political proposals and what they cost according to whom.",
+    "lang_name": "English"
+  },
+  "seo": {
+    "home_title": "Belgian government budget and public finances in numbers",
+    "home_desc": "Where does the Belgian government's money go? Spending by function, deficit and public debt compared with other countries, plus party proposals and their cost.",
+    "budget_title": "Belgium government spending by function vs peers",
+    "budget_desc": "Belgian government spending by function (COFOG) as % of GDP, compared with NL, DE, DK, AT, SE and the EU-27, plus the budget deficit and public debt.",
+    "domain_title": "{domain}: Belgium government spending vs EU",
+    "domain_title_short": "{domain}: Belgian spending (% of GDP)",
+    "domain_desc": "{domain} (COFOG {code}): the Belgian government spent {be} of GDP on this in {year}, against {eu} in the EU-27. Trend, peer comparison and related party proposals.",
+    "domain_desc_nodata": "{domain} (COFOG {code}): Belgian government spending as % of GDP, the trend since 2005, comparison with peer countries and the EU, and related party proposals.",
+    "proposals_title": "Cost of Belgian party proposals and official estimates",
+    "proposals_desc": "What do Belgian party proposals cost? Every estimate per proposal, with its source: Federal Planning Bureau, Court of Audit, parties and governments.",
+    "proposal_title": "{title} ({party}): budget impact",
+    "proposal_title_short": "{title} ({party})",
+    "proposal_tail": "Who proposed it and what does it cost, according to whom? See the estimates and sources.",
+    "actor_title": "{party}: proposals and what they cost",
+    "actor_desc": "Proposals by {party} with budget impact and what they cost according to the Planning Bureau, the party itself and other sources. Number of proposals: {n}.",
+    "methodology_title": "Methodology and sources of the budget figures",
+    "methodology_desc": "How openbudget-be presents Belgian budget figures and proposal costings: sources (Eurostat, Planning Bureau, Court of Audit), sign convention and limits.",
+    "dataset_budget": "Belgian government spending by function (COFOG), revenue, deficit and debt, compared with NL, DK, AT, DE, SE and the EU-27. Source: Eurostat, processed by openbudget-be.",
+    "not_found_title": "Page not found",
+    "not_found_text": "This page does not exist (any more). Go to the home page:",
+    "root_tagline": "Belgian public finances in numbers: the budget by function, compared with other countries, and a neutral register of party proposals and what they cost.",
+    "root_title": "Belgische begroting · Budget belge · Belgian budget",
+    "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgian public finances in numbers. Kies je taal · Choisissez · Choose."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "language": "Language",
+    "home": "Home",
+    "budget": "Budget",
+    "proposals": "Proposals",
+    "methodology": "Methodology"
+  },
+  "theme": {
+    "dark": "Dark mode",
+    "light": "Light mode"
+  },
+  "a11y": {
+    "skip": "Skip to main content"
+  },
+  "fixture": {
+    "banner": "Sample data: the real dataset was not available at build time. Figures shown are placeholders."
+  },
   "footer": {
     "neutral": "Non-partisan, open-source project. Every figure links to its source; all parties are treated by the same published rules.",
     "generated": "Data built on {date}",
     "data_updated": "Data built on {date}.",
-    "opensource": "Open source"
+    "opensource": "Open source",
+    "privacy": "Privacy & legal"
   },
   "source": {
     "label": "Source",
@@ -17,9 +61,20 @@
     "provisional": "Provisional value",
     "provisional_note": "p = provisional value, may be revised"
   },
-  "unit": { "pc_gdp": "% of GDP", "eur_bn": "€ billion", "pc_tot": "% of total expenditure", "pc_tot_rev": "% of total revenue" },
-  "table": { "year": "Year", "item": "Item" },
-  "chart": { "table": "Show data as table", "alt_hint": "A data table with the same values follows the chart." },
+  "unit": {
+    "pc_gdp": "% of GDP",
+    "eur_bn": "€ billion",
+    "pc_tot": "% of total expenditure",
+    "pc_tot_rev": "% of total revenue"
+  },
+  "table": {
+    "year": "Year",
+    "item": "Item"
+  },
+  "chart": {
+    "table": "Show data as table",
+    "alt_hint": "A data table with the same values follows the chart."
+  },
   "home": {
     "scope": "Scope: general government (ESA sector S13), consolidated, as reported to Eurostat. Peers: NL, DK, AT, DE, SE and the EU-27 average.",
     "key_numbers": "Key figures",
@@ -38,6 +93,8 @@
     "intro": "Start from the total and drill down. Belgium is shown as a bar; peer countries are shown as markers on the same scale. Open a domain page for trends, government levels and linked proposals."
   },
   "explorer": {
+    "loading": "Loading data…",
+    "load_error": "Could not load the data. Please reload the page.",
     "views": "Budget view",
     "view_expenditure": "Expenditure",
     "view_revenue": "Revenue",
@@ -128,27 +185,140 @@
     "sign_note": "Sign convention: a positive amount improves the government balance, a negative amount worsens it.",
     "not_additive": "Estimates by different sources use different assumptions and are not added together."
   },
-  "status": { "proposed": "Proposed", "in-government-agreement": "In government agreement", "tabled": "Tabled", "adopted": "Adopted", "implemented": "Implemented", "rejected": "Rejected", "withdrawn": "Withdrawn" },
-  "level": { "federal": "Federal", "flemish": "Flemish", "walloon": "Walloon", "brussels": "Brussels", "french-community": "French Community", "german-community": "German-speaking Community", "local": "Local", "eu": "European Union" },
-  "type": { "election-programme": "Election programme", "government-agreement": "Government agreement", "bill": "Bill", "budget-measure": "Budget measure", "statement": "Statement" },
-  "direction": { "revenue-increase": "Revenue increase", "revenue-decrease": "Revenue decrease", "spending-increase": "Spending increase", "spending-decrease": "Spending decrease", "mixed": "Mixed" },
-  "role": { "author": "Author", "co-author": "Co-author", "supporter": "Supporter", "government": "Government" },
-  "basis": { "static": "Static", "dynamic": "Dynamic", "unknown": "Not specified" },
-  "confidence": { "high": "High", "medium": "Medium", "low": "Low" },
-  "actor_type": { "party": "Party", "government": "Government", "institution": "Institution", "politician": "Politician", "unknown": "Other" },
-  "actor": { "website": "Website", "proposals": "Proposals", "no_proposals": "No proposals recorded for this actor.", "estimates": "Cost estimates made by this actor" },
+  "status": {
+    "proposed": "Proposed",
+    "in-government-agreement": "In government agreement",
+    "tabled": "Tabled",
+    "adopted": "Adopted",
+    "implemented": "Implemented",
+    "rejected": "Rejected",
+    "withdrawn": "Withdrawn"
+  },
+  "level": {
+    "federal": "Federal",
+    "flemish": "Flemish",
+    "walloon": "Walloon",
+    "brussels": "Brussels",
+    "french-community": "French Community",
+    "german-community": "German-speaking Community",
+    "local": "Local",
+    "eu": "European Union"
+  },
+  "type": {
+    "election-programme": "Election programme",
+    "government-agreement": "Government agreement",
+    "bill": "Bill",
+    "budget-measure": "Budget measure",
+    "statement": "Statement"
+  },
+  "direction": {
+    "revenue-increase": "Revenue increase",
+    "revenue-decrease": "Revenue decrease",
+    "spending-increase": "Spending increase",
+    "spending-decrease": "Spending decrease",
+    "mixed": "Mixed"
+  },
+  "role": {
+    "author": "Author",
+    "co-author": "Co-author",
+    "supporter": "Supporter",
+    "government": "Government"
+  },
+  "basis": {
+    "static": "Static",
+    "dynamic": "Dynamic",
+    "unknown": "Not specified"
+  },
+  "confidence": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "actor_type": {
+    "party": "Party",
+    "government": "Government",
+    "institution": "Institution",
+    "politician": "Politician",
+    "unknown": "Other"
+  },
+  "actor": {
+    "website": "Website",
+    "proposals": "Proposals",
+    "no_proposals": "No proposals recorded for this actor.",
+    "estimates": "Cost estimates made by this actor"
+  },
   "methodology": {
     "title": "Methodology",
     "sources": "Data sources",
     "licence": "licence",
     "intro": "This page explains where the figures come from, how they are defined and how proposals are selected.",
     "sections": [
-      { "title": "Sources and sourcing", "body": ["Every figure shown on this site links to its source and states its data year. Values marked p are provisional and may be revised by the statistical authority."] },
-      { "title": "Definitions", "body": ["Budget figures follow the European System of Accounts (ESA 2010) as published by Eurostat. Expenditure is classified by function (COFOG), level 1 (ten domains) and level 2 (groups). Amounts are in millions of euro, nominal; shares are relative to GDP or to total expenditure.", "Missing values are shown as a dash and are never treated as zero."] },
-      { "title": "Consolidation and government levels", "body": ["Belgium's general government (S13) consists of the federal government (S1311), communities and regions (S1312), local governments (S1313) and social security (S1314). Transfers between these levels are counted in each level's figures but are removed in the consolidated total. Levels therefore must not be added together.", "Eurostat (ESA) figures and national cash-budget figures are never mixed in one chart."] },
-      { "title": "Peer comparison", "body": ["Peers are the Netherlands, Denmark, Austria, Germany, Sweden and the EU-27 average. Comparisons use relative units, because absolute amounts depend on country size."] },
-      { "title": "Selecting proposals", "body": ["Proposals are selected and described with the same published rules for every party. A summary is neutral and factual."] },
-      { "title": "Cost estimates", "body": ["A proposal can have zero or several estimates. Each is labelled with its author and with whether that source is independent (for example public budget institutions and independent academics). When there is no independent estimate, this is stated explicitly. Static estimates ignore behavioural effects; dynamic estimates include them."] }
+      {
+        "title": "Sources and sourcing",
+        "body": [
+          "Every figure shown on this site links to its source and states its data year. Values marked p are provisional and may be revised by the statistical authority."
+        ]
+      },
+      {
+        "title": "Definitions",
+        "body": [
+          "Budget figures follow the European System of Accounts (ESA 2010) as published by Eurostat. Expenditure is classified by function (COFOG), level 1 (ten domains) and level 2 (groups). Amounts are in millions of euro, nominal; shares are relative to GDP or to total expenditure.",
+          "Missing values are shown as a dash and are never treated as zero."
+        ]
+      },
+      {
+        "title": "Consolidation and government levels",
+        "body": [
+          "Belgium's general government (S13) consists of the federal government (S1311), communities and regions (S1312), local governments (S1313) and social security (S1314). Transfers between these levels are counted in each level's figures but are removed in the consolidated total. Levels therefore must not be added together.",
+          "Eurostat (ESA) figures and national cash-budget figures are never mixed in one chart."
+        ]
+      },
+      {
+        "title": "Peer comparison",
+        "body": [
+          "Peers are the Netherlands, Denmark, Austria, Germany, Sweden and the EU-27 average. Comparisons use relative units, because absolute amounts depend on country size."
+        ]
+      },
+      {
+        "title": "Selecting proposals",
+        "body": [
+          "Proposals are selected and described with the same published rules for every party. A summary is neutral and factual."
+        ]
+      },
+      {
+        "title": "Cost estimates",
+        "body": [
+          "A proposal can have zero or several estimates. Each is labelled with its author and with whether that source is independent (for example public budget institutions and independent academics). When there is no independent estimate, this is stated explicitly. Static estimates ignore behavioural effects; dynamic estimates include them."
+        ]
+      }
     ]
+  },
+  "privacy": {
+    "title": "Privacy & colophon",
+    "updated": "Last updated: {date}",
+    "intro": "This site collects as little data as possible. It sets no cookies, shows no ads, does not track you across sites and does not profile visitors.",
+    "controller_h": "Who is responsible?",
+    "controller_p": "The controller within the meaning of the GDPR is {name}. Contact for any privacy question: {email}.",
+    "processed_h": "What is processed, why and on what basis",
+    "hosting_h": "1. Hosting logs",
+    "hosting_p": "The site is hosted on AWS Amplify Hosting (Amazon Web Services EMEA SARL), which uses the CloudFront network. When you load a page, the server automatically logs your IP address, browser user agent, the requested URL and the time. This is needed to deliver the site, keep it secure and detect abuse. Legal basis: legitimate interest (art. 6(1)(f) GDPR). AWS acts as a processor on our behalf. The hosting region configured by the operator is: {region}. Logs are kept for the shorter of the period set in the AWS configuration and what is needed for security purposes; they are not used to identify individual visitors.",
+    "analytics_h": "2. Audience statistics (cookieless)",
+    "analytics_p": "The site uses Cloudflare Web Analytics (Cloudflare, Inc., USA, as processor) to count page views. It uses no cookies and no local storage and does not build a profile or recognise you from one visit to the next. Cloudflare processes your IP address and browser data only to handle the request and keeps only aggregated figures (pages, referrer, country, browser type, load time). Transfers to the US take place under the EU-U.S. Data Privacy Framework. Because nothing is stored on or read from your device, no consent is required. Legal basis: legitimate interest (art. 6(1)(f) GDPR), to understand which content is useful and whether the site is fast enough. You can object at any time (see below) and most browsers let you block the script, which has no effect on how the site works.",
+    "analytics_off": "Audience statistics are not enabled on this site: no analytics script is loaded.",
+    "theme_h": "3. Theme preference (local storage)",
+    "theme_p": "If you choose the light or dark mode, your choice is stored in your browser's local storage under the key \"ob-theme\". It never leaves your browser and is not sent to us or to anyone else. It is strictly necessary to provide the function you asked for, so no consent is required under art. 5(3) of the ePrivacy Directive (art. 129 of the Belgian Electronic Communications Act). You can delete it at any time via your browser settings.",
+    "none_h": "What we do not do",
+    "none_p": "No cookies, no advertising, no social-media widgets, no external fonts or third-party requests, no profiling and no sale or sharing of data. Links to external sources (such as Eurostat or GitHub) leave this site and are governed by the privacy policy of those sites.",
+    "rights_h": "Your rights",
+    "rights_p": "Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and the right to object. To exercise them, write to {email}. We answer within one month. Note that we cannot normally link log data to a person, which may limit what we can retrieve.",
+    "complaint_h": "Complaint",
+    "complaint_p": "If you believe your data is processed unlawfully you can lodge a complaint with the Belgian Data Protection Authority (Gegevensbeschermingsautoriteit / Autorité de protection des données), Drukpersstraat 35, 1000 Brussels:",
+    "colophon_h": "Colophon / legal notice / about & contact",
+    "colophon_runby": "This site is run by {name}, as a non-commercial, non-partisan civic project about Belgian public finances. It has no commercial or party-political funding.",
+    "colophon_contact": "Contact",
+    "colophon_licence": "The source code and the curated content are published under the MIT licence.",
+    "colophon_source": "Source code and issue tracker",
+    "colophon_data": "Data licences",
+    "colophon_data_p": "Budget data comes from Eurostat (reuse under the Commission's open reuse policy, Decision 2011/833/EU, with attribution) and the National Bank of Belgium (NBB.Stat). Each figure on the site links to its original source; see the methodology page for details."
   }
 }

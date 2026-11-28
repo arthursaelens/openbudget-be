@@ -7,6 +7,9 @@ import { getActorIds, getProposalsData } from "@/lib/data";
 import { formatSignedAmount, isLocale, LOCALES, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { actorName, toProposalItem } from "@/lib/proposals";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { localeUrl, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -19,7 +22,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params;
   const a = getProposalsData().actors.find((x) => x.id === id);
-  return { title: a && isLocale(locale) ? actorName(a, id, locale) : id };
+  if (!a || !isLocale(locale)) return {};
+  const t = serverT(locale);
+  const pd = getProposalsData();
+  const party = actorName(a, id, locale, true);
+  const n = pd.proposals.filter((p) => p.proposers.some((x) => x.actor === id)).length;
+  return pageMetadata({ locale, path: `actors/${id}/`, title: t("seo.actor_title", { party }), description: t("seo.actor_desc", { party, n }) });
 }
 
 export default async function ActorPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
@@ -35,6 +43,13 @@ export default async function ActorPage({ params }: { params: Promise<{ locale: 
   const estimated = pd.proposals.filter((p) => p.estimates.some((e) => e.estimator === id));
   return (
     <div className="space-y-8">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: t("nav.home"), url: localeUrl(locale) },
+          { name: t("nav.proposals"), url: localeUrl(locale, "proposals/") },
+          { name: actorName(actor, id, locale), url: localeUrl(locale, `actors/${id}/`) },
+        ])}
+      />
       <nav className="text-sm" aria-label="breadcrumb">
         <Link href={`/${locale}/proposals/`}>{t("nav.proposals")}</Link>
       </nav>

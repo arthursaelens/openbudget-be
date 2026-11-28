@@ -1,17 +1,31 @@
 import { LangRedirect } from "@/components/LangRedirect";
+import { LOCALES } from "@/lib/format";
+import { serverT } from "@/lib/i18n";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+/**
+ * Language chooser and x-default page. A client-side redirect sends visitors to their
+ * browser language; the trilingual content below is what crawlers (and no-JS users) see.
+ */
 export default function Home() {
   return (
-    <>
-      <noscript>
-        <meta httpEquiv="refresh" content={`0;url=${base}/nl/`} />
-      </noscript>
+    <main className="mx-auto max-w-3xl space-y-8">
       <LangRedirect />
-      <p>
-        <a href={`${base}/nl/`}>Nederlands</a> · <a href={`${base}/fr/`}>Français</a> · <a href={`${base}/en/`}>English</a>
-      </p>
-    </>
+      <h1 className="text-2xl font-semibold">openbudget-be</h1>
+      {LOCALES.map((l) => {
+        const t = serverT(l);
+        return (
+          <section key={l} lang={l} className="space-y-2">
+            <h2 className="text-lg font-semibold">{t("seo.home_title")}</h2>
+            <p className="text-muted">{t("seo.root_tagline")}</p>
+            <p>
+              <a href={`${base}/${l}/`}>{t("site.lang_name")}</a> · <a href={`${base}/${l}/budget/`}>{t("nav.budget")}</a> ·{" "}
+              <a href={`${base}/${l}/proposals/`}>{t("nav.proposals")}</a> · <a href={`${base}/${l}/methodology/`}>{t("nav.methodology")}</a>
+            </p>
+          </section>
+        );
+      })}
+    </main>
   );
 }

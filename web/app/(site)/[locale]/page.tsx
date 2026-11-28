@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PeerList } from "@/components/PeerList";
@@ -5,7 +6,17 @@ import { getFiscal, getLabels, getMeta, getSource } from "@/lib/data";
 import { formatDate, formatEurBn, formatPct, isLocale } from "@/lib/format";
 import { isProvisional, label, metric } from "@/lib/budget";
 import { serverT } from "@/lib/i18n";
-import { SourceNote } from "@/components/ui";
+import { SourceNote } from "@/components/uiClient";
+import { JsonLd } from "@/components/JsonLd";
+import { homeJsonLd } from "@/lib/jsonld";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = serverT(locale);
+  return pageMetadata({ locale, path: "", title: t("seo.home_title"), description: t("seo.home_desc"), noSuffix: true });
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -28,6 +39,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="space-y-10">
+      <JsonLd data={homeJsonLd(locale, t("seo.home_desc"))} />
       <section>
         <h1 className="text-2xl font-semibold sm:text-3xl">{t("site.name")}</h1>
         <p className="mt-2 max-w-3xl text-muted">{t("site.tagline")}</p>

@@ -18,7 +18,7 @@ Repo: git@github.com:arthursaelens/openbudget-be.git (branch `main`).
 - UI in **NL + FR + EN** (both communities; NL-only would look Flemish-biased).
 - **Next.js static site + Python data pipeline** that writes JSON; no database, no runtime API calls.
 - **Proposals are curated YAML files** in `content/`, added and corrected via pull requests.
-- **Licence: MIT** (LICENSE file still to be added).
+- **Licence: MIT**.
 - "The real thing, not an MVP". Build work is delegated to Sonnet/Haiku subagents; the main
   session plans, reviews and integrates.
 - Proposal titles use the proposer's own name for the measure (e.g. "millionairstaks"),
@@ -63,6 +63,40 @@ OPENBUDGET_FORCE_FIXTURES=1 npm run build    # build against web/fixtures (ficti
 ```
 
 Serve the build locally: `python3 -m http.server 4173 --directory web/out`.
+
+## Existing platforms (competition)
+
+docs/research/01-existing-platforms.md concluded "no integrated Belgian product exists". **That
+was wrong**: the research agents missed **De Begroting** (https://debegroting.be/nl, English
+version at https://visualizethebudget.fly.dev/en/belgium; same app). Found by the user, 2026-11-28.
+
+- Shows: consolidated general government (Eurostat COFOG, 2024): €335.3 bn spending, 10 COFOG
+  divisions with sub-pages, revenue (€308.1 bn), debt, flows, financing law (BFW), 14 budget
+  themes (e.g. pensions), per-inhabitant framing, gross-to-net tax calculator.
+- Sources: Eurostat gov_10a_exp / gov_10a_main / gov_10a_taxag; also lists NBB, Statbel, RSZ,
+  RIZIV, OECD. Its figures match ours (e.g. social protection €126.5 bn, 37.7%), a useful cross-check.
+- Not seen (pages are partly JS-rendered, so unverified): political proposals or parties, FPB /
+  Rekenhof estimates, peer-country comparison, French, GitHub/open-source link, named operator,
+  methodology page.
+
+Consequences:
+- The budget visualisation is **not unique**; it overlaps heavily with De Begroting.
+- Our differentiator is the **proposals tracker** (who proposed what, cost according to whom,
+  independence and sourcing quality), plus peer comparison, French, and open source.
+- Option to consider: contact the maker to collaborate (e.g. our proposals data feeding their
+  site) instead of maintaining a second budget visualisation. Not decided.
+- **Goal: rank above De Begroting in search** (Google, NL/FR/EN) for Belgian budget queries
+  (e.g. "Belgische begroting", "budget belge", "begrotingstekort", "overheidsuitgaven België")
+  and own the proposal queries they don't cover (e.g. "millionairstaks kost", "taxe des
+  millionnaires Bureau du Plan", party + measure names). Current state: no sitemap, robots.txt,
+  hreflang alternates or structured data yet; no own domain yet.
+- Lesson: web-search research can miss new or low-SEO projects; ask the user and check
+  manually before concluding "nothing exists".
+
+Other existing pieces (from the research): BOSA federal-only infographic and subsidy register,
+regional budgets as PDFs, OpenBudgets.brussels (contracts/subsidies), FPB programme costings,
+Rekenhof/HRF reports (PDF), one-off fact-checks (VRT, Knack, Factcheck.Vlaanderen), dormant
+Be Budget (oSoc19). No Belgian promise tracker with euro costs found.
 
 ## Data sources (where the numbers come from)
 
@@ -123,7 +157,7 @@ Examples found in this session:
 
 ## Open items
 
-- [ ] Commit and push (nothing committed yet). Add MIT LICENSE.
+- [x] Committed and pushed to main (46050c1, 2026-11-28), MIT LICENSE added.
 - [ ] Rule "record every figure the source gives" (gross/net, every horizon, static/dynamic) as
       separate estimates instead of picking one. Proposed, not yet decided.
 - [ ] Finer independence label: "calculated by FPB" vs "validated by FPB" vs "government figure".
@@ -134,7 +168,20 @@ Examples found in this session:
       2025-01-31 came from a search snippet; MR/Les Engagés programme dates guessed from upload paths.
 - [ ] Web: /budget page is ≈ 1.3 MB HTML per locale (data embedded); subsectors/BE.json unused;
       proposal filters not in URL; no 404 page or favicon; dark mode and keyboard navigation untested.
+- [ ] **Overview page with real text** (SEO: "belgische begroting overzicht", "budget belge"):
+      server-rendered explanation answering the query itself, incl. the split across levels of
+      government (federal, social security, communities/regions, local; NBB subsectors/BE.json,
+      not yet used), ESA vs cash-budget deficit explained (BOSA/AI overview quote the entity I
+      cash figure), every figure sourced. Competitors in the SERP: bosa.belgium.be, debegroting.be.
 - [ ] Federal budget lines below COFOG L2: only from PDFs, manual mapping (not started).
+- [ ] Decide positioning vs De Begroting (compete on proposals, or collaborate); update
+      docs/research/01-existing-platforms.md with it.
+- [ ] SEO (goal: rank above De Begroting): own .be domain; sitemap.xml + robots.txt;
+      hreflang alternates for nl/fr/en; unique title + meta description per page in each
+      language; JSON-LD structured data (Dataset for budget data, Article/ClaimReview-style for
+      proposals); server-rendered text on every page (not only charts); fast pages (fix the
+      1.3 MB /budget HTML); one indexable page per proposal and per party; backlinks from press,
+      civic-tech and universities; Google Search Console.
 - [ ] Brand/site name: "openbudget" is common in civic tech (OpenBudgets.eu, OpenBudgets.brussels).
 
 ## Working conventions

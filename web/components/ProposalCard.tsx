@@ -5,13 +5,13 @@ import { formatDate } from "@/lib/format";
 import { useI18n } from "./I18nProvider";
 import { ActorBadge, Badge } from "./ui";
 
-export function ProposalCard({ p }: { p: ProposalItem }) {
+export function ProposalCard({ p, heading: H = "h3" }: { p: ProposalItem; heading?: "h2" | "h3" }) {
   const { t, locale } = useI18n();
   return (
     <article className="rounded border border-line bg-surface p-4">
-      <h3 className="text-base font-semibold">
+      <H className="text-base font-semibold">
         <Link href={`/${locale}/proposals/${p.id}/`}>{p.title}</Link>
-      </h3>
+      </H>
       <p className="mt-1 text-sm text-muted">{p.summary}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {p.actors.map((a) => (

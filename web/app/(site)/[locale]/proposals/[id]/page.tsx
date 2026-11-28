@@ -7,6 +7,9 @@ import { label } from "@/lib/budget";
 import { formatDate, formatSignedAmount, isLocale, LOCALES, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { actorName } from "@/lib/proposals";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { localeUrl, pageMetadata, truncate, MAX_TITLE, MAX_DESCRIPTION } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -19,7 +22,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params;
   const p = getProposalsData().proposals.find((x) => x.id === id);
-  return { title: p && isLocale(locale) ? pick(p.title, locale) : id };
+  if (!p || !isLocale(locale)) return {};
+  const t = serverT(locale);
+  const pd = getProposalsData();
+  const first = p.proposers[0];
+  const party = first ? actorName(pd.actors.find((a) => a.id === first.actor), first.actor, locale, true) : "";
+  const name = pick(p.title, locale);
+  // Keep the proposer's own name for the measure, attributed; shorten the measure name if needed.
+  const full = t("seo.proposal_title", { title: name, party });
+  const title = full.length <= MAX_TITLE ? full : t("seo.proposal_title_short", { title: truncate(name, MAX_TITLE - party.length - 3), party });
+  const summary = pick(p.summary, locale);
+  const description = truncate(summary.length >= 120 ? summary : `${summary} ${t("seo.proposal_tail")}`, MAX_DESCRIPTION);
+  return pageMetadata({ locale, path: `proposals/${id}/`, title, description });
 }
 
 function EstimateCard({ e, p, locale }: { e: Estimate; p: Proposal; locale: "nl" | "fr" | "en" }) {
@@ -81,6 +95,13 @@ export default async function ProposalPage({ params }: { params: Promise<{ local
 
   return (
     <article className="space-y-8">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: t("nav.home"), url: localeUrl(locale) },
+          { name: t("nav.proposals"), url: localeUrl(locale, "proposals/") },
+          { name: pick(p.title, locale), url: localeUrl(locale, `proposals/${id}/`) },
+        ])}
+      />
       <nav className="text-sm" aria-label="breadcrumb">
         <Link href={`/${locale}/proposals/`}>{t("nav.proposals")}</Link>
       </nav>

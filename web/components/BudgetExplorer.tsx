@@ -1,29 +1,32 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import type { Cell, CellTree, FlagTree, LabelGroup, SourceInfo, Unit } from "@/lib/data";
-import { extent, isProvisional, label, metric, PEERS, SECTORS, shareOf } from "@/lib/budget";
+import { useMemo, useRef, useState } from "react";
+import type { Cell, CellTree, FlagTree, Unit } from "@/lib/data";
+import { extent, isProvisional, label, metric, PEERS, SECTORS, shareOf, type ExplorerData, type ExplorerKind, type ExplorerNode, type ExplorerSeries } from "@/lib/budget";
 import { formatEurBn, formatPct } from "@/lib/format";
 import { useI18n } from "./I18nProvider";
 import { Track, type PeerMark } from "./Track";
 import { TrendChart, type Series } from "./TrendChart";
-import { Callout, DataTable, Provisional, SelectField, Segmented, SourceNote, TableToggle } from "./ui";
-
-export interface ExplorerData {
-  years: string[];
-  defaultYear: string;
-  labels: { cofog: LabelGroup; sector: LabelGroup; revenue: LabelGroup; na_item: LabelGroup; geo: LabelGroup };
-  geos: string[];
-  exp: Record<string, { nodes: { code: string; parent: string | null }[]; values: CellTree; flags?: FlagTree } | null>;
-  rev: Record<string, { items: { code: string; parent: string | null }[]; values: CellTree; flags?: FlagTree } | null>;
-  fiscal: Record<string, { values: CellTree; flags?: FlagTree } | null>;
-  sources: { exp?: SourceInfo; rev?: SourceInfo; fiscal?: SourceInfo };
-}
+import { Callout, DataTable, SelectField, Segmented } from "./ui";
+import { Provisional, SourceNote, TableToggle } from "./uiClient";
 
 type View = "expenditure" | "revenue" | "balance";
-interface TreeNode {
-  code: string;
-  parent: string | null;
+type TreeNode = ExplorerNode;
+const KIND: Record<View, ExplorerKind> = { expenditure: "exp", revenue: "rev", balance: "fiscal" };
+
+const cache = new Map<ExplorerKind, Promise<ExplorerSeries>>();
+/** Fetch (once) the complete static dataset behind the embedded slice. */
+function loadFull(kind: ExplorerKind): Promise<ExplorerSeries> {
+  let p = cache.get(kind);
+  if (!p) {
+    p = fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/explorer-data/${kind}.json`).then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json() as Promise<ExplorerSeries>;
+    });
+    p.catch(() => cache.delete(kind));
+    cache.set(kind, p);
+  }
+  return p;
 }
 const BALANCE_ITEMS = ["B9", "GD", "D41PAY"];
 
@@ -34,6 +37,39 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
   const [unit, setUnit] = useState<Unit>("pc_gdp");
   const [sector, setSector] = useState("S13");
   const [open, setOpen] = useState<Set<string>>(new Set());
+  const [full, setFull] = useState<Partial<Record<ExplorerKind, ExplorerSeries>>>({});
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const latest = useRef(0);
+
+  // The embedded slice covers S13 in the default year; anything else needs the complete dataset.
+  const needsFull = (v: View, y: string, sec: string) => v === "balance" || y !== data.defaultYear || sec !== "S13";
+  const warm = (v: View) => {
+    loadFull(KIND[v]).then((d) => setFull((f) => (f[KIND[v]] ? f : { ...f, [KIND[v]]: d }))).catch(() => {});
+  };
+  const change = (patch: { view?: View; year?: string; unit?: Unit; sector?: string }) => {
+    const nv = patch.view ?? view;
+    const ny = patch.year ?? year;
+    const ns = nv === "balance" ? "S13" : (patch.sector ?? sector);
+    const apply = () => {
+      if (patch.view !== undefined) setView(patch.view);
+      if (patch.year !== undefined) setYear(patch.year);
+      if (patch.unit !== undefined) setUnit(patch.unit);
+      if (patch.sector !== undefined) setSector(patch.sector);
+      setStatus("idle");
+    };
+    const kind = KIND[nv];
+    if (!needsFull(nv, ny, ns) || full[kind]) return apply();
+    const id = ++latest.current;
+    setStatus("loading");
+    loadFull(kind)
+      .then((d) => {
+        if (id !== latest.current) return;
+        setFull((f) => ({ ...f, [kind]: d }));
+        apply();
+      })
+      .catch(() => id === latest.current && setStatus("error"));
+  };
+  const src = { exp: full.exp ?? data.exp, rev: full.rev ?? data.rev, fiscal: full.fiscal ?? data.fiscal };
 
   const effSector = view === "balance" ? "S13" : sector;
   const effUnit: Unit = view === "balance" && unit === "pc_tot" ? "pc_gdp" : unit;
@@ -42,17 +78,17 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
   const peers = PEERS.filter((p) => data.geos.includes(p));
 
   const nodes: TreeNode[] = useMemo(() => {
-    if (view === "expenditure") return data.exp.BE?.nodes ?? [];
-    if (view === "revenue") return data.rev.BE?.items ?? [];
+    if (view === "expenditure") return src.exp.BE?.nodes ?? [];
+    if (view === "revenue") return src.rev.BE?.nodes ?? [];
     return [{ code: "BALANCE", parent: null }, ...BALANCE_ITEMS.map((c) => ({ code: c, parent: "BALANCE" }))];
-  }, [view, data]);
+  }, [view, src.exp.BE?.nodes, src.rev.BE?.nodes]);
   const children = (code: string) => nodes.filter((n) => n.parent === code);
   const roots = nodes.filter((n) => n.parent === null);
 
   const treeFor = (geo: string): CellTree | undefined =>
-    view === "expenditure" ? data.exp[geo]?.values : view === "revenue" ? data.rev[geo]?.values : data.fiscal[geo]?.values;
+    view === "expenditure" ? src.exp[geo]?.values : view === "revenue" ? src.rev[geo]?.values : src.fiscal[geo]?.values;
   const flagsFor = (geo: string): FlagTree | undefined =>
-    view === "expenditure" ? data.exp[geo]?.flags : view === "revenue" ? data.rev[geo]?.flags : data.fiscal[geo]?.flags;
+    view === "expenditure" ? src.exp[geo]?.flags : view === "revenue" ? src.rev[geo]?.flags : src.fiscal[geo]?.flags;
   const rootCode = view === "revenue" ? "TR" : "TOTAL";
 
   const value = (geo: string, code: string, sec = effSector, y = year): number | null => {
@@ -98,7 +134,7 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
       return n;
     });
 
-  const sectorsAvailable = SECTORS.filter((s) => (treeFor("BE") ?? {})[s]);
+  const sectorsAvailable = SECTORS.filter((s) => data.sectors[KIND[view]].includes(s));
   const sourceFor = view === "expenditure" ? data.sources.exp : view === "revenue" ? data.sources.rev : data.sources.fiscal;
   const anyProvisional = rowsVisible.some((r) => isProvisional(flagsFor("BE"), effSector, r.code, year));
 
@@ -135,7 +171,8 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
             role="tab"
             aria-selected={view === v}
             type="button"
-            onClick={() => setView(v)}
+            onClick={() => change({ view: v })}
+            onPointerEnter={() => warm(v)}
             className={`rounded border px-4 py-2 text-sm font-semibold ${view === v ? "border-accent bg-accent text-accentfg" : "border-line bg-surface hover:bg-surface2"}`}
           >
             {t(`explorer.view_${v}`)}
@@ -143,17 +180,20 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
         ))}
       </div>
 
-      <div className="grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4">
-        <SelectField label={t("explorer.year")} value={year} onChange={setYear} options={[...data.years].reverse().map((y) => ({ value: y, label: y }))} />
-        <Segmented label={t("explorer.unit")} value={effUnit} onChange={setUnit} options={unitOptions.filter((o) => !(view === "balance" && o.value === "pc_tot"))} />
+      <div className="grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4" onPointerEnter={() => warm(view)} onFocus={() => warm(view)}>
+        <SelectField label={t("explorer.year")} value={year} onChange={(y) => change({ year: y })} options={[...data.years].reverse().map((y) => ({ value: y, label: y }))} />
+        <Segmented label={t("explorer.unit")} value={effUnit} onChange={(u) => change({ unit: u })} options={unitOptions.filter((o) => !(view === "balance" && o.value === "pc_tot"))} />
         <SelectField
           label={t("explorer.level")}
           value={effSector}
-          onChange={setSector}
+          onChange={(x) => change({ sector: x })}
           disabled={view === "balance"}
           options={(sectorsAvailable.length ? sectorsAvailable : ["S13"]).map((s) => ({ value: s, label: `${s === "S13" ? "" : s + " – "}${label(data.labels.sector, s, locale)}` }))}
         />
       </div>
+      <p role="status" className="text-sm text-muted empty:hidden">
+        {status === "loading" ? t("explorer.loading") : status === "error" ? t("explorer.load_error") : ""}
+      </p>
       {view === "balance" && unit === "pc_tot" && <p className="text-sm text-muted">{t("explorer.balance_no_pctot")}</p>}
 
       {effSector !== "S13" && view !== "balance" && (

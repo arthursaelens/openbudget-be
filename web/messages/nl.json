@@ -1,14 +1,58 @@
 {
-  "site": { "name": "openbudget-be", "tagline": "De Belgische overheidsbegroting van boven naar onder, vergeleken met buurlanden en vergelijkbare landen, en een neutraal overzicht van politieke voorstellen met budgettaire impact en wat ze kosten volgens wie.", "lang_name": "Nederlands" },
-  "nav": { "label": "Hoofdnavigatie", "language": "Taal", "home": "Home", "budget": "Begroting", "proposals": "Voorstellen", "methodology": "Methodologie" },
-  "theme": { "dark": "Donkere modus", "light": "Lichte modus" },
-  "a11y": { "skip": "Ga naar de hoofdinhoud" },
-  "fixture": { "banner": "Voorbeelddata: de echte dataset was niet beschikbaar tijdens de build. De getoonde cijfers zijn plaatsvervangers." },
+  "site": {
+    "name": "openbudget-be",
+    "tagline": "De Belgische overheidsbegroting van boven naar onder, vergeleken met buurlanden en vergelijkbare landen, en een neutraal overzicht van politieke voorstellen met budgettaire impact en wat ze kosten volgens wie.",
+    "lang_name": "Nederlands"
+  },
+  "seo": {
+    "root_title": "Belgische begroting · Budget belge · Belgian budget",
+    "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgian public finances in numbers. Kies je taal · Choisissez · Choose.",
+    "home_title": "Belgische begroting en overheidsfinanciën in cijfers",
+    "home_desc": "Waar gaat het geld van de Belgische overheid heen? Uitgaven per domein, tekort en schuld vergeleken met andere landen, plus partijvoorstellen en hun kostprijs.",
+    "budget_title": "Overheidsuitgaven België per domein, vs. NL, DE en EU",
+    "budget_desc": "Belgische overheidsuitgaven per functie (COFOG) in % van het bbp, vergeleken met NL, DE, DK, AT, SE en de EU-27, met het begrotingstekort en de staatsschuld.",
+    "domain_title": "{domain}: overheidsuitgaven België vs. EU",
+    "domain_title_short": "{domain}: uitgaven België (% bbp)",
+    "domain_desc": "{domain} (COFOG {code}): de Belgische overheid gaf in {year} {be} van het bbp uit, tegenover {eu} in de EU-27. Evolutie, vergelijking met buurlanden en gekoppelde voorstellen.",
+    "domain_desc_nodata": "{domain} (COFOG {code}): Belgische overheidsuitgaven in % van het bbp, de evolutie sinds 2005, vergelijking met buurlanden en de EU, en gekoppelde partijvoorstellen.",
+    "proposals_title": "Kostprijs partijvoorstellen: doorrekening Planbureau",
+    "proposals_desc": "Wat kosten de voorstellen van Belgische partijen en regeringen? Alle ramingen per voorstel, met bron: Federaal Planbureau, Rekenhof, partijen en regeringen.",
+    "proposal_title": "{title} ({party}): budgettaire impact",
+    "proposal_title_short": "{title} ({party})",
+    "proposal_tail": "Wie stelde het voor en wat kost het volgens welke bron? Bekijk de ramingen en bronnen.",
+    "actor_title": "{party}: voorstellen en hun kostprijs",
+    "actor_desc": "Voorstellen van {party} met budgettaire impact en wat ze kosten volgens het Planbureau, de partij zelf en andere bronnen. Aantal voorstellen: {n}.",
+    "methodology_title": "Methodologie en bronnen van de begrotingscijfers",
+    "methodology_desc": "Hoe openbudget-be Belgische begrotingscijfers en doorrekeningen van voorstellen toont: bronnen (Eurostat, Planbureau, Rekenhof), tekenconventie en beperkingen.",
+    "dataset_budget": "Belgische overheidsuitgaven per functie (COFOG), overheidsinkomsten, begrotingstekort en schuld, met vergelijking met NL, DK, AT, DE, SE en de EU-27. Bron: Eurostat, bewerkt door openbudget-be.",
+    "not_found_title": "Pagina niet gevonden",
+    "not_found_text": "Deze pagina bestaat niet (meer). Ga naar de startpagina:",
+    "root_tagline": "Belgische overheidsfinanciën in cijfers: de begroting per domein, vergeleken met andere landen, en een neutraal overzicht van partijvoorstellen en hun kostprijs."
+  },
+  "nav": {
+    "label": "Hoofdnavigatie",
+    "language": "Taal",
+    "home": "Home",
+    "budget": "Begroting",
+    "proposals": "Voorstellen",
+    "methodology": "Methodologie"
+  },
+  "theme": {
+    "dark": "Donkere modus",
+    "light": "Lichte modus"
+  },
+  "a11y": {
+    "skip": "Ga naar de hoofdinhoud"
+  },
+  "fixture": {
+    "banner": "Voorbeelddata: de echte dataset was niet beschikbaar tijdens de build. De getoonde cijfers zijn plaatsvervangers."
+  },
   "footer": {
     "neutral": "Onpartijdig opensourceproject. Elk cijfer verwijst naar zijn bron; alle partijen worden volgens dezelfde gepubliceerde regels behandeld.",
     "generated": "Data samengesteld op {date}",
     "data_updated": "Data samengesteld op {date}.",
-    "opensource": "Open source"
+    "opensource": "Open source",
+    "privacy": "Privacy & colofon"
   },
   "source": {
     "label": "Bron",
@@ -17,9 +61,20 @@
     "provisional": "Voorlopige waarde",
     "provisional_note": "p = voorlopige waarde, kan nog herzien worden"
   },
-  "unit": { "pc_gdp": "% van het bbp", "eur_bn": "€ miljard", "pc_tot": "% van de totale uitgaven", "pc_tot_rev": "% van de totale ontvangsten" },
-  "table": { "year": "Jaar", "item": "Post" },
-  "chart": { "table": "Toon gegevens als tabel", "alt_hint": "Onder de grafiek staat een tabel met dezelfde waarden." },
+  "unit": {
+    "pc_gdp": "% van het bbp",
+    "eur_bn": "€ miljard",
+    "pc_tot": "% van de totale uitgaven",
+    "pc_tot_rev": "% van de totale ontvangsten"
+  },
+  "table": {
+    "year": "Jaar",
+    "item": "Post"
+  },
+  "chart": {
+    "table": "Toon gegevens als tabel",
+    "alt_hint": "Onder de grafiek staat een tabel met dezelfde waarden."
+  },
   "home": {
     "scope": "Afbakening: algemene overheid (ESR-sector S13), geconsolideerd, zoals gerapporteerd aan Eurostat. Vergelijkingslanden: NL, DK, AT, DE, SE en het EU-27-gemiddelde.",
     "key_numbers": "Kerncijfers",
@@ -38,6 +93,8 @@
     "intro": "Begin bij het totaal en ga stap voor stap dieper. België wordt als balk getoond; andere landen als markeringen op dezelfde schaal. Open een domeinpagina voor evoluties, overheidsniveaus en gekoppelde voorstellen."
   },
   "explorer": {
+    "loading": "Gegevens laden…",
+    "load_error": "De gegevens konden niet worden geladen. Laad de pagina opnieuw.",
     "views": "Begrotingsweergave",
     "view_expenditure": "Uitgaven",
     "view_revenue": "Ontvangsten",
@@ -128,27 +185,140 @@
     "sign_note": "Tekenconventie: een positief bedrag verbetert het overheidssaldo, een negatief bedrag verslechtert het.",
     "not_additive": "Ramingen van verschillende bronnen gebruiken verschillende veronderstellingen en worden niet bij elkaar opgeteld."
   },
-  "status": { "proposed": "Voorgesteld", "in-government-agreement": "In regeerakkoord", "tabled": "Ingediend", "adopted": "Goedgekeurd", "implemented": "Uitgevoerd", "rejected": "Verworpen", "withdrawn": "Ingetrokken" },
-  "level": { "federal": "Federaal", "flemish": "Vlaams", "walloon": "Waals", "brussels": "Brussels", "french-community": "Franse Gemeenschap", "german-community": "Duitstalige Gemeenschap", "local": "Lokaal", "eu": "Europese Unie" },
-  "type": { "election-programme": "Verkiezingsprogramma", "government-agreement": "Regeerakkoord", "bill": "Wetsontwerp of -voorstel", "budget-measure": "Begrotingsmaatregel", "statement": "Verklaring" },
-  "direction": { "revenue-increase": "Meer ontvangsten", "revenue-decrease": "Minder ontvangsten", "spending-increase": "Meer uitgaven", "spending-decrease": "Minder uitgaven", "mixed": "Gemengd" },
-  "role": { "author": "Auteur", "co-author": "Mede-auteur", "supporter": "Steunt", "government": "Regering" },
-  "basis": { "static": "Statisch", "dynamic": "Dynamisch", "unknown": "Niet gespecificeerd" },
-  "confidence": { "high": "Hoog", "medium": "Gemiddeld", "low": "Laag" },
-  "actor_type": { "party": "Partij", "government": "Regering", "institution": "Instelling", "politician": "Politicus", "unknown": "Andere" },
-  "actor": { "website": "Website", "proposals": "Voorstellen", "no_proposals": "Geen voorstellen geregistreerd voor deze actor.", "estimates": "Kostenramingen van deze actor" },
+  "status": {
+    "proposed": "Voorgesteld",
+    "in-government-agreement": "In regeerakkoord",
+    "tabled": "Ingediend",
+    "adopted": "Goedgekeurd",
+    "implemented": "Uitgevoerd",
+    "rejected": "Verworpen",
+    "withdrawn": "Ingetrokken"
+  },
+  "level": {
+    "federal": "Federaal",
+    "flemish": "Vlaams",
+    "walloon": "Waals",
+    "brussels": "Brussels",
+    "french-community": "Franse Gemeenschap",
+    "german-community": "Duitstalige Gemeenschap",
+    "local": "Lokaal",
+    "eu": "Europese Unie"
+  },
+  "type": {
+    "election-programme": "Verkiezingsprogramma",
+    "government-agreement": "Regeerakkoord",
+    "bill": "Wetsontwerp of -voorstel",
+    "budget-measure": "Begrotingsmaatregel",
+    "statement": "Verklaring"
+  },
+  "direction": {
+    "revenue-increase": "Meer ontvangsten",
+    "revenue-decrease": "Minder ontvangsten",
+    "spending-increase": "Meer uitgaven",
+    "spending-decrease": "Minder uitgaven",
+    "mixed": "Gemengd"
+  },
+  "role": {
+    "author": "Auteur",
+    "co-author": "Mede-auteur",
+    "supporter": "Steunt",
+    "government": "Regering"
+  },
+  "basis": {
+    "static": "Statisch",
+    "dynamic": "Dynamisch",
+    "unknown": "Niet gespecificeerd"
+  },
+  "confidence": {
+    "high": "Hoog",
+    "medium": "Gemiddeld",
+    "low": "Laag"
+  },
+  "actor_type": {
+    "party": "Partij",
+    "government": "Regering",
+    "institution": "Instelling",
+    "politician": "Politicus",
+    "unknown": "Andere"
+  },
+  "actor": {
+    "website": "Website",
+    "proposals": "Voorstellen",
+    "no_proposals": "Geen voorstellen geregistreerd voor deze actor.",
+    "estimates": "Kostenramingen van deze actor"
+  },
   "methodology": {
     "title": "Methodologie",
     "sources": "Databronnen",
     "licence": "licentie",
     "intro": "Deze pagina legt uit waar de cijfers vandaan komen, hoe ze gedefinieerd zijn en hoe voorstellen geselecteerd worden.",
     "sections": [
-      { "title": "Bronnen en bronvermelding", "body": ["Elk cijfer op deze site verwijst naar zijn bron en vermeldt het datajaar. Waarden met p zijn voorlopig en kunnen door de statistische autoriteit herzien worden."] },
-      { "title": "Definities", "body": ["De begrotingscijfers volgen het Europees Stelsel van Rekeningen (ESR 2010) zoals gepubliceerd door Eurostat. Uitgaven worden naar functie ingedeeld (COFOG), niveau 1 (tien domeinen) en niveau 2 (groepen). Bedragen zijn in miljoen euro, nominaal; aandelen zijn t.o.v. het bbp of de totale uitgaven.", "Ontbrekende waarden worden met een streepje getoond en nooit als nul beschouwd."] },
-      { "title": "Consolidatie en overheidsniveaus", "body": ["De Belgische algemene overheid (S13) bestaat uit de federale overheid (S1311), gemeenschappen en gewesten (S1312), lokale besturen (S1313) en sociale zekerheid (S1314). Overdrachten tussen deze niveaus zitten in de cijfers van elk niveau, maar worden uit het geconsolideerde totaal gehaald. De niveaus mogen daarom niet bij elkaar opgeteld worden.", "Eurostat-cijfers (ESR) en nationale kascijfers worden nooit in één grafiek gemengd."] },
-      { "title": "Vergelijking met andere landen", "body": ["De vergelijkingslanden zijn Nederland, Denemarken, Oostenrijk, Duitsland, Zweden en het EU-27-gemiddelde. De vergelijking gebruikt relatieve eenheden, omdat absolute bedragen van de grootte van het land afhangen."] },
-      { "title": "Selectie van voorstellen", "body": ["Voorstellen worden voor elke partij met dezelfde gepubliceerde regels geselecteerd en beschreven. Een samenvatting is neutraal en feitelijk."] },
-      { "title": "Kostenramingen", "body": ["Een voorstel kan nul of meerdere ramingen hebben. Elke raming vermeldt haar auteur en of die bron onafhankelijk is (bijvoorbeeld openbare begrotingsinstellingen en onafhankelijke academici). Als er geen onafhankelijke raming is, wordt dat expliciet gezegd. Statische ramingen houden geen rekening met gedragseffecten; dynamische wel."] }
+      {
+        "title": "Bronnen en bronvermelding",
+        "body": [
+          "Elk cijfer op deze site verwijst naar zijn bron en vermeldt het datajaar. Waarden met p zijn voorlopig en kunnen door de statistische autoriteit herzien worden."
+        ]
+      },
+      {
+        "title": "Definities",
+        "body": [
+          "De begrotingscijfers volgen het Europees Stelsel van Rekeningen (ESR 2010) zoals gepubliceerd door Eurostat. Uitgaven worden naar functie ingedeeld (COFOG), niveau 1 (tien domeinen) en niveau 2 (groepen). Bedragen zijn in miljoen euro, nominaal; aandelen zijn t.o.v. het bbp of de totale uitgaven.",
+          "Ontbrekende waarden worden met een streepje getoond en nooit als nul beschouwd."
+        ]
+      },
+      {
+        "title": "Consolidatie en overheidsniveaus",
+        "body": [
+          "De Belgische algemene overheid (S13) bestaat uit de federale overheid (S1311), gemeenschappen en gewesten (S1312), lokale besturen (S1313) en sociale zekerheid (S1314). Overdrachten tussen deze niveaus zitten in de cijfers van elk niveau, maar worden uit het geconsolideerde totaal gehaald. De niveaus mogen daarom niet bij elkaar opgeteld worden.",
+          "Eurostat-cijfers (ESR) en nationale kascijfers worden nooit in één grafiek gemengd."
+        ]
+      },
+      {
+        "title": "Vergelijking met andere landen",
+        "body": [
+          "De vergelijkingslanden zijn Nederland, Denemarken, Oostenrijk, Duitsland, Zweden en het EU-27-gemiddelde. De vergelijking gebruikt relatieve eenheden, omdat absolute bedragen van de grootte van het land afhangen."
+        ]
+      },
+      {
+        "title": "Selectie van voorstellen",
+        "body": [
+          "Voorstellen worden voor elke partij met dezelfde gepubliceerde regels geselecteerd en beschreven. Een samenvatting is neutraal en feitelijk."
+        ]
+      },
+      {
+        "title": "Kostenramingen",
+        "body": [
+          "Een voorstel kan nul of meerdere ramingen hebben. Elke raming vermeldt haar auteur en of die bron onafhankelijk is (bijvoorbeeld openbare begrotingsinstellingen en onafhankelijke academici). Als er geen onafhankelijke raming is, wordt dat expliciet gezegd. Statische ramingen houden geen rekening met gedragseffecten; dynamische wel."
+        ]
+      }
     ]
+  },
+  "privacy": {
+    "title": "Privacy & colofon",
+    "updated": "Laatst bijgewerkt: {date}",
+    "intro": "Deze site verzamelt zo weinig mogelijk gegevens. Ze plaatst geen cookies, toont geen advertenties, volgt je niet over andere sites heen en maakt geen profielen van bezoekers.",
+    "controller_h": "Wie is verantwoordelijk?",
+    "controller_p": "Verwerkingsverantwoordelijke in de zin van de AVG is {name}. Voor vragen over privacy kun je terecht op {email}.",
+    "processed_h": "Wat wordt verwerkt, waarom en op welke grondslag",
+    "hosting_h": "1. Hostinglogs",
+    "hosting_p": "De site wordt gehost door AWS Amplify Hosting (Amazon Web Services EMEA SARL), dat het CloudFront-netwerk gebruikt. Wanneer je een pagina opent, registreert de server automatisch je IP-adres, de user agent van je browser, de opgevraagde URL en het tijdstip. Dat is nodig om de site te leveren, te beveiligen en misbruik op te sporen. Rechtsgrond: gerechtvaardigd belang (art. 6, lid 1, f AVG). AWS treedt op als verwerker in onze opdracht. De door de beheerder ingestelde hostingregio is: {region}. De logs worden bewaard voor de kortste duur van de AWS-instelling en wat nodig is voor de beveiliging; ze worden niet gebruikt om individuele bezoekers te identificeren.",
+    "analytics_h": "2. Bezoekersstatistieken (zonder cookies)",
+    "analytics_p": "De site gebruikt Cloudflare Web Analytics (Cloudflare, Inc., VS, als verwerker) om paginaweergaven te tellen. Er worden geen cookies en geen lokale opslag gebruikt en er wordt geen profiel opgebouwd; je wordt van het ene bezoek naar het andere niet herkend. Cloudflare verwerkt je IP-adres en browsergegevens enkel om het verzoek af te handelen en houdt alleen geaggregeerde cijfers bij (pagina's, verwijzende site, land, browsertype, laadtijd). Doorgifte naar de VS gebeurt onder het EU-VS Data Privacy Framework. Omdat er niets op je toestel wordt opgeslagen of uitgelezen, is geen toestemming nodig. Rechtsgrond: gerechtvaardigd belang (art. 6, lid 1, f AVG), om te begrijpen welke inhoud nuttig is en of de site snel genoeg is. Je kunt altijd bezwaar maken (zie hieronder) en de meeste browsers laten toe het script te blokkeren, zonder gevolgen voor de werking van de site.",
+    "analytics_off": "Bezoekersstatistieken zijn op deze site niet ingeschakeld: er wordt geen analysescript geladen.",
+    "theme_h": "3. Themavoorkeur (lokale opslag)",
+    "theme_p": "Kies je de lichte of donkere modus, dan wordt die keuze in de lokale opslag van je browser bewaard onder de sleutel \"ob-theme\". Ze verlaat je browser nooit en wordt niet naar ons of naar anderen verstuurd. Ze is strikt noodzakelijk om de gevraagde functie te leveren, dus is geen toestemming vereist op grond van art. 5, lid 3 van de ePrivacyrichtlijn (art. 129 van de Belgische wet betreffende de elektronische communicatie). Je kunt ze op elk moment wissen via de instellingen van je browser.",
+    "none_h": "Wat we niet doen",
+    "none_p": "Geen cookies, geen advertenties, geen widgets van sociale media, geen externe lettertypes of verzoeken aan derden, geen profilering en geen verkoop of doorgifte van gegevens. Links naar externe bronnen (zoals Eurostat of GitHub) verlaten deze site; daarvoor geldt het privacybeleid van die sites.",
+    "rights_h": "Je rechten",
+    "rights_p": "Op grond van de AVG heb je recht op inzage, rectificatie, wissing, beperking van de verwerking, overdraagbaarheid en bezwaar. Stuur daarvoor een bericht naar {email}. We antwoorden binnen een maand. Let op: logs kunnen meestal niet aan een persoon worden gekoppeld, wat kan beperken wat we kunnen opzoeken.",
+    "complaint_h": "Klacht",
+    "complaint_p": "Meen je dat je gegevens onrechtmatig worden verwerkt, dan kun je een klacht indienen bij de Gegevensbeschermingsautoriteit (Autorité de protection des données), Drukpersstraat 35, 1000 Brussel:",
+    "colophon_h": "Colofon / wettelijke vermeldingen / over ons & contact",
+    "colophon_runby": "Deze site wordt beheerd door {name}, als niet-commercieel, onpartijdig burgerproject over de Belgische overheidsfinanciën. Ze krijgt geen commerciële of partijpolitieke financiering.",
+    "colophon_contact": "Contact",
+    "colophon_licence": "De broncode en de samengestelde inhoud zijn gepubliceerd onder de MIT-licentie.",
+    "colophon_source": "Broncode en issue tracker",
+    "colophon_data": "Gegevenslicenties",
+    "colophon_data_p": "De begrotingsgegevens komen van Eurostat (hergebruik onder het open hergebruiksbeleid van de Commissie, Besluit 2011/833/EU, met bronvermelding) en de Nationale Bank van België (NBB.Stat). Elk cijfer op de site linkt naar de oorspronkelijke bron; zie de methodologiepagina voor meer uitleg."
   }
 }

@@ -60,7 +60,7 @@ export function ProposalList({ items, actors, cofogLabels, cofogCodes }: { items
         <ul className="grid gap-3">
           {filtered.map((p) => (
             <li key={p.id}>
-              <ProposalCard p={p} />
+              <ProposalCard p={p} heading="h2" />
             </li>
           ))}
         </ul>

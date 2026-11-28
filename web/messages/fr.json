@@ -1,14 +1,58 @@
 {
-  "site": { "name": "openbudget-be", "tagline": "Le budget public belge, de haut en bas, comparé à celui de pays voisins et comparables, et un registre neutre des propositions politiques à impact budgétaire et de leur coût selon les différentes sources.", "lang_name": "Français" },
-  "nav": { "label": "Navigation principale", "language": "Langue", "home": "Accueil", "budget": "Budget", "proposals": "Propositions", "methodology": "Méthodologie" },
-  "theme": { "dark": "Mode sombre", "light": "Mode clair" },
-  "a11y": { "skip": "Aller au contenu principal" },
-  "fixture": { "banner": "Données d'exemple : le jeu de données réel n'était pas disponible lors de la compilation. Les chiffres affichés sont des valeurs fictives." },
+  "site": {
+    "name": "openbudget-be",
+    "tagline": "Le budget public belge, de haut en bas, comparé à celui de pays voisins et comparables, et un registre neutre des propositions politiques à impact budgétaire et de leur coût selon les différentes sources.",
+    "lang_name": "Français"
+  },
+  "seo": {
+    "home_title": "Budget de la Belgique et finances publiques belges",
+    "home_desc": "Où va l'argent de l'État belge ? Dépenses par fonction, déficit et dette publique comparés à d'autres pays, et propositions des partis avec leur coût estimé.",
+    "budget_title": "Dépenses publiques belges par fonction, vs NL, DE, UE",
+    "budget_desc": "Dépenses publiques de la Belgique par fonction (COFOG) en % du PIB, comparées à NL, DE, DK, AT, SE et à l'UE-27, avec le déficit public et la dette publique.",
+    "domain_title": "{domain} : dépenses publiques belges vs UE",
+    "domain_title_short": "{domain} : dépenses belges (% PIB)",
+    "domain_desc": "{domain} (COFOG {code}) : l'État belge y a consacré {be} du PIB en {year}, contre {eu} dans l'UE-27. Évolution, comparaison avec d'autres pays et propositions liées.",
+    "domain_desc_nodata": "{domain} (COFOG {code}) : dépenses publiques belges en % du PIB, évolution depuis 2005, comparaison avec d'autres pays et l'UE, et propositions de partis liées.",
+    "proposals_title": "Coût des propositions des partis : chiffrage du Plan",
+    "proposals_desc": "Combien coûtent les propositions des partis belges ? Toutes les estimations par proposition, avec leurs sources : Bureau du Plan, Cour des comptes, partis.",
+    "proposal_title": "{title} ({party}) : impact budgétaire",
+    "proposal_title_short": "{title} ({party})",
+    "proposal_tail": "Qui le propose et que coûte-t-il selon quelle source ? Voir les estimations et les sources.",
+    "actor_title": "{party} : propositions et leur coût",
+    "actor_desc": "Propositions de {party} à impact budgétaire et leur coût selon le Bureau du Plan, le parti lui-même et d'autres sources. Nombre de propositions : {n}.",
+    "methodology_title": "Méthodologie et sources des chiffres budgétaires",
+    "methodology_desc": "Comment openbudget-be présente le budget belge et le chiffrage des propositions : sources (Eurostat, Bureau du Plan, Cour des comptes), signe et limites.",
+    "dataset_budget": "Dépenses publiques belges par fonction (COFOG), recettes, déficit et dette, comparées à NL, DK, AT, DE, SE et à l'UE-27. Source : Eurostat, traité par openbudget-be.",
+    "not_found_title": "Page introuvable",
+    "not_found_text": "Cette page n'existe pas (ou plus). Retournez à l'accueil :",
+    "root_tagline": "Les finances publiques belges en chiffres : le budget par fonction, comparé à d'autres pays, et un registre neutre des propositions des partis et de leur coût.",
+    "root_title": "Belgische begroting · Budget belge · Belgian budget",
+    "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgian public finances in numbers. Kies je taal · Choisissez · Choose."
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "language": "Langue",
+    "home": "Accueil",
+    "budget": "Budget",
+    "proposals": "Propositions",
+    "methodology": "Méthodologie"
+  },
+  "theme": {
+    "dark": "Mode sombre",
+    "light": "Mode clair"
+  },
+  "a11y": {
+    "skip": "Aller au contenu principal"
+  },
+  "fixture": {
+    "banner": "Données d'exemple : le jeu de données réel n'était pas disponible lors de la compilation. Les chiffres affichés sont des valeurs fictives."
+  },
   "footer": {
     "neutral": "Projet open source non partisan. Chaque chiffre renvoie à sa source ; tous les partis sont traités selon les mêmes règles publiées.",
     "generated": "Données compilées le {date}",
     "data_updated": "Données compilées le {date}.",
-    "opensource": "Open source"
+    "opensource": "Open source",
+    "privacy": "Vie privée & mentions légales"
   },
   "source": {
     "label": "Source",
@@ -17,9 +61,20 @@
     "provisional": "Valeur provisoire",
     "provisional_note": "p = valeur provisoire, susceptible d'être révisée"
   },
-  "unit": { "pc_gdp": "% du PIB", "eur_bn": "€ milliards", "pc_tot": "% des dépenses totales", "pc_tot_rev": "% des recettes totales" },
-  "table": { "year": "Année", "item": "Poste" },
-  "chart": { "table": "Afficher les données sous forme de tableau", "alt_hint": "Un tableau reprenant les mêmes valeurs suit le graphique." },
+  "unit": {
+    "pc_gdp": "% du PIB",
+    "eur_bn": "€ milliards",
+    "pc_tot": "% des dépenses totales",
+    "pc_tot_rev": "% des recettes totales"
+  },
+  "table": {
+    "year": "Année",
+    "item": "Poste"
+  },
+  "chart": {
+    "table": "Afficher les données sous forme de tableau",
+    "alt_hint": "Un tableau reprenant les mêmes valeurs suit le graphique."
+  },
   "home": {
     "scope": "Périmètre : administrations publiques (secteur SEC S13), consolidées, telles que déclarées à Eurostat. Pays de comparaison : NL, DK, AT, DE, SE et la moyenne UE-27.",
     "key_numbers": "Chiffres clés",
@@ -38,6 +93,8 @@
     "intro": "Partez du total et descendez par étapes. La Belgique est représentée par une barre ; les autres pays par des repères sur la même échelle. Ouvrez une page de domaine pour les évolutions, les niveaux de pouvoir et les propositions liées."
   },
   "explorer": {
+    "loading": "Chargement des données…",
+    "load_error": "Impossible de charger les données. Rechargez la page.",
     "views": "Vue budgétaire",
     "view_expenditure": "Dépenses",
     "view_revenue": "Recettes",
@@ -128,27 +185,140 @@
     "sign_note": "Convention de signe : un montant positif améliore le solde public, un montant négatif le dégrade.",
     "not_additive": "Les estimations de sources différentes reposent sur des hypothèses différentes et ne sont pas additionnées."
   },
-  "status": { "proposed": "Proposé", "in-government-agreement": "Dans l'accord de gouvernement", "tabled": "Déposé", "adopted": "Adopté", "implemented": "Mis en œuvre", "rejected": "Rejeté", "withdrawn": "Retiré" },
-  "level": { "federal": "Fédéral", "flemish": "Flamand", "walloon": "Wallon", "brussels": "Bruxellois", "french-community": "Communauté française", "german-community": "Communauté germanophone", "local": "Local", "eu": "Union européenne" },
-  "type": { "election-programme": "Programme électoral", "government-agreement": "Accord de gouvernement", "bill": "Projet ou proposition de loi", "budget-measure": "Mesure budgétaire", "statement": "Déclaration" },
-  "direction": { "revenue-increase": "Hausse des recettes", "revenue-decrease": "Baisse des recettes", "spending-increase": "Hausse des dépenses", "spending-decrease": "Baisse des dépenses", "mixed": "Mixte" },
-  "role": { "author": "Auteur", "co-author": "Coauteur", "supporter": "Soutien", "government": "Gouvernement" },
-  "basis": { "static": "Statique", "dynamic": "Dynamique", "unknown": "Non précisé" },
-  "confidence": { "high": "Élevé", "medium": "Moyen", "low": "Faible" },
-  "actor_type": { "party": "Parti", "government": "Gouvernement", "institution": "Institution", "politician": "Personnalité politique", "unknown": "Autre" },
-  "actor": { "website": "Site web", "proposals": "Propositions", "no_proposals": "Aucune proposition enregistrée pour cet acteur.", "estimates": "Estimations de coût réalisées par cet acteur" },
+  "status": {
+    "proposed": "Proposé",
+    "in-government-agreement": "Dans l'accord de gouvernement",
+    "tabled": "Déposé",
+    "adopted": "Adopté",
+    "implemented": "Mis en œuvre",
+    "rejected": "Rejeté",
+    "withdrawn": "Retiré"
+  },
+  "level": {
+    "federal": "Fédéral",
+    "flemish": "Flamand",
+    "walloon": "Wallon",
+    "brussels": "Bruxellois",
+    "french-community": "Communauté française",
+    "german-community": "Communauté germanophone",
+    "local": "Local",
+    "eu": "Union européenne"
+  },
+  "type": {
+    "election-programme": "Programme électoral",
+    "government-agreement": "Accord de gouvernement",
+    "bill": "Projet ou proposition de loi",
+    "budget-measure": "Mesure budgétaire",
+    "statement": "Déclaration"
+  },
+  "direction": {
+    "revenue-increase": "Hausse des recettes",
+    "revenue-decrease": "Baisse des recettes",
+    "spending-increase": "Hausse des dépenses",
+    "spending-decrease": "Baisse des dépenses",
+    "mixed": "Mixte"
+  },
+  "role": {
+    "author": "Auteur",
+    "co-author": "Coauteur",
+    "supporter": "Soutien",
+    "government": "Gouvernement"
+  },
+  "basis": {
+    "static": "Statique",
+    "dynamic": "Dynamique",
+    "unknown": "Non précisé"
+  },
+  "confidence": {
+    "high": "Élevé",
+    "medium": "Moyen",
+    "low": "Faible"
+  },
+  "actor_type": {
+    "party": "Parti",
+    "government": "Gouvernement",
+    "institution": "Institution",
+    "politician": "Personnalité politique",
+    "unknown": "Autre"
+  },
+  "actor": {
+    "website": "Site web",
+    "proposals": "Propositions",
+    "no_proposals": "Aucune proposition enregistrée pour cet acteur.",
+    "estimates": "Estimations de coût réalisées par cet acteur"
+  },
   "methodology": {
     "title": "Méthodologie",
     "sources": "Sources de données",
     "licence": "licence",
     "intro": "Cette page explique l'origine des chiffres, leurs définitions et la manière dont les propositions sont sélectionnées.",
     "sections": [
-      { "title": "Sources et références", "body": ["Chaque chiffre de ce site renvoie à sa source et indique son année. Les valeurs marquées p sont provisoires et peuvent être révisées par l'autorité statistique."] },
-      { "title": "Définitions", "body": ["Les chiffres budgétaires suivent le Système européen de comptes (SEC 2010) tel que publié par Eurostat. Les dépenses sont classées par fonction (COFOG), niveau 1 (dix domaines) et niveau 2 (groupes). Les montants sont en millions d'euros, nominaux ; les parts sont rapportées au PIB ou aux dépenses totales.", "Les valeurs manquantes sont affichées par un tiret et ne sont jamais traitées comme zéro."] },
-      { "title": "Consolidation et niveaux de pouvoir", "body": ["Les administrations publiques belges (S13) comprennent le pouvoir fédéral (S1311), les communautés et régions (S1312), les pouvoirs locaux (S1313) et la sécurité sociale (S1314). Les transferts entre ces niveaux sont comptés dans les chiffres de chaque niveau mais éliminés du total consolidé. Les niveaux ne doivent donc pas être additionnés.", "Les chiffres Eurostat (SEC) et les chiffres de caisse nationaux ne sont jamais mélangés dans un même graphique."] },
-      { "title": "Comparaison avec les autres pays", "body": ["Les pays de comparaison sont les Pays-Bas, le Danemark, l'Autriche, l'Allemagne, la Suède et la moyenne UE-27. La comparaison utilise des unités relatives, car les montants absolus dépendent de la taille du pays."] },
-      { "title": "Sélection des propositions", "body": ["Les propositions sont sélectionnées et décrites selon les mêmes règles publiées pour chaque parti. Un résumé est neutre et factuel."] },
-      { "title": "Estimations de coût", "body": ["Une proposition peut avoir zéro ou plusieurs estimations. Chacune indique son auteur et si cette source est indépendante (par exemple les institutions budgétaires publiques et les universitaires indépendants). En l'absence d'estimation indépendante, cela est indiqué explicitement. Les estimations statiques ignorent les effets de comportement ; les estimations dynamiques les incluent."] }
+      {
+        "title": "Sources et références",
+        "body": [
+          "Chaque chiffre de ce site renvoie à sa source et indique son année. Les valeurs marquées p sont provisoires et peuvent être révisées par l'autorité statistique."
+        ]
+      },
+      {
+        "title": "Définitions",
+        "body": [
+          "Les chiffres budgétaires suivent le Système européen de comptes (SEC 2010) tel que publié par Eurostat. Les dépenses sont classées par fonction (COFOG), niveau 1 (dix domaines) et niveau 2 (groupes). Les montants sont en millions d'euros, nominaux ; les parts sont rapportées au PIB ou aux dépenses totales.",
+          "Les valeurs manquantes sont affichées par un tiret et ne sont jamais traitées comme zéro."
+        ]
+      },
+      {
+        "title": "Consolidation et niveaux de pouvoir",
+        "body": [
+          "Les administrations publiques belges (S13) comprennent le pouvoir fédéral (S1311), les communautés et régions (S1312), les pouvoirs locaux (S1313) et la sécurité sociale (S1314). Les transferts entre ces niveaux sont comptés dans les chiffres de chaque niveau mais éliminés du total consolidé. Les niveaux ne doivent donc pas être additionnés.",
+          "Les chiffres Eurostat (SEC) et les chiffres de caisse nationaux ne sont jamais mélangés dans un même graphique."
+        ]
+      },
+      {
+        "title": "Comparaison avec les autres pays",
+        "body": [
+          "Les pays de comparaison sont les Pays-Bas, le Danemark, l'Autriche, l'Allemagne, la Suède et la moyenne UE-27. La comparaison utilise des unités relatives, car les montants absolus dépendent de la taille du pays."
+        ]
+      },
+      {
+        "title": "Sélection des propositions",
+        "body": [
+          "Les propositions sont sélectionnées et décrites selon les mêmes règles publiées pour chaque parti. Un résumé est neutre et factuel."
+        ]
+      },
+      {
+        "title": "Estimations de coût",
+        "body": [
+          "Une proposition peut avoir zéro ou plusieurs estimations. Chacune indique son auteur et si cette source est indépendante (par exemple les institutions budgétaires publiques et les universitaires indépendants). En l'absence d'estimation indépendante, cela est indiqué explicitement. Les estimations statiques ignorent les effets de comportement ; les estimations dynamiques les incluent."
+        ]
+      }
     ]
+  },
+  "privacy": {
+    "title": "Vie privée & mentions légales",
+    "updated": "Dernière mise à jour : {date}",
+    "intro": "Ce site collecte le moins de données possible. Il ne dépose aucun cookie, n'affiche aucune publicité, ne vous suit pas d'un site à l'autre et n'établit aucun profil des visiteurs.",
+    "controller_h": "Qui est responsable ?",
+    "controller_p": "Le responsable du traitement au sens du RGPD est {name}. Pour toute question relative à la vie privée : {email}.",
+    "processed_h": "Quelles données sont traitées, pourquoi et sur quelle base",
+    "hosting_h": "1. Journaux d'hébergement",
+    "hosting_p": "Le site est hébergé par AWS Amplify Hosting (Amazon Web Services EMEA SARL), qui s'appuie sur le réseau CloudFront. Lorsque vous ouvrez une page, le serveur enregistre automatiquement votre adresse IP, l'agent utilisateur de votre navigateur, l'URL demandée et l'heure. Ces données sont nécessaires pour fournir et sécuriser le site et détecter les abus. Base légale : intérêt légitime (art. 6, par. 1, f RGPD). AWS agit comme sous-traitant pour notre compte. La région d'hébergement choisie par l'exploitant est : {region}. Les journaux sont conservés pour la durée la plus courte entre le paramétrage AWS et ce qui est nécessaire à la sécurité ; ils ne servent pas à identifier des visiteurs individuels.",
+    "analytics_h": "2. Statistiques de fréquentation (sans cookies)",
+    "analytics_p": "Le site utilise Cloudflare Web Analytics (Cloudflare, Inc., États-Unis, en tant que sous-traitant) pour compter les pages vues. Aucun cookie ni stockage local n'est utilisé et aucun profil n'est constitué ; vous n'êtes pas reconnu d'une visite à l'autre. Cloudflare traite votre adresse IP et les données de votre navigateur uniquement pour traiter la requête et ne conserve que des chiffres agrégés (pages, site référent, pays, type de navigateur, temps de chargement). Le transfert vers les États-Unis s'effectue dans le cadre du EU-U.S. Data Privacy Framework. Comme rien n'est enregistré sur votre appareil ni lu depuis celui-ci, aucun consentement n'est requis. Base légale : intérêt légitime (art. 6, par. 1, f RGPD), pour savoir quels contenus sont utiles et si le site est assez rapide. Vous pouvez vous y opposer à tout moment (voir ci-dessous) et la plupart des navigateurs permettent de bloquer le script sans incidence sur le fonctionnement du site.",
+    "analytics_off": "Les statistiques de fréquentation ne sont pas activées sur ce site : aucun script d'analyse n'est chargé.",
+    "theme_h": "3. Préférence de thème (stockage local)",
+    "theme_p": "Si vous choisissez le mode clair ou sombre, ce choix est conservé dans le stockage local de votre navigateur sous la clé « ob-theme ». Il ne quitte jamais votre navigateur et n'est transmis ni à nous ni à des tiers. Il est strictement nécessaire pour fournir la fonction demandée ; aucun consentement n'est donc requis au titre de l'art. 5, par. 3 de la directive ePrivacy (art. 129 de la loi belge relative aux communications électroniques). Vous pouvez l'effacer à tout moment dans les paramètres de votre navigateur.",
+    "none_h": "Ce que nous ne faisons pas",
+    "none_p": "Pas de cookies, pas de publicité, pas de widgets de réseaux sociaux, pas de polices externes ni de requêtes vers des tiers, pas de profilage, pas de vente ni de transmission de données. Les liens vers des sources externes (Eurostat, GitHub, etc.) quittent ce site et relèvent de la politique de confidentialité de ceux-ci.",
+    "rights_h": "Vos droits",
+    "rights_p": "En vertu du RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation du traitement, de portabilité et d'opposition. Pour les exercer, écrivez à {email}. Nous répondons dans un délai d'un mois. Les journaux ne pouvant généralement pas être rattachés à une personne, ce que nous pouvons retrouver peut être limité.",
+    "complaint_h": "Réclamation",
+    "complaint_p": "Si vous estimez que vos données sont traitées de manière illicite, vous pouvez introduire une réclamation auprès de l'Autorité de protection des données (Gegevensbeschermingsautoriteit), rue de la Presse 35, 1000 Bruxelles :",
+    "colophon_h": "Colophon / mentions légales / à propos & contact",
+    "colophon_runby": "Ce site est exploité par {name}, comme projet citoyen non commercial et non partisan consacré aux finances publiques belges. Il ne reçoit aucun financement commercial ni partisan.",
+    "colophon_contact": "Contact",
+    "colophon_licence": "Le code source et les contenus rédigés sont publiés sous licence MIT.",
+    "colophon_source": "Code source et suivi des tickets",
+    "colophon_data": "Licences des données",
+    "colophon_data_p": "Les données budgétaires proviennent d'Eurostat (réutilisation selon la politique d'ouverture de la Commission, décision 2011/833/UE, avec mention de la source) et de la Banque nationale de Belgique (NBB.Stat). Chaque chiffre du site renvoie à sa source d'origine ; voir la page méthodologie pour plus de détails."
   }
 }

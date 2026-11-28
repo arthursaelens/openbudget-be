@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BudgetExplorer, type ExplorerData } from "@/components/BudgetExplorer";
-import { yearsOf } from "@/lib/budget";
-import { getExpenditure, getFiscal, getLabels, getMeta, getRevenue, getSource } from "@/lib/data";
+import { BudgetExplorer } from "@/components/BudgetExplorer";
+import { buildExplorerData } from "@/lib/explorer";
+import { getMeta } from "@/lib/data";
 import { isLocale } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, datasetJsonLd } from "@/lib/jsonld";
+import { localeUrl, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: isLocale(locale) ? serverT(locale)("nav.budget") : "Budget" };
+  if (!isLocale(locale)) return {};
+  const t = serverT(locale);
+  return pageMetadata({ locale, path: "budget/", title: t("seo.budget_title"), description: t("seo.budget_desc") });
 }
 
 export default async function BudgetPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -16,31 +21,27 @@ export default async function BudgetPage({ params }: { params: Promise<{ locale:
   if (!isLocale(locale)) notFound();
   const t = serverT(locale);
   const meta = getMeta();
-  const labels = getLabels();
-  const exp: ExplorerData["exp"] = {};
-  const rev: ExplorerData["rev"] = {};
-  const fiscal: ExplorerData["fiscal"] = {};
-  for (const g of meta.geos) {
-    const e = getExpenditure(g);
-    exp[g] = e && { nodes: e.nodes.map((n) => ({ code: n.code, parent: n.parent })), values: g === "BE" ? e.values : { S13: e.values.S13 ?? {} }, flags: e.flags };
-    const r = getRevenue(g);
-    rev[g] = r && { items: r.items, values: g === "BE" ? r.values : { S13: r.values.S13 ?? {} }, flags: r.flags };
-    const f = getFiscal(g);
-    fiscal[g] = f && { values: { S13: f.values.S13 ?? {} }, flags: f.flags };
-  }
-  const years = [...new Set([...yearsOf(exp.BE?.values), ...yearsOf(rev.BE?.values), ...yearsOf(fiscal.BE?.values)])].sort();
-  const data: ExplorerData = {
-    years,
-    defaultYear: years.includes(meta.latest_year) ? meta.latest_year : (years[years.length - 1] ?? meta.latest_year),
-    labels: { cofog: labels.cofog, sector: labels.sector, revenue: labels.revenue, na_item: labels.na_item, geo: labels.geo },
-    geos: meta.geos,
-    exp,
-    rev,
-    fiscal,
-    sources: { exp: getSource(getExpenditure("BE")?.source ?? ""), rev: getSource(getRevenue("BE")?.source ?? ""), fiscal: getSource(getFiscal("BE")?.source ?? "") },
-  };
+  const data = buildExplorerData();
+  const years = data.years;
+  const jsonLd = [
+    datasetJsonLd({
+      locale,
+      path: "budget/",
+      name: t("seo.budget_title"),
+      description: t("seo.dataset_budget"),
+      temporalCoverage: years.length ? `${years[0]}/${years[years.length - 1]}` : undefined,
+      files: ["expenditure/BE.json", "revenue/BE.json", "fiscal/BE.json"],
+      dateModified: meta.generated_at,
+      keywords: ["COFOG", "government expenditure", "budget deficit", "public debt", "Belgium"],
+    }),
+    breadcrumbJsonLd([
+      { name: t("nav.home"), url: localeUrl(locale) },
+      { name: t("nav.budget"), url: localeUrl(locale, "budget/") },
+    ]),
+  ];
   return (
     <div className="space-y-6">
+      <JsonLd data={jsonLd} />
       <header>
         <h1 className="text-2xl font-semibold">{t("budget.title")}</h1>
         <p className="mt-2 max-w-3xl text-muted">{t("budget.intro")}</p>

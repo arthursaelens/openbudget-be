@@ -48,7 +48,7 @@ export function SiteHeader() {
   return (
     <header className="border-b border-line bg-surface">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <Link href={`/${locale}/`} className="font-semibold text-ink no-underline">
+        <Link prefetch={false} href={`/${locale}/`} className="font-semibold text-ink no-underline">
           {t("site.name")}
         </Link>
         <nav aria-label={t("nav.label")} className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -57,6 +57,7 @@ export function SiteHeader() {
             const active = n.href === "" ? rest === "" || rest === "/" : rest.startsWith(n.href);
             return (
               <Link
+                prefetch={false}
                 key={n.href}
                 href={`${full}/`}
                 aria-current={active ? "page" : undefined}
@@ -71,6 +72,7 @@ export function SiteHeader() {
           <nav aria-label={t("nav.language")} className="flex gap-1">
             {LOCALES.map((l) => (
               <Link
+                prefetch={false}
                 key={l}
                 href={`/${l}${restWithSlash}`}
                 hrefLang={l}

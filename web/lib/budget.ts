@@ -1,4 +1,4 @@
-import type { Cell, CellTree, FlagTree, L10n, Locale, Unit } from "./data";
+import type { Cell, CellTree, FlagTree, L10n, LabelGroup, Locale, SourceInfo, Unit } from "./data";
 import { pick } from "./format";
 
 export const PEERS = ["NL", "DK", "AT", "DE", "SE", "EU27_2020"] as const;
@@ -48,15 +48,43 @@ export function position(v: number, [min, max]: [number, number]): number {
   return ((v - min) / (max - min)) * 100;
 }
 
-/** Hex colour -> readable text colour (black/white) for badges. */
-export function contrastText(hex: string | undefined): string {
+/** WCAG relative luminance of a 6-digit hex colour, or null when unparsable. */
+export function luminance(hex: string | undefined): number | null {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex ?? "");
-  if (!m || !m[1]) return "#ffffff";
+  if (!m || !m[1]) return null;
   const n = parseInt(m[1], 16);
   const lin = (c: number) => {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
   };
-  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-  return L > 0.35 ? "#111111" : "#ffffff";
+  return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+}
+
+/** Hex colour -> black or white, whichever gives the higher WCAG contrast ratio (for badges). */
+export function contrastText(hex: string | undefined): string {
+  const L = luminance(hex);
+  if (L === null) return "#ffffff";
+  const vsWhite = 1.05 / (L + 0.05);
+  const vsBlack = (L + 0.05) / 0.05;
+  return vsBlack > vsWhite ? "#000000" : "#ffffff";
+}
+
+export type ExplorerKind = "exp" | "rev" | "fiscal";
+export interface ExplorerNode {
+  code: string;
+  parent: string | null;
+}
+/** geo -> dataset. `nodes` only for Belgium (the tree is shared). */
+export type ExplorerSeries = Record<string, { nodes?: ExplorerNode[]; values: CellTree; flags?: FlagTree } | null>;
+export interface ExplorerData {
+  years: string[];
+  defaultYear: string;
+  labels: { cofog: LabelGroup; sector: LabelGroup; revenue: LabelGroup; na_item: LabelGroup; geo: LabelGroup };
+  geos: string[];
+  /** Sectors available for Belgium per dataset (the embedded slice only holds S13). */
+  sectors: Record<ExplorerKind, string[]>;
+  exp: ExplorerSeries;
+  rev: ExplorerSeries;
+  fiscal: ExplorerSeries;
+  sources: { exp?: SourceInfo; rev?: SourceInfo; fiscal?: SourceInfo };
 }

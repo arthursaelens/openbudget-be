@@ -5,10 +5,13 @@ import { getExpenditure, getLabels, getProposalsData } from "@/lib/data";
 import { isLocale } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { actorName, toProposalItem } from "@/lib/proposals";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: isLocale(locale) ? serverT(locale)("nav.proposals") : "Proposals" };
+  if (!isLocale(locale)) return {};
+  const t = serverT(locale);
+  return pageMetadata({ locale, path: "proposals/", title: t("seo.proposals_title"), description: t("seo.proposals_desc") });
 }
 
 export default async function ProposalsPage({ params }: { params: Promise<{ locale: string }> }) {

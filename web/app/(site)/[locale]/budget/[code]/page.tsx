@@ -5,9 +5,12 @@ import { DomainView, type DomainData } from "@/components/DomainView";
 import { ProposalCard } from "@/components/ProposalCard";
 import { yearsOf, label } from "@/lib/budget";
 import { getCofogCodes, getExpenditure, getLabels, getMeta, getProposalsData, getSource } from "@/lib/data";
-import { isLocale, LOCALES } from "@/lib/format";
+import { formatPct, isLocale, LOCALES } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { linkedToCofog, toProposalItem } from "@/lib/proposals";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, datasetJsonLd } from "@/lib/jsonld";
+import { localeUrl, pageMetadata, truncate, MAX_TITLE } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -19,7 +22,25 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; code: string }> }): Promise<Metadata> {
   const { locale, code } = await params;
   if (!isLocale(locale)) return {};
-  return { title: `${label(getLabels().cofog, code, locale)} (${code})` };
+  const t = serverT(locale);
+  const domain = label(getLabels().cofog, code, locale);
+  const longTitle = t("seo.domain_title", { domain });
+  const title = longTitle.length <= MAX_TITLE ? longTitle : t("seo.domain_title_short", { domain });
+  const meta = getMeta();
+  const cell = (geo: string) => {
+    const s = getExpenditure(geo)?.values.S13?.[code];
+    if (!s) return undefined;
+    const years = Object.keys(s).filter((y) => s[y]?.pc_gdp != null).sort();
+    const y = years.includes(meta.latest_year) ? meta.latest_year : years[years.length - 1];
+    return y ? { year: y, v: s[y]?.pc_gdp as number } : undefined;
+  };
+  const be = cell("BE");
+  const eu = cell("EU27_2020");
+  const description =
+    be && eu && be.year === eu.year
+      ? t("seo.domain_desc", { domain, code, year: be.year, be: formatPct(be.v, locale), eu: formatPct(eu.v, locale) })
+      : t("seo.domain_desc_nodata", { domain, code });
+  return pageMetadata({ locale, path: `budget/${code}/`, title: truncate(title, MAX_TITLE), description });
 }
 
 export default async function DomainPage({ params }: { params: Promise<{ locale: string; code: string }> }) {
@@ -61,8 +82,26 @@ export default async function DomainPage({ params }: { params: Promise<{ locale:
   const linked = pd.proposals.filter((p) => linkedToCofog(p, code)).map((p) => toProposalItem(p, actors, locale));
   const parent = node.parent && node.parent !== "TOTAL" ? node.parent : null;
 
+  const domainLabel = label(labels.cofog, code, locale);
+  const crumbs = [
+    { name: t("nav.home"), url: localeUrl(locale) },
+    { name: t("nav.budget"), url: localeUrl(locale, "budget/") },
+    ...(parent ? [{ name: label(labels.cofog, parent, locale), url: localeUrl(locale, `budget/${parent}/`) }] : []),
+    { name: domainLabel, url: localeUrl(locale, `budget/${code}/`) },
+  ];
+  const datasetJson = datasetJsonLd({
+    locale,
+    path: `budget/${code}/`,
+    name: `${domainLabel} (COFOG ${code}) – ${t("seo.budget_title")}`,
+    description: t("seo.domain_desc_nodata", { domain: domainLabel, code }),
+    temporalCoverage: years.length ? `${years[0]}/${years[years.length - 1]}` : undefined,
+    files: ["expenditure/BE.json"],
+    dateModified: meta.generated_at,
+    keywords: ["COFOG", code, domainLabel, "government expenditure", "Belgium"],
+  });
   return (
     <div className="space-y-8">
+      <JsonLd data={[datasetJson, breadcrumbJsonLd(crumbs)]} />
       <nav aria-label="breadcrumb" className="text-sm">
         <Link href={`/${locale}/budget/`}>{t("nav.budget")}</Link>
         {parent && (

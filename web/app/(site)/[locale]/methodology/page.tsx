@@ -3,10 +3,13 @@ import { notFound } from "next/navigation";
 import { getMeta } from "@/lib/data";
 import { formatDate, isLocale } from "@/lib/format";
 import { getMessages, serverT } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: isLocale(locale) ? serverT(locale)("nav.methodology") : "Methodology" };
+  if (!isLocale(locale)) return {};
+  const t = serverT(locale);
+  return pageMetadata({ locale, path: "methodology/", title: t("seo.methodology_title"), description: t("seo.methodology_desc") });
 }
 
 export default async function MethodologyPage({ params }: { params: Promise<{ locale: string }> }) {

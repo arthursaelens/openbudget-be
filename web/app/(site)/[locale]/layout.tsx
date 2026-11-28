@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "../../globals.css";
 import { I18nProvider } from "@/components/I18nProvider";
+import { Analytics } from "@/components/Analytics";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getMeta } from "@/lib/data";
 import { formatDate, isLocale, LOCALES } from "@/lib/format";
 import { getMessages, serverT } from "@/lib/i18n";
+import { siteOrigin } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -19,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {};
   const t = serverT(locale);
   return {
+    metadataBase: new URL(siteOrigin()),
     title: { default: t("site.name"), template: `%s – ${t("site.name")}` },
     description: t("site.tagline"),
   };
@@ -37,6 +41,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="min-h-screen">
+        <Analytics />
         <I18nProvider locale={locale} messages={getMessages(locale)}>
           <a href="#main" className="skip-link">
             {t("a11y.skip")}
@@ -57,7 +62,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                 {t("footer.generated", { date: formatDate(meta.generated_at, locale) })} ·{" "}
                 <a href="https://github.com/arthursaelens/openbudget-be" rel="noreferrer">
                   {t("footer.opensource")}
-                </a>
+                </a>{" "}
+                ·{" "}
+                <Link href={`/${locale}/privacy/`}>{t("footer.privacy")}</Link>
               </p>
             </div>
           </footer>
