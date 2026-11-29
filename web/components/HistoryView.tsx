@@ -19,6 +19,9 @@ export interface HistoryData {
   /** Belgium S13: year -> flag */
   flags: Record<string, string>;
   source?: SourceInfo;
+  beLabel: string;
+  /** Same countries as the home page (meta.geos without BE), S13: year -> cell / flag */
+  peers: { geo: string; label: string; series: Record<string, Cell>; flags: Record<string, string> }[];
 }
 
 export function HistoryView({ data }: { data: HistoryData }) {
@@ -52,6 +55,18 @@ export function HistoryView({ data }: { data: HistoryData }) {
   const yLabel = unit === "mio_eur" ? t("unit.eur_bn") : unit === "pc_gdp" ? t("unit.pc_gdp") : t("unit.pc_tot");
   const notes = [kind === "pp" ? t("history.pp_note") : t("history.nominal_note")].join(" ");
   const range = `${data.years[0]}–${data.years[data.years.length - 1]}`;
+
+  // Country comparison: euro amounts depend on country size, so use % of GDP (or % of total in that mode).
+  const cUnit: Unit = unit === "pc_tot" ? "pc_tot" : "pc_gdp";
+  const cLabel = cUnit === "pc_gdp" ? t("unit.pc_gdp") : t("unit.pc_tot");
+  const pct = (v: number | null) => formatPct(v, locale);
+  const pp = (v: number | null) => {
+    if (v == null) return "–";
+    const s = v > 0 ? "+" : v < 0 ? "−" : "";
+    return `${s}${formatNumber(Math.abs(v), locale)} ${t("history.pp")}`;
+  };
+  const countries = [{ geo: "BE", label: data.beLabel, series: data.series, flags: data.flags }, ...data.peers];
+  const cProv = (c: (typeof countries)[number], y: string) => c.flags[y]?.includes("p") ?? false;
 
   return (
     <div className="space-y-8">
@@ -100,6 +115,31 @@ export function HistoryView({ data }: { data: HistoryData }) {
           format={fmt}
         />
         <SourceNote sources={[data.source]} year={range} provisional={data.years.some(prov)} />
+      </section>
+
+      <section aria-labelledby="h-peers">
+        <h2 id="h-peers" className="mb-1 text-lg font-semibold">{t("history.peers_title")}</h2>
+        <p className="mb-3 text-sm text-muted">{unit === "mio_eur" ? t("history.peers_hint_eur") : t("history.peers_hint", { unit: cLabel })}</p>
+        <TrendChart
+          title={`${data.label} – ${t("history.peers_title")}`}
+          yLabel={cLabel}
+          years={data.years}
+          series={countries.map((c) => ({ id: c.geo, label: c.label, points: Object.fromEntries(data.years.map((y) => [y, metric(c.series[y], cUnit)])) }))}
+          format={pct}
+        />
+        <div className="mt-4">
+          <DataTable
+            caption={`${data.label} – ${cLabel}: ${latest} / ${base}`}
+            head={[t("history.country"), latest, base, `${t("history.difference")} (${t("history.pp")})`]}
+            rows={countries.map((c) => [
+              <span key="c" className={c.geo === "BE" ? "font-semibold" : ""}>{c.label}</span>,
+              <span key="l">{pct(metric(c.series[latest], cUnit))}{cProv(c, latest) && <Provisional />}</span>,
+              <span key="b">{pct(metric(c.series[base], cUnit))}{cProv(c, base) && <Provisional />}</span>,
+              pp(change(c.series[latest], c.series[base], cUnit)),
+            ])}
+          />
+        </div>
+        <SourceNote sources={[data.source]} year={range} provisional={countries.some((c) => data.years.some((y) => cProv(c, y)))} note={t("history.pp_note")} />
       </section>
 
       <section aria-labelledby="h-table">
