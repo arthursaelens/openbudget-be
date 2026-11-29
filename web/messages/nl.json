@@ -301,7 +301,7 @@
     "updated": "Laatst bijgewerkt: {date}",
     "intro": "Deze site verzamelt zo weinig mogelijk gegevens. Ze plaatst geen cookies, toont geen advertenties, volgt je niet over andere sites heen en maakt geen profielen van bezoekers.",
     "controller_h": "Wie is verantwoordelijk?",
-    "controller_p": "Verwerkingsverantwoordelijke in de zin van de AVG is {name}. Voor vragen over privacy kun je terecht op {email}.",
+    "controller_p": "Gezamenlijke verwerkingsverantwoordelijken in de zin van de AVG zijn {name}. Voor vragen over privacy kun je terecht op {email}.",
     "processed_h": "Wat wordt verwerkt, waarom en op welke grondslag",
     "hosting_h": "1. Hostinglogs",
     "hosting_p": "De site wordt gehost door AWS Amplify Hosting (Amazon Web Services EMEA SARL), dat het CloudFront-netwerk gebruikt. Wanneer je een pagina opent, registreert de server automatisch je IP-adres, de user agent van je browser, de opgevraagde URL en het tijdstip. Dat is nodig om de site te leveren, te beveiligen en misbruik op te sporen. Rechtsgrond: gerechtvaardigd belang (art. 6, lid 1, f AVG). AWS treedt op als verwerker in onze opdracht. De door de beheerder ingestelde hostingregio is: {region}. De logs worden bewaard voor de kortste duur van de AWS-instelling en wat nodig is voor de beveiliging; ze worden niet gebruikt om individuele bezoekers te identificeren.",

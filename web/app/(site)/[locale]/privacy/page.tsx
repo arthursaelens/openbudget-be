@@ -15,7 +15,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const p = getMessages(locale).privacy;
   const t = createT(getMessages(locale));
   const vars = {
-    name: SITE_CONFIG.CONTROLLER_NAME,
+    name: new Intl.ListFormat(locale, { type: "conjunction" }).format(SITE_CONFIG.CONTROLLER_NAMES),
     email: SITE_CONFIG.CONTACT_EMAIL,
     region: SITE_CONFIG.HOSTING_REGION,
   };

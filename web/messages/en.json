@@ -301,7 +301,7 @@
     "updated": "Last updated: {date}",
     "intro": "This site collects as little data as possible. It sets no cookies, shows no ads, does not track you across sites and does not profile visitors.",
     "controller_h": "Who is responsible?",
-    "controller_p": "The controller within the meaning of the GDPR is {name}. Contact for any privacy question: {email}.",
+    "controller_p": "The joint controllers within the meaning of the GDPR are {name}. Contact for any privacy question: {email}.",
     "processed_h": "What is processed, why and on what basis",
     "hosting_h": "1. Hosting logs",
     "hosting_p": "The site is hosted on AWS Amplify Hosting (Amazon Web Services EMEA SARL), which uses the CloudFront network. When you load a page, the server automatically logs your IP address, browser user agent, the requested URL and the time. This is needed to deliver the site, keep it secure and detect abuse. Legal basis: legitimate interest (art. 6(1)(f) GDPR). AWS acts as a processor on our behalf. The hosting region configured by the operator is: {region}. Logs are kept for the shorter of the period set in the AWS configuration and what is needed for security purposes; they are not used to identify individual visitors.",

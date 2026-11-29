@@ -301,7 +301,7 @@
     "updated": "Dernière mise à jour : {date}",
     "intro": "Ce site collecte le moins de données possible. Il ne dépose aucun cookie, n'affiche aucune publicité, ne vous suit pas d'un site à l'autre et n'établit aucun profil des visiteurs.",
     "controller_h": "Qui est responsable ?",
-    "controller_p": "Le responsable du traitement au sens du RGPD est {name}. Pour toute question relative à la vie privée : {email}.",
+    "controller_p": "Les responsables conjoints du traitement au sens du RGPD sont {name}. Pour toute question relative à la vie privée : {email}.",
     "processed_h": "Quelles données sont traitées, pourquoi et sur quelle base",
     "hosting_h": "1. Journaux d'hébergement",
     "hosting_p": "Le site est hébergé par AWS Amplify Hosting (Amazon Web Services EMEA SARL), qui s'appuie sur le réseau CloudFront. Lorsque vous ouvrez une page, le serveur enregistre automatiquement votre adresse IP, l'agent utilisateur de votre navigateur, l'URL demandée et l'heure. Ces données sont nécessaires pour fournir et sécuriser le site et détecter les abus. Base légale : intérêt légitime (art. 6, par. 1, f RGPD). AWS agit comme sous-traitant pour notre compte. La région d'hébergement choisie par l'exploitant est : {region}. Les journaux sont conservés pour la durée la plus courte entre le paramétrage AWS et ce qui est nécessaire à la sécurité ; ils ne servent pas à identifier des visiteurs individuels.",
