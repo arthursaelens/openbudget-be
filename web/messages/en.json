@@ -380,6 +380,11 @@
     "per_year": "By year",
     "year": "Year",
     "change_prev_pct": "Change vs. previous year (%)",
-    "change_prev_pp": "Change vs. previous year (pp)"
+    "change_prev_pp": "Change vs. previous year (pp)",
+    "peers_title": "Comparison with other countries",
+    "peers_hint": "In {unit}, for Belgium, neighbouring countries and the EU-27 average.",
+    "peers_hint_eur": "Euro amounts are not comparable across countries of different size, so this is shown as % of GDP.",
+    "country": "Country",
+    "difference": "Difference"
   }
 }

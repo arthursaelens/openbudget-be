@@ -56,6 +56,13 @@ export default async function HistoryPage({ params }: { params: Promise<{ locale
     series,
     flags: be.flags?.S13?.[code] ?? {},
     source: getSource(be.source),
+    beLabel: label(getLabels().geo, "BE", locale),
+    peers: meta.geos
+      .filter((g) => g !== "BE")
+      .map((g) => {
+        const e = getExpenditure(g);
+        return { geo: g, label: label(getLabels().geo, g, locale), series: e?.values.S13?.[code] ?? {}, flags: e?.flags?.S13?.[code] ?? {} };
+      }),
   };
   const back = code === "TOTAL" ? `/${locale}/budget/` : `/${locale}/budget/${code}/`;
   const crumbs = [

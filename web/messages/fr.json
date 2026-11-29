@@ -380,6 +380,11 @@
     "per_year": "Par année",
     "year": "Année",
     "change_prev_pct": "Écart par rapport à l'année précédente (%)",
-    "change_prev_pp": "Écart par rapport à l'année précédente (points de %)"
+    "change_prev_pp": "Écart par rapport à l'année précédente (points de %)",
+    "peers_title": "Comparaison avec d'autres pays",
+    "peers_hint": "En {unit}, pour la Belgique, les pays voisins et la moyenne de l'UE-27.",
+    "peers_hint_eur": "Les montants en euros ne sont pas comparables entre pays de tailles différentes ; d'où l'affichage en % du PIB.",
+    "country": "Pays",
+    "difference": "Écart"
   }
 }
