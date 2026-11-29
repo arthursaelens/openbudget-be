@@ -1,0 +1,26 @@
+Feedback / ideeën — 29-10-2026
+
+HOME
+- Kerncijfers bovenaan: wat België kost zoalang geen begroting, hoelang zonder begroting, 
+- laten staan: saldo-> begroting, schulden
+- Tonen hoe het saldo verandert in de begroting
+- wat extra disclaimers
+
+BEGROTING
+- Vergelijking met vorig jaar via history knop bij elk onderdeel + procent ("x% meer/minder dan vorig jaar")
+- Saldo -> begroting
+- Grijze streepjes weghalen die landen voorstellen
+- Knop "history": evolutie over de jaren, met percentages die stijgen of dalen
+- Keuze overheidsniveau weghalen; in de plaats uitleggen in de methodologie
+
+BEGROTINGSAKKOORDEN (nieuw)
+- Akkoorden doorheen de tijd: aangekondigde highlights vs. wat effectief gerealiseerd is
+- Per regering/administratie: highlights + effectieve uitvoering
+- Per akkoord +- 3 punten dat moment in tijd schets (corona, oorlog, ...)
+
+VOORSTELLEN
+- Zelfde layout als de begrotingspagina
+- Discussiepunten toevoegen
+
+ANDERE ideen
+- Simulaties (bv. eigen begroting samenstellen / effect van maatregelen)
