@@ -113,7 +113,6 @@
     "be_short": "BE",
     "expand": "Toon onderdelen",
     "collapse": "Verberg onderdelen",
-    "legend_peers": "Andere landen",
     "trend": "Evolutie in de tijd",
     "peers_relative_only": "Andere landen worden enkel in relatieve eenheden getoond (% van het bbp of van het totaal), omdat absolute bedragen tussen landen niet vergelijkbaar zijn.",
     "balance_no_pctot": "De saldoweergave kent geen % van het totaal; er wordt % van het bbp getoond."

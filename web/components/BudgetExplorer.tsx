@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import type { Cell, CellTree, FlagTree, Unit } from "@/lib/data";
-import { extent, isProvisional, label, metric, PEERS, shareOf, type ExplorerData, type ExplorerKind, type ExplorerNode, type ExplorerSeries } from "@/lib/budget";
+import { extent, isProvisional, label, metric, shareOf, type ExplorerData, type ExplorerKind, type ExplorerNode, type ExplorerSeries } from "@/lib/budget";
 import { formatEurBn, formatPct } from "@/lib/format";
 import { useI18n } from "./I18nProvider";
 import { Track, type PeerMark } from "./Track";
@@ -72,7 +72,8 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
   const effUnit: Unit = view === "balance" && unit === "pc_tot" ? "pc_gdp" : unit;
   const relative = effUnit !== "mio_eur";
   const geoLabel = (g: string) => label(data.labels.geo, g, locale);
-  const peers = PEERS.filter((p) => data.geos.includes(p));
+  // The table compares Belgium with the EU-27 only; the peer countries are on the domain pages.
+  const refs = ["EU27_2020"].filter((p) => data.geos.includes(p));
 
   const nodes: TreeNode[] = useMemo(() => {
     if (view === "expenditure") return src.exp.BE?.nodes ?? [];
@@ -116,7 +117,7 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
     const vals: (number | null)[] = [];
     for (const r of rowsVisible.filter((x) => x.depth === depth)) {
       vals.push(value("BE", r.code));
-      if (relative) for (const p of peers) vals.push(value(p, r.code));
+      if (relative) for (const p of refs) vals.push(value(p, r.code));
     }
     return extent(vals);
   };
@@ -196,7 +197,7 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
           {rowsVisible.map((r) => {
             const be = value("BE", r.code);
             const peerMarks: PeerMark[] = relative
-              ? peers.map((p) => ({ geo: p, label: geoLabel(p), value: value(p, r.code), text: fmt(value(p, r.code)) }))
+              ? refs.map((p) => ({ geo: p, label: geoLabel(p), value: value(p, r.code), text: fmt(value(p, r.code)) }))
               : [];
             const eu = value("EU27_2020", r.code);
             const prov = isProvisional(flagsFor("BE"), effSector, r.code, year);
@@ -249,7 +250,6 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
         {relative && (
           <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted" aria-hidden="true">
             <span className="inline-flex items-center gap-1"><span className="inline-block h-3 w-6 rounded-sm bg-accent" /> {geoLabel("BE")}</span>
-            <span className="inline-flex items-center gap-1"><span className="inline-block h-3 w-3 rounded-full border border-surface bg-peer" /> {t("explorer.legend_peers")}</span>
             <span className="inline-flex items-center gap-1"><span className="inline-block h-3 w-1 bg-ink" /> {geoLabel("EU27_2020")}</span>
           </p>
         )}
