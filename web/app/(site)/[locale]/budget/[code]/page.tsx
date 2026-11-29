@@ -113,6 +113,12 @@ export default async function DomainPage({ params }: { params: Promise<{ locale:
           {label(labels.cofog, code, locale)} <span className="text-base font-normal text-muted">COFOG {code}</span>
         </h1>
         <p className="mt-2 max-w-3xl text-muted">{t("domain.intro")}</p>
+        <Link
+          href={`/${locale}/budget/${code}/history/`}
+          className="mt-3 inline-block rounded border border-line px-3 py-1.5 text-sm no-underline hover:bg-surface2"
+        >
+          {t("history.button")} →
+        </Link>
       </header>
       <DomainView data={data} />
       <section aria-labelledby="d-props">

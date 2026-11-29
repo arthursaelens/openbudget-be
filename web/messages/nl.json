@@ -29,7 +29,9 @@
     "not_found_text": "Deze pagina bestaat niet (meer). Ga naar de startpagina:",
     "root_tagline": "Belgische overheidsfinanciën in cijfers: de begroting per domein, vergeleken met andere landen, en een neutraal overzicht van partijvoorstellen en hun kostprijs.",
     "unverified_title": "Voorstellen die nog manueel worden nagekeken",
-    "unverified_desc": "Voorstellen waarvan bronnen of cijfers nog manueel worden gecontroleerd, met de reden per voorstel en wat de automatische verificatie wel en niet nagaat."
+    "unverified_desc": "Voorstellen waarvan bronnen of cijfers nog manueel worden gecontroleerd, met de reden per voorstel en wat de automatische verificatie wel en niet nagaat.",
+    "history_title": "{domain}: evolutie van de uitgaven sinds 2005",
+    "history_desc": "{domain}: hoe de Belgische overheidsuitgaven evolueerden sinds 2005, per jaar in euro en in % van het bbp, met het procentuele verschil tegenover een jaar naar keuze. Bron: Eurostat."
   },
   "nav": {
     "label": "Hoofdnavigatie",
@@ -357,5 +359,27 @@
       "source-support": "Steun in de bron",
       "other": "Nazicht"
     }
+  },
+  "history": {
+    "button": "Geschiedenis",
+    "button_aria": "Geschiedenis van {domain}",
+    "title": "Geschiedenis: {domain}",
+    "intro": "Hoe deze uitgavenpost van de Belgische overheid evolueerde van {first} tot {latest}, en het verschil tussen {latest} en een jaar naar keuze.",
+    "compare_year": "Vergelijken met",
+    "summary": "Vergelijking",
+    "more": "meer dan in {year}",
+    "less": "minder dan in {year}",
+    "higher": "hoger dan in {year}",
+    "lower": "lager dan in {year}",
+    "same": "ongeveer gelijk aan {year}",
+    "pp": "procentpunt",
+    "pp_note": "Bij aandelen (% van het bbp, % van de totale uitgaven) is het verschil uitgedrukt in procentpunten.",
+    "nominal_note": "Bedragen in euro zijn nominaal: niet gecorrigeerd voor inflatie.",
+    "trend": "Evolutie",
+    "belgium": "België",
+    "per_year": "Per jaar",
+    "year": "Jaar",
+    "change_prev_pct": "Verschil t.o.v. vorig jaar (%)",
+    "change_prev_pp": "Verschil t.o.v. vorig jaar (procentpunt)"
   }
 }

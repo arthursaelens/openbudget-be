@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (reviewMode()) add("unverified/", generated, 0.4);
   add("methodology/", generated, 0.5);
   for (const code of getCofogCodes()) add(`budget/${code}/`, generated, 0.7);
+  for (const code of ["TOTAL", ...getCofogCodes()]) add(`budget/${code}/history/`, generated, 0.5);
   for (const p of pd.proposals) add(`proposals/${p.id}/`, safe(p.last_reviewed ?? p.date), 0.6);
   for (const id of getActorIds()) add(`actors/${id}/`, generated, 0.5);
   return entries;
