@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import type { Cell, CellTree, FlagTree, Unit } from "@/lib/data";
-import { extent, isProvisional, label, metric, PEERS, SECTORS, shareOf, type ExplorerData, type ExplorerKind, type ExplorerNode, type ExplorerSeries } from "@/lib/budget";
+import { extent, isProvisional, label, metric, PEERS, shareOf, type ExplorerData, type ExplorerKind, type ExplorerNode, type ExplorerSeries } from "@/lib/budget";
 import { formatEurBn, formatPct } from "@/lib/format";
 import { useI18n } from "./I18nProvider";
 import { Track, type PeerMark } from "./Track";
 import { TrendChart, type Series } from "./TrendChart";
-import { Callout, DataTable, SelectField, Segmented } from "./ui";
+import { DataTable, SelectField, Segmented } from "./ui";
 import { Provisional, SourceNote, TableToggle } from "./uiClient";
 
 type View = "expenditure" | "revenue" | "balance";
@@ -35,30 +35,27 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
   const [view, setView] = useState<View>("expenditure");
   const [year, setYear] = useState(data.defaultYear);
   const [unit, setUnit] = useState<Unit>("pc_gdp");
-  const [sector, setSector] = useState("S13");
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [full, setFull] = useState<Partial<Record<ExplorerKind, ExplorerSeries>>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const latest = useRef(0);
 
-  // The embedded slice covers S13 in the default year; anything else needs the complete dataset.
-  const needsFull = (v: View, y: string, sec: string) => v === "balance" || y !== data.defaultYear || sec !== "S13";
+  // The embedded slice covers the default year; other years and the balance view need the complete dataset.
+  const needsFull = (v: View, y: string) => v === "balance" || y !== data.defaultYear;
   const warm = (v: View) => {
     loadFull(KIND[v]).then((d) => setFull((f) => (f[KIND[v]] ? f : { ...f, [KIND[v]]: d }))).catch(() => {});
   };
-  const change = (patch: { view?: View; year?: string; unit?: Unit; sector?: string }) => {
+  const change = (patch: { view?: View; year?: string; unit?: Unit }) => {
     const nv = patch.view ?? view;
     const ny = patch.year ?? year;
-    const ns = nv === "balance" ? "S13" : (patch.sector ?? sector);
     const apply = () => {
       if (patch.view !== undefined) setView(patch.view);
       if (patch.year !== undefined) setYear(patch.year);
       if (patch.unit !== undefined) setUnit(patch.unit);
-      if (patch.sector !== undefined) setSector(patch.sector);
       setStatus("idle");
     };
     const kind = KIND[nv];
-    if (!needsFull(nv, ny, ns) || full[kind]) return apply();
+    if (!needsFull(nv, ny) || full[kind]) return apply();
     const id = ++latest.current;
     setStatus("loading");
     loadFull(kind)
@@ -71,7 +68,7 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
   };
   const src = { exp: full.exp ?? data.exp, rev: full.rev ?? data.rev, fiscal: full.fiscal ?? data.fiscal };
 
-  const effSector = view === "balance" ? "S13" : sector;
+  const effSector = "S13";
   const effUnit: Unit = view === "balance" && unit === "pc_tot" ? "pc_gdp" : unit;
   const relative = effUnit !== "mio_eur";
   const geoLabel = (g: string) => label(data.labels.geo, g, locale);
@@ -134,7 +131,6 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
       return n;
     });
 
-  const sectorsAvailable = SECTORS.filter((s) => data.sectors[KIND[view]].includes(s));
   const sourceFor = view === "expenditure" ? data.sources.exp : view === "revenue" ? data.sources.rev : data.sources.fiscal;
   const anyProvisional = rowsVisible.some((r) => isProvisional(flagsFor("BE"), effSector, r.code, year));
 
@@ -180,27 +176,15 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
         ))}
       </div>
 
-      <div className="grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4" onPointerEnter={() => warm(view)} onFocus={() => warm(view)}>
+      <div className="grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-2" onPointerEnter={() => warm(view)} onFocus={() => warm(view)}>
         <SelectField label={t("explorer.year")} value={year} onChange={(y) => change({ year: y })} options={[...data.years].reverse().map((y) => ({ value: y, label: y }))} />
         <Segmented label={t("explorer.unit")} value={effUnit} onChange={(u) => change({ unit: u })} options={unitOptions.filter((o) => !(view === "balance" && o.value === "pc_tot"))} />
-        <SelectField
-          label={t("explorer.level")}
-          value={effSector}
-          onChange={(x) => change({ sector: x })}
-          disabled={view === "balance"}
-          options={(sectorsAvailable.length ? sectorsAvailable : ["S13"]).map((s) => ({ value: s, label: `${s === "S13" ? "" : s + " – "}${label(data.labels.sector, s, locale)}` }))}
-        />
       </div>
       <p role="status" className="text-sm text-muted empty:hidden">
         {status === "loading" ? t("explorer.loading") : status === "error" ? t("explorer.load_error") : ""}
       </p>
       {view === "balance" && unit === "pc_tot" && <p className="text-sm text-muted">{t("explorer.balance_no_pctot")}</p>}
 
-      {effSector !== "S13" && view !== "balance" && (
-        <Callout title={t("explorer.not_additive_title")}>
-          {t("explorer.not_additive")} {t("explorer.peers_s13_only")}
-        </Callout>
-      )}
       {!relative && <p className="text-sm text-muted">{t("explorer.peers_relative_only")}</p>}
 
       <section aria-labelledby="explorer-h">

@@ -107,16 +107,12 @@
     "hint_balance": "Netto-lenen/-uitlenen, bruto schuld en rente-uitgaven van de algemene overheid.",
     "year": "Jaar",
     "unit": "Eenheid",
-    "level": "Overheidsniveau",
     "total_exp": "Totale uitgaven",
     "be_short": "BE",
     "expand": "Toon onderdelen",
     "collapse": "Verberg onderdelen",
     "legend_peers": "Andere landen",
     "trend": "Evolutie in de tijd",
-    "not_additive_title": "Overheidsniveaus zijn niet optelbaar",
-    "not_additive": "De cijfers van federale overheid, gemeenschappen/gewesten, lokale besturen en sociale zekerheid bevatten overdrachten tussen niveaus. Ze kunnen niet opgeteld worden tot het geconsolideerde totaal; enkel de geconsolideerde algemene overheid (S13) haalt die dubbeltellingen eruit.",
-    "peers_s13_only": "Vergelijking met andere landen bestaat enkel voor de geconsolideerde algemene overheid.",
     "peers_relative_only": "Andere landen worden enkel in relatieve eenheden getoond (% van het bbp of van het totaal), omdat absolute bedragen tussen landen niet vergelijkbaar zijn.",
     "balance_no_pctot": "De saldoweergave kent geen % van het totaal; er wordt % van het bbp getoond."
   },
@@ -128,7 +124,6 @@
     "peers_hint_pc_gdp": "Aandeel van het bbp; hetzelfde domein voor elk land.",
     "peers_hint_pc_tot": "Aandeel van de totale overheidsuitgaven van elk land.",
     "peers_unit_note": "Absolute bedragen zijn tussen landen niet vergelijkbaar; getoond als % van het bbp.",
-    "levels": "Per overheidsniveau",
     "nature": "Per economische aard",
     "nature_hint": "Geselecteerde categorieën van de geconsolideerde uitgaven voor dit domein. Er bestaan nog andere categorieën, dus de rijen tellen niet op tot het domeintotaal.",
     "nature_share": "Aandeel van het domein",
@@ -273,6 +268,7 @@
         "title": "Consolidatie en overheidsniveaus",
         "body": [
           "De Belgische algemene overheid (S13) bestaat uit de federale overheid (S1311), gemeenschappen en gewesten (S1312), lokale besturen (S1313) en sociale zekerheid (S1314). Overdrachten tussen deze niveaus zitten in de cijfers van elk niveau, maar worden uit het geconsolideerde totaal gehaald. De niveaus mogen daarom niet bij elkaar opgeteld worden.",
+          "We hebben onderzocht of we de uitgaven per overheidsniveau konden tonen. Dat doen we niet, omdat de beschikbare gegevens onvoldoende zijn voor een betrouwbare opsplitsing: de cijfers per niveau zijn niet geconsolideerd, waardoor ze transfers tussen niveaus bevatten en niet optellen tot het totaal, en de opsplitsing per overheidsentiteit van de Nationale Bank bevat geen verdeling naar functie. Alle begrotingscijfers op deze site gaan daarom over de overheid als geheel (S13, geconsolideerd).",
           "Eurostat-cijfers (ESR) en nationale kascijfers worden nooit in één grafiek gemengd."
         ]
       },
