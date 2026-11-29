@@ -29,7 +29,9 @@
     "root_title": "Belgische begroting · Budget belge · Belgian budget",
     "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgian public finances in numbers. Kies je taal · Choisissez · Choose.",
     "unverified_title": "Proposals still under manual review",
-    "unverified_desc": "Proposals whose sources or figures are still being checked by hand, with the reason for each and what the automatic verification does and does not check."
+    "unverified_desc": "Proposals whose sources or figures are still being checked by hand, with the reason for each and what the automatic verification does and does not check.",
+    "history_title": "{domain}: spending history since 2005",
+    "history_desc": "{domain}: how Belgian government expenditure evolved since 2005, per year in euro and as % of GDP, with the percentage change against a year of your choice. Source: Eurostat."
   },
   "nav": {
     "label": "Main navigation",
@@ -358,5 +360,27 @@
       "source-support": "Support in the source",
       "other": "Review"
     }
+  },
+  "history": {
+    "button": "History",
+    "button_aria": "History of {domain}",
+    "title": "History: {domain}",
+    "intro": "How this item of Belgian government expenditure evolved from {first} to {latest}, and the difference between {latest} and a year of your choice.",
+    "compare_year": "Compare with",
+    "summary": "Comparison",
+    "more": "more than in {year}",
+    "less": "less than in {year}",
+    "higher": "higher than in {year}",
+    "lower": "lower than in {year}",
+    "same": "about the same as in {year}",
+    "pp": "pp",
+    "pp_note": "For shares (% of GDP, % of total expenditure) the difference is in percentage points (pp).",
+    "nominal_note": "Euro amounts are nominal: not adjusted for inflation.",
+    "trend": "Trend",
+    "belgium": "Belgium",
+    "per_year": "By year",
+    "year": "Year",
+    "change_prev_pct": "Change vs. previous year (%)",
+    "change_prev_pp": "Change vs. previous year (pp)"
   }
 }

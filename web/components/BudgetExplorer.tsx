@@ -222,6 +222,15 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
                     <span className={isRoot ? "font-semibold" : ""}>
                       {href ? <Link href={href}>{nodeLabel(r.code)}</Link> : nodeLabel(r.code)}
                       {view === "expenditure" && r.code !== "TOTAL" && <span className="ml-1 text-xs text-muted">{r.code}</span>}
+                      {view === "expenditure" && (
+                        <Link
+                          href={`/${locale}/budget/${r.code}/history/`}
+                          aria-label={t("history.button_aria", { domain: nodeLabel(r.code) })}
+                          className="ml-2 inline-block rounded border border-line px-1.5 py-0.5 text-xs font-normal text-muted no-underline hover:bg-surface2 hover:text-ink"
+                        >
+                          {t("history.button")}
+                        </Link>
+                      )}
                     </span>
                   </div>
                   <Track value={be} peers={peerMarks} domain={domains.get(r.depth) ?? [0, 1]} />

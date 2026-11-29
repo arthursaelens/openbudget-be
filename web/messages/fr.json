@@ -29,7 +29,9 @@
     "root_title": "Belgische begroting · Budget belge · Belgian budget",
     "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgian public finances in numbers. Kies je taal · Choisissez · Choose.",
     "unverified_title": "Propositions en cours de vérification manuelle",
-    "unverified_desc": "Propositions dont les sources ou chiffres sont encore vérifiés manuellement, avec la raison pour chacune et ce que la vérification automatique contrôle ou non."
+    "unverified_desc": "Propositions dont les sources ou chiffres sont encore vérifiés manuellement, avec la raison pour chacune et ce que la vérification automatique contrôle ou non.",
+    "history_title": "{domain} : évolution des dépenses depuis 2005",
+    "history_desc": "{domain} : l'évolution des dépenses publiques belges depuis 2005, par année en euros et en % du PIB, avec l'écart en pourcentage par rapport à une année au choix. Source : Eurostat."
   },
   "nav": {
     "label": "Navigation principale",
@@ -358,5 +360,27 @@
       "source-support": "Appui dans la source",
       "other": "Relecture"
     }
+  },
+  "history": {
+    "button": "Historique",
+    "button_aria": "Historique de {domain}",
+    "title": "Historique : {domain}",
+    "intro": "L'évolution de ce poste de dépenses des administrations publiques belges de {first} à {latest}, et l'écart entre {latest} et une année au choix.",
+    "compare_year": "Comparer avec",
+    "summary": "Comparaison",
+    "more": "de plus qu'en {year}",
+    "less": "de moins qu'en {year}",
+    "higher": "de plus qu'en {year}",
+    "lower": "de moins qu'en {year}",
+    "same": "à peu près comme en {year}",
+    "pp": "point de %",
+    "pp_note": "Pour les parts (% du PIB, % des dépenses totales), l'écart est exprimé en points de pourcentage.",
+    "nominal_note": "Les montants en euros sont nominaux : ils ne sont pas corrigés de l'inflation.",
+    "trend": "Évolution",
+    "belgium": "Belgique",
+    "per_year": "Par année",
+    "year": "Année",
+    "change_prev_pct": "Écart par rapport à l'année précédente (%)",
+    "change_prev_pp": "Écart par rapport à l'année précédente (points de %)"
   }
 }
