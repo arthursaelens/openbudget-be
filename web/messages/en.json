@@ -107,16 +107,12 @@
     "hint_balance": "Net lending/borrowing, gross debt and interest expenditure of general government.",
     "year": "Year",
     "unit": "Unit",
-    "level": "Government level",
     "total_exp": "Total expenditure",
     "be_short": "BE",
     "expand": "Show sub-items",
     "collapse": "Hide sub-items",
     "legend_peers": "Peer countries",
     "trend": "Trend over time",
-    "not_additive_title": "Government levels are not additive",
-    "not_additive": "Federal, regional/community, local and social-security figures include transfers between levels. They cannot be summed to the consolidated total; only the consolidated general government (S13) removes these double counts.",
-    "peers_s13_only": "Peer comparison is available for consolidated general government only.",
     "peers_relative_only": "Peer countries are shown only in relative units (% of GDP or % of total), because absolute amounts are not comparable across countries.",
     "balance_no_pctot": "The balance view has no % of total; % of GDP is shown instead."
   },
@@ -128,7 +124,6 @@
     "peers_hint_pc_gdp": "Share of GDP; the same domain for each country.",
     "peers_hint_pc_tot": "Share of each country's total government expenditure.",
     "peers_unit_note": "Absolute amounts are not comparable across countries; shown as % of GDP.",
-    "levels": "By government level",
     "nature": "By economic nature",
     "nature_hint": "Selected categories of consolidated expenditure for this domain. Other categories exist, so the rows do not add up to the domain total.",
     "nature_share": "Share of domain",
@@ -273,6 +268,7 @@
         "title": "Consolidation and government levels",
         "body": [
           "Belgium's general government (S13) consists of the federal government (S1311), communities and regions (S1312), local governments (S1313) and social security (S1314). Transfers between these levels are counted in each level's figures but are removed in the consolidated total. Levels therefore must not be added together.",
+          "We looked at showing spending per level of government. We don't, because the available data is insufficient for a reliable breakdown: the figures per level are not consolidated, so they include transfers between levels and don't add up to the total, and the National Bank's breakdown by government entity has no split by function. All budget figures on this site therefore cover general government as a whole (S13, consolidated).",
           "Eurostat (ESA) figures and national cash-budget figures are never mixed in one chart."
         ]
       },

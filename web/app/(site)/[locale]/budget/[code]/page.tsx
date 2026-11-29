@@ -59,8 +59,6 @@ export default async function DomainPage({ params }: { params: Promise<{ locale:
     const s = e?.values.S13?.[code];
     if (s) series[g] = s;
   }
-  const levels: DomainData["levels"] = {};
-  for (const [s, byCode] of Object.entries(be.values)) if (byCode[code]) levels[s] = byCode[code];
   const years = yearsOf(be.values);
   const flags = be.flags?.S13?.[code] ?? {};
   const data: DomainData = {
@@ -68,10 +66,9 @@ export default async function DomainPage({ params }: { params: Promise<{ locale:
     years,
     defaultYear: years.includes(meta.latest_year) ? meta.latest_year : (years[years.length - 1] ?? meta.latest_year),
     geos: meta.geos,
-    labels: { cofog: labels.cofog, sector: labels.sector, na_item: labels.na_item, geo: labels.geo },
+    labels: { cofog: labels.cofog, na_item: labels.na_item, geo: labels.geo },
     childCodes: be.nodes.filter((n) => n.parent === code).map((n) => n.code),
     series,
-    levels,
     nature: be.by_nature?.S13?.[code] ?? {},
     flags,
     sources: { exp: getSource(be.source) },

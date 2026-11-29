@@ -107,16 +107,12 @@
     "hint_balance": "Capacité/besoin de financement, dette brute et charges d'intérêts des administrations publiques.",
     "year": "Année",
     "unit": "Unité",
-    "level": "Niveau de pouvoir",
     "total_exp": "Dépenses totales",
     "be_short": "BE",
     "expand": "Afficher le détail",
     "collapse": "Masquer le détail",
     "legend_peers": "Autres pays",
     "trend": "Évolution dans le temps",
-    "not_additive_title": "Les niveaux de pouvoir ne sont pas additionnables",
-    "not_additive": "Les chiffres du fédéral, des communautés/régions, du local et de la sécurité sociale comprennent des transferts entre niveaux. Ils ne peuvent pas être additionnés pour obtenir le total consolidé ; seules les administrations publiques consolidées (S13) éliminent ces doubles comptages.",
-    "peers_s13_only": "La comparaison avec les autres pays n'existe que pour les administrations publiques consolidées.",
     "peers_relative_only": "Les autres pays ne sont montrés qu'en unités relatives (% du PIB ou du total), car les montants absolus ne sont pas comparables entre pays.",
     "balance_no_pctot": "La vue du solde n'a pas de % du total ; le % du PIB est affiché à la place."
   },
@@ -128,7 +124,6 @@
     "peers_hint_pc_gdp": "Part du PIB ; le même domaine pour chaque pays.",
     "peers_hint_pc_tot": "Part des dépenses publiques totales de chaque pays.",
     "peers_unit_note": "Les montants absolus ne sont pas comparables entre pays ; affichage en % du PIB.",
-    "levels": "Par niveau de pouvoir",
     "nature": "Par nature économique",
     "nature_hint": "Catégories choisies des dépenses consolidées pour ce domaine. D'autres catégories existent : les lignes ne totalisent donc pas le total du domaine.",
     "nature_share": "Part du domaine",
@@ -273,6 +268,7 @@
         "title": "Consolidation et niveaux de pouvoir",
         "body": [
           "Les administrations publiques belges (S13) comprennent le pouvoir fédéral (S1311), les communautés et régions (S1312), les pouvoirs locaux (S1313) et la sécurité sociale (S1314). Les transferts entre ces niveaux sont comptés dans les chiffres de chaque niveau mais éliminés du total consolidé. Les niveaux ne doivent donc pas être additionnés.",
+          "Nous avons examiné la possibilité de présenter les dépenses par niveau de pouvoir. Nous ne le faisons pas, car les données disponibles sont insuffisantes pour une ventilation fiable : les chiffres par niveau ne sont pas consolidés, de sorte qu'ils incluent les transferts entre niveaux et ne s'additionnent pas pour former le total, et la ventilation par entité publique de la Banque nationale ne comporte pas de répartition par fonction. Tous les chiffres budgétaires de ce site portent donc sur l'ensemble des administrations publiques (S13, consolidé).",
           "Les chiffres Eurostat (SEC) et les chiffres de caisse nationaux ne sont jamais mélangés dans un même graphique."
         ]
       },
