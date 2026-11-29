@@ -224,6 +224,14 @@ Examples found in this session:
 - Agents must only cite pages they actually opened; never invent figures or URLs. If an amount
   can't be verified, use `estimates: []` (UI shows "no independent estimate").
 - Neutral colours in budget charts; party colours only on party badges.
-- Don't commit or push without explicit approval.
+- Don't commit or push without explicit approval, except for the issue flow below.
+- **Git workflow (issue → branch → PR into `dev`):**
+  - Before starting any work, make sure you have the latest `dev`:
+    `git checkout dev && git pull --ff-only`.
+  - Each GitHub issue gets its own branch from `dev`: `feat/<nr>-<slug>`, `fix/<nr>-<slug>`
+    or `docs/<slug>`.
+  - When the feature is done and lint/test/typecheck/build pass, push the branch and open a PR
+    into `dev`: `gh pr create --base dev`, with `Closes #<nr>` in the body.
+  - Never merge a PR yourself; merging needs the user's approval. `dev` → `main` is a separate step.
 - Note: the site renders fine at narrow widths; a "cut-off" page seen earlier was the
   Playwright-controlled browser (fixed viewport), not a layout bug.
