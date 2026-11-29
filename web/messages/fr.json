@@ -111,7 +111,6 @@
     "be_short": "BE",
     "expand": "Afficher le détail",
     "collapse": "Masquer le détail",
-    "legend_peers": "Autres pays",
     "trend": "Évolution dans le temps",
     "peers_relative_only": "Les autres pays ne sont montrés qu'en unités relatives (% du PIB ou du total), car les montants absolus ne sont pas comparables entre pays.",
     "balance_no_pctot": "La vue du solde n'a pas de % du total ; le % du PIB est affiché à la place."

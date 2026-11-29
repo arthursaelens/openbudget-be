@@ -111,7 +111,6 @@
     "be_short": "BE",
     "expand": "Show sub-items",
     "collapse": "Hide sub-items",
-    "legend_peers": "Peer countries",
     "trend": "Trend over time",
     "peers_relative_only": "Peer countries are shown only in relative units (% of GDP or % of total), because absolute amounts are not comparable across countries.",
     "balance_no_pctot": "The balance view has no % of total; % of GDP is shown instead."
