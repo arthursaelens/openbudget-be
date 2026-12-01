@@ -47,10 +47,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const counter = home
     ? {
         startDate: home.start_date,
-        label: home.label as Record<string, string>,
         sourceUrl: home.source_url,
-        sourceName: home.source_name,
-        sourcePublisher: home.source_publisher,
         buildDays: daysSince(home.start_date, new Date()),
       }
     : null;
@@ -58,11 +55,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <div className="space-y-10">
       <JsonLd data={homeJsonLd(locale, t("seo.home_desc"))} />
-      <section>
-        <h1 className="text-2xl font-semibold sm:text-3xl">{t("site.name")}</h1>
-        <p className="mt-2 max-w-3xl text-muted">{t("site.tagline")}</p>
-        <p className="mt-1 max-w-3xl text-sm text-muted">{t("home.scope")}</p>
-      </section>
+      <h1 className="sr-only">{t("site.name")}: {t("site.tagline")}</h1>
 
       <HomeHero rate={rate} provisional={!!hy && isProvisional(be?.flags, "S13", "B9", hy)} sources={fiscalSources} counter={counter} />
 

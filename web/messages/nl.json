@@ -88,11 +88,16 @@
     "debt": "Bruto overheidsschuld",
     "vs_peers": "Vergeleken met andere landen",
     "hero": {
-      "deficit_title": "Tekort van de Belgische overheid (alle niveaus) per dag",
-      "per_day": "per dag",
-      "per_month": "per maand (÷ 12)",
-      "deficit_note": "Het tekort omvat alle overheidsniveaus (federaal, gewesten, gemeenschappen, sociale zekerheid, lokaal) en bestaat los van de begrotingsonderhandelingen.",
-      "days_count": "{n} dagen"
+      "led_day": "Dag",
+      "led_deficit": "{amount} tekort per dag",
+      "a11y": "Dag {n} sinds de federale verkiezingen van 9 juni 2024. Het tekort van alle Belgische overheden samen bedraagt {amount} per dag.",
+      "cap_pre": "Dagen sinds de federale ",
+      "cap_elections": "verkiezingen",
+      "cap_mid": " van 9 juni 2024 · tekort van alle overheden samen (",
+      "cap_src": "Eurostat, {year}",
+      "cap_post": ")",
+      "info": "Meer uitleg over deze cijfers",
+      "note": "Het tekort omvat alle overheidsniveaus (federaal, gewesten, gemeenschappen, sociale zekerheid, lokaal) en bestaat los van de begrotingsonderhandelingen. Dag 1 is de dag van de federale verkiezingen; het bedrag per dag is het jaartekort gedeeld door het aantal dagen van dat jaar."
     }
   },
   "budget": {

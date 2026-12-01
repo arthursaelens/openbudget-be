@@ -2,10 +2,8 @@
 import { useSyncExternalStore } from "react";
 import { formatEurMio } from "@/lib/format";
 import { daysSince, type DeficitRate } from "@/lib/home";
-import { pick } from "@/lib/format";
 import type { SourceInfo } from "@/lib/data";
 import { useI18n } from "./I18nProvider";
-import { SourceNote } from "./uiClient";
 
 interface Props {
   rate: DeficitRate | null;
@@ -13,10 +11,7 @@ interface Props {
   sources: SourceInfo[];
   counter: {
     startDate: string;
-    label: Record<string, string>;
     sourceUrl: string;
-    sourceName: string;
-    sourcePublisher: string;
     /** Value computed at build time; shown until the browser computes today's value. */
     buildDays: number;
   } | null;
@@ -24,6 +19,7 @@ interface Props {
 
 const noopSubscribe = () => () => {};
 
+/** LED / dot-matrix style band: day counter + deficit per day, one caption line with sources below. */
 export function HomeHero({ rate, provisional, sources, counter }: Props) {
   const { t, locale } = useI18n();
   // Server/hydration snapshot = build-time value; the browser then switches to today's value.
@@ -32,38 +28,53 @@ export function HomeHero({ rate, provisional, sources, counter }: Props) {
     () => (counter ? daysSince(counter.startDate, new Date()) : 0),
     () => counter?.buildDays ?? 0,
   );
-  if (!rate && !counter) return null;
+  const showRate = !!rate && !rate.surplus;
+  if (!showRate && !counter) return null;
+  const amount = showRate ? formatEurMio(Math.round(rate.perDayMio), locale) : "";
+  const eurostat = sources[0];
+  const aria = counter && showRate ? t("home.hero.a11y", { n: days, amount }) : counter ? `${t("home.hero.led_day")} ${days}` : t("home.hero.led_deficit", { amount });
+
   return (
-    <section aria-labelledby="hero-title" className="grid gap-4 md:grid-cols-2">
-      <h2 id="hero-title" className="sr-only">{t("home.hero.deficit_title")}</h2>
-      {rate && !rate.surplus && (
-        <article className="rounded border border-line bg-surface p-5">
-          <h3 className="text-sm font-semibold text-muted">{t("home.hero.deficit_title")}</h3>
-          <p className="tnum mt-2 text-4xl font-semibold sm:text-5xl">
-            {formatEurMio(Math.round(rate.perDayMio), locale)}
-            {provisional && <abbr title={t("source.provisional")} className="text-base align-super no-underline">p</abbr>}
-            <span className="ml-2 text-base font-normal text-muted">{t("home.hero.per_day")}</span>
+    <section aria-label={aria} className="space-y-2">
+      <div className="led-band" role="img" aria-label={aria}>
+        {counter && (
+          <p className="led-text led-days" aria-hidden="true">
+            {t("home.hero.led_day")} <span className="led-num">{days}</span>
           </p>
-          <p className="tnum mt-1 text-lg text-muted">
-            {formatEurMio(Math.round(rate.perMonthMio), locale)} {t("home.hero.per_month")}
+        )}
+        {counter && showRate && <span className="led-sep" aria-hidden="true" />}
+        {showRate && (
+          <p className="led-text" aria-hidden="true">
+            {t("home.hero.led_deficit", { amount })}
+            {provisional && <sup>p</sup>}
           </p>
-          <p className="mt-3 text-sm text-muted">{t("home.hero.deficit_note")}</p>
-          <SourceNote sources={sources} year={rate.year} provisional={provisional} />
-        </article>
-      )}
-      {counter && (
-        <article className="rounded border border-line bg-surface p-5">
-          <h3 className="text-sm font-semibold text-muted">{pick(counter.label, locale)}</h3>
-          <p className="tnum mt-2 text-4xl font-semibold sm:text-5xl" aria-live="off">
-            {t("home.hero.days_count", { n: days })}
-          </p>
-          <p className="mt-3 text-xs text-muted">
-            <span className="font-semibold">{t("source.label")}:</span>{" "}
-            <a href={counter.sourceUrl} rel="noreferrer">{counter.sourceName || counter.sourcePublisher}</a>
-            {counter.sourceName && counter.sourcePublisher ? ` (${counter.sourcePublisher})` : ""}
-          </p>
-        </article>
-      )}
+        )}
+      </div>
+      <p className="flex flex-wrap items-baseline gap-x-1 text-xs text-muted">
+        <span>
+          {counter && (
+            <>
+              {t("home.hero.cap_pre")}
+              <a href={counter.sourceUrl} rel="noreferrer">{t("home.hero.cap_elections")}</a>
+            </>
+          )}
+          {counter && showRate && t("home.hero.cap_mid")}
+          {!counter && showRate && t("home.hero.cap_mid").replace(/^.*?· /, "")}
+          {showRate && (
+            <>
+              {eurostat ? <a href={eurostat.url} rel="noreferrer">{t("home.hero.cap_src", { year: rate.year })}</a> : t("home.hero.cap_src", { year: rate.year })}
+              {provisional ? ` · ${t("source.provisional_note")}` : ""}
+              {t("home.hero.cap_post")}
+            </>
+          )}
+        </span>
+        {showRate && (
+          <details className="inline">
+            <summary className="led-info" aria-label={t("home.hero.info")} title={t("home.hero.info")}>i</summary>
+            <span className="mt-1 block max-w-2xl">{t("home.hero.note")}</span>
+          </details>
+        )}
+      </p>
     </section>
   );
 }
