@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { getFederal, getFederalHistory, getFederalYears, type Locale } from "@/lib/data";
 import { fedLabel, sectionSeries, toView } from "@/lib/federal";
 import { historyCodes, mergedPoints } from "@/lib/federalHistory";
-import { isLocale, LOCALES } from "@/lib/format";
+import { formatEurMio, isLocale, LOCALES } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { localeUrl, pageMetadata, truncate, MAX_TITLE } from "@/lib/seo";
@@ -60,7 +60,14 @@ function notesFor(code: string, locale: Locale, years: number[]): { notes: strin
     const first = Math.min(...sectionYears);
     const last = Math.max(...sectionYears);
     notes.push(t("federal.history_section_level", { first, last }));
-    if (code === "51") notes.push(t("federal.history_debt_note"));
+    if (code === "51") {
+      notes.push(t("federal.history_debt_note"));
+      for (const y of hist?.years ?? []) {
+        if (!sectionYears.includes(y.year) || !y.actual) continue;
+        const m = (k: number) => formatEurMio(k / 1000, locale);
+        notes.push(t("federal.debt_bounds", { year: y.year, low: m(y.actual.debt.included_excl_all_881700_keur), high: m(y.actual.debt.included_incl_securities_keur) }));
+      }
+    }
   }
   for (const y of hist?.years ?? []) {
     if (!years.includes(y.year)) continue;

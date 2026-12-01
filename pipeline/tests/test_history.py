@@ -35,6 +35,7 @@ def test_general_account_2017_sections():
     d = ga.parse_text((FIX / "ga-2017-excerpt.txt").read_text(encoding="utf-8"), 2017)
     assert {"03", "04", "05"} <= set(d["sections"])
     assert d["sections"]["16"]["cl_imputed"] == 255244365241  # 2 552 443 652,41
+    assert d["economic"]["other_financial_881700"] == 858685886265  # 8 586 858 862,65
     assert d["control"]["printed_in"] == "cent"
 
 
@@ -49,6 +50,7 @@ TABLE = """UITVOERINGSREKENING VAN DE BEGROTING 2030 UITGAVEN : Samenvatting per
                        Total       6 000,00        4 900,00        1 100,00          6 200,00        {liq}        1 400,00    Totaal
 821    Intérêts de la dette publique          1 000,00 Renten op overheidsschuld      821
 891    Remboursement de la dette publique consolidée          2 500,00 Aflossingen      891
+ 881700 Autres produits financiers          600,00 Andere financiële producten      881700
      CLASSE 8          5 000,00 KLASSE 8
 """
 
@@ -145,9 +147,12 @@ def test_sections_map():
         history.canonical("99", m, 2019)
 
 
-def test_debt_split_never_negative():
-    assert history._debt_split(100, 30, 50) == {"51": 30, "51R": 50, "51F": 20}
-    assert history._debt_split(100, 80, 50) == {"51": 80, "51R": 20, "51F": 0}
+def test_debt_definition_without_refinancing():
+    assert history.group_of("51", "514511911001#", {"nl": "Afloss."}) == "51R"
+    assert history.group_of("51", "514511817015#", {"nl": "Aankoop van effecten", "fr": "Achat de titres"}) == "51S"
+    assert history.group_of("51", "514511817012#", {"nl": "Uitgaven m.b.t. afgeleide producten"}) == "51"
+    assert history.group_of("12", "124010110003#", None) == "12"
+    assert history.EXCLUDED_GROUPS == {"51R": "repayment", "51S": "securities"}
 
 
 def test_keur_rounding():
@@ -167,15 +172,20 @@ def _file(year, kind, lines, cofog=False):
 
 def test_build_budget_year_and_history():
     m = smap()
-    files = [_file(2017, "initial", [("034010110003#", 10), ("124010110003#", 100), ("514510211001#", 50), ("514510911001#", 500)]),
-             _file(2017, "adjusted", [("034010110003#", 12), ("124010110003#", 110), ("514510211001#", 55), ("514510911001#", 500)])]
+    files = [_file(2017, "initial", [("034010110003#", 10), ("124010110003#", 100), ("514510211001#", 50), ("514510911001#", 500),
+                                     ("514511817015#", 30)]),
+             _file(2017, "adjusted", [("034010110003#", 12), ("124010110003#", 110), ("514510211001#", 55), ("514510911001#", 500),
+                                      ("514511817015#", 30)])]
+    for f in files:
+        f["lines"]["514511817015#"]["label"] = {"nl": "Aankoop van effecten", "fr": "Achat de titres"}
     lookup = history.cofog_lookup([(2025, {"124010110003#": "03300"})])
     b = history.build_budget_year(2017, files, lookup, m)
     codes = {s["code"]: s for s in b["sections"]}
-    assert set(codes) == {"06", "12", "51", "51R"}
+    assert set(codes) == {"06", "12", "51", "51R", "51S"}
     assert codes["06"]["source_sections"] == ["03"]
     assert codes["51R"]["excluded"] == "repayment"
-    assert b["totals"]["adjusted_cl_keur"] == 677 and b["totals_included"]["adjusted_cl_keur"] == 177
+    assert codes["51S"]["excluded"] == "securities"
+    assert b["totals"]["adjusted_cl_keur"] == 707 and b["totals_included"]["adjusted_cl_keur"] == 177
     alloc = codes["12"]["programmes"][0]["allocations"][0]
     assert (alloc["cofog"], alloc["cofog_basis"], alloc["cofog_year"]) == ("03300", "borrowed", 2025)
 
@@ -185,12 +195,16 @@ def test_build_budget_year_and_history():
                         "12": {"cl_imputed": 9_000_000, "cl_credits": 11_000_000, "ce_imputed": 0, "ce_credits": 0},
                         "51": {"cl_imputed": 50_000_000, "cl_credits": 55_000_000, "ce_imputed": 0, "ce_credits": 0}},
            "total": {"cl_imputed": 60_000_000, "cl_credits": 67_200_000},
-           "economic": {"interest_821": 5_000_000, "repayment_891": 40_000_000, "class8_total": 0}}
+           "economic": {"interest_821": 5_000_000, "repayment_891": 40_000_000, "other_financial_881700": 6_000_000, "class8_total": 0}}
     h = history.build_history({2017: gax}, {2017: b}, {}, m, [{"id": "g", "start": "2014-10-11", "end": "2018-12-09"}])
     rows = {s["code"]: s["years"]["2017"] for s in h["sections"]}
     assert rows["06"]["actual_cl_keur"] == 10 and rows["06"]["adjusted_cl_keur"] == 12
-    assert (rows["51"]["actual_cl_keur"], rows["51R"]["actual_cl_keur"], rows["51F"]["actual_cl_keur"]) == (50, 400, 50)
+    # the general account cannot separate interest/other costs from purchases of securities: unknown, not estimated
+    assert (rows["51"]["actual_cl_keur"], rows["51R"]["actual_cl_keur"], rows["51S"]["actual_cl_keur"]) == (None, 400, None)
     y = h["years"][0]
     assert y["government_mid_year"] == "g"
-    assert y["actual"]["total_cl_keur"] == 600 and y["actual"]["total_included_cl_keur"] == 150
+    assert y["actual"]["total_cl_keur"] == 600 and y["actual"]["total_included_cl_keur"] is None
+    assert y["actual"]["total_excl_debt_cl_keur"] == 100
+    d = y["actual"]["debt"]
+    assert (d["included_incl_securities_keur"], d["included_excl_all_881700_keur"], d["securities_separable"]) == (100, 40, False)
     assert not y["gaps"]

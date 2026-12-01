@@ -7,6 +7,7 @@ import type { FedYear } from "./federal";
 import { pctChange } from "./history";
 
 type L3 = { nl: string; fr: string; en: string };
+export type Excluded = "repayment" | "securities" | "financial" | null;
 export type HistKind = "initial" | "adjusted" | "provisional";
 export const HIST_KINDS: HistKind[] = ["initial", "adjusted", "provisional"];
 
@@ -31,8 +32,20 @@ export interface HistActualSource {
   table: string;
   level: "section";
   total_cl_keur: number;
-  total_included_cl_keur: number;
-  debt_split: { interest_821_keur: number; repayment_891_keur: number; method: string };
+  /** null: the included debt row cannot be separated from purchases of securities in the general account */
+  total_included_cl_keur: number | null;
+  total_excl_debt_cl_keur: number;
+  debt: DebtBounds;
+}
+/** Section 51 in a general-account year: the included row lies between the two bounds (not estimated). */
+export interface DebtBounds {
+  section51_keur: number;
+  repayment_891_keur: number;
+  interest_821_keur: number;
+  other_financial_products_881700_keur: number;
+  securities_separable: boolean;
+  included_incl_securities_keur: number;
+  included_excl_all_881700_keur: number;
 }
 export interface HistYearInfo {
   year: number;
@@ -46,12 +59,13 @@ export interface HistRow {
   adjusted_cl_keur?: number;
   provisional_cl_keur?: number;
   final_credits_cl_keur?: number;
-  actual_cl_keur?: number;
+  /** null = not separable in the source (debt row 51 and 51S in general-account years) */
+  actual_cl_keur?: number | null;
 }
 export interface FederalHistoryRaw {
   generated_at: string;
   years: HistYearInfo[];
-  sections: { code: string; label: L3; excluded: "repayment" | "financial" | null; note: L3 | null; years: Record<string, HistRow> }[];
+  sections: { code: string; label: L3; excluded: Excluded; note: L3 | null; years: Record<string, HistRow> }[];
 }
 
 /** Budget lines of one older year (federal/budget-<year>.json), sections only as used by the pages. */
@@ -60,7 +74,7 @@ export interface FederalBudgetRaw {
   kinds: HistKind[];
   sources: Partial<Record<HistKind, { publisher: string; url: string; page: string; file: string; note: string | null }>>;
   cofog: Record<string, Record<"source" | "borrowed" | "none", number> | string>;
-  sections: ({ code: string; label: L3; excluded: "repayment" | "financial" | null; source_sections: string[] } & Record<string, unknown>)[];
+  sections: ({ code: string; label: L3; excluded: Excluded; source_sections: string[] } & Record<string, unknown>)[];
 }
 
 /** One year of one department. Null = no figure for that measure (a gap, not zero). Million euro. */
@@ -74,7 +88,7 @@ export interface HistPoint {
   detail: "line" | "section";
 }
 
-const mio = (k: number | undefined) => (k === undefined ? null : k / 1000);
+const mio = (k: number | null | undefined) => (k === undefined || k === null ? null : k / 1000);
 
 /** Merge: years with a full BOSA file (per-line actuals) win; the history file fills earlier years. */
 export function mergedPoints(current: FedYear[], hist: FederalHistoryRaw | null, code: string): HistPoint[] {
@@ -87,7 +101,8 @@ export function mergedPoints(current: FedYear[], hist: FederalHistoryRaw | null,
       initial: info?.budget.initial ? (mio(r.initial_cl_keur) ?? 0) : null,
       adjusted: info?.budget.adjusted ? (mio(r.adjusted_cl_keur) ?? 0) : null,
       provisional: info?.budget.provisional ? (mio(r.provisional_cl_keur) ?? 0) : null,
-      realised: info?.actual ? (mio(r.actual_cl_keur) ?? 0) : null,
+      // null when the source cannot separate this row (debt) or has no actual for the year
+      realised: info?.actual ? (r.actual_cl_keur === null ? null : (mio(r.actual_cl_keur) ?? 0)) : null,
       detail: "section",
     });
   }
@@ -144,7 +159,7 @@ export function budgetVersionSections(
   b: FederalBudgetRaw,
   kind: HistKind,
   hist: FederalHistoryRaw | null,
-): { code: string; label: L3; excluded: "repayment" | "financial" | null; amount: number; realised: number | null; sourceSections: string[] }[] {
+): { code: string; label: L3; excluded: Excluded; amount: number; realised: number | null; sourceSections: string[] }[] {
   const year = String(b.year);
   return b.sections
     .map((s) => {
@@ -154,7 +169,7 @@ export function budgetVersionSections(
         label: s.label,
         excluded: s.excluded,
         amount: ((s[`${kind}_cl_keur`] as number | undefined) ?? 0) / 1000,
-        realised: h?.actual_cl_keur !== undefined ? h.actual_cl_keur / 1000 : null,
+        realised: h?.actual_cl_keur !== undefined && h.actual_cl_keur !== null ? h.actual_cl_keur / 1000 : null,
         sourceSections: s.source_sections,
       };
     })

@@ -34,7 +34,7 @@ export function FederalOldVersion({
   const all = budgetVersionSections(budget, kind, hist);
   const sections = all.filter((s) => !s.excluded);
   const total = sections.reduce((a, s) => a + s.amount, 0);
-  const excluded = (k: "repayment" | "financial") => all.filter((s) => s.excluded === k).reduce((a, s) => a + s.amount, 0);
+  const excluded = (k: "repayment" | "securities") => all.filter((s) => s.excluded === k).reduce((a, s) => a + s.amount, 0);
   const dom = extent(sections.flatMap((s) => [s.amount, s.realised ?? 0]));
   const info = hist?.years.find((y) => y.year === year);
   const src = budget.sources[kind];
@@ -72,7 +72,7 @@ export function FederalOldVersion({
             <span className="font-semibold">
               {t("federal.total")}
               <InfoToggle label={t("federal.info_label", { name: t("federal.total") })}>
-                <p>{t("federal.total_info", { repayment: money(excluded("repayment")), financial: money(excluded("financial")) })}</p>
+                <p>{t("federal.total_info_debt", { repayment: money(excluded("repayment")), securities: money(excluded("securities")) })}</p>
               </InfoToggle>
             </span>
             <span />
@@ -82,7 +82,19 @@ export function FederalOldVersion({
             </span>
             <span className="tnum md:text-right">
               <span className="block text-xs text-muted">{t("federal.actual_ga")}</span>
-              {money(info?.actual ? info.actual.total_included_cl_keur / 1000 : null)}
+              {money(info?.actual?.total_included_cl_keur != null ? info.actual.total_included_cl_keur / 1000 : null)}
+              {info?.actual && info.actual.total_included_cl_keur == null && (
+                <InfoToggle label={t("federal.info_label", { name: t("federal.actual_ga") })}>
+                  <p>
+                    {t("federal.actual_debt_unknown", {
+                      year,
+                      excl: money(info.actual.total_excl_debt_cl_keur / 1000),
+                      low: money(info.actual.debt.included_excl_all_881700_keur / 1000),
+                      high: money(info.actual.debt.included_incl_securities_keur / 1000),
+                    })}
+                  </p>
+                </InfoToggle>
+              )}
             </span>
           </li>
           {sections.map((s) => (

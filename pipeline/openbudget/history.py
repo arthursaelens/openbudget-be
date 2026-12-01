@@ -14,12 +14,16 @@ Outputs
 * federal/history.json: per section and year the budget (initial / adjusted / provisional), the final
   liquidation credits and the realised payments from the general account, with sources and controls.
 
-Debt (section 51) follows bosa.py: interest is its own row ("51"), repayments ("51R") and other
-financial operations ("51F") are kept but excluded from totals. For budgets the split uses the economic
-code of each line. For the general account, which gives section 51 as one amount, the split uses the
-economic summary of the same document: line 821 (interest on the public debt) and line 891 (repayment of
-consolidated debt). Those lines cover all sections, so the split is an approximation (for 2023 and 2024
-it is compared with the per-line realised amounts of the BOSA files in `control.debt_split_check`).
+Debt (section 51) follows the official definition "Rijksschuld zonder herfinanciering" (as bosa.py on
+#59): only repayments ("51R", economic code SEC1 91) and purchases of securities ("51S", the allocation
+"Aankoop van effecten" / "Achat de titres") are excluded; everything else in section 51 (interest,
+derivatives, exchange differences, fees, endowment of the debt agency, credits to public bodies) is one
+included row "51". Budgets are split per line. The general account gives section 51 as one amount; its
+economic summary gives the repayments (line 891) but no separate line for purchases of securities (they are
+inside 881700 "other financial products", together with derivatives and exchange differences). So for the
+general-account years the included row "51" cannot be separated from the purchases of securities: its actual
+is left empty (null) and `debt` per year gives the bounds (section 51 minus repayments, with and without
+code 881700), never an estimate.
 
 Amounts in thousands of euro, federal state only, cash basis. Never to be combined with ESA/Eurostat data.
 """
@@ -33,7 +37,31 @@ from urllib.parse import unquote
 import yaml
 
 from . import bosa, bosa_history, general_account
-from .bosa import EXCLUDED_GROUPS, SECTION_LABELS, BosaError, group_of
+import re
+
+from .bosa import SECTION_LABELS as _BOSA_LABELS, BosaError
+
+# Debt definition "Rijksschuld zonder herfinanciering" (kept here so the history does not depend on the
+# version of bosa.py; identical rule to bosa.group_of on #59).
+EXCLUDED_GROUPS = {"51R": "repayment", "51S": "securities"}
+SECURITIES_LABEL = re.compile(r"^(Achat de titres|Aankoop van effecten)$", re.I)
+SECTION_LABELS = {k: v for k, v in _BOSA_LABELS.items() if k not in ("51F",)} | {
+    "51": ("Intresten en andere kosten van de overheidsschuld", "Intérêts et autres charges de la dette publique",
+           "Interest and other public-debt costs"),
+    "51R": ("Aflossingen van de overheidsschuld (herfinanciering)", "Remboursements de la dette publique (refinancement)",
+            "Repayments of public debt (refinancing)"),
+    "51S": ("Aankoop van effecten (herfinanciering)", "Achat de titres (refinancement)", "Purchases of securities (refinancing)"),
+}
+
+
+def group_of(section: str, key: str, label: dict | None = None) -> str:
+    if section != "51":
+        return section
+    if key[6:8] == "91":
+        return "51R"
+    if label and (SECURITIES_LABEL.match((label.get("fr") or "").strip()) or SECURITIES_LABEL.match((label.get("nl") or "").strip())):
+        return "51S"
+    return "51"
 
 FIRST_YEAR = 2017
 KINDS = ("initial", "adjusted", "provisional")
@@ -144,7 +172,7 @@ def build_budget_year(year: int, files: list[dict], lookup: dict, smap: dict) ->
             continue
         own = next((by_kind[kk]["lines"][k]["cofog"] for kk in kinds if k in by_kind[kk]["lines"] and by_kind[kk]["lines"][k]["cofog"]), None)
         c, basis, cy = pick_cofog(k, year, own, lookup)
-        lines.append({"code": k, "section": src["section"], "history_section": target, "group": group_of(target, k),
+        lines.append({"code": k, "section": src["section"], "history_section": target, "group": group_of(target, k, src["label"]),
                       "division": src["division"], "programme": src["programme"], "label": src["label"],
                       "cofog": c, "cofog_basis": basis, "cofog_year": cy, **amounts})
 
@@ -221,40 +249,69 @@ def build_budget_year(year: int, files: list[dict], lookup: dict, smap: dict) ->
 # ------------------------------------------------------------------------------ history
 
 
-def _debt_split(s51: int, interest: int, repayment: int) -> dict[str, int]:
-    i = max(0, min(interest, s51))
-    r = max(0, min(repayment, s51 - i))
-    return {"51": i, "51R": r, "51F": s51 - i - r}
+def actual_by_section(ga: dict, smap: dict) -> dict[str, dict[str, int | None]]:
+    """General account of one year -> {history section: {cl_imputed, cl_credits}} in cents.
 
-
-def actual_by_section(ga: dict, smap: dict) -> dict[str, dict[str, int]]:
-    """General account of one year -> {history section: {cl_imputed, cl_credits, ce_imputed, ce_credits}} in cents."""
-    out: dict[str, dict[str, int]] = {}
-    cols = ("cl_imputed", "cl_credits", "ce_imputed", "ce_credits")
+    Section 51: repayments (economic line 891, capped at the section total) go to 51R; the rest is interest and
+    other costs *plus* purchases of securities, which the general account does not separate: 51 and 51S get
+    None (unknown), never an estimate."""
+    out: dict[str, dict[str, int | None]] = {}
     for code, s in ga["sections"].items():
         target = canonical(code, smap, ga["year"])
         if target is None:
-            if any(s[c] for c in cols):
+            if any(s[c] for c in ("cl_imputed", "cl_credits", "ce_imputed", "ce_credits")):
                 raise HistoryError(f"{ga['year']}: general account section {code} is mapped to nothing but not zero")
             continue
         if target == "51":
-            # only the payments can be split (economic lines 821/891); credits of section 51 are not split by the source
-            e = ga["economic"]
-            for g, v in _debt_split(s["cl_imputed"], e["interest_821"], e["repayment_891"]).items():
-                out.setdefault(g, {}).setdefault("cl_imputed", 0)
-                out[g]["cl_imputed"] += v
+            rep = max(0, min(ga["economic"]["repayment_891"], s["cl_imputed"]))
+            out["51R"] = {"cl_imputed": rep}
+            out["51"] = {"cl_imputed": None}
+            out["51S"] = {"cl_imputed": None}
             continue
         d = out.setdefault(target, {})
-        for c in cols:
-            d[c] = d.get(c, 0) + s[c]
+        for c in ("cl_imputed", "cl_credits"):
+            d[c] = (d.get(c) or 0) + s[c]
+    return out
+
+
+def debt_of(ga: dict) -> dict:
+    """Bounds for the included debt row of a general-account year (keur). No estimate is made."""
+    e, s51 = ga["economic"], ga["sections"]["51"]["cl_imputed"]
+    rest = s51 - min(e["repayment_891"], s51)
+    return {
+        "section51_keur": keur(s51), "repayment_891_keur": keur(e["repayment_891"]), "interest_821_keur": keur(e["interest_821"]),
+        "other_financial_products_881700_keur": keur(e["other_financial_881700"]),
+        "securities_separable": False,
+        "included_incl_securities_keur": keur(rest),
+        "included_excl_all_881700_keur": keur(max(0, rest - e["other_financial_881700"])),
+        "note": "Included debt row = section 51 minus repayments (line 891) minus purchases of securities. The general account "
+                "has no separate line for purchases of securities: they sit in code 881700 'other financial products' with "
+                "derivatives, exchange differences and other financial products of all sections. The included row lies "
+                "between the two bounds; it is not estimated.",
+    }
+
+
+def regroup_current(c: dict) -> dict:
+    """expenditure-<year>.json (any version of bosa.py) -> {group: {initial,adjusted,realised}_cl_keur} with the
+    current debt definition, regrouping the section-51 allocations by line."""
+    out: dict[str, dict[str, int]] = {}
+    for s in c["sections"]:
+        for p in s["programmes"]:
+            for a in p["allocations"]:
+                g = group_of(a["section"], a["code"], a["label"])
+                d = out.setdefault(g, {})
+                for m in ("initial", "adjusted", "realised"):
+                    d[f"{m}_cl_keur"] = d.get(f"{m}_cl_keur", 0) + a[f"{m}_cl_keur"]
     return out
 
 
 def build_history(ga_years: dict[int, dict], budgets: dict[int, dict], current: dict[int, dict], smap: dict,
-                  governments: list[dict] | None = None) -> dict:
+                  governments: list[dict] | None = None, budget_only: dict[int, dict] | None = None) -> dict:
     """ga_years: {year: parsed general account}; budgets: {year: budget-<year>.json (2017-2022)};
-    current: {year: expenditure-<year>.json (bosa.py, 2023+)}."""
-    years = sorted(set(ga_years) | set(budgets) | set(current))
+    current: {year: expenditure-<year>.json (bosa.py, 2023+)}; budget_only: {year: {"groups", "sources", "totals"}} for
+    recent years with a BOSA budget file but no realised amounts yet."""
+    budget_only = budget_only or {}
+    years = sorted(set(ga_years) | set(budgets) | set(current) | set(budget_only))
     series: dict[str, dict[int, dict]] = {}
     year_info = []
     checks = []
@@ -270,17 +327,22 @@ def build_history(ga_years: dict[int, dict], budgets: dict[int, dict], current: 
             for kk in b["kinds"]:
                 info["budget"][kk] = {**b["sources"][kk], "level": "basic_allocation", "total_cl_keur": b["totals"][f"{kk}_cl_keur"],
                                       "total_included_cl_keur": b["totals_included"][f"{kk}_cl_keur"]}
-        elif y in current:
-            c = current[y]
-            for s in c["sections"]:
-                row = series.setdefault(s["code"], {}).setdefault(y, {})
+        elif y in current or y in budget_only:
+            if y in current:
+                c = current[y]
+                groups, srcs = regroup_current(c), {kk: c["sources"].get(kk) for kk in ("initial", "adjusted")}
+            else:
+                groups, srcs = budget_only[y]["groups"], budget_only[y]["sources"]
+            for g, v in groups.items():
+                row = series.setdefault(g, {}).setdefault(y, {})
                 for kk in ("initial", "adjusted"):
-                    if c["sources"].get(kk):
-                        row[f"{kk}_cl_keur"] = s[f"{kk}_cl_keur"]
+                    if srcs.get(kk):
+                        row[f"{kk}_cl_keur"] = v[f"{kk}_cl_keur"]
             for kk in ("initial", "adjusted"):
-                if c["sources"].get(kk):
-                    info["budget"][kk] = {**c["sources"][kk], "level": "basic_allocation", "total_cl_keur": c["totals"][f"{kk}_cl"],
-                                          "total_included_cl_keur": c["totals_included"][f"{kk}_cl"]}
+                if srcs.get(kk):
+                    info["budget"][kk] = {**srcs[kk], "level": "basic_allocation",
+                                          "total_cl_keur": sum(v[f"{kk}_cl_keur"] for v in groups.values()),
+                                          "total_included_cl_keur": sum(v[f"{kk}_cl_keur"] for g, v in groups.items() if g not in EXCLUDED_GROUPS)}
         if "provisional" in info["budget"]:
             info["gaps"].append({"measure": "initial", "reason": "no_budget_voted",
                                  "text": "No budget was voted for this year; the year ran on provisional credits (twelfths)."})
@@ -294,30 +356,32 @@ def build_history(ga_years: dict[int, dict], budgets: dict[int, dict], current: 
             act = actual_by_section(ga, smap)
             for g, v in act.items():
                 row = series.setdefault(g, {}).setdefault(y, {})
-                row["actual_cl_keur"] = keur(v["cl_imputed"])
-                if "cl_credits" in v:
+                row["actual_cl_keur"] = keur(v["cl_imputed"]) if v["cl_imputed"] is not None else None
+                if v.get("cl_credits") is not None:
                     row["final_credits_cl_keur"] = keur(v["cl_credits"])
-            e = ga["economic"]
+            debt = debt_of(ga)
+            excl_debt = keur(sum(v["cl_imputed"] for g, v in act.items() if not g.startswith("51")))
             info["actual"] = {**ga["source"], "level": "section",
                               "total_cl_keur": keur(ga["total"]["cl_imputed"]),
                               "total_credits_cl_keur": keur(ga["total"]["cl_credits"]),
-                              "total_included_cl_keur": keur(sum(v["cl_imputed"] for g, v in act.items() if g not in EXCLUDED_GROUPS)),
-                              "debt_split": {"interest_821_keur": keur(e["interest_821"]), "repayment_891_keur": keur(e["repayment_891"]),
-                                             "class8_total_keur": keur(e["class8_total"]),
-                                             "method": "Section 51 payments split with lines 821 (interest) and 891 (repayment) of the "
-                                                       "economic summary (class 8) of the same document; the rest is 'other financial operations'."},
+                              # unknown: the included debt row cannot be separated from purchases of securities
+                              "total_included_cl_keur": None,
+                              "total_excl_debt_cl_keur": excl_debt,
+                              "debt": debt,
                               "control": ga["control"]}
             # cross-check with the BOSA per-line realised amounts where both exist
             if y in current:
                 c = current[y]
-                diffs = {}
-                for s in c["sections"]:
-                    a = series.get(s["code"], {}).get(y, {}).get("actual_cl_keur")
-                    if a is not None:
-                        diffs[s["code"]] = a - s["realised_cl_keur"]
+                rg = regroup_current(c)
+                diffs = {g: series[g][y]["actual_cl_keur"] - v["realised_cl_keur"] for g, v in rg.items()
+                         if series.get(g, {}).get(y, {}).get("actual_cl_keur") is not None}
                 checks.append({"year": y, "against": c["sources"]["realised"]["file"],
                                "total_diff_keur": keur(ga["total"]["cl_imputed"]) - c["totals"]["realised_cl"],
-                               "section_diff_keur": {k: v for k, v in sorted(diffs.items()) if v}})
+                               "section_diff_keur": {k: v for k, v in sorted(diffs.items()) if v},
+                               "debt": {"bosa_included_51_keur": rg.get("51", {}).get("realised_cl_keur", 0),
+                                        "bosa_securities_51S_keur": rg.get("51S", {}).get("realised_cl_keur", 0),
+                                        "ga_included_incl_securities_keur": debt["included_incl_securities_keur"],
+                                        "ga_included_excl_all_881700_keur": debt["included_excl_all_881700_keur"]}})
         else:
             info["gaps"].append({"measure": "actual", "reason": "no_general_account", "text": "General account not available."})
         year_info.append(info)
@@ -332,7 +396,8 @@ def build_history(ga_years: dict[int, dict], budgets: dict[int, dict], current: 
     for info in year_info:
         y = info["year"]
         if info["actual"]:
-            got = sum(s["years"].get(str(y), {}).get("actual_cl_keur", 0) for s in sections)
+            got = sum(s["years"].get(str(y), {}).get("actual_cl_keur") or 0 for s in sections) \
+                + info["actual"]["debt"]["included_incl_securities_keur"]
             want = info["actual"]["total_cl_keur"]
             if abs(got - want) > len(sections):  # rounding to keur per row
                 raise HistoryError(f"{y}: history rows {got} != general account total {want}")
@@ -358,7 +423,8 @@ def build_history(ga_years: dict[int, dict], budgets: dict[int, dict], current: 
             "provisional_cl_keur": "Provisional credits for the whole year (2019, 2020: no budget voted)",
             "final_credits_cl_keur": "Liquidation credits at year end as printed in the general account (after all adjustments "
                                      "and redistributions); section 51 not split",
-            "actual_cl_keur": "Realised payments (imputed liquidations), general account Tabel D",
+            "actual_cl_keur": "Realised payments (imputed liquidations), general account Tabel D; null for the included debt "
+                              "row 51 and for 51S, which the general account does not separate (see years[].actual.debt)",
         },
         "years": year_info,
         "control": {"general_account_vs_bosa_realised": checks},
@@ -395,5 +461,26 @@ def run(raw: Path, content_dir: Path, generated: Path, governments: list[dict] |
     for p in sorted((generated / "federal").glob("expenditure-*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         current[d["year"]] = d
-    hist = build_history(ga_years, budgets, current, smap, governments)
+    # recent years with a BOSA budget file but no realised amounts yet (no expenditure-<year>.json)
+    budget_only: dict[int, dict] = {}
+    recent = []
+    for p in bosa.find_workbooks(raw):
+        try:
+            recent.append(bosa.parse_file(p))
+        except BosaError:
+            continue
+    for y in sorted({f["year"] for f in recent} - set(current) - set(budgets)):
+        groups: dict[str, dict[str, int]] = {}
+        srcs = {}
+        for kk, cyc in (("initial", 0), ("adjusted", 1)):
+            f = bosa._pick(recent, y, cyc)
+            if not f:
+                continue
+            srcs[kk] = bosa._src(f)
+            for k, x in f["lines"].items():
+                d = groups.setdefault(group_of(x["section"], k, x["label"]), {"initial_cl_keur": 0, "adjusted_cl_keur": 0})
+                d[f"{kk}_cl_keur"] += x["budget_cl"]
+        if srcs:
+            budget_only[y] = {"groups": groups, "sources": srcs}
+    hist = build_history(ga_years, budgets, current, smap, governments, budget_only)
     return hist, budgets

@@ -7,9 +7,8 @@ administration (e.g. DOC 56 1038/001 for 2024). Two tables are read:
   per section the commitment credits, imputed commitments, their difference, the liquidation
   credits, the imputed liquidations (= cash payments) and their difference, plus a printed total.
 * The economic summary of budgetary operations (class 8): the lines 821 "Intérêts de la dette
-  publique" and 891 "Remboursement de la dette publique consolidée", plus the class 8 total. Used to
-  split section 51 (public debt) into interest / repayments / other financial operations, because
-  Tabel D only gives section 51 as one amount.
+  publique", 891 "Remboursement de la dette publique consolidée" and 881700 "Autres produits financiers",
+  plus the class 8 total. Used for section 51 (public debt), which Tabel D gives as one amount.
 
 Controls (raise GeneralAccountError when they fail):
 * every section row: credits - imputed == difference (commitments and liquidations);
@@ -177,6 +176,8 @@ def parse_economic(text: str, year: int | None = None) -> dict:
     return {
         "interest_821": _line_amount(text, r"\s*821\s+Int\S+rêts de la dette publique\s+(.*)$", "821", year),
         "repayment_891": _line_amount(text, r"\s*891\s+Remboursement de la dette publique\D*?\s{2,}(.*)$", "891", year),
+        # 881700 "other financial products": includes purchases of securities, but also derivatives and exchange differences
+        "other_financial_881700": _line_amount(text, r"\s*881700\s+Autres produits financiers\s+(.*)$", "881700", year),
         "class8_total": _line_amount(text, r"\s*CLASSE 8\s+(.*?)\s*KLASSE 8", "class 8", year),
     }
 

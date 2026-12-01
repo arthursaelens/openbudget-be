@@ -1,7 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { extent } from "@/lib/budget";
-import { actualVs, amountOf, type RevenueMeasure, type RevenueRow, type RevenueVersion, type RevenueYear, type Split } from "@/lib/federalRevenue";
+import { actualVs, amountOf, nonTaxSplit, type RevenueMeasure, type RevenueRow, type RevenueVersion, type RevenueYear, type Split } from "@/lib/federalRevenue";
 import { fedLabel } from "@/lib/federal";
 import { formatEurMio, formatNumber } from "@/lib/format";
 import { InfoToggle } from "./InfoToggle";
@@ -23,7 +23,7 @@ const FPS_PAGE = "https://finance.belgium.be/en/figures_and_analysis/figures";
 
 export function RevenueSection({ years, year, mode, version, vLabel, legendLink }: Props) {
   const { t, locale } = useI18n();
-  const [measure, setMeasure] = useState<RevenueMeasure>("gross");
+  const [measure, setMeasure] = useState<RevenueMeasure>("net");
   const view = years.find((y) => y.year === year);
   if (!view) return <p className="rounded border border-line bg-surface p-4 text-sm text-muted">{t("federal.rev_none", { year })}</p>;
 
@@ -53,10 +53,18 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink 
   const compareKey = mode === "approved" ? "federal.actual_vs" : view.adjustedMissing ? "federal.vs_initial_budget" : "federal.vs_budget";
 
   const rows: RevenueRow[] = [...view.rows].sort((a, b) => (barValue(b) ?? -1) - (barValue(a) ?? -1));
+  // non-tax revenue: nothing is passed on (gross = net); no recipient split, shown as two extra rows below the taxes
+  const nt = view.nonTax;
+  const nonTaxRows = (["current", "capital"] as const).map((part) => ({
+    id: `non_tax_${part}`,
+    label: t(`federal.rev_non_tax_${part}`),
+    initial: nonTaxSplit(nt.initial?.[part]),
+    adjusted: nonTaxSplit(nt.adjusted?.[part]),
+    actual: nonTaxSplit(nt.actual?.[part]) as Split,
+  }));
+  const probable = nt.actual_basis === "probable";
   const totalRow = { actual: view.totals.actual, initial: view.totals.initial, adjusted: view.totals.adjusted };
-  const domain = extent([
-    ...rows.flatMap((r) => [barValue(r), ...marks(r).map((m) => m.value)]),
-  ]);
+  const domain = extent([...[...rows, ...nonTaxRows].flatMap((r) => [barValue(r), ...marks(r).map((m) => m.value)])]);
   const totalDomain = extent([barValue(totalRow), ...marks(totalRow).map((m) => m.value)]);
 
   const rec = view.recipients[mode === "actual" ? "actual" : version];
@@ -113,8 +121,8 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink 
           value={measure}
           onChange={setMeasure}
           options={[
-            { value: "gross", label: t("federal.measure_gross") },
             { value: "net", label: t("federal.measure_net") },
+            { value: "gross", label: t("federal.measure_gross") },
           ]}
         />
       </div>
@@ -127,6 +135,12 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink 
             row(r.id, fedLabel(r.label, locale), r, {
               dom: domain,
               info: r.id === "pit" ? <p>{t("federal.rev_approx_pit")}</p> : r.id === "cit" ? <p>{t("federal.rev_approx_cit")}</p> : undefined,
+            }),
+          )}
+          {nonTaxRows.map((r) =>
+            row(r.id, r.label, r, {
+              dom: domain,
+              info: probable ? <p>{t("federal.rev_non_tax_probable")}</p> : undefined,
             }),
           )}
         </ul>

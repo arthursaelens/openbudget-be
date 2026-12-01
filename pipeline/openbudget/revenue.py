@@ -135,6 +135,16 @@ DOCS = {  # document -> what it provides: (budget year, kind) and which columns 
     "55K3645001": {"title": "Algemene toelichting 2024 (initial budget)", "year": 2024, "kind": "initial"},
     "56K0852001": {"title": "Algemene toelichting 2025 (realised 2023 and 2024)", "year": 2025, "kind": "actuals"},
 }
+# Budget adjustments that touch revenue only in part. What the document says is quoted, not interpreted.
+ADJUSTMENT_DOCS = {
+    2024: {
+        "doc": "56K0449001",
+        "title": "Wetsontwerp houdende de eerste aanpassing van de Middelenbegroting voor het begrotingsjaar 2024 (DOC 56 0449/001, 4 November 2024)",
+        "quote": ("De artikelen 2 tot 9 van dit ontwerp bepalen voor het begrotingsjaar 2024 (verder: dit begrotingsjaar) de aangepaste "
+                  "ramingen van de overdrachten van financiële middelen van de federale overheid aan de gemeenschappen, de gewesten "
+                  "en de gemeenschapscommissies."),
+    },
+}
 URL = "https://www.dekamer.be/FLWB/PDF/{leg}/{num}/{doc}.pdf"
 FPS_URL = "https://finance.belgium.be/en/figures_and_analysis/figures"
 FPS_FILE = "https://finance.belgium.be/sites/default/files/Statistieken_SD/open-data/federally-collected-tax-revenues.xlsx"
@@ -291,6 +301,31 @@ def build_year(year: int, texts: dict[str, str], fps_path: Path | None) -> dict 
         control["checks"].append({"name": "FPS Finance yearly total vs toelichting gross actual", "a": round(total_fps, 1),
                                   "b": round(act["gross"]["total"], 1), "ok": abs(total_fps - act["gross"]["total"]) <= 0.5})
         control["ok"] &= abs(total_fps - act["gross"]["total"]) <= 0.5
+    # non-tax revenue and the official budget balance (receipts - expenditure) from the Middelen / liquidation-credit tables
+    official: dict[str, dict | None] = {"initial": None, "adjusted": None, "actual": None}
+    for kind, doc in (("initial", ini_doc), ("adjusted", adj_doc)):
+        if doc and doc in texts:
+            official[kind] = official_block(overview(texts[doc]), 2, 2)
+    actual_basis = "realised"
+    if year == DOCS[act_doc]["year"] - 1:  # realised year of the latest toelichting (2024)
+        official["actual"] = official_block(overview(texts[act_doc]), 0, 0)
+        official["actual"]["published_balance"] = None  # the front page of that document is the 2025 budget
+    elif "55K3645001" in texts:  # 2023: no realised receipts in the documents, only the autumn-2023 estimate ("probable")
+        official["actual"] = official_block(overview(texts["55K3645001"]), 0, 0)
+        actual_basis = "probable"
+        official["actual"]["published_balance"] = None
+        official["actual"]["estimate"] = True
+    non_tax = {k: ({"current": v["non_tax_current"], "capital": v["non_tax_capital"], "total": v["non_tax"]} if v else None)
+               for k, v in official.items()}
+    for k, v in official.items():
+        if v and v.get("published_balance") is not None and abs(v["published_balance"] - v["balance"]) > 1.5:
+            control["checks"].append({"name": f"{k}: receipts - expenditure = published balance", "a": v["balance"], "b": v["published_balance"], "ok": False})
+            control["ok"] = False
+        if v and not (k == "actual" and actual_basis == "probable"):
+            ours = act["net"]["total"] if k == "actual" else sum(x["net"] for x in (versions[k] or {}).values())
+            ok = abs(v["tax_net"] - ours) <= 1.0
+            control["checks"].append({"name": f"{k}: net tax in the Middelen overview = net total of the tax tables", "a": v["tax_net"], "b": round(ours, 1), "ok": ok})
+            control["ok"] &= ok
     rows = []
     for r in ROWS:
         rid = r["id"]
@@ -305,10 +340,15 @@ def build_year(year: int, texts: dict[str, str], fps_path: Path | None) -> dict 
     def tot_of(split):
         return None if split is None else {m: round(sum(x[m] for x in split.values()), 1) for m in ("gross", "passed_on", "net")}
 
-    notes = {}
+    notes: dict = {}
     if versions["adjusted"] is None:
         notes["adjusted"] = ("No full revenue re-estimate was found for the adjusted budget of this year "
                              "(only a targeted adjustment): no adjusted revenue figures are shown.")
+        adj = ADJUSTMENT_DOCS.get(year)
+        if adj:
+            notes["adjusted_doc"] = {**adj, "url": doc_url(adj["doc"])}
+    if actual_basis == "probable":
+        docs_used["actual_non_tax"] = "55K3645001"
     sources = {k: {"doc": d, "title": DOCS[d]["title"], "url": doc_url(d)} for k, d in docs_used.items()}
     return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -320,6 +360,10 @@ def build_year(year: int, texts: dict[str, str], fps_path: Path | None) -> dict 
         "rows": rows,
         "totals": {"initial": tot_of(versions["initial"]), "adjusted": tot_of(versions["adjusted"]), "actual": tot_of(actual_at)},
         "recipients": recipients,
+        "non_tax": {**non_tax, "actual_basis": actual_basis,
+                    "note": ("No realised 2023 receipts in the documents: the 2023 figure is the autumn-2023 estimate (probable)."
+                             if actual_basis == "probable" else None)},
+        "official": official,
         "fps_finance": fps,
         "notes": notes,
         "control": control,
@@ -330,3 +374,81 @@ def find_inputs(raw: Path) -> tuple[dict[str, Path], Path | None]:
     pdfs = {p.stem: p for p in sorted((raw / "dekamer").glob("*.pdf"))} if (raw / "dekamer").is_dir() else {}
     fps = raw / "finance" / "federally-collected-tax-revenues.xlsx"
     return {d: pdfs[d] for d in DOCS if d in pdfs}, fps if fps.exists() else None
+
+
+# ------------------------------------------------------------- non-tax revenue and the official budget balance
+
+OVERVIEW_ROWS = {
+    "fiscal": r"^(Total des recettes fiscales|Totaal van de fiscale ontvangsten)$",
+    "non_tax_current": r"^(Courantes|Lopende)$",
+    "non_tax_capital": r"^(Capital|Kapitaal)$",
+    "non_tax": r"^(Total des recettes non fiscales|Totaal van de niet-fiscale ontvangsten)$",
+    "receipts": r"^(TOTAL DES RECETTES|TOTAAL VAN DE ONTVANGSTEN)$",
+}
+EXPENDITURE_ROWS = {
+    "primary": r"^(Dépenses primaires|Primaire uitgaven)$",
+    "debt": r"^(Dette publique \(hors refinancement\)|Rijksschuld \(zonder herfinanciering\))$",
+    "expenditure": r"^(Dépenses totales|Totaal uitgaven)$",
+    "amortisations": r"^(Amortissements et achats de titres|Aflossingen en aankoop van effecten)$",
+}
+BALANCE_ROW = r"^(III\s?\.?\s*-?\s*)?(Solde net du budget|Nettosaldo van de begroting)"
+
+
+def _first_table(text: str, title_rx: str, must_contain: str) -> list[str] | None:
+    lines = text.splitlines()
+    heads = [i for i, l in enumerate(lines) if HEAD.match(l)]
+    for n, i in enumerate(heads):
+        end = heads[n + 1] if n + 1 < len(heads) else min(len(lines), i + 150)
+        if re.search(title_rx, " ".join(lines[i: i + 6])) and re.search(must_contain, "\n".join(lines[i:end])):
+            return lines[i:end]
+    return None
+
+
+def _rows(lines: list[str], spec: dict[str, str]) -> dict[str, list[float]]:
+    out: dict[str, list[float]] = {}
+    for line in lines:
+        sp = split_line(line)
+        if not sp:
+            continue
+        label, _nested, nums = sp
+        for k, rx in spec.items():
+            if k not in out and re.search(rx, label.strip()):
+                out[k] = nums
+    return out
+
+
+def overview(text: str) -> dict:
+    """Middelen (table 1) and expenditure (table 2, liquidation credits) overview of a toelichting, as the numbers
+    printed in the table columns, plus the published 'solde net du budget' of the front page when there is one."""
+    t1 = _first_table(text, r"Voies et Moyens|Middelen", r"recettes non fiscales|niet-fiscale ontvangsten")
+    t2 = _first_table(text, r"Cr[ée]dits de liquidation|Vereffeningskredieten", r"Dépenses totales|Totaal uitgaven")
+    if not t1 or not t2:
+        raise RevenueError("Middelen / liquidation-credit overview tables not found")
+    front = text[: text.find("TOTAL GÉNÉRAL") if False else 40000]
+    published = None
+    for line in front.splitlines():
+        sp = split_line(line)
+        if sp and re.search(BALANCE_ROW, sp[0]):
+            published = sp[2][0]
+            break
+    return {"receipts": _rows(t1, OVERVIEW_ROWS), "expenditure": _rows(t2, EXPENDITURE_ROWS), "published_balance": published}
+
+
+def _pick(rows: dict[str, list[float]], idx: int) -> dict[str, float]:
+    return {k: v[idx] for k, v in rows.items() if len(v) > idx}
+
+
+def official_block(ov: dict, idx_r: int, idx_e: int) -> dict:
+    r, e = _pick(ov["receipts"], idx_r), _pick(ov["expenditure"], idx_e)
+    for k in ("fiscal", "non_tax", "receipts"):
+        if k not in r:
+            raise RevenueError(f"overview: missing receipts row {k}")
+    if "expenditure" not in e:
+        raise RevenueError("overview: missing total expenditure row")
+    bal = round(r["receipts"] - e["expenditure"], 1)
+    return {
+        "tax_net": r["fiscal"], "non_tax": r["non_tax"], "non_tax_current": r.get("non_tax_current"),
+        "non_tax_capital": r.get("non_tax_capital"), "receipts": r["receipts"],
+        "expenditure": e["expenditure"], "primary": e.get("primary"), "debt_excl_refinancing": e.get("debt"),
+        "balance": bal, "published_balance": ov["published_balance"],
+    }

@@ -65,3 +65,47 @@ def test_do_revenue_skips_without_inputs(tmp_path):
     assert not (tmp_path / "out").exists()
 
 
+
+
+OVERVIEW = """
+   TABEL 1                                                  TABLEAU 1
+   Middelen                                                 Voies et Moyens
+                                    2024         2025
+   Totaal van de fiscale ontvangsten        63.699        65.337     Total des recettes fiscales
+     Lopende                                  5.215         5.094     Courantes
+     Kapitaal                                 1.888         1.299     Capital
+   Totaal van de niet-fiscale ontvangsten    7.103         6.393     Total des recettes non fiscales
+   TOTAAL VAN DE ONTVANGSTEN                70.802        71.731     TOTAL DES RECETTES
+
+   TABEL 2                                                  TABLEAU 2
+   Vereffeningskredieten                                    Crédits de liquidation
+   Primaire uitgaven                        85.968        92.531     Dépenses primaires
+   Rijksschuld (zonder herfinanciering)     11.218        11.641     Dette publique (hors refinancement)
+   Totaal uitgaven                          97.186       104.173     Dépenses totales
+"""
+
+
+def test_overview_and_official_block():
+    ov = R.overview(OVERVIEW)
+    o = R.official_block(ov, 0, 0)
+    assert (o["tax_net"], o["non_tax"], o["receipts"], o["expenditure"]) == (63699.0, 7103.0, 70802.0, 97186.0)
+    assert o["balance"] == -26384.0 and o["debt_excl_refinancing"] == 11218.0
+
+
+def test_balance_reconciliation():
+    from openbudget import balance as B
+
+    exp = {"year": 2024, "totals_included": {"initial_cl": 0, "adjusted_cl": 0, "realised_cl": 95_812_000},
+           "sections": [{"code": "51F", "programmes": [{"allocations": [
+               {"label": {"fr": "Achat de titres", "nl": ""}, "realised_cl_keur": 815_000},
+               {"label": {"fr": "Dérivés", "nl": ""}, "realised_cl_keur": 1_320_000}]}]}]}
+    off = {"receipts": 70802.0, "expenditure": 97186.0, "balance": -26384.0, "published_balance": None}
+    rev = {"year": 2024, "totals": {"initial": None, "adjusted": None, "actual": {"net": 63699.0}},
+           "non_tax": {"initial": None, "adjusted": None, "actual": {"current": 5215.0, "capital": 1888.0, "total": 7103.0},
+                       "actual_basis": "realised", "note": None},
+           "official": {"initial": None, "adjusted": None, "actual": off}, "sources": {}}
+    b = B.build_balance(rev, exp)["kinds"]
+    assert b["initial"] is None
+    a = b["actual"]
+    assert a["balance"] == -25010.0 and a["official"]["gap"] == 1374.0
+    assert a["official"]["other_debt_costs"] == 1320.0 and a["official"]["gap_unexplained"] == 54.0  # securities purchases are not debt costs

@@ -15,7 +15,8 @@ const L = { nl: "Justitie", fr: "Justice", en: "Justice" };
 const src = { publisher: "BOSA", url: "https://x", file: "f.xlsx", level: "basic_allocation" as const, total_cl_keur: 0, total_included_cl_keur: 0 };
 const act = {
   publisher: "Kamer", document: "DOC", date: "2019-01-03", file: "a.pdf", url: "https://y", table: "D", level: "section" as const,
-  total_cl_keur: 0, total_included_cl_keur: 0, debt_split: { interest_821_keur: 0, repayment_891_keur: 0, method: "" },
+  total_cl_keur: 0, total_included_cl_keur: null, total_excl_debt_cl_keur: 0,
+  debt: { section51_keur: 0, repayment_891_keur: 0, interest_821_keur: 0, other_financial_products_881700_keur: 0, securities_separable: false, included_incl_securities_keur: 0, included_excl_all_881700_keur: 0 },
 };
 const hist: FederalHistoryRaw = {
   generated_at: "",
@@ -50,6 +51,11 @@ describe("federal history", () => {
     expect(p[0]).toMatchObject({ initial: null, adjusted: 2000, provisional: null, realised: 1800, detail: "section" });
     expect(p[1]).toMatchObject({ initial: null, adjusted: null, provisional: 2100, detail: "section" });
     expect(p[2]).toMatchObject({ initial: 2500, adjusted: 2600, realised: 2550, detail: "line" });
+  });
+  it("keeps a non-separable actual as a gap, not zero", () => {
+    const h = structuredClone(hist);
+    h.sections[0]!.years["2018"]!.actual_cl_keur = null;
+    expect(mergedPoints([], h, "12")[0]!.realised).toBeNull();
   });
   it("compares actual with the budget the year ran on", () => {
     const p = mergedPoints(current, hist, "12");

@@ -12,7 +12,11 @@ export interface Series {
   id: string;
   label: string;
   points: Record<string, number | null>; // year -> value
+  /** "primary" = thick accent line, "secondary" = thin peer line, "thin" = thinnest peer line. Default: BE primary, others secondary. */
+  emphasis?: "primary" | "secondary" | "thin";
 }
+
+export const emphasisOf = (s: Series) => s.emphasis ?? (s.id === "BE" ? "primary" : "secondary");
 
 /** Mounts children once the box is (nearly) in view. The box has a fixed height, so nothing shifts. */
 function WhenVisible({ children }: { children: ReactNode }) {
@@ -56,8 +60,8 @@ export function TrendChart({ series, years, format, title, yLabel }: { series: S
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-hidden="true">
         {series.map((s) => (
           <li key={s.id} className="inline-flex items-center gap-1">
-            <span className={`inline-block h-0.5 w-5 ${s.id === "BE" ? "h-1 bg-accent" : "bg-peer"}`} />
-            <span className={s.id === "BE" ? "font-semibold text-ink" : ""}>{s.label}</span>
+            <span className={`inline-block w-5 ${emphasisOf(s) === "primary" ? "h-1 bg-accent" : emphasisOf(s) === "thin" ? "h-px bg-peer" : "h-0.5 bg-peer"}`} />
+            <span className={emphasisOf(s) === "primary" ? "font-semibold text-ink" : ""}>{s.label}</span>
           </li>
         ))}
       </ul>
