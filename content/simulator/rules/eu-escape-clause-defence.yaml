@@ -1,0 +1,22 @@
+id: eu-escape-clause-defence
+order: 50
+level: eu-exception
+check: escape-clause-defence
+params: { max_pc_gdp: 1.5, from_year: "2025", to_year: "2028" }
+title:
+  nl: "Uitzondering: extra defensie-uitgaven (2025–2028)"
+  fr: "Exception : dépenses de défense supplémentaires (2025–2028)"
+  en: "Exception: extra defence spending (2025–2028)"
+explanation:
+  nl: "De EU stond België in juli 2025 toe om van het uitgavenpad af te wijken voor extra defensie-uitgaven, tot 1,5 % van het bbp, in 2025–2028. Extra defensie-uitgaven in jouw plan tellen in die jaren dus niet mee voor het tekortpad hierboven (wel voor het tekort en de schuld). De EU legt geen minimum voor defensie-uitgaven op; dat doet de NAVO."
+  fr: "En juillet 2025, l'UE a autorisé la Belgique à s'écarter de la trajectoire de dépenses pour des dépenses de défense supplémentaires, jusqu'à 1,5 % du PIB, en 2025–2028. Les dépenses de défense supplémentaires de votre plan ne comptent donc pas pour la trajectoire ci-dessus ces années-là (mais bien pour le déficit et la dette). L'UE n'impose pas de minimum de dépenses de défense ; c'est l'OTAN qui le fait."
+  en: "In July 2025 the EU allowed Belgium to deviate from its expenditure path for extra defence spending, up to 1.5% of GDP, in 2025–2028. Extra defence spending in your plan therefore does not count against the path above in those years (it still counts for the deficit and the debt). The EU sets no minimum for defence spending; NATO does."
+consequence:
+  nl: "Na 2028 vervalt de uitzondering, behalve voor leveringen van materieel dat vóór eind 2028 is besteld."
+  fr: "Après 2028, l'exception tombe, sauf pour les livraisons de matériel commandé avant fin 2028."
+  en: "After 2028 the exception lapses, except for deliveries of equipment ordered before the end of 2028."
+legal_basis:
+  nl: "Verordening (EU) 2024/1263, art. 26; Aanbeveling van de Raad van 8 juli 2025 (C/2025/3960)"
+  fr: "Règlement (UE) 2024/1263, art. 26 ; recommandation du Conseil du 8 juillet 2025 (C/2025/3960)"
+  en: "Regulation (EU) 2024/1263, Art. 26; Council Recommendation of 8 July 2025 (C/2025/3960)"
+sources: [src-council-rec-2025-3960, src-reg-2024-1263]

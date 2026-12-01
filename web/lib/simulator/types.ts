@@ -13,6 +13,7 @@ export type RuleCheck =
   | "debt-max" // params: threshold_pc_gdp
   | "debt-reduction" // params: above_pc_gdp, min_avg_reduction_pp
   | "net-expenditure" // params: tolerance_pc_gdp (deviation vs the baseline trajectory)
+  | "balance-target" // params: targets {year: balance % GDP}; escape-clause exemption applies
   | "escape-clause-defence" // params: max_pc_gdp, from_year, to_year (used by net-expenditure)
   | "defence-min" // params: threshold_pc_gdp, target_year?
   | "peer-range" // params: none (uses domain peer ranges)
@@ -39,6 +40,20 @@ export interface Trajectory {
   years: Record<string, TrajectoryYear>;
 }
 
+/** Provenance of baseline figures; `derived` = calculated or assumed by openbudget. */
+export interface BaselineNote {
+  field: keyof TrajectoryYear;
+  years: string[];
+  source?: string;
+  derived?: boolean;
+  text: L10n;
+}
+
+/** Other published trajectories, shown as comparison lines only. */
+export interface Comparison extends Omit<Trajectory, "years"> {
+  years: Record<string, { balance_pc_gdp: number; debt_pc_gdp?: number | null }>;
+}
+
 export interface Baseline extends Trajectory {
   /** Proposal ids whose effect is already included in the baseline (can be scrapped). */
   includes_proposals: string[];
@@ -46,13 +61,18 @@ export interface Baseline extends Trajectory {
   implicit_interest_rate?: number | null;
   /** Source id for defence_pc_gdp when it comes from a different publisher (e.g. NATO). */
   defence_source?: string | null;
+  notes?: BaselineNote[];
 }
+
+export type RuleParam = number | string | string[] | Record<string, number>;
 
 export interface Rule {
   id: string;
+  /** Display order. */
+  order?: number;
   level: RuleLevel;
   check: RuleCheck;
-  params: Record<string, number | string | string[]>;
+  params: Record<string, RuleParam>;
   title: L10n;
   explanation: L10n;
   consequence: L10n;
@@ -77,7 +97,7 @@ export interface SimulatorData {
   first_policy_year: string;
   end_year: string;
   baseline: Baseline;
-  comparisons?: Trajectory[];
+  comparisons?: Comparison[];
   rules: Rule[];
   sources: SimSource[];
 }
@@ -172,6 +192,8 @@ export interface Flag {
   detail: Record<string, number | string>;
   /** The baseline itself breaches the rule in (some of) the same years. */
   baselineAlsoBreaches?: boolean;
+  /** Target per year (balance-target). */
+  targets?: Record<string, number>;
   /** Per-code results for domain-level checks (peer-range, entitlement-cut). */
   codes?: Record<string, { value: number; min?: number; max?: number; items?: string[] }>;
 }

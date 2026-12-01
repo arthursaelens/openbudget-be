@@ -1,0 +1,80 @@
+# Sources for the simulator. Every figure in baseline.yaml and every rule threshold refers to one
+# of these ids. Research notes with verbatim quotes: docs/research/04-simulator-sources.md.
+- id: src-rekenhof-aanpassing-2026
+  title: "Rekenhof: Commentaar en opmerkingen bij de ontwerpen van aanpassing van de staatsbegroting voor het begrotingsjaar 2026 (DOC 56 1469/002), section 1.4 and 2"
+  url: https://www.lachambre.be/FLWB/Pdf/56/1469/56K1469002.pdf
+  publisher: Rekenhof / Kamer van volksvertegenwoordigers
+  date: "2026-05-22"
+- id: src-fpb-vooruitzichten-2026-2031
+  title: "Federaal Planbureau: Economische vooruitzichten 2026-2031 (tables 6, 7, A.2)"
+  url: https://www.plan.be/sites/default/files/documents/FOR_MIDTERM_2631_13322_NL.pdf
+  publisher: Federaal Planbureau
+  date: "2026-06-12"
+- id: src-ec-autumn-2026-be
+  title: "European Commission: Autumn 2026 economic forecast for Belgium"
+  url: https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/belgium/economic-forecast-belgium_en
+  publisher: European Commission
+  date: "2026-11-17"
+- id: src-com-2025-263-mtfsp
+  title: "European Commission: COM(2025) 263, assessment of Belgium's medium-term fiscal-structural plan (table 3)"
+  url: https://data.consilium.europa.eu/doc/document/ST-9335-2025-INIT/en/pdf
+  publisher: European Commission / Council of the EU
+  date: "2025-05-21"
+- id: src-council-rec-2025-3698
+  title: "Council Recommendation of 20 June 2025 endorsing the medium-term fiscal-structural plan of Belgium (C/2025/3698)"
+  url: https://eur-lex.europa.eu/eli/C/2025/3698/oj
+  publisher: Council of the EU
+  date: "2025-06-20"
+- id: src-council-10158-26
+  title: "Council doc. 10158/26: recommendation on Belgium's economic, social and fiscal policies (recital 7, EDP held in abeyance)"
+  url: https://data.consilium.europa.eu/doc/document/ST-10158-2026-INIT/en/pdf
+  publisher: Council of the EU
+  date: "2026-06-22"
+- id: src-council-rec-2025-3960
+  title: "Council Recommendation of 8 July 2025 allowing Belgium to deviate from its net expenditure path (national escape clause, defence) (C/2025/3960)"
+  url: https://eur-lex.europa.eu/eli/C/2025/3960
+  publisher: Council of the EU
+  date: "2025-07-08"
+- id: src-tfeu-protocol-12
+  title: "Protocol (No 12) on the excessive deficit procedure, Article 1"
+  url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:12012E/PRO/12
+  publisher: EUR-Lex
+  date: "2012-10-26"
+- id: src-reg-2024-1263
+  title: "Regulation (EU) 2024/1263 on the effective coordination of economic policies and multilateral budgetary surveillance, Articles 7, 8 and 26"
+  url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401263
+  publisher: EUR-Lex
+  date: "2024-04-30"
+- id: src-reg-1467-97-consolidated
+  title: "Regulation (EC) No 1467/97 (excessive deficit procedure), consolidated 30.4.2024, Articles 3(4) and 12"
+  url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:01997R1467-20240430
+  publisher: EUR-Lex
+  date: "2024-04-30"
+- id: src-nato-vilnius-2023
+  title: "NATO Vilnius Summit Communiqué, para. 27"
+  url: https://www.nato.int/cps/en/natohq/official_texts_217320.htm
+  publisher: NATO
+  date: "2023-07-11"
+- id: src-nato-hague-2025
+  title: "NATO The Hague Summit Declaration, paras. 2-3"
+  url: https://www.nato.int/cps/en/natohq/official_texts_236705.htm
+  publisher: NATO
+  date: "2025-06-25"
+- id: src-nato-def-exp-2026
+  title: "NATO: Defence Expenditure of NATO Countries (2014-2026), table 3"
+  url: https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.pdf
+  publisher: NATO
+  date: "2026-07-07"
+- id: src-rekenhof-begroting-2025
+  title: "Rekenhof: Commentaar en opmerkingen bij de ontwerpen van staatsbegroting voor het begrotingsjaar 2025 (DOC 56 0853/004)"
+  url: https://www.dekamer.be/FLWB/pdf/56/0853/56K0853004.pdf
+  publisher: Rekenhof / Kamer van volksvertegenwoordigers
+  date: "2025-05-16"
+- id: eurostat_gov_10dd_edpt1
+  title: "Eurostat gov_10dd_edpt1: government deficit/surplus, debt and associated data"
+  url: https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table
+  publisher: Eurostat
+- id: eurostat_gov_10a_exp
+  title: "Eurostat gov_10a_exp: general government expenditure by function (COFOG)"
+  url: https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table
+  publisher: Eurostat

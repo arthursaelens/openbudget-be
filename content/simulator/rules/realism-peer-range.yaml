@@ -1,0 +1,22 @@
+id: realism-peer-range
+order: 80
+level: realism
+check: peer-range
+params: {}
+title:
+  nl: "Buiten het bereik van vergelijkbare landen"
+  fr: "En dehors de la fourchette des pays comparables"
+  en: "Outside the range of comparable countries"
+explanation:
+  nl: "We vergelijken de uitgaven per domein in jouw plan (in % van het bbp, 2029) met Nederland, Denemarken, Oostenrijk, Duitsland en Zweden. Lager dan het laagste of hoger dan het hoogste land is niet onmogelijk, maar wel ongewoon."
+  fr: "Nous comparons les dépenses par domaine de votre plan (en % du PIB, 2029) avec les Pays-Bas, le Danemark, l'Autriche, l'Allemagne et la Suède. Être en dessous du plus bas ou au-dessus du plus haut n'est pas impossible, mais inhabituel."
+  en: "We compare spending per domain in your plan (as % of GDP, 2029) with the Netherlands, Denmark, Austria, Germany and Sweden. Below the lowest or above the highest is not impossible, but unusual."
+consequence:
+  nl: "Geen regel, alleen een realiteitscheck. De vergelijkingslanden gebruiken de laatste COFOG-gegevens van Eurostat."
+  fr: "Ce n'est pas une règle, seulement un test de réalisme. Les pays de comparaison utilisent les dernières données COFOG d'Eurostat."
+  en: "Not a rule, only a reality check. The comparison countries use Eurostat's latest COFOG data."
+legal_basis:
+  nl: "Geen (vergelijking)"
+  fr: "Aucune (comparaison)"
+  en: "None (comparison)"
+sources: [eurostat_gov_10a_exp]

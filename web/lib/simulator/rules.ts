@@ -19,6 +19,11 @@ function list(rule: Rule, key: string): string[] {
   return Array.isArray(v) ? v : typeof v === "string" ? [v] : [];
 }
 
+function str(rule: Rule, key: string): string {
+  const v = rule.params[key];
+  return typeof v === "string" || typeof v === "number" ? String(v) : "";
+}
+
 function perYear(years: YearResult[], f: (y: YearResult) => number): Record<string, number> {
   return Object.fromEntries(years.map((y) => [y.year, f(y)]));
 }
@@ -36,8 +41,8 @@ export function escapeExemption(rules: Rule[], p: Projection): Record<string, nu
       out[y.year] = 0;
       continue;
     }
-    const from = String(esc.params.from_year ?? "");
-    const to = String(esc.params.to_year ?? "");
+    const from = str(esc, "from_year");
+    const to = str(esc, "to_year");
     const active = (!from || y.year >= from) && (!to || y.year <= to);
     out[y.year] = active ? Math.min(Math.max(y.defence_delta_pc, 0), num(esc, "max_pc_gdp")) : 0;
   }
@@ -115,6 +120,30 @@ export function checkRule(rule: Rule, ctx: CheckContext): Flag {
         detail: { cumulative_pc_gdp: cumulative, exempted_pc_gdp_years: exemptTotal },
       });
     }
+    case "balance-target": {
+      const targets = rule.params.targets;
+      if (!targets || typeof targets !== "object" || Array.isArray(targets)) return flag(rule, { status: "not-evaluated" });
+      const exempt = escapeExemption(data.rules, p);
+      const values: Record<string, number> = {};
+      const breach: string[] = [];
+      let baseBreach = false;
+      for (const y of years) {
+        const t = targets[y.year];
+        if (t == null) continue;
+        const ex = exempt[y.year] ?? 0;
+        values[y.year] = y.balance_pc + ex;
+        if (r1(y.balance_pc + ex) < t) breach.push(y.year);
+        if (r1(y.base_balance_pc) < t) baseBreach = true;
+      }
+      return flag(rule, {
+        status: breach.length ? "breach" : "ok",
+        years: breach,
+        values,
+        detail: { exempted_pc_gdp: Object.values(exempt).reduce((a, b) => a + b, 0) },
+        baselineAlsoBreaches: baseBreach,
+        targets: { ...targets },
+      });
+    }
     case "escape-clause-defence": {
       const exempt = escapeExemption([rule], p);
       const used = Object.entries(exempt).filter(([, v]) => v > 0);
@@ -123,19 +152,19 @@ export function checkRule(rule: Rule, ctx: CheckContext): Flag {
         years: used.map(([y]) => y),
         values: exempt,
         threshold: num(rule, "max_pc_gdp"),
-        detail: { max_pc_gdp: num(rule, "max_pc_gdp"), from: String(rule.params.from_year ?? ""), to: String(rule.params.to_year ?? "") },
+        detail: { max_pc_gdp: num(rule, "max_pc_gdp"), from: str(rule, "from_year"), to: str(rule, "to_year") },
       });
     }
     case "defence-min": {
       const t = num(rule, "threshold_pc_gdp");
       if (years.some((y) => y.defence_pc == null)) return flag(rule, { status: "not-evaluated", threshold: t });
       const values = perYear(years, (y) => y.defence_pc!);
-      const target = String(rule.params.target_year ?? "");
+      const target = str(rule, "target_year");
       if (target && target > data.end_year) {
         const lastDef = years[years.length - 1]?.defence_pc ?? 0;
         return flag(rule, { status: "info", values, threshold: t, detail: { target_year: target, gap_pc_gdp: t - lastDef } });
       }
-      const from = target || String(rule.params.from_year ?? "");
+      const from = target || str(rule, "from_year");
       const breach = years.filter((y) => y.year >= from && r1(y.defence_pc!) < t).map((y) => y.year);
       return flag(rule, { status: breach.length ? "breach" : "ok", years: breach, values, threshold: t });
     }
@@ -176,5 +205,5 @@ export function checkRule(rule: Rule, ctx: CheckContext): Flag {
 }
 
 export function checkRules(ctx: CheckContext): Flag[] {
-  return ctx.data.rules.map((r) => checkRule(r, ctx));
+  return [...ctx.data.rules].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).map((r) => checkRule(r, ctx));
 }

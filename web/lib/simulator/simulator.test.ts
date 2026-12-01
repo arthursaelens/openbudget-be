@@ -57,6 +57,7 @@ const DATA: SimulatorData = {
     rule("nato35", "defence-min", { threshold_pc_gdp: 3.5, target_year: "2035" }, "political-commitment"),
     rule("peer", "peer-range", {}, "realism"),
     rule("ent", "entitlement-cut", { domains: ["GF10"] }, "realism"),
+    rule("path", "balance-target", { targets: { "2027": -2.5, "2029": -2.0 } }),
   ],
   sources: [],
 };
@@ -173,7 +174,7 @@ describe("rules", () => {
       if (!f) throw new Error(id);
       return f;
     };
-    return new Proxy({} as Record<"deficit" | "debt" | "debt-red" | "nep" | "esc" | "nato" | "nato35" | "peer" | "ent", Flag>, { get: (_t, id: string) => get(id) });
+    return new Proxy({} as Record<"deficit" | "debt" | "debt-red" | "nep" | "esc" | "nato" | "nato35" | "peer" | "ent" | "path", Flag>, { get: (_t, id: string) => get(id) });
   };
 
   it("baseline: ok on deficit and net expenditure, breaches debt-max", () => {
@@ -203,6 +204,15 @@ describe("rules", () => {
     expect(f.esc.values["2029"]).toBe(0);
     expect(f.nep.values["2026"]).toBeCloseTo(-0.5);
     expect(f.nep.values["2029"]).toBeCloseTo(-1);
+  });
+
+  it("compares the balance with a target path, exempting defence under the escape clause", () => {
+    expect(run(EMPTY_PLAN).path.years).toEqual(["2029"]);
+    expect(run(EMPTY_PLAN).path.baselineAlsoBreaches).toBe(true);
+    expect(run(plan({ assumptions: { D5: 600 } })).path.status).toBe("ok"); // +0.6% GDP revenue
+    const d = run(plan({ assumptions: { D5: 600, GF02: 400 } })); // +0.4 defence: exempt in 2027, not in 2029
+    expect(d.path.values["2027"]).toBeCloseTo(-2.5 + 0.6 - 0.4 + 0.4, 1);
+    expect(d.path.years).toEqual(["2029"]);
   });
 
   it("flags NATO 2% when the government defence measure is scrapped", () => {
