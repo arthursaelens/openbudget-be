@@ -175,7 +175,7 @@ def do_revenue(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dic
                 if v and v["official"]:
                     o = v["official"]
                     print(f"  balance {year} {k}: computed {v['balance']:.0f}, official {o['balance']:.0f}, gap {o['gap']:.0f} "
-                          f"(other debt costs {o['other_debt_costs']:.0f}, unexplained {o['gap_unexplained']:.0f})")
+                          f"(receipts {o['gap_receipts']:.0f}, expenditure {o['gap_expenditure']:.0f})")
         print(f"revenue {year}: gross bn actual {t['actual']['gross'] / 1e3:.1f} (net {t['actual']['net'] / 1e3:.1f}); "
               f"initial {t['initial']['gross'] / 1e3:.1f}" + (f"; adjusted {t['adjusted']['gross'] / 1e3:.1f}" if t["adjusted"] else "; no adjusted")
               + "; control ok")

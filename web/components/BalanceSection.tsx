@@ -47,7 +47,7 @@ export function BalanceSection({ balances, year, mode, version, vLabel, legendLi
             {t("federal.balance_official", { doc: doc(k), official: money(b.official.balance), receipts: money(b.official.receipts), exp: money(b.official.expenditure), gap: formatSignedAmount(b.official.gap, locale) })}
             {b.official.published_balance === null ? ` ${t("federal.balance_derived")}` : ""}
           </p>
-          <p>{t("federal.balance_gap", { odc: money(b.official.other_debt_costs), unexplained: formatSignedAmount(b.official.gap_unexplained, locale) })}</p>
+          <p>{t("federal.balance_gap", { gap: formatSignedAmount(b.official.gap, locale) })}</p>
         </>
       )}
       {k === "actual" && bal.actual_non_tax_basis === "probable" && (

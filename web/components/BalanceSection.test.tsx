@@ -23,7 +23,7 @@ describe.skipIf(!has)("BalanceSection", () => {
     const html = render("actual", "adjusted");
     expect(html).toContain("Budget balance 2024");
     expect(html).toContain("Official budget balance");
-    expect(html).toContain("other debt costs");
+    expect(html).toContain("same definition of debt costs");
   });
   it("has no figure for the adjusted 2024 budget (no revenue re-estimate)", () => {
     expect(render("approved", "adjusted")).toContain("no full revenue re-estimate");

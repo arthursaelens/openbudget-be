@@ -101,6 +101,24 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
 
   const notes = (r: RowData): ReactNode[] => {
     const out: ReactNode[] = [];
+    if (r.section?.code === "51" && r.section.components?.length) {
+      const key = mode === "actual" ? "realised" : version;
+      out.push(
+        <div key="51">
+          <p>{t("federal.note_51")}</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-4">
+            {r.section.components
+              .filter((c) => Math.abs(c[key]) >= 0.5)
+              .slice(0, 8)
+              .map((c, i) => (
+                <li key={i}>
+                  {fedLabel(c.label, locale)}: {money(c[key])}
+                </li>
+              ))}
+          </ul>
+        </div>,
+      );
+    }
     if (r.section?.code === "01") out.push(<p key="01">{t("federal.note_01")}</p>);
     if (r.section?.code === "06") out.push(<p key="06">{t("federal.note_06")}</p>);
     if (r.section) {
@@ -282,7 +300,7 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
                               <p>
                                 {t("federal.total_info", {
                                   repayment: money(mode === "actual" ? ex.repayment.realised : ex.repayment[version]),
-                                  financial: money(mode === "actual" ? ex.financial.realised : ex.financial[version]),
+                                  securities: money(mode === "actual" ? ex.securities.realised : ex.securities[version]),
                                 })}
                               </p>
                             </InfoToggle>

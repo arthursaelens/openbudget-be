@@ -448,7 +448,7 @@
     "heading_version": "{name} : dépenses par département",
     "actual_vs": "Réalisé {pct} vs budget",
     "total": "Total (hors remboursements de la dette)",
-    "total_info": "Non comptés : remboursements de la dette publique ({repayment}) et autres opérations financières sur la dette ({financial}). Il s'agit du refinancement de dette arrivée à échéance et d'opérations financières, pas de dépenses au sens courant. Les intérêts de la dette sont comptés.",
+    "total_info": "Non comptés : remboursements de la dette publique ({repayment}) et achats de titres ({securities}). Il s'agit du refinancement de dette arrivée à échéance et d'achats de titres, pas de dépenses au sens courant. Les intérêts et autres charges de la dette sont comptés.",
     "note_01": "Une grande partie des recettes fiscales fédérales va directement à d'autres pouvoirs publics : ce sont ici les transferts aux communautés et régions, plus les dotations à la Famille royale, aux parlements, etc.",
     "government": "Gouvernement",
     "resigned": "démission du Premier ministre le {date}",
@@ -485,9 +485,10 @@
     "balance_composition": "Recettes fiscales nettes {tax} + recettes non fiscales {nontax} − dépenses telles que comptées sur cette page {exp} = {balance}.",
     "balance_official": "Solde budgétaire officiel ({doc}) : {official} (recettes {receipts} − dépenses {exp}). Écart avec ici : {gap}.",
     "balance_derived": "Le chiffre officiel est déduit des tableaux de recettes et de dépenses du document (pas de solde publié séparément pour l'année réalisée).",
-    "balance_gap": "Cet écart correspond presque entièrement à d'autres charges de la dette (produits dérivés, différences de change, frais) : l'exposé général les compte dans les dépenses, cette page non ({odc}). Non expliqué : {unexplained}.",
+    "balance_gap": "Le solde budgétaire officiel utilise la même définition des charges de la dette (dette hors refinancement). Reste de l'écart, non expliqué : {gap}.",
     "balance_probable": "Pour 2023, les documents ne contiennent pas de chiffre réalisé pour les recettes non fiscales : l'estimation de l'automne 2023 est utilisée ({nontax}). L'estimation officielle du solde était alors de {official} ; aucun solde réalisé officiel ne figure dans ces documents.",
     "balance_scope": "Base caisse, État fédéral, avant les opérations de trésorerie et le passage à la caisse (le « solde net à financer » est un autre chiffre).",
-    "balance_source_note": "base caisse, millions d'euros ; recettes et solde officiel : Exposé général (Chambre) ; dépenses : crédits de liquidation BOSA comme dans la vue des dépenses"
+    "balance_source_note": "base caisse, millions d'euros ; recettes et solde officiel : Exposé général (Chambre) ; dépenses : crédits de liquidation BOSA comme dans la vue des dépenses",
+    "note_51": "Composition (hors remboursements et achats de titres) :"
   }
 }

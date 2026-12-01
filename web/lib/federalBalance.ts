@@ -14,8 +14,7 @@ export interface BalanceItem {
     gap: number;
     gap_receipts: number;
     gap_expenditure: number;
-    other_debt_costs: number;
-    gap_unexplained: number;
+    debt_costs_counted: number;
   } | null;
   official_estimate?: { receipts: number; expenditure: number; balance: number };
 }

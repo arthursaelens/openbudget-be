@@ -448,7 +448,7 @@
     "heading_version": "{name}: spending by department",
     "actual_vs": "Actual {pct} vs budget",
     "total": "Total (excl. debt repayments)",
-    "total_info": "Not counted: repayments of public debt ({repayment}) and other financial transactions on the debt ({financial}). This is refinancing of maturing debt and financial transactions, not spending in the everyday sense. Interest on the debt is counted.",
+    "total_info": "Not counted: repayments of public debt ({repayment}) and purchases of securities ({securities}). This is refinancing of maturing debt and securities purchases, not spending in the everyday sense. Interest and other public-debt costs are counted.",
     "note_01": "Much federal tax revenue goes straight to other governments: this row holds those transfers to communities and regions, plus endowments to the Royal Family, parliaments and others.",
     "government": "Government",
     "resigned": "Prime Minister resigned on {date}",
@@ -485,9 +485,10 @@
     "balance_composition": "Net tax revenue {tax} + non-tax revenue {nontax} − expenditure as counted on this page {exp} = {balance}.",
     "balance_official": "Official budget balance ({doc}): {official} (receipts {receipts} − expenditure {exp}). Difference with here: {gap}.",
     "balance_derived": "The official figure is derived from the receipts and expenditure tables of the document (no separately published balance for the realised year).",
-    "balance_gap": "The difference is almost entirely other debt costs (derivatives, exchange differences, fees): the toelichting counts them in expenditure, this page does not ({odc}). Unexplained: {unexplained}.",
+    "balance_gap": "The official budget balance uses the same definition of debt costs (debt excluding refinancing). Remaining difference, not explained: {gap}.",
     "balance_probable": "For 2023 the documents have no realised figure for non-tax revenue: the autumn 2023 estimate is used ({nontax}). The official estimate of the balance then was {official}; no official realised balance is in these documents.",
     "balance_scope": "Cash basis, federal state, before treasury operations and the passage to cash (the “net financing balance” is a different figure).",
-    "balance_source_note": "cash basis, million euro; receipts and official balance: Algemene toelichting / Exposé général (Chamber); expenditure: BOSA liquidation credits as in the expenditure view"
+    "balance_source_note": "cash basis, million euro; receipts and official balance: Algemene toelichting / Exposé général (Chamber); expenditure: BOSA liquidation credits as in the expenditure view",
+    "note_51": "Made up of (excluding repayments and securities purchases):"
   }
 }

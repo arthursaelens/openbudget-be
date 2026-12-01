@@ -448,7 +448,7 @@
     "heading_version": "{name}: uitgaven per departement",
     "actual_vs": "Werkelijk {pct} t.o.v. begroting",
     "total": "Totaal (zonder schuldaflossingen)",
-    "total_info": "Niet meegeteld: aflossingen van de overheidsschuld ({repayment}) en andere financiële verrichtingen op de schuld ({financial}). Dat is herfinanciering van vervallen schuld en financiële verrichtingen, geen uitgaven in de gewone zin. Intresten op de schuld zijn wel meegeteld.",
+    "total_info": "Niet meegeteld: aflossingen van de overheidsschuld ({repayment}) en aankoop van effecten ({securities}). Dat is herfinanciering van vervallen schuld en aankoop van effecten, geen uitgaven in de gewone zin. Intresten en andere kosten van de schuld zijn wel meegeteld.",
     "note_01": "Een groot deel van de federale belastingopbrengst gaat rechtstreeks naar andere overheden: hier staan die overdrachten aan gemeenschappen en gewesten, plus de dotaties aan o.a. het Koningshuis en de parlementen.",
     "government": "Regering",
     "resigned": "ontslag van de premier op {date}",
@@ -485,9 +485,10 @@
     "balance_composition": "Netto fiscale ontvangsten {tax} + niet-fiscale ontvangsten {nontax} − uitgaven zoals geteld op deze pagina {exp} = {balance}.",
     "balance_official": "Officieel begrotingssaldo ({doc}): {official} (ontvangsten {receipts} − uitgaven {exp}). Verschil met hier: {gap}.",
     "balance_derived": "Het officiële cijfer is afgeleid uit de ontvangsten- en uitgaventabellen van het document (voor het gerealiseerde jaar staat er geen apart saldo).",
-    "balance_gap": "Dat verschil is bijna volledig andere schuldkosten (o.a. afgeleide producten, wisselkoersverschillen, kosten): de toelichting telt ze bij de uitgaven, deze pagina niet ({odc}). Niet verklaard: {unexplained}.",
+    "balance_gap": "Het officiële begrotingssaldo gebruikt dezelfde definitie van de schuldkosten (schuld zonder herfinanciering). Rest van het verschil, niet verklaard: {gap}.",
     "balance_probable": "Voor 2023 is er geen gerealiseerd cijfer voor de niet-fiscale ontvangsten in de documenten: de raming van najaar 2023 wordt gebruikt ({nontax}). De officiële raming van het saldo toen was {official}; een officieel gerealiseerd saldo staat niet in deze documenten.",
     "balance_scope": "Kasbasis, federale staat, vóór schatkistverrichtingen en overgang naar kasbasis (het ‘netto te financieren saldo’ is een ander cijfer).",
-    "balance_source_note": "kasbasis, miljoen euro; ontvangsten en officieel saldo: Algemene toelichting (Kamer); uitgaven: vereffeningskredieten BOSA zoals op de uitgavenweergave"
+    "balance_source_note": "kasbasis, miljoen euro; ontvangsten en officieel saldo: Algemene toelichting (Kamer); uitgaven: vereffeningskredieten BOSA zoals op de uitgavenweergave",
+    "note_51": "Opgebouwd uit (zonder aflossingen en aankoop van effecten):"
   }
 }
