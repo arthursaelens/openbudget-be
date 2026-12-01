@@ -97,7 +97,7 @@
       "cap_src": "Eurostat, {year}",
       "cap_post": ")",
       "info": "Plus d'explications sur ces chiffres",
-      "note": "Le déficit couvre tous les niveaux de pouvoir (fédéral, régions, communautés, sécurité sociale, local) et existe indépendamment des négociations budgétaires. Le jour 1 est celui des élections fédérales ; le montant par jour est le déficit annuel divisé par le nombre de jours de cette année."
+      "note": "Le déficit couvre tous les niveaux de pouvoir (fédéral, régions, communautés, sécurité sociale, local) et existe indépendamment des négociations budgétaires. Le montant par jour est le déficit annuel divisé par le nombre de jours de cette année."
     }
   },
   "budget": {

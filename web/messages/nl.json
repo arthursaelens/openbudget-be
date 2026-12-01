@@ -97,7 +97,7 @@
       "cap_src": "Eurostat, {year}",
       "cap_post": ")",
       "info": "Meer uitleg over deze cijfers",
-      "note": "Het tekort omvat alle overheidsniveaus (federaal, gewesten, gemeenschappen, sociale zekerheid, lokaal) en bestaat los van de begrotingsonderhandelingen. Dag 1 is de dag van de federale verkiezingen; het bedrag per dag is het jaartekort gedeeld door het aantal dagen van dat jaar."
+      "note": "Het tekort omvat alle overheidsniveaus (federaal, gewesten, gemeenschappen, sociale zekerheid, lokaal) en bestaat los van de begrotingsonderhandelingen. Het bedrag per dag is het jaartekort gedeeld door het aantal dagen van dat jaar."
     }
   },
   "budget": {

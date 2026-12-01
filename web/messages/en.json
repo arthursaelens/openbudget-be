@@ -97,7 +97,7 @@
       "cap_src": "Eurostat, {year}",
       "cap_post": ")",
       "info": "More about these figures",
-      "note": "The deficit covers all levels of government (federal, regions, communities, social security, local) and exists regardless of the budget negotiations. Day 1 is the day of the federal elections; the amount per day is the annual deficit divided by the number of days in that year."
+      "note": "The deficit covers all levels of government (federal, regions, communities, social security, local) and exists regardless of the budget negotiations. The amount per day is the annual deficit divided by the number of days in that year."
     }
   },
   "budget": {
