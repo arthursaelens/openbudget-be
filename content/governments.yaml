@@ -1,6 +1,68 @@
 # Federal governments, factual. All coalition parties are listed with equal treatment.
 # `parties` use actor ids from content/actors/. Every entry needs a source page that was actually opened.
 governments:
+  - id: michel-i
+    name:
+      nl: Regering-Michel I
+      fr: Gouvernement Michel I
+      en: Michel I Government
+    start: 2014-10-11
+    # The source gives 9 December 2018 as the de facto end (N-VA left the government) and 21 December 2018 de jure.
+    end: 2018-12-09
+    prime_minister: Charles Michel
+    prime_minister_party: mr
+    parties: [n-va, mr, cd-v, open-vld]
+    source:
+      title: Michel I Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/Michel_I_Government
+      accessed: 2026-12-02
+  - id: michel-ii
+    name:
+      nl: Regering-Michel II
+      fr: Gouvernement Michel II
+      en: Michel II Government
+    start: 2018-12-09
+    end: 2019-10-27
+    # The source gives 18 December 2018 as the resignation (accepted 21 December); a caretaker government afterwards.
+    resignation: 2018-12-18
+    prime_minister: Charles Michel
+    prime_minister_party: mr
+    parties: [mr, cd-v, open-vld]
+    source:
+      title: Michel II Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/Michel_II_Government
+      accessed: 2026-12-02
+  - id: wilmes-i
+    name:
+      nl: Regering-Wilmès I
+      fr: Gouvernement Wilmès I
+      en: Wilmès I Government
+    start: 2019-10-27
+    end: 2020-03-17
+    # Caretaker minority government, continuation of Michel II (per the source).
+    prime_minister: Sophie Wilmès
+    prime_minister_party: mr
+    parties: [mr, cd-v, open-vld]
+    source:
+      title: Wilmès I Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/Wilm%C3%A8s_I_Government
+      accessed: 2026-12-02
+  - id: wilmes-ii
+    name:
+      nl: Regering-Wilmès II
+      fr: Gouvernement Wilmès II
+      en: Wilmès II Government
+    start: 2020-03-17
+    end: 2020-10-01
+    # Minority government with emergency plenary powers granted by opposition parties (per the source); only the
+    # coalition parties are listed here.
+    prime_minister: Sophie Wilmès
+    prime_minister_party: mr
+    parties: [mr, cd-v, open-vld]
+    source:
+      title: Wilmès II Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/Wilm%C3%A8s_II_Government
+      accessed: 2026-12-02
   - id: de-croo-i
     name:
       nl: Regering-De Croo
