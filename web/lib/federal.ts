@@ -219,3 +219,13 @@ export function sectionSeries(years: FedYear[], code: string): { label: FedSecti
   }
   return first ? { label: first.label, excluded: first.excluded, points: pts } : null;
 }
+
+/** A government with the budget versions (year + kind) of its time that have data; strings are already localised. */
+export interface FedGov {
+  id: string;
+  name: string;
+  start: string;
+  end: string;
+  parties: { id: string; label: string; color?: string }[];
+  versions: { year: number; kind: Version }[];
+}

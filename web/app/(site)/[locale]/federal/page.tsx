@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FederalView } from "@/components/FederalView";
 import { InfoToggle } from "@/components/InfoToggle";
 import { JsonLd } from "@/components/JsonLd";
-import { getFederal, getFederalYears } from "@/lib/data";
-import { toView, type FedYear } from "@/lib/federal";
-import { isLocale } from "@/lib/format";
+import { getFederal, getFederalYears, getGovernments, getProposalsData } from "@/lib/data";
+import { toView, type FedGov, type FedYear } from "@/lib/federal";
+import { isLocale, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { localeUrl, pageMetadata } from "@/lib/seo";
@@ -16,6 +15,24 @@ function allYears(): FedYear[] {
     .map((y) => getFederal(y))
     .filter((r) => r !== null)
     .map(toView);
+}
+function govsFor(years: FedYear[], locale: "nl" | "fr" | "en"): FedGov[] {
+  const actors = getProposalsData().actors;
+  return getGovernments()
+    .governments.map((g) => ({
+      id: g.id,
+      name: pick(g.name, locale),
+      start: g.start,
+      end: g.end,
+      parties: g.parties.map((id) => {
+        const a = actors.find((x) => x.id === id);
+        return { id, label: pick(a?.short ?? a?.name ?? id, locale), color: a?.color };
+      }),
+      versions: years
+        .filter((y) => g.start <= `${y.year}-07-01` && `${y.year}-07-01` <= g.end)
+        .flatMap((y) => (["initial", "adjusted"] as const).filter((k) => y.sources[k]).map((kind) => ({ year: y.year, kind }))),
+    }))
+    .filter((g) => g.versions.length > 0);
 }
 const rangeOf = (ys: FedYear[]) => (ys.length > 1 ? `${ys[0]?.year}–${ys[ys.length - 1]?.year}` : String(ys[0]?.year ?? ""));
 
@@ -41,9 +58,6 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
   return (
     <div className="space-y-6">
       <JsonLd data={[breadcrumbJsonLd(crumbs)]} />
-      <p className="text-sm">
-        <Link href={`/${locale}/budget/`}>{t("federal.back_line")}</Link>
-      </p>
       <header>
         <h1 className="text-2xl font-semibold">{t("federal.title", vars)}</h1>
         <p className="mt-2 max-w-3xl text-muted">{t("federal.intro")}</p>
@@ -57,7 +71,7 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
           </InfoToggle>
         </p>
       </header>
-      <FederalView years={years} />
+      <FederalView years={years} governments={govsFor(years, locale)} />
     </div>
   );
 }

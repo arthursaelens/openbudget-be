@@ -102,8 +102,7 @@
   },
   "budget": {
     "title": "Belgian public finances and budget",
-    "intro": "All governments together, on the European standard (ESA), compared with the EU and other countries.",
-    "federal_link": "Federal state only, by department → Federal budget"
+    "intro": "All governments together, on the European standard (ESA), compared with the EU and other countries."
   },
   "explorer": {
     "loading": "Loading data…",
@@ -111,7 +110,7 @@
     "views": "Budget view",
     "view_expenditure": "Expenditure",
     "view_revenue": "Revenue",
-    "view_balance": "Balance",
+    "view_balance": "Budget balance",
     "hint_expenditure": "Total expenditure and the ten COFOG functions. Use + to show sub-functions (level 2).",
     "hint_revenue": "Total revenue by type. Use + to show sub-items.",
     "hint_balance": "Net lending/borrowing, gross debt and interest expenditure of general government.",
@@ -437,11 +436,10 @@
     "kind_realised_only": "actual only",
     "source_years": "budget and actual {year}",
     "source_note": "liquidation credits (cash), million euro; actual = the 'Real T-2' columns of the budget file two years later",
-    "back_line": "All governments together, comparable with the EU → Public finances",
     "mode": "View",
     "mode_approved": "Approved",
     "mode_actual": "Actual",
-    "version": "Budget",
+    "version": "Budget version",
     "kind_initial": "initial",
     "kind_adjusted": "adjusted",
     "version_name": "{year} – {kind}",
@@ -452,7 +450,6 @@
     "heading_version": "{name}: spending by department",
     "actual_vs": "Actual {pct} vs budget",
     "soon_revenue": "Federal revenue: coming soon. The data is still being researched.",
-    "soon_balance": "Federal balance: coming soon.",
     "total": "Total (excl. debt repayments)",
     "total_info": "Not counted: repayments of public debt ({repayment}) and other financial transactions on the debt ({financial}). This is refinancing of maturing debt and financial transactions, not spending in the everyday sense. Interest on the debt is counted.",
     "note_01": "Much federal tax revenue goes straight to other governments: this row holds those transfers to communities and regions, plus endowments to the Royal Family, parliaments and others.",

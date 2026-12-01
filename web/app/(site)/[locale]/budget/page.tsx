@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BudgetExplorer } from "@/components/BudgetExplorer";
 import { buildExplorerData } from "@/lib/explorer";
-import Link from "next/link";
-import { getFederalYears, getMeta } from "@/lib/data";
+import { getMeta } from "@/lib/data";
 import { isLocale } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { JsonLd } from "@/components/JsonLd";
@@ -24,7 +23,6 @@ export default async function BudgetPage({ params }: { params: Promise<{ locale:
   const meta = getMeta();
   const data = buildExplorerData();
   const years = data.years;
-  const fedYears = getFederalYears();
   const jsonLd = [
     datasetJsonLd({
       locale,
@@ -47,11 +45,6 @@ export default async function BudgetPage({ params }: { params: Promise<{ locale:
       <header>
         <h1 className="text-2xl font-semibold">{t("budget.title")}</h1>
         <p className="mt-2 max-w-3xl text-muted">{t("budget.intro")}</p>
-        {fedYears.length > 0 && (
-          <p className="mt-2 text-sm">
-            <Link href={`/${locale}/federal/`}>{t("budget.federal_link")}</Link>
-          </p>
-        )}
       </header>
       <BudgetExplorer data={data} />
     </div>

@@ -102,8 +102,7 @@
   },
   "budget": {
     "title": "Belgische overheidsfinanciën en begroting",
-    "intro": "Alle overheden samen, volgens de Europese standaard (ESR), vergeleken met de EU en andere landen.",
-    "federal_link": "Alleen de federale staat, per departement → Federale begroting"
+    "intro": "Alle overheden samen, volgens de Europese standaard (ESR), vergeleken met de EU en andere landen."
   },
   "explorer": {
     "loading": "Gegevens laden…",
@@ -111,7 +110,7 @@
     "views": "Begrotingsweergave",
     "view_expenditure": "Uitgaven",
     "view_revenue": "Ontvangsten",
-    "view_balance": "Saldo",
+    "view_balance": "Begrotingssaldo",
     "hint_expenditure": "Totale uitgaven en de tien COFOG-functies. Gebruik + om subfuncties (niveau 2) te tonen.",
     "hint_revenue": "Totale ontvangsten per soort. Gebruik + om onderdelen te tonen.",
     "hint_balance": "Netto-lenen/-uitlenen, bruto schuld en rente-uitgaven van de algemene overheid.",
@@ -437,11 +436,10 @@
     "kind_realised_only": "enkel werkelijk",
     "source_years": "begroting en werkelijk {year}",
     "source_note": "vereffeningskredieten (kas), miljoen euro; werkelijk = kolommen 'Real T-2' van het begrotingsbestand twee jaar later",
-    "back_line": "Alle overheden samen, vergelijkbaar met de EU → Overheidsfinanciën",
     "mode": "Weergave",
     "mode_approved": "Goedgekeurd",
     "mode_actual": "Werkelijk",
-    "version": "Begroting",
+    "version": "Begrotingsversie",
     "kind_initial": "initieel",
     "kind_adjusted": "aangepast",
     "version_name": "{year} – {kind}",
@@ -452,7 +450,6 @@
     "heading_version": "{name}: uitgaven per departement",
     "actual_vs": "Werkelijk {pct} t.o.v. begroting",
     "soon_revenue": "Federale ontvangsten: binnenkort. De gegevens worden nog onderzocht.",
-    "soon_balance": "Federaal saldo: binnenkort.",
     "total": "Totaal (zonder schuldaflossingen)",
     "total_info": "Niet meegeteld: aflossingen van de overheidsschuld ({repayment}) en andere financiële verrichtingen op de schuld ({financial}). Dat is herfinanciering van vervallen schuld en financiële verrichtingen, geen uitgaven in de gewone zin. Intresten op de schuld zijn wel meegeteld.",
     "note_01": "Een groot deel van de federale belastingopbrengst gaat rechtstreeks naar andere overheden: hier staan die overdrachten aan gemeenschappen en gewesten, plus de dotaties aan o.a. het Koningshuis en de parlementen.",

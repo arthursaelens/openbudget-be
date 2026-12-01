@@ -102,8 +102,7 @@
   },
   "budget": {
     "title": "Finances publiques et budget de la Belgique",
-    "intro": "Tous les pouvoirs publics ensemble, selon la norme européenne (SEC), comparés à l'UE et à d'autres pays.",
-    "federal_link": "L'État fédéral seul, par département → Budget fédéral"
+    "intro": "Tous les pouvoirs publics ensemble, selon la norme européenne (SEC), comparés à l'UE et à d'autres pays."
   },
   "explorer": {
     "loading": "Chargement des données…",
@@ -111,7 +110,7 @@
     "views": "Vue budgétaire",
     "view_expenditure": "Dépenses",
     "view_revenue": "Recettes",
-    "view_balance": "Solde",
+    "view_balance": "Solde budgétaire",
     "hint_expenditure": "Dépenses totales et les dix fonctions COFOG. Utilisez + pour afficher les sous-fonctions (niveau 2).",
     "hint_revenue": "Recettes totales par type. Utilisez + pour afficher le détail.",
     "hint_balance": "Capacité/besoin de financement, dette brute et charges d'intérêts des administrations publiques.",
@@ -437,11 +436,10 @@
     "kind_realised_only": "réalisé seulement",
     "source_years": "budget et réalisé {year}",
     "source_note": "crédits de liquidation (caisse), millions d'euros ; réalisé = colonnes « Real T-2 » du fichier budgétaire deux ans plus tard",
-    "back_line": "Tous les pouvoirs publics ensemble, comparables à l'UE → Finances publiques",
     "mode": "Affichage",
     "mode_approved": "Approuvé",
     "mode_actual": "Réalisé",
-    "version": "Budget",
+    "version": "Version du budget",
     "kind_initial": "initial",
     "kind_adjusted": "ajusté",
     "version_name": "{year} – {kind}",
@@ -452,7 +450,6 @@
     "heading_version": "{name} : dépenses par département",
     "actual_vs": "Réalisé {pct} vs budget",
     "soon_revenue": "Recettes fédérales : bientôt. Les données sont à l'étude.",
-    "soon_balance": "Solde fédéral : bientôt.",
     "total": "Total (hors remboursements de la dette)",
     "total_info": "Non comptés : remboursements de la dette publique ({repayment}) et autres opérations financières sur la dette ({financial}). Il s'agit du refinancement de dette arrivée à échéance et d'opérations financières, pas de dépenses au sens courant. Les intérêts de la dette sont comptés.",
     "note_01": "Une grande partie des recettes fiscales fédérales va directement à d'autres pouvoirs publics : ce sont ici les transferts aux communautés et régions, plus les dotations à la Famille royale, aux parlements, etc.",
