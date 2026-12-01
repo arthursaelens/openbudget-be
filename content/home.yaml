@@ -1,15 +1,14 @@
 # Home page: the "days since" counter next to the deficit-per-day figure.
-# No sourced start date for the federal 2027 budget talks was found (press reports
-# conflict: Brussels Times dated 9 Sep 2026 speaks of a "first day of talks",
-# VRT of 14 Sep 2026 says the search "really started" the weekend of 12-13 Sep),
-# so the counter starts at a legal reference date instead: the EU deadline for
-# draft budgetary plans (Regulation (EU) No 473/2013, art. 6(1): "by 15 October").
+# Counts from the federal elections of 9 June 2024 (results announced that night):
+# since then the parties have been negotiating, first on a government, then on budgets.
+# The label states only the verifiable fact (days since the elections), not a claim
+# that negotiations have been continuous.
 counter:
-  start_date: 2026-10-15
+  start_date: 2024-06-09
   label:
-    nl: dagen sinds de EU-deadline voor het ontwerpbegrotingsplan 2027
-    fr: jours depuis l'échéance européenne pour le projet de plan budgétaire 2027
-    en: days since the EU deadline for the 2027 draft budget
-  source_publisher: European Union (EUR-Lex)
-  source_name: Regulation (EU) No 473/2013, Article 6
-  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0473
+    nl: dagen sinds de federale verkiezingen van 9 juni 2024
+    fr: jours depuis les élections fédérales du 9 juin 2024
+    en: days since the federal elections of 9 June 2024
+  source_publisher: Belgian Chamber of Representatives
+  source_name: Results of the federal elections of 9 June 2024 (fiche 09.02)
+  source_url: https://www.dekamer.be/kvvcr/pdf_sections/pri/fiche/en_09_02.pdf

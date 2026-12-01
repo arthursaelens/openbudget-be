@@ -87,10 +87,6 @@
     "deficit": "Solde des administrations publiques (capacité/besoin de financement)",
     "debt": "Dette publique brute",
     "vs_peers": "Comparé aux autres pays",
-    "entry_points": "Rubriques",
-    "entry_budget": "Explorez recettes, dépenses et solde, du total aux domaines fonctionnels (COFOG), face aux autres pays.",
-    "entry_proposals": "Propositions politiques à impact budgétaire : leur contenu, leurs auteurs, leur statut et les estimations de coût par source.",
-    "entry_methodology": "Sources de données, définitions, réserves sur la consolidation et règles de sélection des propositions.",
     "hero": {
       "deficit_title": "Déficit des administrations publiques belges (tous niveaux) par jour",
       "per_day": "par jour",

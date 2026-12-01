@@ -87,10 +87,6 @@
     "deficit": "Overheidssaldo (netto-lenen / -uitlenen)",
     "debt": "Bruto overheidsschuld",
     "vs_peers": "Vergeleken met andere landen",
-    "entry_points": "Onderdelen",
-    "entry_budget": "Verken ontvangsten, uitgaven en saldo, van het totaal tot functionele domeinen (COFOG), naast andere landen.",
-    "entry_proposals": "Politieke voorstellen met budgettaire impact: wat ze zijn, wie ze deed, status en kostenramingen per bron.",
-    "entry_methodology": "Databronnen, definities, consolidatievoorbehouden en de regels voor de selectie van voorstellen.",
     "hero": {
       "deficit_title": "Tekort van de Belgische overheid (alle niveaus) per dag",
       "per_day": "per dag",
