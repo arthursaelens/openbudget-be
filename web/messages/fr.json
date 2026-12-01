@@ -31,7 +31,9 @@
     "unverified_title": "Propositions en cours de vérification manuelle",
     "unverified_desc": "Propositions dont les sources ou chiffres sont encore vérifiés manuellement, avec la raison pour chacune et ce que la vérification automatique contrôle ou non.",
     "history_title": "{domain} : évolution des dépenses depuis 2005",
-    "history_desc": "{domain} : l'évolution des dépenses publiques belges depuis 2005, par année en euros et en % du PIB, avec l'écart en pourcentage par rapport à une année au choix. Source : Eurostat."
+    "history_desc": "{domain} : l'évolution des dépenses publiques belges depuis 2005, par année en euros et en % du PIB, avec l'écart en pourcentage par rapport à une année au choix. Source : Eurostat.",
+    "federal_title": "Budget fédéral vs dépenses réelles par département ({range})",
+    "federal_desc": "Budget fédéral des dépenses (initial et ajusté) à côté des dépenses réalisées par département et programme, {range} (base caisse, État fédéral uniquement). Source : SPF BOSA."
   },
   "nav": {
     "label": "Navigation principale",
@@ -95,7 +97,9 @@
   },
   "budget": {
     "title": "Explorateur du budget",
-    "intro": "Partez du total et descendez par étapes. La Belgique est représentée par une barre ; les autres pays par des repères sur la même échelle. Ouvrez une page de domaine pour les évolutions, les niveaux de pouvoir et les propositions liées."
+    "intro": "Partez du total et descendez par étapes. La Belgique est représentée par une barre ; les autres pays par des repères sur la même échelle. Ouvrez une page de domaine pour les évolutions, les niveaux de pouvoir et les propositions liées.",
+    "federal_link": "Budget fédéral vs dépenses réelles par département",
+    "federal_link_desc": "Budgété (initial et ajusté) comparé au réellement dépensé par département et programme, {range} (base caisse, État fédéral uniquement)."
   },
   "explorer": {
     "loading": "Chargement des données…",
@@ -386,5 +390,47 @@
     "peers_hint_eur": "Les montants en euros ne sont pas comparables entre pays de tailles différentes ; d'où l'affichage en % du PIB.",
     "country": "Pays",
     "difference": "Écart"
+  },
+  "federal": {
+    "title": "Budget fédéral vs dépenses réelles par département ({range})",
+    "intro": "Par département de l'État fédéral : ce qui était budgété (initial et ajusté) et ce qui a réellement été dépensé la même année. Cliquez sur + pour voir les programmes.",
+    "scope_title": "Ce que ces chiffres sont et ne sont pas",
+    "scope_1": "État fédéral uniquement : ni la sécurité sociale, ni les communautés, régions ou pouvoirs locaux. Les transferts vers ces entités figurent bien comme dépenses du budget fédéral (p. ex. les dotations de la section 01).",
+    "scope_2": "Base caisse : crédits de liquidation (paiements) selon la comptabilité budgétaire fédérale, et non la méthode SEC d'Eurostat.",
+    "scope_3": "Ils ne sont donc pas comparables aux chiffres SEC/Eurostat ailleurs sur ce site (COFOG, déficit, dette). Les deux séries ne figurent volontairement jamais dans le même graphique.",
+    "scope_4": "Budgété et réalisé concernent la même année. Le budget initial est le plan d'origine, le budget ajusté la révision en cours d'année (la comparaison la plus équitable avec le réalisé).",
+    "scope_5": "L'écart entre budgété et réalisé n'est ni une faute ni un mérite en soi : il reflète aussi des postes uniques, des provisions, des choix comptables et des changements postérieurs à l'ajustement.",
+    "year": "Année",
+    "include_debt": "Inclure la dette publique (section 51)",
+    "debt_excluded": "La dette publique (section 51 : intérêts et amortissements) n'est pas incluse : initial {initial}, ajusté {adjusted}, réalisé {realised} en {year}.",
+    "debt_included": "Dette publique (section 51) incluse : initial {initial}, ajusté {adjusted}, réalisé {realised} en {year}.",
+    "caption": "Dépenses fédérales par département en {year} : budgété (initial, ajusté) et réalisé",
+    "col_department": "Département",
+    "col_initial": "Budget {year}, initial",
+    "col_adjusted": "Budget {year}, ajusté",
+    "col_realised": "Réalisé {year}",
+    "col_vs_adjusted": "Réalisé vs ajusté",
+    "col_vs_initial": "Réalisé vs initial",
+    "expand": "Afficher les programmes de {name}",
+    "collapse": "Masquer les programmes de {name}",
+    "total_incl": "Total (dette incl.)",
+    "total_excl": "Total (dette excl.)",
+    "label_fallback": "Pas de libellé anglais dans la source : le libellé français (ou néerlandais) est affiché.",
+    "not_matched": "non appariés",
+    "unmatched_budget": "budgété sans ligne réalisée {amount}",
+    "unmatched_realised": "réalisé sans ligne budgétaire {amount}",
+    "match_title": "Appariement budget et réalisé",
+    "match_text": "Les lignes budgétaires et les lignes réalisées sont appariées sur le code de l'allocation de base. Pour {year}, {budget} du montant du budget ajusté trouve une ligne réalisée et {realised} du montant réalisé trouve une ligne budgétaire (budget initial : {ibudget} et {irealised}). Les lignes sans partenaire restent dans les totaux et sont signalées par département.",
+    "unmatched_list": "Principales lignes sans partenaire ({count})",
+    "line": "Ligne",
+    "kind": "Type",
+    "kind_budget_only": "budgété seulement",
+    "kind_realised_only": "réalisé seulement",
+    "source_years": "budget et réalisé {year}",
+    "source_note": "montants : crédits de liquidation (caisse), en millions d'euros ; réalisé = colonnes « Real T-2 » du fichier budgétaire deux ans plus tard",
+    "read_title": "Lire les chiffres",
+    "read_1": "Les grands écarts reflètent souvent des postes uniques ou des provisions. La section 06 contient des provisions interdépartementales réparties entre départements en cours d'année : beaucoup de budget, peu de réalisé. En 2024, la section 18 comprenait une dépense unique de 6,7 Md € pour la reconstitution du Fonds de garantie. Le budget ajusté 2024 diffère peu du budget initial.",
+    "read_2": "Dans la source, les lignes ont un nom de programme ; le nom de la division organique figure en dessous. Pour certaines lignes, la répartition entre départements est un choix comptable.",
+    "back_to_budget": "Retour à l'explorateur du budget"
   }
 }

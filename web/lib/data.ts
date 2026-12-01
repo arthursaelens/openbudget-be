@@ -4,6 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import type { FederalRaw } from "./federal";
 
 export type Locale = "nl" | "fr" | "en";
 export type L10n = Partial<Record<Locale, string>>;
@@ -209,6 +210,22 @@ export function getFiscal(geo: string): Fiscal | null {
 /** Verification results keyed by proposal id ({} when the file is absent). */
 export function getVerification(): Verification {
   return readJson<Verification>("verification.json", true) ?? {};
+}
+/** Federal budget per department (BOSA workbook), or null when no file for that year is committed. */
+export function getFederal(year: number): FederalRaw | null {
+  return readJson<FederalRaw>(`federal/expenditure-${year}.json`, true);
+}
+/** Budget years with federal data (committed under data/generated/federal/), ascending. */
+export function getFederalYears(): number[] {
+  const { dir } = dataLocation();
+  const d = path.join(dir, "federal");
+  if (!fs.existsSync(d)) return [];
+  return fs
+    .readdirSync(d)
+    .map((f) => /^expenditure-(\d{4})\.json$/.exec(f)?.[1])
+    .filter((y): y is string => !!y)
+    .map(Number)
+    .sort((a, b) => a - b);
 }
 export function getSubsectors(): Subsectors | null {
   return readJson<Subsectors>("subsectors/BE.json", true);

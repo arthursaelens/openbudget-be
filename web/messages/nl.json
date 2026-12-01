@@ -31,7 +31,9 @@
     "unverified_title": "Voorstellen die nog manueel worden nagekeken",
     "unverified_desc": "Voorstellen waarvan bronnen of cijfers nog manueel worden gecontroleerd, met de reden per voorstel en wat de automatische verificatie wel en niet nagaat.",
     "history_title": "{domain}: evolutie van de uitgaven sinds 2005",
-    "history_desc": "{domain}: hoe de Belgische overheidsuitgaven evolueerden sinds 2005, per jaar in euro en in % van het bbp, met het procentuele verschil tegenover een jaar naar keuze. Bron: Eurostat."
+    "history_desc": "{domain}: hoe de Belgische overheidsuitgaven evolueerden sinds 2005, per jaar in euro en in % van het bbp, met het procentuele verschil tegenover een jaar naar keuze. Bron: Eurostat.",
+    "federal_title": "Federale begroting vs werkelijke uitgaven per departement ({range})",
+    "federal_desc": "Federale uitgavenbegroting (initieel en aangepast) naast de werkelijke uitgaven per departement en programma, {range} (kasbasis, enkel de federale staat). Bron: FOD BOSA."
   },
   "nav": {
     "label": "Hoofdnavigatie",
@@ -95,7 +97,9 @@
   },
   "budget": {
     "title": "Begrotingsverkenner",
-    "intro": "Begin bij het totaal en ga stap voor stap dieper. België wordt als balk getoond; andere landen als markeringen op dezelfde schaal. Open een domeinpagina voor evoluties, overheidsniveaus en gekoppelde voorstellen."
+    "intro": "Begin bij het totaal en ga stap voor stap dieper. België wordt als balk getoond; andere landen als markeringen op dezelfde schaal. Open een domeinpagina voor evoluties, overheidsniveaus en gekoppelde voorstellen.",
+    "federal_link": "Federale begroting vs werkelijke uitgaven per departement",
+    "federal_link_desc": "Begroot (initieel en aangepast) versus werkelijk uitgegeven per departement en programma, {range} (kasbasis, enkel de federale staat)."
   },
   "explorer": {
     "loading": "Gegevens laden…",
@@ -386,5 +390,47 @@
     "peers_hint_eur": "Bedragen in euro zijn niet vergelijkbaar tussen landen van verschillende grootte; daarom in % van het bbp.",
     "country": "Land",
     "difference": "Verschil"
+  },
+  "federal": {
+    "title": "Federale begroting vs werkelijke uitgaven per departement ({range})",
+    "intro": "Per departement van de federale staat: wat was begroot (initieel en aangepast) en wat werd in hetzelfde jaar werkelijk uitgegeven. Klik op + om de programma's te zien.",
+    "scope_title": "Wat deze cijfers wel en niet zijn",
+    "scope_1": "Enkel de federale staat: niet de sociale zekerheid, gemeenschappen, gewesten of lokale besturen. Overdrachten aan die entiteiten staan wel als uitgave in de federale begroting (bv. dotaties in sectie 01).",
+    "scope_2": "Kasbasis: vereffeningskredieten (betalingen) volgens de federale begrotingsboekhouding, niet de ESR-methode van Eurostat.",
+    "scope_3": "Daarom niet vergelijkbaar met de ESR/Eurostat-cijfers elders op deze site (COFOG, tekort, schuld). Beide reeksen staan bewust nooit in dezelfde grafiek.",
+    "scope_4": "Begroot en werkelijk horen bij hetzelfde jaar. De initiële begroting is het oorspronkelijke plan, de aangepaste begroting de herziening tijdens het jaar (de eerlijkere vergelijking met de werkelijke uitgaven).",
+    "scope_5": "Het verschil tussen begroot en werkelijk is geen fout of verdienste op zich: het weerspiegelt ook eenmalige posten, provisies, boekhoudkundige keuzes en wijzigingen na de begrotingsaanpassing.",
+    "year": "Jaar",
+    "include_debt": "Overheidsschuld (sectie 51) meetellen",
+    "debt_excluded": "Overheidsschuld (sectie 51: intresten en aflossingen) is niet inbegrepen: initieel {initial}, aangepast {adjusted}, werkelijk {realised} in {year}.",
+    "debt_included": "Inclusief overheidsschuld (sectie 51): initieel {initial}, aangepast {adjusted}, werkelijk {realised} in {year}.",
+    "caption": "Federale uitgaven per departement in {year}: begroot (initieel, aangepast) en werkelijk",
+    "col_department": "Departement",
+    "col_initial": "Begroting {year}, initieel",
+    "col_adjusted": "Begroting {year}, aangepast",
+    "col_realised": "Werkelijk {year}",
+    "col_vs_adjusted": "Werkelijk t.o.v. aangepast",
+    "col_vs_initial": "Werkelijk t.o.v. initieel",
+    "expand": "Toon programma's van {name}",
+    "collapse": "Verberg programma's van {name}",
+    "total_incl": "Totaal (incl. schuld)",
+    "total_excl": "Totaal (excl. schuld)",
+    "label_fallback": "Geen Engelse benaming in de bron: de Franse (of Nederlandse) benaming wordt getoond.",
+    "not_matched": "niet gekoppeld",
+    "unmatched_budget": "begroot zonder werkelijke lijn {amount}",
+    "unmatched_realised": "werkelijk zonder begrotingslijn {amount}",
+    "match_title": "Koppeling begroting en werkelijk",
+    "match_text": "Begrotingslijnen en werkelijke lijnen worden gekoppeld op de code van de basisallocatie. Voor {year} vindt {budget} van het aangepaste begrotingsbedrag een werkelijke lijn en {realised} van het werkelijke bedrag een begrotingslijn (initiële begroting: {ibudget} en {irealised}). Lijnen zonder partner blijven in de totalen en worden per departement vermeld.",
+    "unmatched_list": "Grootste lijnen zonder partner ({count})",
+    "line": "Lijn",
+    "kind": "Soort",
+    "kind_budget_only": "enkel begroot",
+    "kind_realised_only": "enkel werkelijk",
+    "source_years": "begroting en werkelijk {year}",
+    "source_note": "bedragen: vereffeningskredieten (kas), in miljoen euro; werkelijk = kolommen 'Real T-2' van het begrotingsbestand twee jaar later",
+    "read_title": "De cijfers lezen",
+    "read_1": "Grote verschillen weerspiegelen vaak eenmalige posten of provisies. Sectie 06 bevat interdepartementale provisies die tijdens het jaar over departementen worden verdeeld: daar staat veel begroot en weinig werkelijk. In 2024 omvatte sectie 18 een eenmalige uitgave van 6,7 mld. € voor het herstel van het Garantiefonds. De aangepaste begroting 2024 wijkt weinig af van de initiële.",
+    "read_2": "In de bron hebben de lijnen een programmanaam; de naam van de organisatieafdeling staat eronder. Voor sommige lijnen is de verdeling over departementen een boekhoudkundige keuze.",
+    "back_to_budget": "Terug naar de begrotingsverkenner"
   }
 }

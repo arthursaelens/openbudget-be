@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import { fedLabel, realisedVs, sortRows, sumSections, toView, type FedSection, type FederalRaw } from "./federal";
+
+const un = { budget_only_adjusted_cl_keur: 0, budget_only_initial_cl_keur: 0, realised_only_cl_keur: 500 };
+const raw = {
+  year: 2024,
+  generated_at: "2026-12-01T00:00:00Z",
+  sources: { initial: null, adjusted: null, realised: null },
+  match: {},
+  unmatched_lines: [{ code: "x", section: "12", match: "realised_only", label: { nl: "a", fr: "b" }, initial_cl_keur: 0, adjusted_cl_keur: 0, realised_cl_keur: 500 }],
+  sections: [
+    {
+      code: "12", label: { nl: "Justitie", fr: "Justice", en: "Justice" }, debt: false,
+      initial_cl_keur: 3000, adjusted_cl_keur: 4000, realised_cl_keur: 2000, unmatched: un,
+      programmes: [{ code: "12.56.1", label: { nl: "A", fr: "B" }, division_label: null, initial_cl_keur: 3000, adjusted_cl_keur: 4000, realised_cl_keur: 2000, unmatched: un }],
+    },
+    {
+      code: "51", label: { nl: "Schuld", fr: "Dette", en: "Debt" }, debt: true,
+      initial_cl_keur: 10000, adjusted_cl_keur: 0, realised_cl_keur: 9000, unmatched: { ...un, realised_only_cl_keur: 0 }, programmes: [],
+    },
+  ],
+} as unknown as FederalRaw;
+
+describe("federal helpers", () => {
+  const v = toView(raw);
+  it("converts thousands of euro to million euro and keeps unmatched amounts", () => {
+    expect(v.sections[0]!.adjusted).toBe(4);
+    expect(v.sections[0]!.realisedOnly).toBe(0.5);
+    expect(v.sections[0]!.programmes[0]!.realised).toBe(2);
+    expect(v.unmatchedLines[0]!).toMatchObject({ kind: "realised_only", realised: 0.5 });
+  });
+  it("sums with and without debt", () => {
+    expect(sumSections(v.sections, false)).toMatchObject({ initial: 3, adjusted: 4, realised: 2 });
+    expect(sumSections(v.sections, true)).toMatchObject({ initial: 13, adjusted: 4, realised: 11 });
+  });
+  it("compares realised with a budget and ignores a zero budget", () => {
+    expect(realisedVs({ initial: 3, adjusted: 4, realised: 2 }, "adjusted")).toBeCloseTo(-50);
+    expect(realisedVs({ initial: 3, adjusted: 4, realised: 6 }, "initial")).toBeCloseTo(100);
+    expect(realisedVs({ initial: 3, adjusted: 0, realised: 6 }, "adjusted")).toBeNull();
+  });
+  it("sorts, putting missing comparisons last in both directions", () => {
+    const rows: FedSection[] = v.sections;
+    const by = (k: Parameters<typeof sortRows>[1], d: "asc" | "desc") => sortRows(rows, k, d, (r) => r.label.en ?? "", "en").map((r) => r.code);
+    expect(by("vsAdjusted", "asc")).toEqual(["12", "51"]);
+    expect(by("vsAdjusted", "desc")).toEqual(["12", "51"]);
+    expect(by("realised", "desc")).toEqual(["51", "12"]);
+    expect(by("name", "asc")).toEqual(["51", "12"]);
+  });
+  it("falls back to FR then NL for English labels", () => {
+    expect(fedLabel({ nl: "A", fr: "B" }, "en")).toBe("B");
+    expect(fedLabel({ nl: "A" }, "en")).toBe("A");
+    expect(fedLabel({ nl: "A", fr: "B" }, "nl")).toBe("A");
+  });
+});

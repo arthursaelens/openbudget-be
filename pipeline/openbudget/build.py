@@ -5,7 +5,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from . import config, content, eurostat, nbb
+from . import bosa, config, content, eurostat, nbb
 from .labels import build_labels
 from .transform import (add_interest_to_nature, build_expenditure, build_fiscal, build_revenue, latest_year)
 
@@ -114,8 +114,34 @@ def do_compile_content(out: Path = config.GENERATED, content_dir: Path | None = 
     return compiled
 
 
+def do_bosa(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dict]:
+    """Parse the BOSA budget workbooks in data/raw/bosa/ -> federal/expenditure-<year>.json.
+
+    One file per year for which the budget (initial and/or adjusted) and the realised amounts are both
+    available. Skips quietly when no workbook is present (the committed JSON is kept)."""
+    paths = bosa.find_workbooks(raw)
+    if not paths:
+        print(f"bosa: no workbook in {raw / 'bosa'}, keeping committed federal/ JSON")
+        return []
+    files = [bosa.parse_file(p) for p in paths]
+    results = bosa.build_all(files)
+    for d in results:
+        dump_stable(out / "federal" / f"expenditure-{d['year']}.json", d)
+        t, x = d["totals"], d["totals_ex_debt"]
+        bn = lambda v: f"{v / 1e6:.2f}"  # noqa: E731
+        print(f"bosa {d['year']}: CL bn initial {bn(t['initial_cl'])} adjusted {bn(t['adjusted_cl'])} realised {bn(t['realised_cl'])}"
+              f" (ex debt {bn(x['initial_cl'])} / {bn(x['adjusted_cl'])} / {bn(x['realised_cl'])}); control totals ok")
+        for k, m in d["match"].items():
+            print(f"  match {k}: budget {m['budget_abs_share_matched']:.2%}, realised {m['realised_abs_share_matched']:.2%}")
+    skipped = sorted({f["year"] for f in files} - {d["year"] for d in results})
+    if skipped:
+        print(f"bosa: no output for budget years {skipped} (realised amounts not available yet or no budget file)")
+    return results
+
+
 def do_build(refresh=False, offline=False):
     fetched, labels, sub = do_fetch(refresh, offline)
     meta = do_transform(fetched, labels, sub)
     do_compile_content()
+    do_bosa()
     return meta

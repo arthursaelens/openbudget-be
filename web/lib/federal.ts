@@ -1,0 +1,166 @@
+/**
+ * Federal budget vs realised spending per department (BOSA). Pure helpers, safe for client and server.
+ * Federal state only, cash basis (liquidation credits): never combine with Eurostat/ESA figures.
+ */
+import type { Locale } from "./data";
+import { pctChange } from "./history";
+
+type Amounts = {
+  initial_cl_keur: number;
+  adjusted_cl_keur: number;
+  realised_cl_keur: number;
+};
+interface Unmatched {
+  budget_only_adjusted_cl_keur: number;
+  budget_only_initial_cl_keur: number;
+  realised_only_cl_keur: number;
+}
+interface SourceRef {
+  publisher: string;
+  url: string;
+  file: string;
+  retrieved?: string | null;
+  reference_date?: string | null;
+}
+interface MatchRate {
+  budget_abs_share_matched: number | null;
+  realised_abs_share_matched: number | null;
+}
+
+/** Raw JSON as written by pipeline/openbudget/bosa.py (amounts in thousands of euro). */
+export interface FederalRaw {
+  year: number;
+  generated_at: string;
+  sources: { initial: SourceRef | null; adjusted: SourceRef | null; realised: SourceRef | null };
+  match: { initial?: MatchRate; adjusted?: MatchRate };
+  unmatched_lines: { code: string; section: string; match: "budget_only" | "realised_only"; label: { nl: string; fr: string } }[] &
+    Partial<Amounts>[];
+  sections: (Amounts & {
+    code: string;
+    label: { nl: string; fr: string; en: string };
+    debt: boolean;
+    unmatched: Unmatched;
+    programmes: (Amounts & {
+      code: string;
+      label: { nl: string; fr: string };
+      division_label: { nl: string; fr: string } | null;
+      unmatched: Unmatched;
+    })[];
+  })[];
+}
+
+export interface Fig {
+  /** million euro, liquidation credits / realised liquidations */
+  initial: number;
+  adjusted: number;
+  realised: number;
+  /** million euro on lines without a partner in the other file (kept in the figures above) */
+  budgetOnly: number;
+  realisedOnly: number;
+}
+export interface FedProgramme extends Fig {
+  code: string;
+  label: { nl: string; fr: string; en?: string };
+  division: { nl: string; fr: string } | null;
+}
+export interface FedSection extends Fig {
+  code: string;
+  label: { nl: string; fr: string; en?: string };
+  debt: boolean;
+  programmes: FedProgramme[];
+}
+export interface FedUnmatchedLine {
+  code: string;
+  section: string;
+  kind: "budget_only" | "realised_only";
+  label: { nl: string; fr: string };
+  initial: number;
+  adjusted: number;
+  realised: number;
+}
+export interface FedYear {
+  year: number;
+  generatedAt: string;
+  sources: FederalRaw["sources"];
+  match: FederalRaw["match"];
+  sections: FedSection[];
+  unmatchedLines: FedUnmatchedLine[];
+}
+
+const mio = (keur: number | undefined) => (keur ?? 0) / 1000;
+
+function fig(a: Amounts, u: Unmatched): Fig {
+  return {
+    initial: mio(a.initial_cl_keur),
+    adjusted: mio(a.adjusted_cl_keur),
+    realised: mio(a.realised_cl_keur),
+    budgetOnly: mio(u.budget_only_adjusted_cl_keur || u.budget_only_initial_cl_keur),
+    realisedOnly: mio(u.realised_only_cl_keur),
+  };
+}
+
+/** Compact view for the page: sections and programmes only (allocations stay in the JSON). */
+export function toView(raw: FederalRaw): FedYear {
+  return {
+    year: raw.year,
+    generatedAt: raw.generated_at,
+    sources: raw.sources,
+    match: raw.match,
+    sections: raw.sections.map((s) => ({
+      code: s.code,
+      label: s.label,
+      debt: s.debt,
+      ...fig(s, s.unmatched),
+      programmes: s.programmes.map((p) => ({
+        code: p.code,
+        label: p.label,
+        division: p.division_label,
+        ...fig(p, p.unmatched),
+      })),
+    })),
+    unmatchedLines: (raw.unmatched_lines as unknown as Record<string, unknown>[]).map((u) => ({
+      code: u.code as string,
+      section: u.section as string,
+      kind: u.match as "budget_only" | "realised_only",
+      label: u.label as { nl: string; fr: string },
+      initial: mio(u.initial_cl_keur as number),
+      adjusted: mio(u.adjusted_cl_keur as number),
+      realised: mio(u.realised_cl_keur as number),
+    })),
+  };
+}
+
+/** Labels exist in NL and FR only (the sources have no English): English falls back to FR, then NL. */
+export function fedLabel(l: { nl?: string; fr?: string; en?: string }, locale: Locale): string {
+  if (locale === "en") return l.en ?? l.fr ?? l.nl ?? "";
+  return (locale === "nl" ? (l.nl ?? l.fr) : (l.fr ?? l.nl)) ?? "";
+}
+export const labelIsFallback = (l: { en?: string }, locale: Locale) => locale === "en" && !l.en;
+
+export type SortKey = "name" | "initial" | "adjusted" | "realised" | "vsAdjusted" | "vsInitial";
+export type SortDir = "asc" | "desc";
+
+type Cmp = { initial: number; adjusted: number; realised: number };
+/** Realised spending relative to a budget, in %. Null when the budget is not positive. */
+export const realisedVs = (r: Cmp, base: "adjusted" | "initial"): number | null => (r[base] > 0 ? pctChange(r.realised, r[base]) : null);
+
+export function sortRows<T extends Cmp & { code: string }>(rows: T[], key: SortKey, dir: SortDir, nameOf: (r: T) => string, locale: string): T[] {
+  const sign = dir === "asc" ? 1 : -1;
+  const val = (r: T): number | null =>
+    key === "vsAdjusted" ? realisedVs(r, "adjusted") : key === "vsInitial" ? realisedVs(r, "initial") : key === "name" ? null : r[key];
+  return [...rows].sort((a, b) => {
+    if (key === "name") return sign * nameOf(a).localeCompare(nameOf(b), locale);
+    const x = val(a);
+    const y = val(b);
+    if (x === null && y === null) return a.code.localeCompare(b.code);
+    if (x === null) return 1; // missing values always last
+    if (y === null) return -1;
+    return x === y ? a.code.localeCompare(b.code) : sign * (x - y);
+  });
+}
+
+export function sumSections(sections: FedSection[], includeDebt: boolean): Fig {
+  const used = sections.filter((s) => includeDebt || !s.debt);
+  const add = (k: keyof Fig) => used.reduce((a, s) => a + s[k], 0);
+  return { initial: add("initial"), adjusted: add("adjusted"), realised: add("realised"), budgetOnly: add("budgetOnly"), realisedOnly: add("realisedOnly") };
+}

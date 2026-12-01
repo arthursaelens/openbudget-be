@@ -34,7 +34,9 @@ pipeline/   Python package `openbudget` (uv): Eurostat + NBB fetchers, JSON-stat
             transform, content compiler, verifier (verify.py, units.py, sources.py)
 data/raw/          cached API responses and fetched sources (gitignored)
 data/generated/    JSON consumed by the website (committed): meta, labels, expenditure/,
-                   revenue/, fiscal/, subsectors/BE.json, proposals.json, verification.json
+                   revenue/, fiscal/, subsectors/BE.json, federal/expenditure-<year>.json (BOSA
+                   budget vs realised per department, cash basis, NOT comparable with ESA),
+                   proposals.json, verification.json
 content/    proposals/*.yaml (40), actors/*.yaml (22), schema/*.json, validate.py
 web/        Next.js 16, React 19, Tailwind 4, Recharts 3, TS strict, static export → web/out
 docs/       ARCHITECTURE.md (binding spec + data contracts), METHODOLOGY.md, CONTRIBUTING.md,
