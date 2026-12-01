@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { extent } from "@/lib/budget";
 import type { BalanceItem, BalanceKind, BalanceRaw } from "@/lib/federalBalance";
-import { formatEurMio, formatSignedAmount } from "@/lib/format";
+import { formatSignedUnit, formatUnit, type FedUnit } from "@/lib/fedUnits";
 import { InfoToggle } from "./InfoToggle";
 import { useI18n } from "./I18nProvider";
 import { Track, type PeerMark } from "./Track";
@@ -15,25 +15,49 @@ interface Props {
   version: "initial" | "adjusted";
   vLabel: (v: "initial" | "adjusted") => string;
   legendLink: (v: "initial" | "adjusted", swatch: ReactNode) => ReactNode;
+  unit: FedUnit;
+  /** multiplier from million euro to the unit; null = no yardstick for this year */
+  k: number | null;
 }
 
-export function BalanceSection({ balances, year, mode, version, vLabel, legendLink }: Props) {
+export function BalanceSection({ balances, year, mode, version, vLabel, legendLink, unit, k }: Props) {
   const { t, locale } = useI18n();
   const bal = balances.find((b) => b.year === year);
   if (!bal) return <p className="rounded border border-line bg-surface p-4 text-sm text-muted">{t("federal.rev_none", { year })}</p>;
-  const money = (v: number) => formatEurMio(v, locale);
+  const money = (v: number) => (k === null ? "–" : formatUnit(v * k, unit, locale));
+  const signed = (v: number) => (k === null ? "–" : formatSignedUnit(v * k, unit, locale));
+  const sc = (v: number | null) => (k === null || v === null ? null : v * k);
   const kind: BalanceKind = mode === "actual" ? "actual" : version;
   const item = bal.kinds[kind];
-  const marks: PeerMark[] =
-    mode === "actual"
-      ? [
-          { geo: "ADJ", label: vLabel("adjusted"), value: bal.kinds.adjusted?.balance ?? null, text: "", style: "bar" },
-          { geo: "INI", label: vLabel("initial"), value: bal.kinds.initial?.balance ?? null, text: "", style: "bar-light" },
-        ]
-      : [{ geo: "ACT", label: t("federal.legend_actual_short"), value: bal.kinds.actual?.balance ?? null, text: "", style: "bar" }];
-  const domain = extent([item?.balance, ...marks.map((m) => m.value)]);
-  const reference: BalanceItem | null = mode === "actual" ? (bal.kinds.adjusted ?? bal.kinds.initial) : bal.kinds.actual;
-  const delta = item && reference ? (mode === "actual" ? item.balance - reference.balance : reference.balance - item.balance) : null;
+  // one marker: the initial budget in actual mode, actual spending in approved mode
+  const markVal = mode === "actual" ? (bal.kinds.initial?.balance ?? null) : (bal.kinds.actual?.balance ?? null);
+  const marks: PeerMark[] = [
+    {
+      geo: mode === "actual" ? "INI" : "ACT",
+      label: mode === "actual" ? vLabel("initial") : t("federal.legend_actual_short"),
+      value: sc(markVal),
+      text: markVal === null ? "" : money(markVal),
+      style: "bar",
+    },
+  ];
+  const domain = extent([sc(item?.balance ?? null), ...marks.map((m) => m.value)]);
+  // difference (not %): actual vs initial; approved: adjusted vs initial of the year, initial vs initial of the previous year
+  const prevInitial = balances.find((b) => b.year === year - 1)?.kinds.initial ?? null;
+  let delta: number | null = null;
+  let deltaKey = "federal.balance_vs_initial";
+  let deltaYear: number | undefined;
+  if (item) {
+    if (mode === "actual") delta = bal.kinds.initial ? item.balance - bal.kinds.initial.balance : null;
+    else if (version === "adjusted") {
+      delta = bal.kinds.initial ? item.balance - bal.kinds.initial.balance : null;
+      deltaKey = "federal.balance_vs_initial_year";
+      deltaYear = year;
+    } else {
+      delta = prevInitial ? item.balance - prevInitial.balance : null;
+      deltaKey = "federal.balance_vs_initial_year";
+      deltaYear = year - 1;
+    }
+  }
   const doc = (k: BalanceKind) => (k === "actual" ? (bal.sources[bal.actual_non_tax_basis === "probable" ? "actual_non_tax" : "actual"]?.doc ?? "") : (bal.sources[k]?.doc ?? ""));
 
   const info = (b: BalanceItem, k: BalanceKind) => (
@@ -44,15 +68,16 @@ export function BalanceSection({ balances, year, mode, version, vLabel, legendLi
       {b.official && (
         <>
           <p>
-            {t("federal.balance_official", { doc: doc(k), official: money(b.official.balance), receipts: money(b.official.receipts), exp: money(b.official.expenditure), gap: formatSignedAmount(b.official.gap, locale) })}
+            {t("federal.balance_official", { doc: doc(k), official: money(b.official.balance), receipts: money(b.official.receipts), exp: money(b.official.expenditure), gap: signed(b.official.gap) })}
             {b.official.published_balance === null ? ` ${t("federal.balance_derived")}` : ""}
           </p>
-          <p>{t("federal.balance_gap", { gap: formatSignedAmount(b.official.gap, locale) })}</p>
+          <p>{t("federal.balance_gap", { gap: signed(b.official.gap) })}</p>
         </>
       )}
       {k === "actual" && bal.actual_non_tax_basis === "probable" && (
         <p>{t("federal.balance_probable", { nontax: money(b.non_tax), official: b.official_estimate ? money(b.official_estimate.balance) : "–" })}</p>
       )}
+      <p>{t("federal.note_versions", { initial: bal.kinds.initial ? money(bal.kinds.initial.balance) : "–", adjusted: bal.kinds.adjusted ? money(bal.kinds.adjusted.balance) : "–", actual: bal.kinds.actual ? money(bal.kinds.actual.balance) : "–" })}</p>
       <p>{t("federal.balance_scope")}</p>
     </>
   );
@@ -64,6 +89,19 @@ export function BalanceSection({ balances, year, mode, version, vLabel, legendLi
       <h2 id="bal-h" className="text-lg font-semibold">
         {t(mode === "actual" ? "federal.balance_heading_actual" : "federal.balance_heading_approved", { year })}
       </h2>
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+        {mode === "actual" ? (
+          <>
+            <span className="inline-flex items-center gap-1 text-muted"><span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-bar" /> {t("federal.legend_bar_actual", { year })}</span>
+            {legendLink("initial", <span aria-hidden="true" className="inline-block h-3 w-1 bg-ink" />)}
+          </>
+        ) : (
+          <>
+            {legendLink(version, <span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-bar" />)}
+            <span className="inline-flex items-center gap-1 text-muted"><span aria-hidden="true" className="inline-block h-3 w-1 bg-ink" /> {t("federal.legend_actual_short")}</span>
+          </>
+        )}
+      </p>
       {!item ? (
         <p className="rounded border border-line bg-surface p-4 text-sm text-muted">{t("federal.rev_adjusted_missing")}</p>
       ) : (
@@ -74,31 +112,17 @@ export function BalanceSection({ balances, year, mode, version, vLabel, legendLi
                 <span className="font-semibold">{name}</span>
                 <InfoToggle label={t("federal.info_label", { name })}>{info(item, kind)}</InfoToggle>
               </div>
-              <Track value={item.balance} peers={marks} domain={domain} highlight={false} />
+              <Track value={sc(item.balance)} peers={marks} domain={domain} highlight={false} />
               <div className="tnum text-sm md:text-right">
                 <span className="font-semibold">{money(item.balance)}</span>
                 {delta !== null && (
-                  <span className="block text-xs text-muted">{t(mode === "actual" ? "federal.balance_vs_budget" : "federal.balance_actual_vs", { delta: formatSignedAmount(delta, locale) })}</span>
+                  <span className="block text-xs text-muted">{t(deltaKey, { delta: signed(delta), year: deltaYear ?? "" })}</span>
                 )}
               </div>
             </div>
           </li>
         </ul>
       )}
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-        {mode === "actual" ? (
-          <>
-            <span className="inline-flex items-center gap-1 text-muted"><span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-bar" /> {t("federal.legend_actual", { year })}</span>
-            {bal.kinds.adjusted && legendLink("adjusted", <span aria-hidden="true" className="inline-block h-3 w-1 bg-ink" />)}
-            {bal.kinds.initial && legendLink("initial", <span aria-hidden="true" className="inline-block h-3 w-1 bg-muted/60" />)}
-          </>
-        ) : (
-          <>
-            {legendLink(version, <span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-bar" />)}
-            <span className="inline-flex items-center gap-1 text-muted"><span aria-hidden="true" className="inline-block h-3 w-1 bg-ink" /> {t("federal.legend_actual_short")}</span>
-          </>
-        )}
-      </p>
       <SourceNote sources={sources} year={String(year)} note={t("federal.balance_source_note")} />
     </section>
   );

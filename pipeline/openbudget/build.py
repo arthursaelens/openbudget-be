@@ -147,6 +147,30 @@ def do_bosa(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dict]:
     return results
 
 
+def do_population(refresh=False, offline=False, out: Path = config.GENERATED) -> dict | None:
+    """Belgian population on 1 January -> population/BE.json (yardstick for per-inhabitant amounts).
+    Keeps the committed file when Eurostat is unreachable or the cache is missing offline."""
+    try:
+        js = eurostat.fetch_population(refresh=refresh, offline=offline)
+    except (FileNotFoundError, RuntimeError) as e:
+        print(f"population: not updated ({e}); keeping the committed population/BE.json")
+        return None
+    values = {str(r["time"]): int(r["value"]) for r in js.rows() if r.get("age") == "TOTAL" and r.get("sex") == "T"}
+    if not values:
+        print("population: Eurostat returned no values; keeping the committed file")
+        return None
+    obj = {
+        "geo": "BE", "unit": "persons on 1 January", "values": dict(sorted(values.items())),
+        "source": {"id": "eurostat_demo_pjan", "name": "Eurostat - Population on 1 January by age and sex, demo_pjan (total)",
+                   "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table",
+                   "updated": (js.updated or "")[:10] or None, "licence": EUROSTAT_LICENCE},
+        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    dump_stable(out / "population" / "BE.json", obj)
+    print(f"population: {min(values)}-{max(values)} written ({len(values)} years)")
+    return obj
+
+
 def do_revenue(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dict]:
     """Parse the toelichting PDFs (data/raw/dekamer/) and FPS Finance open data (data/raw/finance/) into
     federal/revenue-<year>.json. Skips quietly when the inputs or pdftotext are missing (committed JSON kept)."""
@@ -188,4 +212,5 @@ def do_build(refresh=False, offline=False):
     do_compile_content()
     do_bosa()
     do_revenue()
+    do_population(refresh, offline)
     return meta

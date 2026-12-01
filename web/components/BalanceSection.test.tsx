@@ -16,7 +16,7 @@ describe.skipIf(!has)("BalanceSection", () => {
   const render = (mode: "actual" | "approved", version: "initial" | "adjusted") =>
     renderToStaticMarkup(
       <I18nProvider locale="en" messages={en as unknown as Messages}>
-        <BalanceSection balances={[raw as BalanceRaw]} year={2024} mode={mode} version={version} vLabel={(v) => v} legendLink={(v) => v} />
+        <BalanceSection balances={[raw as BalanceRaw]} year={2024} mode={mode} version={version} vLabel={(v) => v} legendLink={(v) => v} unit="mio" k={1} />
       </I18nProvider>,
     );
   it("shows the computed balance and the official figure side by side in the note", () => {

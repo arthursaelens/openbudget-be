@@ -238,11 +238,18 @@ export interface FedGov {
   versions: { year: number; kind: Version }[];
 }
 
-/** The programme that makes up most of a department's year-on-year increase in actual spending, if there is one. */
-export function dominantIncrease(section: FedSection, prev: FedSection | undefined): { programme: FedProgramme; increase: number; share: number } | null {
+/** The programme whose own year-on-year change is most of a department's increase in actual spending, if there is one.
+ * A programme missing last year counts as coming from zero (programme codes can change between years). */
+export function dominantIncrease(section: FedSection, prev: FedSection | undefined): { programme: FedProgramme; prevRealised: number; increase: number; share: number } | null {
   if (!prev) return null;
   const increase = section.realised - prev.realised;
-  const top = [...section.programmes].sort((a, b) => b.realised - a.realised)[0];
-  if (!top || increase < 1000 || top.realised / increase < 0.5) return null;
-  return { programme: top, increase, share: top.realised / increase };
+  if (increase < 1000) return null;
+  const prevBy = new Map(prev.programmes.map((p) => [p.code, p.realised]));
+  const ranked = section.programmes
+    .map((programme) => ({ programme, prevRealised: prevBy.get(programme.code) ?? 0 }))
+    .map((c) => ({ ...c, change: c.programme.realised - c.prevRealised }))
+    .sort((x, y) => y.change - x.change);
+  const top = ranked[0];
+  if (!top || top.change / increase < 0.5) return null;
+  return { programme: top.programme, prevRealised: top.prevRealised, increase, share: top.change / increase };
 }

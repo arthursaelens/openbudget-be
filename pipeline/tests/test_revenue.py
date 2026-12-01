@@ -109,3 +109,11 @@ def test_balance_reconciliation():
     a = b["actual"]
     assert a["balance"] == -25010.0 and a["official"]["gap"] == 1374.0
     assert a["official"]["gap_expenditure"] == 1374.0 and a["official"]["debt_costs_counted"] == 11218.0
+
+
+def test_population_keeps_committed_file_when_offline(tmp_path, monkeypatch):
+    from openbudget import build, config, eurostat
+
+    monkeypatch.setattr(config, "RAW", tmp_path)
+    assert build.do_population(offline=True, out=tmp_path / "out") is None  # not cached -> nothing written
+    assert not (tmp_path / "out").exists()
