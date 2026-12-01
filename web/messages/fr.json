@@ -449,7 +449,6 @@
     "heading_approved": "Budget approuvé, {year}",
     "heading_version": "{name} : dépenses par département",
     "actual_vs": "Réalisé {pct} vs budget",
-    "soon_revenue": "Recettes fédérales : bientôt. Les données sont à l'étude.",
     "total": "Total (hors remboursements de la dette)",
     "total_info": "Non comptés : remboursements de la dette publique ({repayment}) et autres opérations financières sur la dette ({financial}). Il s'agit du refinancement de dette arrivée à échéance et d'opérations financières, pas de dépenses au sens courant. Les intérêts de la dette sont comptés.",
     "note_01": "Une grande partie des recettes fiscales fédérales va directement à d'autres pouvoirs publics : ce sont ici les transferts aux communautés et régions, plus les dotations à la Famille royale, aux parlements, etc.",
@@ -457,6 +456,21 @@
     "resigned": "démission du Premier ministre le {date}",
     "pm": "Premier ministre",
     "law_date": "loi du",
-    "back_to_federal": "Retour au budget fédéral"
+    "back_to_federal": "Retour au budget fédéral",
+    "measure": "Montant",
+    "measure_gross": "Brut (perçu)",
+    "measure_net": "Net (reste fédéral)",
+    "legend_net": "Reste fédéral",
+    "legend_passed": "Reversé à des tiers",
+    "rev_heading_actual": "Recettes fiscales, réalisé {year}",
+    "rev_heading_approved": "Recettes fiscales, budget approuvé {year}",
+    "rev_total": "Total des recettes fiscales",
+    "rev_total_info": "Reversé à des tiers : UE {eu}, régions {regions}, communautés {communities}, sécurité sociale {social}, autres {misc}. Reste fédéral (net) : {net}. Les impôts reversés ne passent pas par le budget fédéral ; les dotations aux communautés dans les dépenses (section 01) sont un montant distinct.",
+    "rev_approx_pit": "Approximation : précompte professionnel (retenue sur salaires) plus les rôles des personnes physiques. La source ne donne pas de ventilation exacte par contribuable.",
+    "rev_approx_cit": "Approximation : versements anticipés plus les rôles des sociétés. Les versements anticipés comprennent aussi des acomptes de personnes physiques (p. ex. indépendants).",
+    "rev_adjusted_missing": "Nous n'avons pas trouvé de réestimation complète des recettes pour le budget ajusté de cette année (seulement un ajustement ciblé) : pas de chiffres de recettes ajustés.",
+    "rev_none": "Pas de chiffres de recettes pour {year}.",
+    "vs_initial_budget": "{pct} vs budget initial",
+    "rev_source_note": "base caisse, millions d'euros ; réalisé brut : SPF Finances (open data, CC0) et exposé général ; budget et ventilation reversé/net : Exposé général (Chambre)"
   }
 }

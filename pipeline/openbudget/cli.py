@@ -16,6 +16,7 @@ def main(argv=None) -> int:
         p.add_argument("--offline", action="store_true", help="use only cached data/raw/ (fail if missing)")
     sub.add_parser("bosa", help="parse BOSA federal budget workbooks (data/raw/bosa/*.xlsx) into data/generated/federal/")
     sub.add_parser("history", help="parse older BOSA workbooks + general accounts into data/generated/federal/ (history)")
+    sub.add_parser("revenue", help="parse federal tax revenue (data/raw/dekamer PDFs + data/raw/finance XLSX) into data/generated/federal/")
     sub.add_parser("compile-content", help="compile content/*.yaml into data/generated/proposals.json")
     v = sub.add_parser("verify", help="verify proposals: sign, units, magnitude, quotes, sources, staleness")
     v.add_argument("--offline", action="store_true", help="use only cached sources")
@@ -35,6 +36,8 @@ def main(argv=None) -> int:
         build.do_bosa()
     elif a.cmd == "history":
         build.do_history()
+    elif a.cmd == "revenue":
+        build.do_revenue()
     elif a.cmd == "compile-content":
         c = build.do_compile_content()
         print(f"{len(c['proposals'])} proposals, {len(c['actors'])} actors compiled")
