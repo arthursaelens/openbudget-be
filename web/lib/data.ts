@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { FederalRaw } from "./federal";
+import type { RevenueRaw } from "./federalRevenue";
 
 export type Locale = "nl" | "fr" | "en";
 export type L10n = Partial<Record<Locale, string>>;
@@ -252,6 +253,10 @@ export interface BudgetLaw {
 /** Federal governments and budget laws (content/governments.yaml, content/budget-laws.yaml). */
 export function getGovernments(): { governments: Government[]; budget_laws: BudgetLaw[] } {
   return readJson<{ governments: Government[]; budget_laws: BudgetLaw[] }>("governments.json", true) ?? { governments: [], budget_laws: [] };
+}
+/** Federal tax revenue (toelichting + FPS Finance) for a year, or null. */
+export function getFederalRevenue(year: number): RevenueRaw | null {
+  return readJson<RevenueRaw>(`federal/revenue-${year}.json`, true);
 }
 export function getSubsectors(): Subsectors | null {
   return readJson<Subsectors>("subsectors/BE.json", true);

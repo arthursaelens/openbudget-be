@@ -3,11 +3,13 @@ import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { extent } from "@/lib/budget";
 import { formatEurMio, formatNumber, formatPct, formatSignedAmount } from "@/lib/format";
+import type { RevenueYear } from "@/lib/federalRevenue";
 import { excludedAmounts, fedLabel, notableDeviation, realisedVs, sortRows, sumSections, topContributors, versionSlug, type FedGov, type FedProgramme, type FedSection, type FedYear, type Fig, type Version } from "@/lib/federal";
 import { InfoToggle } from "./InfoToggle";
 import { useI18n } from "./I18nProvider";
 import { Track, type PeerMark } from "./Track";
 import { ActorBadge, Segmented, SelectField } from "./ui";
+import { RevenueSection } from "./RevenueSection";
 import { ViewTabs } from "./ViewTabs";
 import { SourceNote } from "./uiClient";
 
@@ -23,7 +25,7 @@ interface RowData extends Fig {
   programme?: FedProgramme;
 }
 
-export function FederalView({ years, governments }: { years: FedYear[]; governments: FedGov[] }) {
+export function FederalView({ years, governments, revenue }: { years: FedYear[]; governments: FedGov[]; revenue: RevenueYear[] }) {
   const { t, locale } = useI18n();
   const latest = years[years.length - 1] as FedYear;
   const [year, setYear] = useState(latest.year);
@@ -141,51 +143,56 @@ export function FederalView({ years, governments }: { years: FedYear[]; governme
         onChange={setTab}
         options={(["expenditure", "revenue"] as const).map((v) => ({ value: v, label: t(`explorer.view_${v}`) }))}
       />
-      {tab !== "expenditure" ? (
-        <p className="rounded border border-line bg-surface p-4 text-sm text-muted" role="status">
-          {t("federal.soon_revenue")}
-        </p>
+      <div className="space-y-4 rounded border border-line bg-surface p-4">
+        <Segmented
+          label={t("federal.mode")}
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: "actual", label: t("federal.mode_actual") },
+            { value: "approved", label: t("federal.mode_approved") },
+          ]}
+        />
+        {mode === "actual" ? (
+          <div className="max-w-xs">
+            <SelectField label={t("federal.year")} value={String(year)} onChange={(y) => setYear(Number(y))} options={[...years].reverse().map((y) => ({ value: String(y.year), label: String(y.year) }))} />
+          </div>
+        ) : gov ? (
+          <div className="space-y-3">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <SelectField label={t("federal.government")} value={gov.id} onChange={changeGov} options={governments.map((g) => ({ value: g.id, label: g.name }))} />
+              <SelectField
+                label={t("federal.version")}
+                value={chosenV ? versionKey(chosenV) : ""}
+                onChange={setChosen}
+                options={[...gov.versions].reverse().map((v) => ({ value: versionKey(v), label: t("federal.version_name", { year: v.year, kind: t(`federal.kind_${v.kind}`) }) }))}
+              />
+            </div>
+            <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
+              {gov.parties.map((p) => (
+                <ActorBadge key={p.id} name={p.label} color={p.color} />
+              ))}
+              {chosenV && (
+                <Link href={`/${locale}/federal/versions/${versionKey(chosenV)}/`} className="ml-1">
+                  {t("federal.version_open")}
+                </Link>
+              )}
+            </p>
+          </div>
+        ) : null}
+      </div>
+
+      {tab === "revenue" ? (
+        <RevenueSection
+          years={revenue}
+          year={shownYear}
+          mode={mode}
+          version={version}
+          vLabel={vLabel}
+          legendLink={legendLink}
+        />
       ) : (
         <>
-          <div className="space-y-4 rounded border border-line bg-surface p-4">
-            <Segmented
-              label={t("federal.mode")}
-              value={mode}
-              onChange={setMode}
-              options={[
-                { value: "actual", label: t("federal.mode_actual") },
-                { value: "approved", label: t("federal.mode_approved") },
-              ]}
-            />
-            {mode === "actual" ? (
-              <div className="max-w-xs">
-                <SelectField label={t("federal.year")} value={String(year)} onChange={(y) => setYear(Number(y))} options={[...years].reverse().map((y) => ({ value: String(y.year), label: String(y.year) }))} />
-              </div>
-            ) : gov ? (
-              <div className="space-y-3">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <SelectField label={t("federal.government")} value={gov.id} onChange={changeGov} options={governments.map((g) => ({ value: g.id, label: g.name }))} />
-                  <SelectField
-                    label={t("federal.version")}
-                    value={chosenV ? versionKey(chosenV) : ""}
-                    onChange={setChosen}
-                    options={[...gov.versions].reverse().map((v) => ({ value: versionKey(v), label: t("federal.version_name", { year: v.year, kind: t(`federal.kind_${v.kind}`) }) }))}
-                  />
-                </div>
-                <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
-                  {gov.parties.map((p) => (
-                    <ActorBadge key={p.id} name={p.label} color={p.color} />
-                  ))}
-                  {chosenV && (
-                    <Link href={`/${locale}/federal/versions/${versionKey(chosenV)}/`} className="ml-1">
-                      {t("federal.version_open")}
-                    </Link>
-                  )}
-                </p>
-              </div>
-            ) : null}
-          </div>
-
           <section aria-labelledby="fed-h">
             <h2 id="fed-h" className="text-lg font-semibold">
               {t(mode === "actual" ? "federal.heading_actual" : "federal.heading_approved", { year })}

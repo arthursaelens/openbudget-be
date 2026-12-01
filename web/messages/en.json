@@ -449,7 +449,6 @@
     "heading_approved": "Approved budget, {year}",
     "heading_version": "{name}: spending by department",
     "actual_vs": "Actual {pct} vs budget",
-    "soon_revenue": "Federal revenue: coming soon. The data is still being researched.",
     "total": "Total (excl. debt repayments)",
     "total_info": "Not counted: repayments of public debt ({repayment}) and other financial transactions on the debt ({financial}). This is refinancing of maturing debt and financial transactions, not spending in the everyday sense. Interest on the debt is counted.",
     "note_01": "Much federal tax revenue goes straight to other governments: this row holds those transfers to communities and regions, plus endowments to the Royal Family, parliaments and others.",
@@ -457,6 +456,21 @@
     "resigned": "Prime Minister resigned on {date}",
     "pm": "Prime Minister",
     "law_date": "law of",
-    "back_to_federal": "Back to the federal budget"
+    "back_to_federal": "Back to the federal budget",
+    "measure": "Amount",
+    "measure_gross": "Gross (collected)",
+    "measure_net": "Net (stays federal)",
+    "legend_net": "Stays federal",
+    "legend_passed": "Passed on to others",
+    "rev_heading_actual": "Tax revenue, actual {year}",
+    "rev_heading_approved": "Tax revenue, approved budget {year}",
+    "rev_total": "Total tax revenue",
+    "rev_total_info": "Passed on to others: EU {eu}, regions {regions}, communities {communities}, social security {social}, other {misc}. Stays federal (net): {net}. Passed-on taxes do not go through the federal budget; the grants to communities in expenditure (section 01) are a separate amount.",
+    "rev_approx_pit": "Approximation: wage withholding tax plus the assessment rolls of individuals. The source gives no exact split by taxpayer type.",
+    "rev_approx_cit": "Approximation: advance payments plus the assessment rolls of companies. Advance payments also include instalments from individuals (e.g. self-employed).",
+    "rev_adjusted_missing": "We found no full revenue re-estimate for this year's adjusted budget (only a targeted adjustment): there are no adjusted revenue figures.",
+    "rev_none": "No revenue figures for {year}.",
+    "vs_initial_budget": "{pct} vs initial budget",
+    "rev_source_note": "cash basis, million euro; actual gross: FPS Finance (open data, CC0) and the toelichting; budget and the passed-on/net split: Algemene toelichting / Exposé général (Chamber)"
   }
 }

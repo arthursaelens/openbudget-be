@@ -5,7 +5,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from . import bosa, config, content, eurostat, nbb
+from . import bosa, config, revenue, content, eurostat, nbb
 from .labels import build_labels
 from .transform import (add_interest_to_nature, build_expenditure, build_fiscal, build_revenue, latest_year)
 
@@ -147,9 +147,36 @@ def do_bosa(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dict]:
     return results
 
 
+def do_revenue(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dict]:
+    """Parse the toelichting PDFs (data/raw/dekamer/) and FPS Finance open data (data/raw/finance/) into
+    federal/revenue-<year>.json. Skips quietly when the inputs or pdftotext are missing (committed JSON kept)."""
+    import shutil
+
+    pdfs, fps = revenue.find_inputs(raw)
+    if not pdfs or "56K0852001" not in pdfs or shutil.which("pdftotext") is None:
+        print(f"revenue: inputs missing in {raw} (dekamer PDFs, pdftotext), keeping committed federal/revenue-*.json")
+        return []
+    texts = {d: revenue.pdf_text(p) for d, p in pdfs.items()}
+    results = []
+    for year in (2023, 2024):
+        d = revenue.build_year(year, texts, fps)
+        if not d:
+            continue
+        if not d["control"]["ok"]:
+            raise revenue.RevenueError(f"revenue {year}: control checks failed: {[c for c in d['control']['checks'] if not c['ok']]}")
+        dump_stable(out / "federal" / f"revenue-{year}.json", d)
+        results.append(d)
+        t = d["totals"]
+        print(f"revenue {year}: gross bn actual {t['actual']['gross'] / 1e3:.1f} (net {t['actual']['net'] / 1e3:.1f}); "
+              f"initial {t['initial']['gross'] / 1e3:.1f}" + (f"; adjusted {t['adjusted']['gross'] / 1e3:.1f}" if t["adjusted"] else "; no adjusted")
+              + "; control ok")
+    return results
+
+
 def do_build(refresh=False, offline=False):
     fetched, labels, sub = do_fetch(refresh, offline)
     meta = do_transform(fetched, labels, sub)
     do_compile_content()
     do_bosa()
+    do_revenue()
     return meta

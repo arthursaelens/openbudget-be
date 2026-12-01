@@ -449,7 +449,6 @@
     "heading_approved": "Goedgekeurde begroting, {year}",
     "heading_version": "{name}: uitgaven per departement",
     "actual_vs": "Werkelijk {pct} t.o.v. begroting",
-    "soon_revenue": "Federale ontvangsten: binnenkort. De gegevens worden nog onderzocht.",
     "total": "Totaal (zonder schuldaflossingen)",
     "total_info": "Niet meegeteld: aflossingen van de overheidsschuld ({repayment}) en andere financiële verrichtingen op de schuld ({financial}). Dat is herfinanciering van vervallen schuld en financiële verrichtingen, geen uitgaven in de gewone zin. Intresten op de schuld zijn wel meegeteld.",
     "note_01": "Een groot deel van de federale belastingopbrengst gaat rechtstreeks naar andere overheden: hier staan die overdrachten aan gemeenschappen en gewesten, plus de dotaties aan o.a. het Koningshuis en de parlementen.",
@@ -457,6 +456,21 @@
     "resigned": "ontslag van de premier op {date}",
     "pm": "premier",
     "law_date": "wet van",
-    "back_to_federal": "Terug naar de federale begroting"
+    "back_to_federal": "Terug naar de federale begroting",
+    "measure": "Bedrag",
+    "measure_gross": "Bruto (geïnd)",
+    "measure_net": "Netto (blijft federaal)",
+    "legend_net": "Blijft federaal",
+    "legend_passed": "Doorgestort aan derden",
+    "rev_heading_actual": "Fiscale ontvangsten, werkelijk {year}",
+    "rev_heading_approved": "Fiscale ontvangsten, goedgekeurde begroting {year}",
+    "rev_total": "Totaal fiscale ontvangsten",
+    "rev_total_info": "Doorgestort aan derden: EU {eu}, gewesten {regions}, gemeenschappen {communities}, sociale zekerheid {social}, andere {misc}. Blijft federaal (netto): {net}. Doorgestorte belastingen lopen niet via de federale begroting; de dotaties aan gemeenschappen in de uitgaven (sectie 01) zijn een apart bedrag.",
+    "rev_approx_pit": "Benaderend: bedrijfsvoorheffing (inhouding op lonen) plus de kohieren van natuurlijke personen. De bron geeft geen zuivere indeling per belastingplichtige.",
+    "rev_approx_cit": "Benaderend: voorafbetalingen plus de kohieren van vennootschappen. Voorafbetalingen bevatten ook voorschotten van natuurlijke personen (o.a. zelfstandigen).",
+    "rev_adjusted_missing": "Voor de aangepaste begroting van dit jaar vonden we geen volledige herraming van de ontvangsten (alleen een gerichte aanpassing): er zijn geen aangepaste ontvangstcijfers.",
+    "rev_none": "Geen ontvangstcijfers voor {year}.",
+    "vs_initial_budget": "{pct} t.o.v. initiële begroting",
+    "rev_source_note": "kasbasis, miljoen euro; werkelijk bruto: FOD Financiën (open data, CC0) en toelichting; begroting en splitsing doorgestort/netto: Algemene toelichting (Kamer)"
   }
 }
