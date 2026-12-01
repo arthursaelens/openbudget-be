@@ -5,6 +5,15 @@ export interface PeerMark {
   label: string;
   value: number | null;
   text: string;
+  /** "bar" = dark line marker (default for EU), "bar-light" = lighter line marker, "dot" = round marker (default for countries) */
+  style?: "bar" | "bar-light" | "dot";
+}
+
+function markClass(p: PeerMark): string {
+  const style = p.style ?? (p.geo === "EU27_2020" ? "bar" : "dot");
+  if (style === "bar") return "w-1 bg-ink";
+  if (style === "bar-light") return "w-1 bg-muted/60";
+  return "w-2 rounded-full border border-surface bg-peer";
 }
 
 /** Decorative bar + peer markers on a shared scale. Text equivalents are rendered by the caller. */
@@ -25,7 +34,7 @@ export function Track({ value, peers, domain, highlight = true }: { value: numbe
           <div
             key={p.geo}
             title={`${p.label}: ${p.text}`}
-            className={`absolute top-0.5 bottom-0.5 -translate-x-1/2 ${p.geo === "EU27_2020" ? "w-1 bg-ink" : "w-2 rounded-full border border-surface bg-peer"}`}
+            className={`absolute top-0.5 bottom-0.5 -translate-x-1/2 ${markClass(p)}`}
             style={{ left: `${position(p.value, domain)}%` }}
           />
         ),

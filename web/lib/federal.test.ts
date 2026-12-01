@@ -52,3 +52,28 @@ describe("federal helpers", () => {
     expect(fedLabel({ nl: "A", fr: "B" }, "nl")).toBe("A");
   });
 });
+
+import { notableDeviation, sectionSeries, topContributors } from "./federal";
+describe("notes and series", () => {
+  const v = toView(raw);
+  it("flags only large deviations", () => {
+    expect(notableDeviation({ adjusted: 100, realised: 85 })).toBeCloseTo(-15);
+    expect(notableDeviation({ adjusted: 100, realised: 95 })).toBeNull();
+    expect(notableDeviation({ adjusted: 2, realised: 1 })).toBeNull(); // tiny amount
+    expect(notableDeviation({ adjusted: 0, realised: 50 })).toBeNull();
+  });
+  it("ranks programmes by absolute gap", () => {
+    const base = { initial: 0, budgetOnly: 0, realisedOnly: 0, label: { nl: "", fr: "" }, division: null };
+    const r = topContributors([
+      { ...base, code: "a", adjusted: 10, realised: 9 },
+      { ...base, code: "b", adjusted: 10, realised: 30 },
+      { ...base, code: "c", adjusted: 10, realised: 10 },
+    ]);
+    expect(r.map((x) => x.programme.code)).toEqual(["b", "a"]);
+  });
+  it("builds a per-department series over years", () => {
+    const s = sectionSeries([v, { ...v, year: 2025 }], "12");
+    expect(s?.points.map((p) => p.year)).toEqual([2024, 2025]);
+    expect(sectionSeries([v], "99")).toBeNull();
+  });
+});

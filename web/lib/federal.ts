@@ -164,3 +164,38 @@ export function sumSections(sections: FedSection[], includeDebt: boolean): Fig {
   const add = (k: keyof Fig) => used.reduce((a, s) => a + s[k], 0);
   return { initial: add("initial"), adjusted: add("adjusted"), realised: add("realised"), budgetOnly: add("budgetOnly"), realisedOnly: add("realisedOnly") };
 }
+
+/** Deviation of actual spending from the adjusted budget that earns an explanation ("i"): above this share and amount. */
+export const DEVIATION_PCT = 10;
+export const DEVIATION_MIN_MIO = 5;
+
+/** Actual vs adjusted budget when it deviates noticeably, else null. Negative = below budget. */
+export function notableDeviation(f: { adjusted: number; realised: number }): number | null {
+  const d = f.adjusted > 0 ? pctChange(f.realised, f.adjusted) : null;
+  return d !== null && Math.abs(d) > DEVIATION_PCT && Math.abs(f.realised - f.adjusted) >= DEVIATION_MIN_MIO ? d : null;
+}
+
+/** Programmes that contribute most to the gap between actual and adjusted budget (computed, no interpretation). */
+export function topContributors(programmes: FedProgramme[], n = 3): { programme: FedProgramme; diff: number }[] {
+  return programmes
+    .map((programme) => ({ programme, diff: programme.realised - programme.adjusted }))
+    .filter((c) => Math.abs(c.diff) >= 0.5)
+    .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff))
+    .slice(0, n);
+}
+
+export interface SectionPoint extends Fig {
+  year: number;
+}
+/** One department over the available years (ascending). */
+export function sectionSeries(years: FedYear[], code: string): { label: FedSection["label"]; debt: boolean; points: SectionPoint[] } | null {
+  const pts: SectionPoint[] = [];
+  let first: FedSection | undefined;
+  for (const y of years) {
+    const s = y.sections.find((x) => x.code === code);
+    if (!s) continue;
+    first ??= s;
+    pts.push({ year: y.year, initial: s.initial, adjusted: s.adjusted, realised: s.realised, budgetOnly: s.budgetOnly, realisedOnly: s.realisedOnly });
+  }
+  return first ? { label: first.label, debt: first.debt, points: pts } : null;
+}
