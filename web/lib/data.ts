@@ -4,6 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import type { SimulatorData } from "./simulator/types";
 
 export type Locale = "nl" | "fr" | "en";
 export type L10n = Partial<Record<Locale, string>>;
@@ -209,6 +210,11 @@ export function getFiscal(geo: string): Fiscal | null {
 /** Verification results keyed by proposal id ({} when the file is absent). */
 export function getVerification(): Verification {
   return readJson<Verification>("verification.json", true) ?? {};
+}
+/** Simulator inputs (baseline trajectory + rules); null until the pipeline produces them (#48). */
+export function getSimulator(): SimulatorData | null {
+  const s = readJson<SimulatorData>("simulator.json", true);
+  return s ? { ...s, fixture: s.fixture ?? dataLocation().fixture } : null;
 }
 export function getSubsectors(): Subsectors | null {
   return readJson<Subsectors>("subsectors/BE.json", true);

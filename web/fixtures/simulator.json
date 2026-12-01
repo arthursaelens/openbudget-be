@@ -1,0 +1,218 @@
+{
+ "fixture": true,
+ "generated_at": "2026-12-01T00:00:00Z",
+ "start_year": "2025",
+ "first_policy_year": "2026",
+ "end_year": "2029",
+ "baseline": {
+  "id": "fixture-baseline",
+  "label": {
+   "nl": "Fictieve basislijn",
+   "fr": "Trajectoire fictive",
+   "en": "Fictional baseline"
+  },
+  "publisher": "Fixture",
+  "source": "fixture-src",
+  "includes_proposals": [],
+  "years": {
+   "2025": {
+    "balance_pc_gdp": -4.5,
+    "debt_pc_gdp": 104.0,
+    "gdp_mio_eur": 600000,
+    "interest_pc_gdp": 2.2,
+    "defence_pc_gdp": 1.8
+   },
+   "2026": {
+    "balance_pc_gdp": -4.2,
+    "debt_pc_gdp": 104.8,
+    "gdp_mio_eur": 620000,
+    "interest_pc_gdp": 2.2,
+    "defence_pc_gdp": 1.8
+   },
+   "2027": {
+    "balance_pc_gdp": -3.9,
+    "debt_pc_gdp": 105.6,
+    "gdp_mio_eur": 640000,
+    "interest_pc_gdp": 2.2,
+    "defence_pc_gdp": 1.8
+   },
+   "2028": {
+    "balance_pc_gdp": -3.6,
+    "debt_pc_gdp": 106.4,
+    "gdp_mio_eur": 660000,
+    "interest_pc_gdp": 2.2,
+    "defence_pc_gdp": 1.8
+   },
+   "2029": {
+    "balance_pc_gdp": -3.3,
+    "debt_pc_gdp": 107.2,
+    "gdp_mio_eur": 680000,
+    "interest_pc_gdp": 2.2,
+    "defence_pc_gdp": 1.8
+   }
+  }
+ },
+ "rules": [
+  {
+   "id": "deficit-3",
+   "level": "eu-law",
+   "check": "deficit-max",
+   "params": {
+    "threshold_pc_gdp": 3
+   },
+   "title": {
+    "nl": "deficit-3",
+    "fr": "deficit-3",
+    "en": "deficit-3"
+   },
+   "explanation": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "consequence": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "legal_basis": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "sources": [
+    "fixture-src"
+   ]
+  },
+  {
+   "id": "debt-60",
+   "level": "eu-law",
+   "check": "debt-max",
+   "params": {
+    "threshold_pc_gdp": 60
+   },
+   "title": {
+    "nl": "debt-60",
+    "fr": "debt-60",
+    "en": "debt-60"
+   },
+   "explanation": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "consequence": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "legal_basis": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "sources": [
+    "fixture-src"
+   ]
+  },
+  {
+   "id": "net-expenditure",
+   "level": "eu-law",
+   "check": "net-expenditure",
+   "params": {
+    "tolerance_pc_gdp": 0
+   },
+   "title": {
+    "nl": "net-expenditure",
+    "fr": "net-expenditure",
+    "en": "net-expenditure"
+   },
+   "explanation": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "consequence": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "legal_basis": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "sources": [
+    "fixture-src"
+   ]
+  },
+  {
+   "id": "nato-2",
+   "level": "political-commitment",
+   "check": "defence-min",
+   "params": {
+    "threshold_pc_gdp": 2
+   },
+   "title": {
+    "nl": "nato-2",
+    "fr": "nato-2",
+    "en": "nato-2"
+   },
+   "explanation": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "consequence": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "legal_basis": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "sources": [
+    "fixture-src"
+   ]
+  },
+  {
+   "id": "peer-range",
+   "level": "realism",
+   "check": "peer-range",
+   "params": {},
+   "title": {
+    "nl": "peer-range",
+    "fr": "peer-range",
+    "en": "peer-range"
+   },
+   "explanation": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "consequence": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "legal_basis": {
+    "nl": "Fictieve testtekst.",
+    "fr": "Texte fictif de test.",
+    "en": "Fictional fixture text."
+   },
+   "sources": [
+    "fixture-src"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "fixture-src",
+   "title": "Fictional source",
+   "url": "https://example.org/",
+   "publisher": "Fixture"
+  }
+ ]
+}
