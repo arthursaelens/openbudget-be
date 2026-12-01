@@ -3,20 +3,15 @@ import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { extent } from "@/lib/budget";
 import { formatEurMio, formatNumber, formatPct, formatSignedAmount } from "@/lib/format";
-import { fedLabel, notableDeviation, realisedVs, sortRows, sumSections, topContributors, type FedProgramme, type FedSection, type FedYear, type Fig, type SortDir, type SortKey } from "@/lib/federal";
+import { fedLabel, notableDeviation, realisedVs, sortRows, sumSections, topContributors, type FedProgramme, type FedSection, type FedYear, type Fig } from "@/lib/federal";
 import { InfoToggle } from "./InfoToggle";
 import { useI18n } from "./I18nProvider";
 import { Track, type PeerMark } from "./Track";
 import { SelectField } from "./ui";
 import { SourceNote } from "./uiClient";
 
-type SortChoice = "actual" | "adjusted" | "deviation" | "name";
-const SORTS: Record<SortChoice, { key: SortKey; dir: SortDir }> = {
-  actual: { key: "realised", dir: "desc" },
-  adjusted: { key: "adjusted", dir: "desc" },
-  deviation: { key: "vsAdjusted", dir: "asc" },
-  name: { key: "name", dir: "asc" },
-};
+/** Fixed order: actual spending, largest first. */
+const SORT = { key: "realised", dir: "desc" } as const;
 
 interface RowData extends Fig {
   code: string;
@@ -32,14 +27,13 @@ export function FederalView({ years }: { years: FedYear[] }) {
   const latest = years[years.length - 1] as FedYear;
   const [year, setYear] = useState(latest.year);
   const [includeDebt, setIncludeDebt] = useState(false);
-  const [sortChoice, setSortChoice] = useState<SortChoice>("actual");
   const [open, setOpen] = useState<Set<string>>(new Set());
   const view = years.find((y) => y.year === year) ?? latest;
-  const sort = SORTS[sortChoice];
+  const sort = SORT;
 
   const sections = useMemo(
     () => sortRows(view.sections.filter((s) => includeDebt || !s.debt), sort.key, sort.dir, (s) => fedLabel(s.label, locale), locale),
-    [view, includeDebt, sort, locale],
+    [view, includeDebt, locale, sort.key, sort.dir],
   );
   const total = sumSections(view.sections, includeDebt);
   const debt = view.sections.filter((s) => s.debt).reduce((a, s) => ({ initial: a.initial + s.initial, adjusted: a.adjusted + s.adjusted, realised: a.realised + s.realised }), { initial: 0, adjusted: 0, realised: 0 });
@@ -108,14 +102,8 @@ export function FederalView({ years }: { years: FedYear[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-3 sm:items-end">
+      <div className="grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-2 sm:items-end">
         <SelectField label={t("federal.year")} value={String(year)} onChange={(y) => setYear(Number(y))} options={[...years].reverse().map((y) => ({ value: String(y.year), label: String(y.year) }))} />
-        <SelectField
-          label={t("federal.sort")}
-          value={sortChoice}
-          onChange={(v) => setSortChoice(v as SortChoice)}
-          options={(Object.keys(SORTS) as SortChoice[]).map((k) => ({ value: k, label: t(`federal.sort_${k}`) }))}
-        />
         <label className="flex items-center gap-2 pb-1.5 text-sm">
           <input type="checkbox" checked={includeDebt} onChange={(e) => setIncludeDebt(e.target.checked)} />
           <span>
