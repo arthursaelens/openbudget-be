@@ -14,6 +14,9 @@ they cost according to whom. UI in NL, FR, EN. Research: `docs/research/`.
    is shown explicitly, never hidden.
 4. **ESA (Eurostat) figures and cash-budget figures are never mixed** in one chart.
 5. **Never sum subsectors** (S1311..S1314) to get the total; S13 is consolidated, they are not.
+6. **We never estimate.** When no source gives an amount, a measure is shown by its direction
+   only (an arrow), never with a figure we made up. Euros and arrows are never combined into
+   one number.
 
 ## Repo layout
 
@@ -26,6 +29,7 @@ data/
   generated/         build output: JSON consumed by the website (committed)
 content/
   proposals/*.yaml   one curated proposal per file
+  plans/*.yaml       packages of proposals (government agreement, budget round, programme)
   actors/*.yaml      parties, governments, politicians
   schema/            JSON Schemas for content files
 web/                 Next.js (App Router, TypeScript, static export)
@@ -92,6 +96,36 @@ Brussels-Capital Region, French Community, German Community, ...) where availabl
 `proposals.json` — compiled, validated version of `content/` (see below), plus
 `index.by_cofog`, `index.by_actor`.
 
+`plans.json` — compiled plans (see "Plan content model") with per-domain aggregates. The
+website does no aggregation of its own.
+```json
+{ "plans": [ {
+    "id": "arizona-2025-regeerakkoord", "title": {...}, "summary": {...},
+    "proposer": "federal-government", "kind": "government-agreement",
+    "reconstructed": false, "as_of": null, "date": "2025-01-31", "status": "agreed",
+    "government_level": "federal", "sources": [...],
+    "coverage": { "measures": 23, "quantified": 8, "unquantified": 15 },
+    "rows": [ {
+        "kind": "spending",                      // spending (COFOG L1) | revenue (ESA code)
+        "code": "GF02",
+        "quantified": [                          // one group per (horizon_year, basis); never merged
+          { "horizon_year": "2029", "basis": "static", "n": 2,
+            "mio_eur": -4070, "low_mio_eur": null, "high_mio_eur": null,
+            "independent": "all" } ],            // all | some | none
+        "one_off": [ { "proposal": "...", "mio_eur": 2000, "horizon_year": "2026" } ],
+        "unquantified": [ { "proposal": "...", "arrow": "up", "abolish": false } ] } ],
+    "measures": [ { "proposal": "be-fed-2025-defensie-2-pct-bbp", "estimate": 0 } ]
+} ] }
+```
+- `rows[].quantified[].mio_eur` uses the balance sign convention (+ improves the balance).
+  For a group that contains range estimates, `mio_eur` is `null` and `low_mio_eur` /
+  `high_mio_eur` hold the summed bounds (point estimates count as low = high).
+- `rows[].unquantified[].arrow` describes spending or revenue in that row, **not** the
+  balance: `spending-increase` and `revenue-increase` ⇒ `up`; `*-decrease` ⇒ `down`.
+- Arrows are listed, never netted: a cut and an increase in the same row stay two entries.
+- There is no plan-wide total. The UI may show "total of quantified measures" only per
+  (horizon_year, basis) group and only next to the count of unquantified measures.
+
 ## Proposal content model (`content/proposals/<slug>.yaml`)
 
 ```yaml
@@ -117,6 +151,11 @@ estimates:
     confidence: medium               # high | medium | low
     source: src-fpb-2024-vooruit
     note: { en: "..." }
+  # A range given by the source replaces amount_mio_eur (never both, never a midpoint):
+  #   amount_low_mio_eur: 1000
+  #   amount_high_mio_eur: 2000
+  # No source gives an amount ⇒ `estimates: []` (direction-only measure, see below).
+abolish: false                       # optional: true if the measure abolishes a scheme or service
 sources:
   - id: src-fpb-2024-vooruit
     title: "..."
@@ -124,6 +163,16 @@ sources:
     publisher: "Federaal Planbureau"
     date: "2024-04-xx"
     accessed: "2026-11-28"
+    medium: pdf                      # article | video | audio | pdf | web (default web)
+    paywalled: false                 # true for e.g. De Tijd; see verification rules
+    quote: "..."                     # optional; required on ≥ 1 source of a direction-only measure
+    source_location: "..."           # optional; page / section / timestamp context
+    attribution: on-record           # on-record (the proposer said/published it) | reported (the publisher reports it, e.g. from a leaked note)
+    # video/audio only:
+    #   programme: "De Afspraak"
+    #   broadcast_date: "2026-11-24"
+    #   timestamp: "00:12:34"        # where the quote is spoken
+    #   archive_url: "https://..."   # optional; broadcaster links expire
 claims:                              # optional: public statements about this proposal
   - by: vooruit
     text: { nl: "..." }
@@ -156,11 +205,57 @@ Checks (any failure blocks `machine-verified`):
    the number in `amount_in_source`. Unreachable / bot-blocked sources ⇒ `needs-manual-check`.
 5. **Two sources**: each proposal has ≥ 2 sources from distinct publishers that describe it.
 6. **Staleness**: `last_reviewed` older than 6 months ⇒ warning.
+7. **Accessible source**: a proposal with a `paywalled: true` source must also have at least
+   one source that is not paywalled.
+8. **Video/audio**: sources with `medium: video | audio` need `programme`, `broadcast_date`
+   and `timestamp`; the quote check (4) is `needs-manual-check`, as for paywalled sources.
+
+Direction-only measures (`estimates: []`) skip checks 1–3, but still need: a `direction`
+other than `mixed` (split a mixed measure into separate proposals), at least one `cofog` or
+`revenue_codes` entry matching the direction, and at least one source with a `quote` (plus
+`source_location`) stating what is proposed. Check 4 runs on that quote without the number
+part; checks 5–8 apply as usual.
 
 Titles use the name the proposer uses (e.g. "millionairstaks"), shown as attributed to them in
 the UI; `summary` stays neutral and descriptive.
 
 `content/actors/<id>.yaml`: `{ id, type: party|government|institution|politician, name, short, language_community: nl|fr|de|national, color, website, members_of?: [] }`.
+
+## Plan content model (`content/plans/<slug>.yaml`)
+
+A plan is a dated package of proposals with one proposer. Plans show **what they change**,
+never what the whole budget would look like under the plan (no baseline layer).
+
+```yaml
+id: arizona-2025-regeerakkoord       # = filename without .yaml
+title: { nl: "...", fr: "...", en: "..." }
+summary: { nl: "...", fr: "...", en: "..." }    # neutral, factual
+proposer: federal-government         # actor id
+kind: government-agreement           # government-agreement | budget-round | election-programme | counter-proposal
+reconstructed: false                 # true = assembled by us from several public statements
+as_of: null                          # required when reconstructed: date of the latest statement used
+date: "2025-01-31"
+status: agreed                       # proposed | agreed | enacted | abandoned
+government_level: federal            # same enum as proposals
+measures:
+  - proposal: be-fed-2025-defensie-2-pct-bbp
+    estimate: 0                      # optional index into the proposal's estimates, see below
+sources: [ ... ]                     # same source fields as proposals (the plan document itself, if any)
+last_reviewed: "2026-12-01"
+```
+
+Rules (enforced by `content/validate.py`):
+- Every `measures[].proposal` exists; a proposal may belong to several plans.
+- Each measure lands in **one row**: the first `revenue_codes` entry for `revenue-*`
+  directions, the first `cofog` entry (rolled up to L1) for `spending-*` directions.
+- **Which estimate counts** for a measure with several estimates: if `estimate` is set, that
+  one; otherwise the only independent estimate; if there is no unique choice, validation fails
+  and the plan author must set `estimate` explicitly. The plan page shows which estimate was
+  used and links to the others.
+- `reconstructed: true` requires `as_of`. The UI labels such a plan "reconstructed from
+  public statements, as of <date>", never as a document the proposer published.
+- Coverage: plans with an `election-programme` kind built from the FPB 2024 costing say in
+  `summary` that they only contain the measures the party submitted.
 
 ## Website (`web/`)
 
@@ -175,6 +270,15 @@ the UI; `summary` stays neutral and descriptive.
   - `/[locale]/proposals` — filterable list (actor, domain, level, status, has independent estimate).
   - `/[locale]/proposals/[id]` — what, who, status, estimates with independence label, sources.
   - `/[locale]/actors/[id]` — all proposals by a party / government.
+  - `/[locale]/plans` — plans grouped by legislature and kind, with proposer, date, status and
+    coverage.
+  - `/[locale]/plans/[id]` — per row: a € bar per (horizon, basis) group, plus same-size ↑/↓
+    chips for unquantified measures (text labels for screen readers), coverage badge, legend
+    (bar = balance impact, arrow = spending/revenue direction; independent / not independent
+    / direction only), list of measures.
+  - `/[locale]/compare?a=&b=` — two plans side by side per row, rendered client-side from
+    `plans.json`; bars share a scale only when horizon and basis match, otherwise the row says
+    "not directly comparable". No verdict language; swapping A and B changes nothing else.
   - `/[locale]/methodology` — sources, definitions, consolidation caveats, selection rules.
 - Accessible (WCAG AA), works on mobile, light and dark, neutral colour scheme for budget charts
   (party colours only on party badges).
