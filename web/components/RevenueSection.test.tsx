@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
@@ -16,12 +15,9 @@ describe.skipIf(!has)("RevenueSection", () => {
   const raw = has ? (JSON.parse(fs.readFileSync(file, "utf8")) as RevenueRaw) : null;
   const render = (mode: "actual" | "approved", version: "initial" | "adjusted") =>
     renderToStaticMarkup(
-      createElement(I18nProvider, {
-        locale: "en",
-        messages: en as unknown as Messages,
-        // eslint-disable-next-line react/no-children-prop
-        children: createElement(RevenueSection, { years: [toRevenueView(raw as RevenueRaw)], year: 2024, mode, version, vLabel: (v) => v, legendLink: (v) => v }),
-      }),
+      <I18nProvider locale="en" messages={en as unknown as Messages}>
+        <RevenueSection years={[toRevenueView(raw as RevenueRaw)]} year={2024} mode={mode} version={version} vLabel={(v) => v} legendLink={(v) => v} />
+      </I18nProvider>,
     );
   it("shows one row per revenue type plus a total, with the recipient split in the total note", () => {
     const html = render("actual", "adjusted");
