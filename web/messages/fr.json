@@ -88,14 +88,13 @@
     "debt": "Dette publique brute",
     "vs_peers": "Comparé aux autres pays",
     "hero": {
-      "led_day": "Jour",
-      "led_deficit": "Déficit de {amount} par jour",
-      "a11y": "Jour {n} depuis les élections fédérales du 9 juin 2024. Le déficit de l'ensemble des administrations publiques belges s'élève à {amount} par jour.",
-      "cap_pre": "Jours depuis les ",
+      "days_title": "Jours depuis les élections fédérales",
+      "days_pre": "Depuis les ",
+      "days_post": " fédérales du 9 juin 2024",
+      "deficit_title": "Déficit par jour",
+      "deficit_sub": "Ensemble des administrations publiques",
       "cap_elections": "élections",
-      "cap_mid": " fédérales du 9 juin 2024 · déficit de l'ensemble des administrations publiques (",
       "cap_src": "Eurostat, {year}",
-      "cap_post": ")",
       "info": "Plus d'explications sur ces chiffres",
       "note": "Le déficit couvre tous les niveaux de pouvoir (fédéral, régions, communautés, sécurité sociale, local) et existe indépendamment des négociations budgétaires. Le montant par jour est le déficit annuel divisé par le nombre de jours de cette année."
     }

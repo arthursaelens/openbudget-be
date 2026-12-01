@@ -19,7 +19,7 @@ interface Props {
 
 const noopSubscribe = () => () => {};
 
-/** LED / dot-matrix style band: day counter + deficit per day, one caption line with sources below. */
+/** Two neutral stat cards (same style as the key figures): days since the federal elections, deficit per day. */
 export function HomeHero({ rate, provisional, sources, counter }: Props) {
   const { t, locale } = useI18n();
   // Server/hydration snapshot = build-time value; the browser then switches to today's value.
@@ -30,51 +30,39 @@ export function HomeHero({ rate, provisional, sources, counter }: Props) {
   );
   const showRate = !!rate && !rate.surplus;
   if (!showRate && !counter) return null;
-  const amount = showRate ? formatEurMio(Math.round(rate.perDayMio), locale) : "";
   const eurostat = sources[0];
-  const aria = counter && showRate ? t("home.hero.a11y", { n: days, amount }) : counter ? `${t("home.hero.led_day")} ${days}` : t("home.hero.led_deficit", { amount });
 
   return (
-    <section aria-label={aria} className="space-y-2">
-      <div className="led-band" role="img" aria-label={aria}>
-        {counter && (
-          <p className="led-text led-days" aria-hidden="true">
-            {t("home.hero.led_day")} <span className="led-num">{days}</span>
+    <section className="grid gap-4 md:grid-cols-2">
+      {counter && (
+        <article className="rounded border border-line bg-surface p-4">
+          <h2 className="text-sm font-semibold text-muted">{t("home.hero.days_title")}</h2>
+          <p className="tnum mt-1 text-3xl font-semibold">{days.toLocaleString(locale)}</p>
+          <p className="text-sm text-muted">
+            {t("home.hero.days_pre")}
+            <a href={counter.sourceUrl} rel="noreferrer">{t("home.hero.cap_elections")}</a>
+            {t("home.hero.days_post")}
           </p>
-        )}
-        {counter && showRate && <span className="led-sep" aria-hidden="true" />}
-        {showRate && (
-          <p className="led-text" aria-hidden="true">
-            {t("home.hero.led_deficit", { amount })}
-            {provisional && <sup>p</sup>}
+        </article>
+      )}
+      {showRate && (
+        <article className="rounded border border-line bg-surface p-4">
+          <h2 className="text-sm font-semibold text-muted">{t("home.hero.deficit_title")}</h2>
+          <p className="tnum mt-1 text-3xl font-semibold">
+            {formatEurMio(Math.round(rate.perDayMio), locale)}
+            {provisional && <abbr title={t("source.provisional")} className="text-sm align-super no-underline">p</abbr>}
           </p>
-        )}
-      </div>
-      <p className="flex flex-wrap items-baseline gap-x-1 text-xs text-muted">
-        <span>
-          {counter && (
-            <>
-              {t("home.hero.cap_pre")}
-              <a href={counter.sourceUrl} rel="noreferrer">{t("home.hero.cap_elections")}</a>
-            </>
-          )}
-          {counter && showRate && t("home.hero.cap_mid")}
-          {!counter && showRate && t("home.hero.cap_mid").replace(/^.*?· /, "")}
-          {showRate && (
-            <>
-              {eurostat ? <a href={eurostat.url} rel="noreferrer">{t("home.hero.cap_src", { year: rate.year })}</a> : t("home.hero.cap_src", { year: rate.year })}
-              {provisional ? ` · ${t("source.provisional_note")}` : ""}
-              {t("home.hero.cap_post")}
-            </>
-          )}
-        </span>
-        {showRate && (
-          <details className="inline">
-            <summary className="led-info" aria-label={t("home.hero.info")} title={t("home.hero.info")}>i</summary>
-            <span className="mt-1 block max-w-2xl">{t("home.hero.note")}</span>
-          </details>
-        )}
-      </p>
+          <div className="flex flex-wrap items-baseline gap-x-1 text-sm text-muted">
+            <span>
+              {t("home.hero.deficit_sub")} · {eurostat ? <a href={eurostat.url} rel="noreferrer">{t("home.hero.cap_src", { year: rate.year })}</a> : t("home.hero.cap_src", { year: rate.year })}
+            </span>
+            <details className="inline">
+              <summary className="info-toggle" aria-label={t("home.hero.info")} title={t("home.hero.info")}>i</summary>
+              <span className="mt-1 block">{t("home.hero.note")}</span>
+            </details>
+          </div>
+        </article>
+      )}
     </section>
   );
 }

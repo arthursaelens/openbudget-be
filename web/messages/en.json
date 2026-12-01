@@ -88,14 +88,13 @@
     "debt": "Gross government debt",
     "vs_peers": "Compared with peers",
     "hero": {
-      "led_day": "Day",
-      "led_deficit": "{amount} deficit per day",
-      "a11y": "Day {n} since the federal elections of 9 June 2024. The deficit of all Belgian government levels combined is {amount} per day.",
-      "cap_pre": "Days since the federal ",
+      "days_title": "Days since the federal elections",
+      "days_pre": "Since the federal ",
+      "days_post": " of 9 June 2024",
+      "deficit_title": "Deficit per day",
+      "deficit_sub": "All government levels combined",
       "cap_elections": "elections",
-      "cap_mid": " of 9 June 2024 · deficit of all government levels combined (",
       "cap_src": "Eurostat, {year}",
-      "cap_post": ")",
       "info": "More about these figures",
       "note": "The deficit covers all levels of government (federal, regions, communities, social security, local) and exists regardless of the budget negotiations. The amount per day is the annual deficit divided by the number of days in that year."
     }
