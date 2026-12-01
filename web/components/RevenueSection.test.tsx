@@ -24,7 +24,7 @@ describe.skipIf(!has)("RevenueSection", () => {
     expect(html).toContain("Personal income tax (≈)");
     expect(html).toContain("Total tax revenue");
     expect(html).toContain("Passed on to others: EU");
-    expect(html.match(/<li /g)?.length).toBe(13);
+    expect(html.match(/<li /g)?.length).toBe(15);
   });
   it("says so when the adjusted budget has no revenue re-estimate", () => {
     expect(render("approved", "adjusted")).toContain("no full revenue re-estimate");

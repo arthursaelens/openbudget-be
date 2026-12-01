@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { FederalView } from "@/components/FederalView";
 import { InfoToggle } from "@/components/InfoToggle";
 import { JsonLd } from "@/components/JsonLd";
-import { getFederal, getFederalRevenue, getFederalYears, getGovernments, getProposalsData } from "@/lib/data";
+import { getFederal, getFederalBalance, getFederalRevenue, getFederalYears, getGovernments, getProposalsData } from "@/lib/data";
 import { toRevenueView } from "@/lib/federalRevenue";
 import { toView, type FedGov, type FedYear } from "@/lib/federal";
 import { isLocale, pick } from "@/lib/format";
@@ -72,7 +72,7 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
           </InfoToggle>
         </p>
       </header>
-      <FederalView years={years} governments={govsFor(years, locale)} revenue={years.map((y) => getFederalRevenue(y.year)).filter((r) => r !== null).map(toRevenueView)} />
+      <FederalView years={years} governments={govsFor(years, locale)} revenue={years.map((y) => getFederalRevenue(y.year)).filter((r) => r !== null).map(toRevenueView)} balances={years.map((y) => getFederalBalance(y.year)).filter((b) => b !== null)} />
     </div>
   );
 }

@@ -63,7 +63,7 @@ describe("notes and series", () => {
     expect(notableDeviation({ adjusted: 0, realised: 50 })).toBeNull();
   });
   it("ranks programmes by absolute gap", () => {
-    const base = { initial: 0, budgetOnly: 0, realisedOnly: 0, label: { nl: "", fr: "" }, division: null };
+    const base = { initial: 0, budgetOnly: 0, realisedOnly: 0, label: { nl: "", fr: "" }, division: null, main: null };
     const r = topContributors([
       { ...base, code: "a", adjusted: 10, realised: 9 },
       { ...base, code: "b", adjusted: 10, realised: 30 },
@@ -82,5 +82,15 @@ describe("versions", () => {
   it("parses version slugs", () => {
     expect(parseVersionSlug("2024-adjusted")).toEqual({ year: 2024, version: "adjusted" });
     expect(parseVersionSlug("2024-final")).toBeNull();
+  });
+});
+
+import { dominantIncrease } from "./federal";
+describe("dominant increase", () => {
+  const base = { initial: 0, adjusted: 0, budgetOnly: 0, realisedOnly: 0, label: { nl: "", fr: "" }, division: null, main: null };
+  const sec = (realised: number, progs: number[]) => ({ code: "18", label: { nl: "", fr: "" }, excluded: null, initial: 0, adjusted: 0, realised, budgetOnly: 0, realisedOnly: 0, programmes: progs.map((p, i) => ({ ...base, code: `18.${i}`, realised: p })) });
+  it("names a programme that is most of the increase, and nothing otherwise", () => {
+    expect(dominantIncrease(sec(9000, [6800, 2200]), sec(2400, [2400]))?.programme.code).toBe("18.0");
+    expect(dominantIncrease(sec(9000, [3000, 3000, 3000]), sec(2400, [2400]))).toBeNull();
   });
 });

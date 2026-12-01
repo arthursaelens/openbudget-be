@@ -3,12 +3,14 @@ import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { extent } from "@/lib/budget";
 import { formatEurMio, formatNumber, formatPct, formatSignedAmount } from "@/lib/format";
+import type { BalanceRaw } from "@/lib/federalBalance";
 import type { RevenueYear } from "@/lib/federalRevenue";
-import { excludedAmounts, fedLabel, notableDeviation, realisedVs, sortRows, sumSections, topContributors, versionSlug, type FedGov, type FedProgramme, type FedSection, type FedYear, type Fig, type Version } from "@/lib/federal";
+import { dominantIncrease, excludedAmounts, fedLabel, notableDeviation, realisedVs, sortRows, sumSections, topContributors, versionSlug, type FedGov, type FedProgramme, type FedSection, type FedYear, type Fig, type Version } from "@/lib/federal";
 import { InfoToggle } from "./InfoToggle";
 import { useI18n } from "./I18nProvider";
 import { Track, type PeerMark } from "./Track";
 import { ActorBadge, Segmented, SelectField } from "./ui";
+import { BalanceSection } from "./BalanceSection";
 import { RevenueSection } from "./RevenueSection";
 import { ViewTabs } from "./ViewTabs";
 import { SourceNote } from "./uiClient";
@@ -25,11 +27,11 @@ interface RowData extends Fig {
   programme?: FedProgramme;
 }
 
-export function FederalView({ years, governments, revenue }: { years: FedYear[]; governments: FedGov[]; revenue: RevenueYear[] }) {
+export function FederalView({ years, governments, revenue, balances }: { years: FedYear[]; governments: FedGov[]; revenue: RevenueYear[]; balances: BalanceRaw[] }) {
   const { t, locale } = useI18n();
   const latest = years[years.length - 1] as FedYear;
   const [year, setYear] = useState(latest.year);
-  const [tab, setTab] = useState<"expenditure" | "revenue">("expenditure");
+  const [tab, setTab] = useState<"expenditure" | "revenue" | "balance">("expenditure");
   const [mode, setMode] = useState<"approved" | "actual">("actual");
   const lastGov = governments[governments.length - 1];
   const [govId, setGovId] = useState(lastGov?.id ?? "");
@@ -39,7 +41,12 @@ export function FederalView({ years, governments, revenue }: { years: FedYear[];
     const vs = lastGov?.versions ?? [];
     return vs.length ? versionKey(vs.filter((v) => v.kind === "adjusted").pop() ?? (vs[vs.length - 1] as { year: number; kind: Version })) : "";
   });
-  const chosenV = gov?.versions.find((v) => versionKey(v) === chosen) ?? gov?.versions[gov.versions.length - 1];
+  // Revenue and balance only exist for the budget versions that have a revenue estimate
+  const revenueHas = (v: { year: number; kind: Version }) => revenue.find((r) => r.year === v.year)?.totals[v.kind] != null;
+  const versionList = gov ? (tab === "expenditure" ? gov.versions : gov.versions.filter(revenueHas)) : [];
+  const hiddenVersions = gov && tab !== "expenditure" ? gov.versions.filter((v) => !revenueHas(v)) : [];
+  const hiddenDoc = revenue.find((r) => hiddenVersions.some((v) => v.year === r.year))?.adjustedDoc ?? null;
+  const chosenV = versionList.find((v) => versionKey(v) === chosen) ?? versionList.filter((v) => v.kind === "adjusted").pop() ?? versionList[versionList.length - 1];
   const version: Version = chosenV?.kind ?? "adjusted";
   const changeGov = (id: string) => {
     setGovId(id);
@@ -96,7 +103,26 @@ export function FederalView({ years, governments, revenue }: { years: FedYear[];
     const out: ReactNode[] = [];
     if (r.section?.code === "01") out.push(<p key="01">{t("federal.note_01")}</p>);
     if (r.section?.code === "06") out.push(<p key="06">{t("federal.note_06")}</p>);
-    if (r.section?.code === "18" && view.year === 2024) out.push(<p key="18">{t("federal.note_18_2024")}</p>);
+    if (r.section) {
+      const prev = years.find((y) => y.year === view.year - 1)?.sections.find((x) => x.code === r.section!.code);
+      const dom = dominantIncrease(r.section, prev);
+      if (dom && prev) {
+        out.push(
+          <p key="dominant">
+            {t("federal.note_dominant", {
+              code: dom.programme.code,
+              name: fedLabel(dom.programme.main ?? dom.programme.label, locale),
+              budget: money(dom.programme.adjusted),
+              actual: money(dom.programme.realised),
+              prev: money(prev.realised),
+              prevYear: view.year - 1,
+              cur: money(r.section.realised),
+              share: formatPct(dom.share * 100, locale, 0),
+            })}
+          </p>,
+        );
+      }
+    }
     const dev = notableDeviation(r);
     if (dev !== null && r.depth > 0) {
       out.push(
@@ -141,7 +167,7 @@ export function FederalView({ years, governments, revenue }: { years: FedYear[];
         label={t("explorer.views")}
         value={tab}
         onChange={setTab}
-        options={(["expenditure", "revenue"] as const).map((v) => ({ value: v, label: t(`explorer.view_${v}`) }))}
+        options={(["expenditure", "revenue", "balance"] as const).map((v) => ({ value: v, label: t(`explorer.view_${v}`) }))}
       />
       <div className="space-y-4 rounded border border-line bg-surface p-4">
         <Segmented
@@ -165,9 +191,25 @@ export function FederalView({ years, governments, revenue }: { years: FedYear[];
                 label={t("federal.version")}
                 value={chosenV ? versionKey(chosenV) : ""}
                 onChange={setChosen}
-                options={[...gov.versions].reverse().map((v) => ({ value: versionKey(v), label: t("federal.version_name", { year: v.year, kind: t(`federal.kind_${v.kind}`) }) }))}
+                options={[...versionList].reverse().map((v) => ({ value: versionKey(v), label: t("federal.version_name", { year: v.year, kind: t(`federal.kind_${v.kind}`) }) }))}
               />
             </div>
+            {hiddenVersions.length > 0 && (
+              <p className="text-xs text-muted">
+                {t("federal.versions_hidden", { versions: hiddenVersions.map((v) => t("federal.version_name", { year: v.year, kind: t(`federal.kind_${v.kind}`) })).join(", ") })}
+                <InfoToggle label={t("federal.info_label", { name: t("federal.version") })}>
+                  <p>{t("federal.versions_hidden_info")}</p>
+                  {hiddenDoc && (
+                    <>
+                      <p>
+                        <a href={hiddenDoc.url} rel="noreferrer">{hiddenDoc.title}</a>
+                      </p>
+                      <p>{t("federal.versions_hidden_quote", { quote: hiddenDoc.quote })}</p>
+                    </>
+                  )}
+                </InfoToggle>
+              </p>
+            )}
             <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
               {gov.parties.map((p) => (
                 <ActorBadge key={p.id} name={p.label} color={p.color} />
@@ -182,7 +224,9 @@ export function FederalView({ years, governments, revenue }: { years: FedYear[];
         ) : null}
       </div>
 
-      {tab === "revenue" ? (
+      {tab === "balance" ? (
+        <BalanceSection balances={balances} year={shownYear} mode={mode} version={version} vLabel={vLabel} legendLink={legendLink} />
+      ) : tab === "revenue" ? (
         <RevenueSection
           years={revenue}
           year={shownYear}

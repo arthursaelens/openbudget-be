@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { FederalRaw } from "./federal";
 import type { RevenueRaw } from "./federalRevenue";
+import type { BalanceRaw } from "./federalBalance";
 
 export type Locale = "nl" | "fr" | "en";
 export type L10n = Partial<Record<Locale, string>>;
@@ -257,6 +258,9 @@ export function getGovernments(): { governments: Government[]; budget_laws: Budg
 /** Federal tax revenue (toelichting + FPS Finance) for a year, or null. */
 export function getFederalRevenue(year: number): RevenueRaw | null {
   return readJson<RevenueRaw>(`federal/revenue-${year}.json`, true);
+}
+export function getFederalBalance(year: number): BalanceRaw | null {
+  return readJson<BalanceRaw>(`federal/balance-${year}.json`, true);
 }
 export function getSubsectors(): Subsectors | null {
   return readJson<Subsectors>("subsectors/BE.json", true);

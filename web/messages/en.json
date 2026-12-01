@@ -121,8 +121,7 @@
     "expand": "Show sub-items",
     "collapse": "Hide sub-items",
     "trend": "Trend over time",
-    "peers_relative_only": "Peer countries are shown only in relative units (% of GDP or % of total), because absolute amounts are not comparable across countries.",
-    "balance_no_pctot": "The balance view has no % of total; % of GDP is shown instead."
+    "peers_relative_only": "Peer countries are shown only in relative units (% of GDP or % of total), because absolute amounts are not comparable across countries."
   },
   "domain": {
     "intro": "Functional classification of government expenditure (COFOG), general government, ESA 2010 basis.",
@@ -412,7 +411,6 @@
     "vs_adjusted_short": "vs the adjusted budget",
     "unit_label": "million euro",
     "note_06": "Interdepartmental provisions are budgeted here and spread over other departments during the year, so actual looks far below budget here and above budget elsewhere.",
-    "note_18_2024": "In 2024 the 'Reconstitution Fonds de garantie' line (€6.68 bn) had no budget line.",
     "note_below": "Actual is {pct} below the adjusted budget ({actual} vs {budget}).",
     "note_above": "Actual is {pct} above the adjusted budget ({actual} vs {budget}).",
     "note_contrib": "Largest gaps by programme:",
@@ -471,6 +469,25 @@
     "rev_adjusted_missing": "We found no full revenue re-estimate for this year's adjusted budget (only a targeted adjustment): there are no adjusted revenue figures.",
     "rev_none": "No revenue figures for {year}.",
     "vs_initial_budget": "{pct} vs initial budget",
-    "rev_source_note": "cash basis, million euro; actual gross: FPS Finance (open data, CC0) and the toelichting; budget and the passed-on/net split: Algemene toelichting / Exposé général (Chamber)"
+    "rev_source_note": "cash basis, million euro; actual gross: FPS Finance (open data, CC0) and the toelichting; budget and the passed-on/net split: Algemene toelichting / Exposé général (Chamber)",
+    "note_dominant": "Programme {code} ({name}) was budgeted at {budget} (adjusted) and actual spending was {actual}. The department went from {prev} in {prevYear} to {cur}; this programme alone is {share} of that increase.",
+    "versions_hidden": "Not available for revenue and balance: {versions}.",
+    "versions_hidden_info": "For this budget version we found no full re-estimate of revenue, only a targeted adjustment. It is therefore left out here; it stays available for expenditure. No figures were added or estimated.",
+    "versions_hidden_quote": "What the document says it adjusts: “{quote}” We found no re-estimate of total tax revenue in it.",
+    "rev_non_tax_current": "Non-tax revenue, current",
+    "rev_non_tax_capital": "Non-tax revenue, capital",
+    "rev_non_tax_probable": "For 2023 the documents have no realised figure: this is the autumn 2023 estimate (“probable”).",
+    "balance_name": "Budget balance {year}",
+    "balance_heading_actual": "Budget balance, actual {year}",
+    "balance_heading_approved": "Budget balance, approved budget {year}",
+    "balance_vs_budget": "{delta} vs budget",
+    "balance_actual_vs": "Actual {delta} vs this budget",
+    "balance_composition": "Net tax revenue {tax} + non-tax revenue {nontax} − expenditure as counted on this page {exp} = {balance}.",
+    "balance_official": "Official budget balance ({doc}): {official} (receipts {receipts} − expenditure {exp}). Difference with here: {gap}.",
+    "balance_derived": "The official figure is derived from the receipts and expenditure tables of the document (no separately published balance for the realised year).",
+    "balance_gap": "The difference is almost entirely other debt costs (derivatives, exchange differences, fees): the toelichting counts them in expenditure, this page does not ({odc}). Unexplained: {unexplained}.",
+    "balance_probable": "For 2023 the documents have no realised figure for non-tax revenue: the autumn 2023 estimate is used ({nontax}). The official estimate of the balance then was {official}; no official realised balance is in these documents.",
+    "balance_scope": "Cash basis, federal state, before treasury operations and the passage to cash (the “net financing balance” is a different figure).",
+    "balance_source_note": "cash basis, million euro; receipts and official balance: Algemene toelichting / Exposé général (Chamber); expenditure: BOSA liquidation credits as in the expenditure view"
   }
 }

@@ -22,7 +22,18 @@ export interface RevenueRaw {
   }[];
   totals: { initial: Split | null; adjusted: Split | null; actual: Split };
   recipients: Record<string, Record<string, number>>;
-  notes: { adjusted?: string };
+  non_tax: {
+    initial: NonTax | null;
+    adjusted: NonTax | null;
+    actual: NonTax | null;
+    actual_basis: "realised" | "probable";
+  };
+  notes: { adjusted?: string; adjusted_doc?: { doc: string; title: string; url: string; quote: string } };
+}
+export interface NonTax {
+  current: number;
+  capital: number;
+  total: number;
 }
 
 export type RevenueVersion = "initial" | "adjusted";
@@ -43,7 +54,12 @@ export interface RevenueYear {
   recipients: RevenueRaw["recipients"];
   sources: RevenueRaw["sources"];
   adjustedMissing: boolean;
+  adjustedDoc: { doc: string; title: string; url: string; quote: string } | null;
+  nonTax: RevenueRaw["non_tax"];
 }
+
+/** A non-tax line as a Split: nothing is passed on, so gross = net. */
+export const nonTaxSplit = (v: number | null | undefined): Split | null => (v == null ? null : { gross: v, passed_on: 0, net: v });
 
 export function toRevenueView(raw: RevenueRaw): RevenueYear {
   return {
@@ -53,6 +69,8 @@ export function toRevenueView(raw: RevenueRaw): RevenueYear {
     recipients: raw.recipients,
     sources: raw.sources,
     adjustedMissing: raw.totals.adjusted === null,
+    adjustedDoc: raw.notes.adjusted_doc ?? null,
+    nonTax: raw.non_tax,
   };
 }
 

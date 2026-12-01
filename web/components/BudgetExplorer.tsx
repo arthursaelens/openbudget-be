@@ -70,7 +70,7 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
   const src = { exp: full.exp ?? data.exp, rev: full.rev ?? data.rev, fiscal: full.fiscal ?? data.fiscal };
 
   const effSector = "S13";
-  const effUnit: Unit = view === "balance" && unit === "pc_tot" ? "pc_gdp" : unit;
+  const effUnit: Unit = view === "balance" ? "pc_gdp" : unit; // the balance view only has % of GDP
   const relative = effUnit !== "mio_eur";
   const geoLabel = (g: string) => label(data.labels.geo, g, locale);
   // The table compares Belgium with the EU-27 only; the peer countries are on the domain pages.
@@ -172,12 +172,11 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
 
       <div className="grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-2" onPointerEnter={() => warm(view)} onFocus={() => warm(view)}>
         <SelectField label={t("explorer.year")} value={year} onChange={(y) => change({ year: y })} options={[...data.years].reverse().map((y) => ({ value: y, label: y }))} />
-        <Segmented label={t("explorer.unit")} value={effUnit} onChange={(u) => change({ unit: u })} options={unitOptions.filter((o) => !(view === "balance" && o.value === "pc_tot"))} />
+        <Segmented label={t("explorer.unit")} value={effUnit} onChange={(u) => change({ unit: u })} options={unitOptions.filter((o) => view !== "balance" || o.value === "pc_gdp")} />
       </div>
       <p role="status" className="text-sm text-muted empty:hidden">
         {status === "loading" ? t("explorer.loading") : status === "error" ? t("explorer.load_error") : ""}
       </p>
-      {view === "balance" && unit === "pc_tot" && <p className="text-sm text-muted">{t("explorer.balance_no_pctot")}</p>}
 
       {!relative && <p className="text-sm text-muted">{t("explorer.peers_relative_only")}</p>}
 

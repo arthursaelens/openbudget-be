@@ -45,6 +45,7 @@ export interface FederalRaw {
       code: string;
       label: { nl: string; fr: string };
       division_label: { nl: string; fr: string } | null;
+      main_allocation?: { nl: string; fr: string };
       unmatched: Unmatched;
     })[];
   })[];
@@ -63,6 +64,8 @@ export interface FedProgramme extends Fig {
   code: string;
   label: { nl: string; fr: string; en?: string };
   division: { nl: string; fr: string } | null;
+  /** label of the programme's largest basic allocation */
+  main: { nl: string; fr: string } | null;
 }
 export interface FedSection extends Fig {
   code: string;
@@ -116,6 +119,7 @@ export function toView(raw: FederalRaw): FedYear {
         code: p.code,
         label: p.label,
         division: p.division_label,
+        main: p.main_allocation ?? null,
         ...fig(p, p.unmatched),
       })),
     })),
@@ -228,4 +232,13 @@ export interface FedGov {
   end: string;
   parties: { id: string; label: string; color?: string }[];
   versions: { year: number; kind: Version }[];
+}
+
+/** The programme that makes up most of a department's year-on-year increase in actual spending, if there is one. */
+export function dominantIncrease(section: FedSection, prev: FedSection | undefined): { programme: FedProgramme; increase: number; share: number } | null {
+  if (!prev) return null;
+  const increase = section.realised - prev.realised;
+  const top = [...section.programmes].sort((a, b) => b.realised - a.realised)[0];
+  if (!top || increase < 1000 || top.realised / increase < 0.5) return null;
+  return { programme: top, increase, share: top.realised / increase };
 }

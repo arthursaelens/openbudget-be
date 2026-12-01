@@ -5,7 +5,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from . import bosa, config, revenue, content, eurostat, nbb
+from . import balance, bosa, config, revenue, content, eurostat, nbb
 from .labels import build_labels
 from .transform import (add_interest_to_nature, build_expenditure, build_fiscal, build_revenue, latest_year)
 
@@ -167,6 +167,15 @@ def do_revenue(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dic
         dump_stable(out / "federal" / f"revenue-{year}.json", d)
         results.append(d)
         t = d["totals"]
+        exp_path = out / "federal" / f"expenditure-{year}.json"
+        if exp_path.exists():
+            bal = balance.build_balance(d, json.loads(exp_path.read_text(encoding="utf-8")))
+            dump_stable(out / "federal" / f"balance-{year}.json", bal)
+            for k, v in bal["kinds"].items():
+                if v and v["official"]:
+                    o = v["official"]
+                    print(f"  balance {year} {k}: computed {v['balance']:.0f}, official {o['balance']:.0f}, gap {o['gap']:.0f} "
+                          f"(other debt costs {o['other_debt_costs']:.0f}, unexplained {o['gap_unexplained']:.0f})")
         print(f"revenue {year}: gross bn actual {t['actual']['gross'] / 1e3:.1f} (net {t['actual']['net'] / 1e3:.1f}); "
               f"initial {t['initial']['gross'] / 1e3:.1f}" + (f"; adjusted {t['adjusted']['gross'] / 1e3:.1f}" if t["adjusted"] else "; no adjusted")
               + "; control ok")
