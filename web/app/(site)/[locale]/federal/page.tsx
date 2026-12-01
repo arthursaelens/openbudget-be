@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { FederalEarlier } from "@/components/FederalEarlier";
 import { FederalView } from "@/components/FederalView";
 import { InfoToggle } from "@/components/InfoToggle";
 import { JsonLd } from "@/components/JsonLd";
@@ -73,6 +74,7 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
         </p>
       </header>
       <FederalView years={years} governments={govsFor(years, locale)} revenue={years.map((y) => getFederalRevenue(y.year)).filter((r) => r !== null).map(toRevenueView)} />
+      <FederalEarlier locale={locale} />
     </div>
   );
 }

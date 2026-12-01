@@ -1,0 +1,162 @@
+/**
+ * Federal budget history per department, 2017 onwards (pipeline/openbudget/history.py).
+ * Older years: budget per basic allocation (BOSA) and actual payments per department only (general account).
+ * Federal state only, cash basis: never combine with Eurostat/ESA figures. Pure helpers, safe for client and server.
+ */
+import type { FedYear } from "./federal";
+import { pctChange } from "./history";
+
+type L3 = { nl: string; fr: string; en: string };
+export type HistKind = "initial" | "adjusted" | "provisional";
+export const HIST_KINDS: HistKind[] = ["initial", "adjusted", "provisional"];
+
+export interface HistBudgetSource {
+  publisher: string;
+  url: string;
+  page?: string;
+  file: string;
+  retrieved?: string | null;
+  reference_date?: string | null;
+  note?: string | null;
+  level: "basic_allocation";
+  total_cl_keur: number;
+  total_included_cl_keur: number;
+}
+export interface HistActualSource {
+  publisher: string;
+  document: string;
+  date: string;
+  file: string;
+  url: string;
+  table: string;
+  level: "section";
+  total_cl_keur: number;
+  total_included_cl_keur: number;
+  debt_split: { interest_821_keur: number; repayment_891_keur: number; method: string };
+}
+export interface HistYearInfo {
+  year: number;
+  budget: Partial<Record<HistKind, HistBudgetSource>>;
+  actual: HistActualSource | null;
+  gaps: { measure: string; reason: "no_budget_voted" | "no_file" | "no_general_account"; text: string }[];
+  government_mid_year: string | null;
+}
+export interface HistRow {
+  initial_cl_keur?: number;
+  adjusted_cl_keur?: number;
+  provisional_cl_keur?: number;
+  final_credits_cl_keur?: number;
+  actual_cl_keur?: number;
+}
+export interface FederalHistoryRaw {
+  generated_at: string;
+  years: HistYearInfo[];
+  sections: { code: string; label: L3; excluded: "repayment" | "financial" | null; note: L3 | null; years: Record<string, HistRow> }[];
+}
+
+/** Budget lines of one older year (federal/budget-<year>.json), sections only as used by the pages. */
+export interface FederalBudgetRaw {
+  year: number;
+  kinds: HistKind[];
+  sources: Partial<Record<HistKind, { publisher: string; url: string; page: string; file: string; note: string | null }>>;
+  cofog: Record<string, Record<"source" | "borrowed" | "none", number> | string>;
+  sections: ({ code: string; label: L3; excluded: "repayment" | "financial" | null; source_sections: string[] } & Record<string, unknown>)[];
+}
+
+/** One year of one department. Null = no figure for that measure (a gap, not zero). Million euro. */
+export interface HistPoint {
+  year: number;
+  initial: number | null;
+  adjusted: number | null;
+  provisional: number | null;
+  realised: number | null;
+  /** "line": budget and actual per basic allocation (BOSA files); "section": actual only per department (general account) */
+  detail: "line" | "section";
+}
+
+const mio = (k: number | undefined) => (k === undefined ? null : k / 1000);
+
+/** Merge: years with a full BOSA file (per-line actuals) win; the history file fills earlier years. */
+export function mergedPoints(current: FedYear[], hist: FederalHistoryRaw | null, code: string): HistPoint[] {
+  const out = new Map<number, HistPoint>();
+  const row = hist?.sections.find((s) => s.code === code);
+  for (const [y, r] of Object.entries(row?.years ?? {})) {
+    const info = hist?.years.find((i) => i.year === Number(y));
+    out.set(Number(y), {
+      year: Number(y),
+      initial: info?.budget.initial ? (mio(r.initial_cl_keur) ?? 0) : null,
+      adjusted: info?.budget.adjusted ? (mio(r.adjusted_cl_keur) ?? 0) : null,
+      provisional: info?.budget.provisional ? (mio(r.provisional_cl_keur) ?? 0) : null,
+      realised: info?.actual ? (mio(r.actual_cl_keur) ?? 0) : null,
+      detail: "section",
+    });
+  }
+  for (const y of current) {
+    const s = y.sections.find((x) => x.code === code);
+    if (!s) continue;
+    out.set(y.year, {
+      year: y.year,
+      initial: y.sources.initial ? s.initial : null,
+      adjusted: y.sources.adjusted ? s.adjusted : null,
+      provisional: null,
+      realised: y.sources.realised ? s.realised : null,
+      detail: "line",
+    });
+  }
+  return [...out.values()].sort((a, b) => a.year - b.year);
+}
+
+/** Actual vs a budget in %; null when either is missing or the budget is not positive. */
+export function vsBudget(p: HistPoint, base: HistKind): number | null {
+  const b = p[base];
+  return b !== null && b > 0 && p.realised !== null ? pctChange(p.realised, b) : null;
+}
+
+/** The budget the year actually ran on: adjusted, else initial, else the provisional credits. */
+export function mainBudget(p: HistPoint): { kind: HistKind; value: number } | null {
+  for (const k of ["adjusted", "initial", "provisional"] as const) {
+    const v = p[k];
+    if (v !== null) return { kind: k, value: v };
+  }
+  return null;
+}
+
+/** Section codes in the history that are counted (not the excluded debt parts). */
+export function historyCodes(hist: FederalHistoryRaw | null): string[] {
+  return (hist?.sections ?? []).filter((s) => !s.excluded).map((s) => s.code);
+}
+
+/** Budget versions of the older years (one per year and kind with a BOSA file). */
+export function historyVersions(hist: FederalHistoryRaw | null, skipYears: number[] = []): { year: number; kind: HistKind }[] {
+  return (hist?.years ?? [])
+    .filter((y) => !skipYears.includes(y.year))
+    .flatMap((y) => HIST_KINDS.filter((k) => y.budget[k]).map((kind) => ({ year: y.year, kind })));
+}
+
+export const histVersionSlug = (year: number, k: HistKind) => `${year}-${k}`;
+export function parseHistVersionSlug(slug: string): { year: number; version: HistKind } | null {
+  const m = /^(\d{4})-(initial|adjusted|provisional)$/.exec(slug);
+  return m ? { year: Number(m[1]), version: m[2] as HistKind } : null;
+}
+
+/** Sections of one older budget version, million euro, largest first; with the general-account actual of that year. */
+export function budgetVersionSections(
+  b: FederalBudgetRaw,
+  kind: HistKind,
+  hist: FederalHistoryRaw | null,
+): { code: string; label: L3; excluded: "repayment" | "financial" | null; amount: number; realised: number | null; sourceSections: string[] }[] {
+  const year = String(b.year);
+  return b.sections
+    .map((s) => {
+      const h = hist?.sections.find((x) => x.code === s.code)?.years[year];
+      return {
+        code: s.code,
+        label: s.label,
+        excluded: s.excluded,
+        amount: ((s[`${kind}_cl_keur`] as number | undefined) ?? 0) / 1000,
+        realised: h?.actual_cl_keur !== undefined ? h.actual_cl_keur / 1000 : null,
+        sourceSections: s.source_sections,
+      };
+    })
+    .sort((a, c) => c.amount - a.amount || a.code.localeCompare(c.code));
+}

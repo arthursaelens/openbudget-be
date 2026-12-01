@@ -28,6 +28,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 from pathlib import Path
+from urllib.parse import unquote
 
 import yaml
 
@@ -108,7 +109,9 @@ def pick_cofog(key: str, year: int, own: str | None, lookup: dict) -> tuple[str 
 
 
 def _src(f: dict) -> dict:
-    return {"publisher": bosa.PUBLISHER, "url": f["url"], "page": f["page"], "file": f["file"],
+    # 'file' = the name as published by BOSA (from the URL); 'local_file' = the name under data/raw/bosa-history/
+    published = unquote(f["url"].rsplit("/", 1)[-1])
+    return {"publisher": bosa.PUBLISHER, "url": f["url"], "page": f["page"], "file": published, "local_file": f["file"],
             "retrieved": f.get("retrieved"), "note": f.get("note"),
             "report_totals_checked": f["report_totals_checked"]}
 

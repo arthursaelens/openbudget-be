@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { FederalRaw } from "./federal";
 import type { RevenueRaw } from "./federalRevenue";
+import type { FederalBudgetRaw, FederalHistoryRaw } from "./federalHistory";
 
 export type Locale = "nl" | "fr" | "en";
 export type L10n = Partial<Record<Locale, string>>;
@@ -227,6 +228,14 @@ export function getFederalYears(): number[] {
     .filter((y): y is string => !!y)
     .map(Number)
     .sort((a, b) => a - b);
+}
+/** Federal history per department 2017+ (federal/history.json), or null when not committed. */
+export function getFederalHistory(): FederalHistoryRaw | null {
+  return readJson<FederalHistoryRaw>("federal/history.json", true);
+}
+/** Older federal budget per basic allocation (federal/budget-<year>.json, 2017-2022), or null. */
+export function getFederalBudget(year: number): FederalBudgetRaw | null {
+  return readJson<FederalBudgetRaw>(`federal/budget-${year}.json`, true);
 }
 export interface Government {
   id: string;

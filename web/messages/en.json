@@ -417,7 +417,6 @@
     "note_above": "Actual is {pct} above the adjusted budget ({actual} vs {budget}).",
     "note_contrib": "Largest gaps by programme:",
     "history_intro": "Budgeted (initial and adjusted) and actually spent, by year.",
-    "earlier_years": "Earlier years will follow (GitHub issue",
     "year": "Year",
     "col_adjusted": "{year} budget, adjusted",
     "col_realised": "Actual {year}",
@@ -471,6 +470,23 @@
     "rev_adjusted_missing": "We found no full revenue re-estimate for this year's adjusted budget (only a targeted adjustment): there are no adjusted revenue figures.",
     "rev_none": "No revenue figures for {year}.",
     "vs_initial_budget": "{pct} vs initial budget",
-    "rev_source_note": "cash basis, million euro; actual gross: FPS Finance (open data, CC0) and the toelichting; budget and the passed-on/net split: Algemene toelichting / Exposé général (Chamber)"
+    "rev_source_note": "cash basis, million euro; actual gross: FPS Finance (open data, CC0) and the toelichting; budget and the passed-on/net split: Algemene toelichting / Exposé général (Chamber)",
+    "kind_provisional": "provisional credits",
+    "legend_provisional": "Provisional credits (twelfths)",
+    "col_detail": "Detail",
+    "detail_line": "per budget line",
+    "detail_section": "per department only",
+    "gap_no_budget_voted": "{year}: no budget was voted; the state ran on provisional credits (twelfths) for the whole year.",
+    "gap_no_file": "{year}: no usable {kind} budget file from BOSA.",
+    "history_section_level": "{first}–{last}: actual spending per department from the general account approved by the Chamber; no detail per budget line for those years.",
+    "history_debt_note": "Interest for the years from the general account: line 821 (interest on the public debt) of its economic summary. That line covers all departments, so it is an approximation.",
+    "history_sources_note": "liquidation credits (cash), million euro; actual {first}–{last}: general account (Chamber, table D); later years: the 'Real T-2' columns of the budget file two years later",
+    "earlier_title": "Earlier budgets ({range})",
+    "earlier_intro": "Budget versions per government. For these years the budget is known per budget line, actual spending only per department (general account).",
+    "version_intro_old": "Spending by department according to this {year} budget version (cash basis, federal state only), next to what was actually spent per department (general account).",
+    "version_provisional_note": "No budget was voted for {year}: these are the provisional credits (twelfths) for the whole year.",
+    "col_budget_version": "This budget version",
+    "actual_ga": "Actual (general account)",
+    "merged_from": "incl. sections {codes}"
   }
 }

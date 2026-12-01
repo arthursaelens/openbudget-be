@@ -1,0 +1,77 @@
+import { describe, expect, it } from "vitest";
+import type { FedYear } from "./federal";
+import {
+  budgetVersionSections,
+  historyVersions,
+  mainBudget,
+  mergedPoints,
+  parseHistVersionSlug,
+  vsBudget,
+  type FederalBudgetRaw,
+  type FederalHistoryRaw,
+} from "./federalHistory";
+
+const L = { nl: "Justitie", fr: "Justice", en: "Justice" };
+const src = { publisher: "BOSA", url: "https://x", file: "f.xlsx", level: "basic_allocation" as const, total_cl_keur: 0, total_included_cl_keur: 0 };
+const act = {
+  publisher: "Kamer", document: "DOC", date: "2019-01-03", file: "a.pdf", url: "https://y", table: "D", level: "section" as const,
+  total_cl_keur: 0, total_included_cl_keur: 0, debt_split: { interest_821_keur: 0, repayment_891_keur: 0, method: "" },
+};
+const hist: FederalHistoryRaw = {
+  generated_at: "",
+  years: [
+    { year: 2018, budget: { adjusted: src }, actual: act, gaps: [{ measure: "initial", reason: "no_file", text: "" }], government_mid_year: null },
+    { year: 2019, budget: { provisional: src }, actual: act, gaps: [], government_mid_year: null },
+    { year: 2023, budget: { initial: src, adjusted: src }, actual: act, gaps: [], government_mid_year: null },
+  ],
+  sections: [
+    {
+      code: "12", label: L, excluded: null, note: null,
+      years: {
+        "2018": { adjusted_cl_keur: 2_000_000, actual_cl_keur: 1_800_000 },
+        "2019": { provisional_cl_keur: 2_100_000, actual_cl_keur: 1_900_000 },
+        "2023": { initial_cl_keur: 9, adjusted_cl_keur: 9, actual_cl_keur: 9 },
+      },
+    },
+  ],
+};
+const current = [
+  {
+    year: 2023,
+    sources: { initial: {}, adjusted: {}, realised: {} },
+    sections: [{ code: "12", initial: 2500, adjusted: 2600, realised: 2550 }],
+  },
+] as unknown as FedYear[];
+
+describe("federal history", () => {
+  it("merges years, BOSA line files win, gaps stay null", () => {
+    const p = mergedPoints(current, hist, "12");
+    expect(p.map((x) => x.year)).toEqual([2018, 2019, 2023]);
+    expect(p[0]).toMatchObject({ initial: null, adjusted: 2000, provisional: null, realised: 1800, detail: "section" });
+    expect(p[1]).toMatchObject({ initial: null, adjusted: null, provisional: 2100, detail: "section" });
+    expect(p[2]).toMatchObject({ initial: 2500, adjusted: 2600, realised: 2550, detail: "line" });
+  });
+  it("compares actual with the budget the year ran on", () => {
+    const p = mergedPoints(current, hist, "12");
+    expect(mainBudget(p[1]!)).toEqual({ kind: "provisional", value: 2100 });
+    expect(vsBudget(p[0]!, "adjusted")).toBeCloseTo(-10);
+    expect(vsBudget(p[0]!, "initial")).toBeNull();
+  });
+  it("lists older versions and parses their slugs", () => {
+    expect(historyVersions(hist, [2023])).toEqual([
+      { year: 2018, kind: "adjusted" },
+      { year: 2019, kind: "provisional" },
+    ]);
+    expect(parseHistVersionSlug("2019-provisional")).toEqual({ year: 2019, version: "provisional" });
+    expect(parseHistVersionSlug("2019-other")).toBeNull();
+  });
+  it("builds version sections with the general-account actual", () => {
+    const b = {
+      year: 2018, kinds: ["adjusted"], sources: {}, cofog: {},
+      sections: [{ code: "12", label: L, excluded: null, source_sections: ["12"], adjusted_cl_keur: 2_000_000 }],
+    } as unknown as FederalBudgetRaw;
+    expect(budgetVersionSections(b, "adjusted", hist)).toEqual([
+      { code: "12", label: L, excluded: null, amount: 2000, realised: 1800, sourceSections: ["12"] },
+    ]);
+  });
+});

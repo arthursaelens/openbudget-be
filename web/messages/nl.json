@@ -417,7 +417,6 @@
     "note_above": "Werkelijk ligt {pct} boven de aangepaste begroting ({actual} tegenover {budget}).",
     "note_contrib": "Grootste verschillen per programma:",
     "history_intro": "Begroot (initieel en aangepast) en werkelijk uitgegeven, per jaar.",
-    "earlier_years": "Eerdere jaren volgen (GitHub-issue",
     "year": "Jaar",
     "col_adjusted": "Begroting {year}, aangepast",
     "col_realised": "Werkelijk {year}",
@@ -471,6 +470,23 @@
     "rev_adjusted_missing": "Voor de aangepaste begroting van dit jaar vonden we geen volledige herraming van de ontvangsten (alleen een gerichte aanpassing): er zijn geen aangepaste ontvangstcijfers.",
     "rev_none": "Geen ontvangstcijfers voor {year}.",
     "vs_initial_budget": "{pct} t.o.v. initiële begroting",
-    "rev_source_note": "kasbasis, miljoen euro; werkelijk bruto: FOD Financiën (open data, CC0) en toelichting; begroting en splitsing doorgestort/netto: Algemene toelichting (Kamer)"
+    "rev_source_note": "kasbasis, miljoen euro; werkelijk bruto: FOD Financiën (open data, CC0) en toelichting; begroting en splitsing doorgestort/netto: Algemene toelichting (Kamer)",
+    "kind_provisional": "voorlopige kredieten",
+    "legend_provisional": "Voorlopige kredieten (twaalfden)",
+    "col_detail": "Detail",
+    "detail_line": "per begrotingslijn",
+    "detail_section": "alleen per departement",
+    "gap_no_budget_voted": "{year}: er werd geen begroting gestemd; de staat werkte het hele jaar met voorlopige kredieten (twaalfden).",
+    "gap_no_file": "{year}: geen bruikbaar {kind} begrotingsbestand van BOSA.",
+    "history_section_level": "{first}–{last}: werkelijke uitgaven per departement uit de algemene rekening die de Kamer goedkeurt; voor die jaren geen detail per begrotingslijn.",
+    "history_debt_note": "Intresten voor de jaren uit de algemene rekening: lijn 821 (renten op overheidsschuld) van de economische samenvatting. Die lijn geldt voor alle departementen samen, dus het is een benadering.",
+    "history_sources_note": "vereffeningskredieten (kas), miljoen euro; werkelijk {first}–{last}: algemene rekening (Kamer, tabel D); latere jaren: kolommen 'Real T-2' van het begrotingsbestand twee jaar later",
+    "earlier_title": "Eerdere begrotingen ({range})",
+    "earlier_intro": "Begrotingsversies per regering. Voor deze jaren is de begroting bekend per begrotingslijn, de werkelijke uitgaven alleen per departement (algemene rekening).",
+    "version_intro_old": "Uitgaven per departement volgens deze begrotingsversie {year} (kasbasis, alleen federale staat), naast wat per departement werkelijk werd uitgegeven (algemene rekening).",
+    "version_provisional_note": "Voor {year} werd geen begroting gestemd: dit zijn de voorlopige kredieten (twaalfden) voor het hele jaar.",
+    "col_budget_version": "Deze begrotingsversie",
+    "actual_ga": "Werkelijk (algemene rekening)",
+    "merged_from": "incl. secties {codes}"
   }
 }

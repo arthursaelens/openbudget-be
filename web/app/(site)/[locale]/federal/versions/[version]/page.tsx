@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { InfoToggle } from "@/components/InfoToggle";
 import { JsonLd } from "@/components/JsonLd";
 import { Track } from "@/components/Track";
+import { FederalOldVersion } from "@/components/FederalOldVersion";
 import { ActorBadge } from "@/components/ui";
-import { getFederal, getFederalYears, getGovernments, getProposalsData } from "@/lib/data";
+import { getFederal, getFederalBudget, getFederalHistory, getFederalYears, getGovernments, getProposalsData } from "@/lib/data";
+import { historyVersions, histVersionSlug, parseHistVersionSlug } from "@/lib/federalHistory";
 import { excludedAmounts, fedLabel, parseVersionSlug, sortRows, sumSections, toView, versionSlug, type Version } from "@/lib/federal";
 import { extent } from "@/lib/budget";
 import { formatDate, formatEurMio, formatPct, isLocale, LOCALES, pick } from "@/lib/format";
@@ -24,15 +26,21 @@ function available() {
   });
 }
 
+/** Older budget versions (2017-2022) from federal/history.json, for years without a full BOSA file. */
+function older() {
+  return historyVersions(getFederalHistory(), getFederalYears()).filter((v) => getFederalBudget(v.year));
+}
+
 export function generateStaticParams() {
   const list = available();
-  const slugs = list.length ? list.map((x) => versionSlug(x.year, x.version)) : ["none"];
+  const slugs = [...list.map((x) => versionSlug(x.year, x.version)), ...older().map((x) => histVersionSlug(x.year, x.kind))];
+  if (!slugs.length) slugs.push("none");
   return LOCALES.flatMap((locale) => slugs.map((version) => ({ locale, version })));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; version: string }> }): Promise<Metadata> {
   const { locale, version } = await params;
-  const p = parseVersionSlug(version);
+  const p = parseHistVersionSlug(version);
   if (!isLocale(locale) || !p) return {};
   const t = serverT(locale);
   const name = t("federal.version_name", { year: p.year, kind: t(`federal.kind_${p.version}`) });
@@ -41,8 +49,39 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function VersionPage({ params }: { params: Promise<{ locale: string; version: string }> }) {
   const { locale, version: slug } = await params;
+  if (!isLocale(locale)) notFound();
+  const old = parseHistVersionSlug(slug);
+  const oldBudget = old && !getFederal(old.year) ? getFederalBudget(old.year) : null;
+  if (old && oldBudget && oldBudget.kinds.includes(old.version)) {
+    const { governments, budget_laws } = getGovernments();
+    const mid = `${old.year}-07-01`;
+    const tt = serverT(locale);
+    const name = tt("federal.version_name", { year: old.year, kind: tt(`federal.kind_${old.version}`) });
+    const crumbs = [
+      { name: tt("nav.home"), url: localeUrl(locale) },
+      { name: tt("nav.federal"), url: localeUrl(locale, "federal/") },
+      { name, url: localeUrl(locale, `federal/versions/${slug}/`) },
+    ];
+    return (
+      <div className="space-y-6">
+        <JsonLd data={[breadcrumbJsonLd(crumbs)]} />
+        <nav aria-label="breadcrumb" className="text-sm">
+          <Link href={`/${locale}/federal/`}>{tt("nav.federal")}</Link>
+        </nav>
+        <FederalOldVersion
+          locale={locale}
+          budget={oldBudget}
+          kind={old.version}
+          hist={getFederalHistory()}
+          gov={governments.find((g) => g.start <= mid && mid <= g.end)}
+          actors={getProposalsData().actors}
+          law={budget_laws.find((l) => l.year === old.year && (l.kind as string) === old.version)}
+        />
+      </div>
+    );
+  }
   const p = parseVersionSlug(slug);
-  if (!isLocale(locale) || !p) notFound();
+  if (!p) notFound();
   const raw = getFederal(p.year);
   const src = raw?.sources[p.version];
   if (!raw || !src) notFound();
