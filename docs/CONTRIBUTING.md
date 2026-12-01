@@ -35,7 +35,7 @@ The rules in `docs/METHODOLOGY.md` apply to every contribution, whichever party 
 
 ## Correct a proposal
 
-Open a pull request that changes the file and gives the source for the correction (link and quote). Update `last_reviewed`. If a figure was wrong, say in the PR what it was and why it changes. Disputes about wording are decided against the rules in `docs/METHODOLOGY.md`, section 5.
+Open a pull request that changes the file and gives the source for the correction (link and quote). Update `last_reviewed`. If a figure was wrong, say in the PR what it was and why it changes. Disputes about wording are decided against the rules in `docs/METHODOLOGY.md`, section 8.
 
 ## Checklist (copy it into the pull request)
 
