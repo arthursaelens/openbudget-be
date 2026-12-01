@@ -1,0 +1,22 @@
+id: realism-entitlements
+order: 90
+level: realism
+check: entitlement-cut
+params: { domains: [GF10] }
+title:
+  nl: "Besparingen op uitkeringen en pensioenen"
+  fr: "Économies sur les allocations et les pensions"
+  en: "Savings on benefits and pensions"
+explanation:
+  nl: "Uitgaven voor sociale bescherming zijn grotendeels wettelijke rechten (pensioenen, werkloosheids- en ziekte-uitkeringen). Besparen kan, maar vraagt een wetswijziging en gebeurt meestal geleidelijk, vaak alleen voor nieuwe gerechtigden."
+  fr: "Les dépenses de protection sociale sont en grande partie des droits légaux (pensions, allocations de chômage et de maladie). Économiser est possible, mais nécessite une modification de la loi et se fait généralement progressivement, souvent uniquement pour les nouveaux bénéficiaires."
+  en: "Social protection spending consists largely of legal entitlements (pensions, unemployment and sickness benefits). Savings are possible, but require a change in the law and usually happen gradually, often only for new beneficiaries."
+consequence:
+  nl: "Geen regel, alleen een realiteitscheck: met 'onmiddellijk volledig effect' overschat je wellicht wat in de eerste jaren haalbaar is."
+  fr: "Ce n'est pas une règle, seulement un test de réalisme : avec « effet complet immédiat », vous surestimez sans doute ce qui est faisable les premières années."
+  en: "Not a rule, only a reality check: with 'full effect immediately' you probably overestimate what is feasible in the first years."
+legal_basis:
+  nl: "Geen (realiteitscheck)"
+  fr: "Aucune (test de réalisme)"
+  en: "None (reality check)"
+sources: []

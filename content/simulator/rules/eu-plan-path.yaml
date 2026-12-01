@@ -1,0 +1,23 @@
+id: eu-plan-path
+order: 40
+level: eu-law
+check: balance-target
+params:
+  targets: { "2026": -4.6, "2027": -4.1, "2028": -3.5, "2029": -3.0 }
+title:
+  nl: "Tekortpad uit het plan aan de EU"
+  fr: "Trajectoire de déficit du plan transmis à l'UE"
+  en: "Deficit path in the plan sent to the EU"
+explanation:
+  nl: "In maart 2025 diende België een begrotingsplan in bij de EU. De Raad keurde het goed en legde een maximale groei van de netto-uitgaven vast (3,6 % in 2025, 2,5 % in 2026 en 2027, 2,1 % in 2028 en 2029). Dat uitgavenpad is de bindende regel. Wij kunnen het niet exact narekenen, dus vergelijken we met het tekortpad uit hetzelfde plan. Dat is een benadering."
+  fr: "En mars 2025, la Belgique a remis un plan budgétaire à l'UE. Le Conseil l'a approuvé et a fixé une croissance maximale des dépenses nettes (3,6 % en 2025, 2,5 % en 2026 et 2027, 2,1 % en 2028 et 2029). Cette trajectoire de dépenses est la règle contraignante. Nous ne pouvons pas la recalculer exactement ; nous comparons donc avec la trajectoire de déficit du même plan. C'est une approximation."
+  en: "In March 2025 Belgium submitted a fiscal plan to the EU. The Council endorsed it and set maximum growth rates for net expenditure (3.6% in 2025, 2.5% in 2026 and 2027, 2.1% in 2028 and 2029). That expenditure path is the binding rule. We cannot recompute it exactly, so we compare with the deficit path in the same plan. This is an approximation."
+consequence:
+  nl: "Het uitgavenpad is ook het correctiepad van de buitensporigtekortprocedure. In juni 2026 stond die procedure 'in abeyance' (België nam volgens de Commissie voldoende maatregelen). Wijkt het land af, dan kan de procedure verder gaan, tot boetes toe. Extra defensie-uitgaven tellen tot 1,5 % van het bbp niet mee (zie uitzonderingsclausule)."
+  fr: "La trajectoire de dépenses est aussi la trajectoire de correction de la procédure de déficit excessif. En juin 2026, cette procédure était « suspendue » (selon la Commission, la Belgique avait pris des mesures suffisantes). En cas d'écart, la procédure peut se poursuivre, jusqu'à des amendes. Les dépenses de défense supplémentaires ne comptent pas jusqu'à 1,5 % du PIB (voir clause dérogatoire)."
+  en: "The expenditure path is also the corrective path of the excessive deficit procedure. In June 2026 that procedure was 'held in abeyance' (according to the Commission, Belgium had taken sufficient action). If the country deviates, the procedure can move on, up to fines. Extra defence spending up to 1.5% of GDP does not count (see escape clause)."
+legal_basis:
+  nl: "Verordening (EU) 2024/1263; Aanbeveling van de Raad van 20 juni 2025 (C/2025/3698)"
+  fr: "Règlement (UE) 2024/1263 ; recommandation du Conseil du 20 juin 2025 (C/2025/3698)"
+  en: "Regulation (EU) 2024/1263; Council Recommendation of 20 June 2025 (C/2025/3698)"
+sources: [src-com-2025-263-mtfsp, src-council-rec-2025-3698, src-council-10158-26]

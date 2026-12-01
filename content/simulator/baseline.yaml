@@ -1,0 +1,128 @@
+# The starting point of the simulator: the federal government's own latest multi-year estimate
+# for general government (S13, ESA 2010). Decision 2026-12-01 (issue #47/#48).
+# Values marked `derive` are computed by the pipeline (openbudget/simulator.py); the method is
+# stored in `notes` and shown in the UI.
+id: government-2026
+label:
+  nl: Meerjarenraming van de federale regering (aangepaste begroting 2026)
+  fr: Estimation pluriannuelle du gouvernement fédéral (budget ajusté 2026)
+  en: Federal government multi-year estimate (adjusted 2026 budget)
+publisher: Federale regering (via Rekenhof)
+source: src-rekenhof-aanpassing-2026
+published: "2026-05-22"
+scope:
+  nl: Gezamenlijke overheid (S13, ESR 2010), alle overheidsniveaus samen
+  fr: Administrations publiques (S13, SEC 2010), tous niveaux de pouvoir confondus
+  en: General government (S13, ESA 2010), all levels of government together
+start_year: "2025"
+first_policy_year: "2026"
+end_year: "2029"
+# Government-agreement measures already included in the government's own estimate.
+includes_proposals:
+  - be-fed-2025-defensie-2-pct-bbp
+  - be-fed-2025-fiscale-hervorming-koopkracht
+  - be-fed-2025-meerwaardebelasting
+  - be-fed-2025-pensioenhervorming
+  - be-fed-2025-terugverdieneffecten-werkgelegenheid
+  - be-fed-2025-werkloosheidsuitkeringen-beperken
+implicit_interest_rate: derive   # Eurostat: interest paid (D41) in start_year / debt (GD) the year before
+defence_source: src-nato-def-exp-2026
+years:
+  "2025": { balance_pc_gdp: -5.2, debt_pc_gdp: 108.1, gdp_mio_eur: 642012, defence_pc_gdp: 2.0 }
+  "2026": { balance_pc_gdp: -4.9, debt_pc_gdp: 110.3, gdp_mio_eur: 663326, defence_pc_gdp: 2.0 }
+  "2027": { balance_pc_gdp: -5.0, debt_pc_gdp: derive, gdp_mio_eur: 687370, defence_pc_gdp: 2.0 }
+  "2028": { balance_pc_gdp: -5.1, debt_pc_gdp: derive, gdp_mio_eur: 710640, defence_pc_gdp: 2.0 }
+  "2029": { balance_pc_gdp: -5.5, debt_pc_gdp: derive, gdp_mio_eur: 733587, defence_pc_gdp: 2.0 }
+notes:
+  - field: balance_pc_gdp
+    years: ["2025", "2026", "2027", "2028", "2029"]
+    source: src-rekenhof-aanpassing-2026
+    text:
+      nl: "Vorderingensaldo volgens de algemene toelichting bij de aangepaste federale begroting 2026, zoals weergegeven door het Rekenhof (tabel in punt 1.4)."
+      fr: "Solde de financement selon l'exposé général du budget fédéral ajusté 2026, tel que reproduit par la Cour des comptes (tableau au point 1.4)."
+      en: "Net lending according to the general explanatory memorandum to the adjusted 2026 federal budget, as reproduced by the Court of Audit (table in section 1.4)."
+  - field: debt_pc_gdp
+    years: ["2025"]
+    source: eurostat_gov_10dd_edpt1
+    text:
+      nl: "Bruto overheidsschuld 2025 volgens Eurostat."
+      fr: "Dette publique brute 2025 selon Eurostat."
+      en: "Gross government debt 2025 according to Eurostat."
+  - field: debt_pc_gdp
+    years: ["2026"]
+    source: src-rekenhof-aanpassing-2026
+    text:
+      nl: "Schuld 2026 volgens de regering (110,3 % van het bbp), zoals vermeld door het Rekenhof."
+      fr: "Dette 2026 selon le gouvernement (110,3 % du PIB), telle que mentionnée par la Cour des comptes."
+      en: "Debt 2026 according to the government (110.3% of GDP), as cited by the Court of Audit."
+  - field: debt_pc_gdp
+    years: ["2027", "2028", "2029"]
+    derived: true
+    source: src-rekenhof-aanpassing-2026
+    text:
+      nl: "Berekend door openbudget: schuld van het vorige jaar plus het tekort van het jaar (zonder andere schuldbewegingen), gedeeld door het bbp. De regering publiceert geen schuldpad na 2026."
+      fr: "Calculé par openbudget : dette de l'année précédente plus le déficit de l'année (sans autres mouvements de dette), divisé par le PIB. Le gouvernement ne publie pas de trajectoire de dette après 2026."
+      en: "Calculated by openbudget: previous year's debt plus the year's deficit (no other debt movements), divided by GDP. The government publishes no debt path after 2026."
+  - field: gdp_mio_eur
+    years: ["2025", "2026", "2027", "2028", "2029"]
+    source: src-fpb-vooruitzichten-2026-2031
+    text:
+      nl: "Nominaal bbp volgens het Federaal Planbureau (tabel A.2); de regering publiceert geen bbp-reeks bij haar raming."
+      fr: "PIB nominal selon le Bureau fédéral du Plan (tableau A.2) ; le gouvernement ne publie pas de série de PIB avec son estimation."
+      en: "Nominal GDP according to the Federal Planning Bureau (table A.2); the government publishes no GDP series with its estimate."
+  - field: defence_pc_gdp
+    years: ["2025", "2026"]
+    source: src-nato-def-exp-2026
+    text:
+      nl: "Defensie-uitgaven volgens de NAVO-definitie (raming). Die definitie verschilt van de Belgische begroting (regering: 1,6 % in 2026)."
+      fr: "Dépenses de défense selon la définition de l'OTAN (estimation). Cette définition diffère du budget belge (gouvernement : 1,6 % en 2026)."
+      en: "Defence spending under NATO's definition (estimate). That definition differs from the Belgian budget (government: 1.6% in 2026)."
+  - field: defence_pc_gdp
+    years: ["2027", "2028", "2029"]
+    derived: true
+    source: src-rekenhof-begroting-2025
+    text:
+      nl: "Aanname: 2 % van het bbp blijft behouden tot 2029, zoals de regering besliste (ministerraden van 28 maart en 11 april 2025)."
+      fr: "Hypothèse : 2 % du PIB maintenus jusqu'en 2029, comme décidé par le gouvernement (conseils des ministres des 28 mars et 11 avril 2025)."
+      en: "Assumption: 2% of GDP is maintained until 2029, as decided by the government (Councils of Ministers of 28 March and 11 April 2025)."
+comparisons:
+  - id: fpb-2026-06
+    label:
+      nl: Federaal Planbureau (ongewijzigd beleid, juni 2026)
+      fr: Bureau fédéral du Plan (politique inchangée, juin 2026)
+      en: Federal Planning Bureau (unchanged policy, June 2026)
+    publisher: Federaal Planbureau
+    source: src-fpb-vooruitzichten-2026-2031
+    published: "2026-06-12"
+    years:
+      "2025": { balance_pc_gdp: -5.1, debt_pc_gdp: 107.9 }
+      "2026": { balance_pc_gdp: -5.1, debt_pc_gdp: 109.9 }
+      "2027": { balance_pc_gdp: -5.2, debt_pc_gdp: 111.8 }
+      "2028": { balance_pc_gdp: -5.4, debt_pc_gdp: 114.0 }
+      "2029": { balance_pc_gdp: -6.0, debt_pc_gdp: 116.5 }
+  - id: ec-2026-autumn
+    label:
+      nl: Europese Commissie (herfst 2026)
+      fr: Commission européenne (automne 2026)
+      en: European Commission (autumn 2026)
+    publisher: European Commission
+    source: src-ec-autumn-2026-be
+    published: "2026-11-17"
+    years:
+      "2026": { balance_pc_gdp: -5.2, debt_pc_gdp: 111.2 }
+      "2027": { balance_pc_gdp: -5.5, debt_pc_gdp: 113.4 }
+      "2028": { balance_pc_gdp: -5.7, debt_pc_gdp: 115.8 }
+  - id: mtfsp-2025-03
+    label:
+      nl: Plan aan de EU (maart 2025)
+      fr: Plan transmis à l'UE (mars 2025)
+      en: Plan sent to the EU (March 2025)
+    publisher: Belgische regering (via Europese Commissie)
+    source: src-com-2025-263-mtfsp
+    published: "2025-05-21"
+    years:
+      "2025": { balance_pc_gdp: -4.7, debt_pc_gdp: 105.1 }
+      "2026": { balance_pc_gdp: -4.6, debt_pc_gdp: 107.0 }
+      "2027": { balance_pc_gdp: -4.1, debt_pc_gdp: 107.3 }
+      "2028": { balance_pc_gdp: -3.5, debt_pc_gdp: 107.3 }
+      "2029": { balance_pc_gdp: -3.0, debt_pc_gdp: 106.7 }

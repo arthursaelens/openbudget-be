@@ -162,6 +162,60 @@ the UI; `summary` stays neutral and descriptive.
 
 `content/actors/<id>.yaml`: `{ id, type: party|government|institution|politician, name, short, language_community: nl|fr|de|national, color, website, members_of?: [] }`.
 
+## Simulator (`/[locale]/simulator/`, issues #47–#50)
+
+Visitors build a 2025–2029 budget as a counter-proposal to the current federal government.
+Engine: `web/lib/simulator/` (pure TypeScript, unit-tested); data: `simulator.json`.
+
+Content (`content/simulator/`, schema `content/schema/simulator.schema.json`, #48):
+- `baseline.yaml`: the government's latest own multi-year estimate (decision 2026-12-01),
+  with `start_year`/`first_policy_year`/`end_year`, `includes_proposals`, `comparisons`
+  (FPB, European Commission, the March 2025 plan to the EU) and a provenance `note` for every
+  balance/debt/GDP value. `derive` values are computed by `pipeline/openbudget/simulator.py`
+  (debt: stock-flow from the deficit; implicit interest rate: Eurostat D41PAY / GD of the
+  year before) and must have a note with `derived: true`.
+- `rules/*.yaml`: one rule per file; `sources.yaml`: every source id used.
+- Validated by `content/validate.py` and the pipeline; compiled into `simulator.json`.
+
+`simulator.json` (fictional copy in `web/fixtures/`)
+```json
+{ "start_year": "2025", "first_policy_year": "2026", "end_year": "2029",
+  "baseline": { "id": "...", "label": {"nl":"..."}, "publisher": "...", "source": "<source id>",
+    "includes_proposals": ["be-fed-2025-..."], "implicit_interest_rate": null,
+    "years": { "2025": { "balance_pc_gdp": -5.2, "debt_pc_gdp": 108.1, "gdp_mio_eur": 0,
+                         "interest_pc_gdp": null, "defence_pc_gdp": null } } },
+  "comparisons": [ { "...": "same shape as baseline, without includes_proposals" } ],
+  "rules": [ { "id": "deficit-3", "level": "eu-law", "check": "deficit-max",
+               "params": { "threshold_pc_gdp": 3 }, "title": {}, "explanation": {},
+               "consequence": {}, "legal_basis": {}, "sources": ["<source id>"] } ],
+  "sources": [ { "id": "...", "title": "...", "url": "...", "publisher": "...", "date": "..." } ] }
+```
+Rule levels: `eu-law` | `eu-exception` | `political-commitment` | `realism`. Checks and their
+params: `deficit-max` (threshold_pc_gdp), `debt-max` (threshold_pc_gdp), `debt-reduction`
+(above_pc_gdp, min_avg_reduction_pp), `net-expenditure` (tolerance_pc_gdp), `balance-target` (targets: {year: % GDP}),
+`escape-clause-defence` (max_pc_gdp, from_year, to_year), `defence-min` (threshold_pc_gdp,
+target_year?), `peer-range`, `entitlement-cut` (domains). Thresholds are content with sources,
+never constants in code.
+
+Model (shown to the user):
+- Baseline = the government's own trajectory; `includes_proposals` are already in it and can
+  only be *scrapped* (effect reversed). Other proposals can be *added*.
+- A measure's amount is converted to % of GDP of its horizon year and phased in linearly from
+  `first_policy_year` to the horizon (or applied in full).
+- Own assumptions (`GF..` = spending, + is more; revenue codes, + is more revenue) apply from
+  `first_policy_year` as a constant share of GDP. Always labelled "your assumption, no source"
+  and totalled separately from sourced measures.
+- Extra debt carries interest at the baseline implicit rate (interest_t / debt_t-1). Static:
+  no macroeconomic feedback.
+- The binding EU net expenditure path can't be recomputed from our data. The content uses
+  `balance-target` against the deficit path of the plan Belgium sent to the EU (March 2025),
+  labelled as an approximation, with extra defence spending exempted up to the escape-clause
+  cap. The baseline itself already misses that path; the UI says so.
+- Values are compared at one decimal.
+- Party overlap: per party, authored/supported measures in the plan (k of n), alphabetical,
+  no score.
+- Plan state lives in the URL (`?v=1&a=id:idx&s=id&x=GF07:-500&p=i`).
+
 ## Website (`web/`)
 
 - Next.js App Router, TypeScript, `output: "export"` (static), locale routes `/nl`, `/fr`, `/en`.

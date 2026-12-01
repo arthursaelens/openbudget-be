@@ -1,0 +1,22 @@
+id: eu-deficit-3
+order: 10
+level: eu-law
+check: deficit-max
+params: { threshold_pc_gdp: 3 }
+title:
+  nl: "Begrotingstekort maximaal 3 % van het bbp"
+  fr: "Déficit public de 3 % du PIB au maximum"
+  en: "Budget deficit of at most 3% of GDP"
+explanation:
+  nl: "Het EU-verdrag legt een referentiewaarde van 3 % van het bbp vast voor het tekort van de gezamenlijke overheid (federaal, gemeenschappen, gewesten, lokaal en sociale zekerheid samen)."
+  fr: "Le traité de l'UE fixe une valeur de référence de 3 % du PIB pour le déficit de l'ensemble des administrations publiques (fédéral, communautés, régions, pouvoirs locaux et sécurité sociale)."
+  en: "The EU Treaty sets a reference value of 3% of GDP for the deficit of general government (federal, communities, regions, local and social security together)."
+consequence:
+  nl: "Een land boven 3 % kan in een buitensporigtekortprocedure terechtkomen. België zit daar sinds juli 2024 in en moet het tekort tegen 2029 onder 3 % brengen. Bij onvoldoende maatregelen kan de Raad boetes opleggen tot 0,05 % van het bbp per zes maanden."
+  fr: "Un pays au-delà de 3 % peut faire l'objet d'une procédure de déficit excessif. La Belgique y est soumise depuis juillet 2024 et doit ramener son déficit sous 3 % d'ici 2029. En cas de mesures insuffisantes, le Conseil peut infliger des amendes jusqu'à 0,05 % du PIB par semestre."
+  en: "A country above 3% can be placed in an excessive deficit procedure. Belgium has been in one since July 2024 and must bring its deficit below 3% by 2029. If action is insufficient, the Council can impose fines of up to 0.05% of GDP per six months."
+legal_basis:
+  nl: "VWEU art. 126 en Protocol nr. 12, art. 1"
+  fr: "TFUE art. 126 et Protocole n° 12, art. 1"
+  en: "TFEU Art. 126 and Protocol No 12, Art. 1"
+sources: [src-tfeu-protocol-12, src-council-rec-2025-3698, src-reg-1467-97-consolidated]

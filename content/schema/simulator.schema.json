@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbudget.be/schema/simulator.schema.json",
+  "title": "Simulator content",
+  "description": "content/simulator/{baseline,sources}.yaml and rules/*.yaml. See docs/ARCHITECTURE.md (Simulator).",
+  "$defs": {
+    "i18n": {
+      "type": "object", "additionalProperties": false, "required": ["nl", "fr", "en"],
+      "properties": { "nl": {"type": "string", "minLength": 1}, "fr": {"type": "string", "minLength": 1}, "en": {"type": "string", "minLength": 1} }
+    },
+    "year": { "type": "string", "pattern": "^\\d{4}$" },
+    "numOrDerive": { "oneOf": [ {"type": "number"}, {"const": "derive"} ] },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["id", "title", "url", "publisher"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_-]+$"}, "title": {"type": "string"},
+        "url": {"type": "string", "pattern": "^https://"}, "publisher": {"type": "string"},
+        "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+      }
+    },
+    "sources": { "type": "array", "items": {"$ref": "#/$defs/source"} },
+    "baselineYear": {
+      "type": "object", "additionalProperties": false, "required": ["balance_pc_gdp", "debt_pc_gdp", "gdp_mio_eur"],
+      "properties": {
+        "balance_pc_gdp": {"type": "number"}, "debt_pc_gdp": {"$ref": "#/$defs/numOrDerive"},
+        "gdp_mio_eur": {"type": "number", "exclusiveMinimum": 0},
+        "interest_pc_gdp": {"type": ["number", "null"]}, "defence_pc_gdp": {"type": ["number", "null"]}
+      }
+    },
+    "comparison": {
+      "type": "object", "additionalProperties": false, "required": ["id", "label", "publisher", "source", "years"],
+      "properties": {
+        "id": {"type": "string"}, "label": {"$ref": "#/$defs/i18n"}, "publisher": {"type": "string"},
+        "source": {"type": "string"}, "published": {"type": "string"},
+        "years": { "type": "object", "propertyNames": {"$ref": "#/$defs/year"}, "additionalProperties": {
+          "type": "object", "additionalProperties": false, "required": ["balance_pc_gdp"],
+          "properties": { "balance_pc_gdp": {"type": "number"}, "debt_pc_gdp": {"type": ["number", "null"]} } } }
+      }
+    },
+    "baseline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "label", "publisher", "source", "scope", "start_year", "first_policy_year", "end_year", "includes_proposals", "years", "notes"],
+      "properties": {
+        "id": {"type": "string"}, "label": {"$ref": "#/$defs/i18n"}, "publisher": {"type": "string"},
+        "source": {"type": "string"}, "published": {"type": "string"}, "scope": {"$ref": "#/$defs/i18n"},
+        "start_year": {"$ref": "#/$defs/year"}, "first_policy_year": {"$ref": "#/$defs/year"}, "end_year": {"$ref": "#/$defs/year"},
+        "includes_proposals": {"type": "array", "items": {"type": "string"}},
+        "implicit_interest_rate": {"$ref": "#/$defs/numOrDerive"},
+        "defence_source": {"type": "string"},
+        "years": { "type": "object", "propertyNames": {"$ref": "#/$defs/year"}, "additionalProperties": {"$ref": "#/$defs/baselineYear"} },
+        "notes": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["field", "years", "source", "text"],
+          "properties": {
+            "field": {"enum": ["balance_pc_gdp", "debt_pc_gdp", "gdp_mio_eur", "interest_pc_gdp", "defence_pc_gdp"]},
+            "years": {"type": "array", "items": {"$ref": "#/$defs/year"}, "minItems": 1},
+            "source": {"type": "string"}, "derived": {"type": "boolean"}, "text": {"$ref": "#/$defs/i18n"} } } },
+        "comparisons": {"type": "array", "items": {"$ref": "#/$defs/comparison"}}
+      }
+    },
+    "rule": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "order", "level", "check", "params", "title", "explanation", "consequence", "legal_basis", "sources"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"}, "order": {"type": "integer"},
+        "level": {"enum": ["eu-law", "eu-exception", "political-commitment", "realism"]},
+        "check": {"enum": ["deficit-max", "debt-max", "debt-reduction", "net-expenditure", "balance-target", "escape-clause-defence", "defence-min", "peer-range", "entitlement-cut"]},
+        "params": {"type": "object"},
+        "title": {"$ref": "#/$defs/i18n"}, "explanation": {"$ref": "#/$defs/i18n"},
+        "consequence": {"$ref": "#/$defs/i18n"}, "legal_basis": {"$ref": "#/$defs/i18n"},
+        "sources": {"type": "array", "items": {"type": "string"}}
+      },
+      "if": {"properties": {"level": {"enum": ["eu-law", "eu-exception", "political-commitment"]}}},
+      "then": {"properties": {"sources": {"minItems": 1}}}
+    }
+  }
+}
