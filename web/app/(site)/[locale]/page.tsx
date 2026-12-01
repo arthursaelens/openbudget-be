@@ -91,6 +91,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      <section aria-labelledby="about-site">
+        <h2 id="about-site" className="text-xl font-semibold">{t("site.name")}</h2>
+        <p className="mt-2 max-w-3xl text-muted">{t("site.tagline")}</p>
+        <p className="mt-1 max-w-3xl text-sm text-muted">{t("home.scope")}</p>
+      </section>
+
       <p className="text-xs text-muted">{t("footer.data_updated", { date: formatDate(meta.generated_at, locale) })}</p>
     </div>
   );
