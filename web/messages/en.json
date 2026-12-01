@@ -86,12 +86,18 @@
     "key_numbers_hint": "Belgium, general government, latest available year, as a share of GDP.",
     "deficit": "Government balance (net lending / borrowing)",
     "debt": "Gross government debt",
-    "spending": "Total government expenditure",
     "vs_peers": "Compared with peers",
     "entry_points": "Sections",
     "entry_budget": "Explore revenue, expenditure and balance, from the total down to functional domains (COFOG), against peer countries.",
     "entry_proposals": "Political proposals with a budget impact: what they are, who made them, status and cost estimates by source.",
-    "entry_methodology": "Data sources, definitions, consolidation caveats and the rules used to select proposals."
+    "entry_methodology": "Data sources, definitions, consolidation caveats and the rules used to select proposals.",
+    "hero": {
+      "deficit_title": "Belgian general government deficit (all levels) per day",
+      "per_day": "per day",
+      "per_month": "per month (÷ 12)",
+      "deficit_note": "The deficit covers all levels of government (federal, regions, communities, social security, local) and exists regardless of the budget negotiations.",
+      "days_count": "{n} days"
+    }
   },
   "budget": {
     "title": "Budget explorer",

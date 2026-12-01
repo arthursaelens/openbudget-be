@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PeerList } from "@/components/PeerList";
-import { getFiscal, getLabels, getMeta, getSource } from "@/lib/data";
+import { getFiscal, getHomeCounter, getLabels, getMeta, getSources } from "@/lib/data";
 import { formatDate, formatEurBn, formatPct, isLocale } from "@/lib/format";
 import { isProvisional, label, metric } from "@/lib/budget";
 import { serverT } from "@/lib/i18n";
 import { SourceNote } from "@/components/uiClient";
+import { HomeHero } from "@/components/HomeHero";
+import { daysSince, deficitRate } from "@/lib/home";
 import { JsonLd } from "@/components/JsonLd";
 import { homeJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
@@ -30,12 +32,29 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const cards = [
     { key: "B9", title: t("home.deficit"), item: "B9" },
     { key: "GD", title: t("home.debt"), item: "GD" },
-    { key: "TE", title: t("home.spending"), item: "TE" },
   ];
+  // Latest year for which Belgium has a value (fiscal series run to 2025; COFOG-based meta.latest_year is 2024).
   const yearFor = (item: string) => {
     const years = Object.keys(be?.values.S13?.[item] ?? {}).filter((y) => metric(be?.values.S13?.[item]?.[y], "pc_gdp") !== null).sort();
-    return years.includes(meta.latest_year) ? meta.latest_year : years[years.length - 1];
+    return years[years.length - 1];
   };
+  const fiscalSources = getSources(be?.source ?? "");
+
+  const b9Years = Object.keys(be?.values.S13?.B9 ?? {}).filter((y) => metric(be?.values.S13?.B9?.[y], "mio_eur") !== null).sort();
+  const hy = b9Years[b9Years.length - 1];
+  const b9 = hy ? metric(be?.values.S13?.B9?.[hy], "mio_eur") : null;
+  const rate = hy && b9 !== null ? deficitRate(hy, b9) : null;
+  const home = getHomeCounter();
+  const counter = home
+    ? {
+        startDate: home.start_date,
+        label: home.label as Record<string, string>,
+        sourceUrl: home.source_url,
+        sourceName: home.source_name,
+        sourcePublisher: home.source_publisher,
+        buildDays: daysSince(home.start_date, new Date()),
+      }
+    : null;
 
   return (
     <div className="space-y-10">
@@ -46,10 +65,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <p className="mt-1 max-w-3xl text-sm text-muted">{t("home.scope")}</p>
       </section>
 
+      <HomeHero rate={rate} provisional={!!hy && isProvisional(be?.flags, "S13", "B9", hy)} sources={fiscalSources} counter={counter} />
+
       <section aria-labelledby="key-numbers">
         <h2 id="key-numbers" className="mb-1 text-xl font-semibold">{t("home.key_numbers")}</h2>
         <p className="mb-4 text-sm text-muted">{t("home.key_numbers_hint")}</p>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           {cards.map((c) => {
             const y = yearFor(c.item);
             const val = y ? be?.values.S13?.[c.item]?.[y] : undefined;
@@ -71,7 +92,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     provisional: !!y && isProvisional(fiscal[g]?.flags, "S13", c.item, y),
                   }))}
                 />
-                <SourceNote sources={[getSource(be?.source ?? "")]} year={y} />
+                <SourceNote sources={fiscalSources} year={y} />
               </article>
             );
           })}
