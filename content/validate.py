@@ -48,6 +48,18 @@ for a in actors.values():
     for m in a.get("members_of", []):
         if m not in actors:
             errors.append(f"{a['id']}: unknown member {m}")
+# Simulator content (baseline, rules, sources): same checks as the pipeline, without derivations.
+sim_dir = ROOT / "simulator"
+if (sim_dir / "baseline.yaml").exists():
+    sys.path.insert(0, str(ROOT.parent / "pipeline"))
+    try:
+        from openbudget.simulator import compile_simulator
+        _, sim_errors = compile_simulator(ROOT, ROOT.parent / "data" / "generated", set(props))
+        errors += [f"simulator/{e}" for e in sim_errors]
+        n_rules = len(list((sim_dir / "rules").glob("*.yaml")))
+        print(f"simulator: {n_rules} rules")
+    except ImportError as e:
+        print(f"WARN simulator content not validated: {e}")
 print(f"{len(actors)} actors, {len(props)} proposals")
 if errors:
     print("\n".join(errors)); sys.exit(1)

@@ -1,0 +1,22 @@
+id: nato-hague-2035
+order: 70
+level: political-commitment
+check: defence-min
+params: { threshold_pc_gdp: 3.5, target_year: "2035" }
+title:
+  nl: "NAVO: 3,5 % van het bbp tegen 2035"
+  fr: "OTAN : 3,5 % du PIB d'ici 2035"
+  en: "NATO: 3.5% of GDP by 2035"
+explanation:
+  nl: "Op de top in Den Haag (2025) beloofden de NAVO-landen tegen 2035 minstens 3,5 % van het bbp aan kerndefensie te besteden, plus tot 1,5 % aan verwante uitgaven (zoals bescherming van kritieke infrastructuur). 2035 valt na deze simulatie; we tonen hoe ver jouw plan in 2029 van 3,5 % af zit."
+  fr: "Au sommet de La Haye (2025), les pays de l'OTAN ont promis de consacrer d'ici 2035 au moins 3,5 % du PIB à la défense de base, plus jusqu'à 1,5 % à des dépenses connexes (comme la protection des infrastructures critiques). 2035 se situe après cette simulation ; nous montrons l'écart de votre plan par rapport à 3,5 % en 2029."
+  en: "At the Hague summit (2025), NATO members pledged to spend at least 3.5% of GDP on core defence by 2035, plus up to 1.5% on related spending (such as protecting critical infrastructure). 2035 lies beyond this simulation; we show how far your plan is from 3.5% in 2029."
+consequence:
+  nl: "Politiek engagement zonder sancties. Het traject wordt in 2029 herbekeken."
+  fr: "Engagement politique sans sanctions. La trajectoire sera réexaminée en 2029."
+  en: "Political commitment without sanctions. The trajectory will be reviewed in 2029."
+legal_basis:
+  nl: "NAVO-top Den Haag 2025, verklaring punten 2–3"
+  fr: "Sommet de l'OTAN de La Haye 2025, déclaration points 2–3"
+  en: "NATO Hague Summit 2025, declaration paras. 2–3"
+sources: [src-nato-hague-2025, src-nato-def-exp-2026]

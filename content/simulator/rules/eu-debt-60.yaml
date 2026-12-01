@@ -1,0 +1,22 @@
+id: eu-debt-60
+order: 20
+level: eu-law
+check: debt-max
+params: { threshold_pc_gdp: 60 }
+title:
+  nl: "Overheidsschuld maximaal 60 % van het bbp"
+  fr: "Dette publique de 60 % du PIB au maximum"
+  en: "Government debt of at most 60% of GDP"
+explanation:
+  nl: "Het EU-verdrag legt een referentiewaarde van 60 % van het bbp vast voor de bruto overheidsschuld. België zit daar ver boven; dat verander je niet in een paar jaar. Wat de regels vragen, is dat de schuld daalt (zie de schuldregel hieronder)."
+  fr: "Le traité de l'UE fixe une valeur de référence de 60 % du PIB pour la dette publique brute. La Belgique est bien au-delà ; cela ne change pas en quelques années. Les règles demandent que la dette diminue (voir la règle sur la dette ci-dessous)."
+  en: "The EU Treaty sets a reference value of 60% of GDP for gross government debt. Belgium is far above it; that does not change within a few years. What the rules ask is that debt declines (see the debt rule below)."
+consequence:
+  nl: "Een schuld boven 60 % die niet voldoende daalt, kan ook tot een buitensporigtekortprocedure leiden."
+  fr: "Une dette supérieure à 60 % qui ne diminue pas suffisamment peut aussi conduire à une procédure de déficit excessif."
+  en: "Debt above 60% that does not decline sufficiently can also lead to an excessive deficit procedure."
+legal_basis:
+  nl: "VWEU art. 126 en Protocol nr. 12, art. 1"
+  fr: "TFUE art. 126 et Protocole n° 12, art. 1"
+  en: "TFEU Art. 126 and Protocol No 12, Art. 1"
+sources: [src-tfeu-protocol-12]

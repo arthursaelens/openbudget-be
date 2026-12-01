@@ -1,0 +1,22 @@
+id: eu-debt-safeguard
+order: 30
+level: eu-law
+check: debt-reduction
+params: { above_pc_gdp: 90, min_avg_reduction_pp: 1 }
+title:
+  nl: "Schuld daalt met gemiddeld 1 procentpunt per jaar"
+  fr: "La dette baisse en moyenne de 1 point de pourcentage par an"
+  en: "Debt falls by 1 percentage point a year on average"
+explanation:
+  nl: "Zolang de schuld boven 90 % van het bbp ligt, moet ze volgens de Europese begrotingsregels gemiddeld met minstens 1 procentpunt per jaar dalen. Formeel geldt dit vanaf het einde van de buitensporigtekortprocedure tot het einde van de aanpassingsperiode (voor België 2031); hier tonen we het over 2025–2029 als indicatie."
+  fr: "Tant que la dette dépasse 90 % du PIB, elle doit, selon les règles budgétaires européennes, baisser en moyenne d'au moins 1 point de pourcentage par an. Formellement, cela s'applique de la fin de la procédure de déficit excessif à la fin de la période d'ajustement (2031 pour la Belgique) ; nous l'indiquons ici sur 2025–2029 à titre indicatif."
+  en: "As long as debt is above 90% of GDP, the EU fiscal rules require it to fall by at least 1 percentage point a year on average. Formally this applies from the end of the excessive deficit procedure to the end of the adjustment period (2031 for Belgium); here we show it over 2025–2029 as an indication."
+consequence:
+  nl: "De Commissie houdt met deze ondergrens rekening wanneer ze het toegelaten uitgavenpad bepaalt."
+  fr: "La Commission tient compte de ce plancher lorsqu'elle fixe la trajectoire de dépenses autorisée."
+  en: "The Commission takes this floor into account when it sets the allowed expenditure path."
+legal_basis:
+  nl: "Verordening (EU) 2024/1263, art. 7"
+  fr: "Règlement (UE) 2024/1263, art. 7"
+  en: "Regulation (EU) 2024/1263, Art. 7"
+sources: [src-reg-2024-1263]

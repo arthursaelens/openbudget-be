@@ -5,7 +5,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from . import config, content, eurostat, nbb
+from . import config, content, eurostat, nbb, simulator
 from .labels import build_labels
 from .transform import (add_interest_to_nature, build_expenditure, build_fiscal, build_revenue, latest_year)
 
@@ -111,6 +111,13 @@ def do_compile_content(out: Path = config.GENERATED, content_dir: Path | None = 
         p["verification"] = {"status": r["status"], "checks": [c for c in r["checks"] if c["status"] != "pass"]} if r \
             else {"status": "unverified", "checks": []}
     dump_stable(out / "proposals.json", compiled)
+    sim, sim_errors = simulator.compile_simulator(content_dir, out, {p["id"] for p in compiled["proposals"]})
+    for e in sim_errors:
+        print("error:", e)
+    if sim_errors and strict:
+        raise content.ContentError(sim_errors)
+    if sim is not None:
+        dump_stable(out / "simulator.json", sim)
     return compiled
 
 

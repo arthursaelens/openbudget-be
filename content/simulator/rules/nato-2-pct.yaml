@@ -1,0 +1,22 @@
+id: nato-2-pct
+order: 60
+level: political-commitment
+check: defence-min
+params: { threshold_pc_gdp: 2 }
+title:
+  nl: "NAVO: minstens 2 % van het bbp naar defensie"
+  fr: "OTAN : au moins 2 % du PIB pour la défense"
+  en: "NATO: at least 2% of GDP on defence"
+explanation:
+  nl: "De NAVO-landen engageerden zich in 2023 om jaarlijks minstens 2 % van het bbp aan defensie te besteden. Volgens de NAVO haalt België dat sinds 2025. We tellen jouw wijzigingen aan defensie (COFOG 'Defensie') op bij de NAVO-raming; de NAVO-definitie is ruimer dan de Belgische begroting, dus dit is een benadering."
+  fr: "Les pays de l'OTAN se sont engagés en 2023 à consacrer chaque année au moins 2 % du PIB à la défense. Selon l'OTAN, la Belgique y parvient depuis 2025. Nous ajoutons vos modifications de la défense (COFOG « Défense ») à l'estimation de l'OTAN ; la définition de l'OTAN est plus large que le budget belge, il s'agit donc d'une approximation."
+  en: "NATO members committed in 2023 to spend at least 2% of GDP on defence every year. According to NATO, Belgium has met this since 2025. We add your changes to defence (COFOG 'Defence') to NATO's estimate; NATO's definition is broader than the Belgian budget, so this is an approximation."
+consequence:
+  nl: "Dit is een politiek engagement, geen wet: er zijn geen sancties. Het speelt wel mee in de verhouding met de bondgenoten."
+  fr: "Il s'agit d'un engagement politique, pas d'une loi : il n'y a pas de sanctions. Il pèse toutefois dans les relations avec les alliés."
+  en: "This is a political commitment, not law: there are no sanctions. It does matter in relations with the allies."
+legal_basis:
+  nl: "NAVO-top Vilnius 2023, slotverklaring punt 27"
+  fr: "Sommet de l'OTAN de Vilnius 2023, communiqué point 27"
+  en: "NATO Vilnius Summit 2023, communiqué para. 27"
+sources: [src-nato-vilnius-2023, src-nato-def-exp-2026]
