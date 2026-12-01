@@ -124,7 +124,7 @@
     "peers": "België versus andere landen",
     "peers_hint_pc_gdp": "Aandeel van het bbp; hetzelfde domein voor elk land.",
     "peers_hint_pc_tot": "Aandeel van de totale overheidsuitgaven van elk land.",
-    "peers_unit_note": "Absolute bedragen zijn tussen landen niet vergelijkbaar; getoond als % van het bbp.",
+    "peers_unit_note": "Absolute bedragen zijn tussen landen niet vergelijkbaar; getoond als % van de totale uitgaven.",
     "nature": "Per economische aard",
     "nature_hint": "Geselecteerde categorieën van de geconsolideerde uitgaven voor dit domein. Er bestaan nog andere categorieën, dus de rijen tellen niet op tot het domeintotaal.",
     "nature_share": "Aandeel van het domein",
@@ -384,6 +384,7 @@
     "peers_title": "Vergelijking met andere landen",
     "peers_hint": "In {unit}, voor België, de buurlanden en het EU-27-gemiddelde.",
     "peers_hint_eur": "Bedragen in euro zijn niet vergelijkbaar tussen landen van verschillende grootte; daarom in % van het bbp.",
+    "peers_hint_eur_tot": "Bedragen in euro zijn niet vergelijkbaar tussen landen van verschillende grootte; daarom in % van de totale uitgaven.",
     "country": "Land",
     "difference": "Verschil"
   }

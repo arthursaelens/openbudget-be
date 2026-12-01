@@ -124,7 +124,7 @@
     "peers": "Belgique et autres pays",
     "peers_hint_pc_gdp": "Part du PIB ; le même domaine pour chaque pays.",
     "peers_hint_pc_tot": "Part des dépenses publiques totales de chaque pays.",
-    "peers_unit_note": "Les montants absolus ne sont pas comparables entre pays ; affichage en % du PIB.",
+    "peers_unit_note": "Les montants absolus ne sont pas comparables entre pays ; affichage en % des dépenses totales.",
     "nature": "Par nature économique",
     "nature_hint": "Catégories choisies des dépenses consolidées pour ce domaine. D'autres catégories existent : les lignes ne totalisent donc pas le total du domaine.",
     "nature_share": "Part du domaine",
@@ -384,6 +384,7 @@
     "peers_title": "Comparaison avec d'autres pays",
     "peers_hint": "En {unit}, pour la Belgique, les pays voisins et la moyenne de l'UE-27.",
     "peers_hint_eur": "Les montants en euros ne sont pas comparables entre pays de tailles différentes ; d'où l'affichage en % du PIB.",
+    "peers_hint_eur_tot": "Les montants en euros ne sont pas comparables entre pays de tailles différentes ; d'où l'affichage en % des dépenses totales.",
     "country": "Pays",
     "difference": "Écart"
   }

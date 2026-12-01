@@ -124,7 +124,7 @@
     "peers": "Belgium versus peers",
     "peers_hint_pc_gdp": "Share of GDP; the same domain for each country.",
     "peers_hint_pc_tot": "Share of each country's total government expenditure.",
-    "peers_unit_note": "Absolute amounts are not comparable across countries; shown as % of GDP.",
+    "peers_unit_note": "Absolute amounts are not comparable across countries; shown as % of total expenditure.",
     "nature": "By economic nature",
     "nature_hint": "Selected categories of consolidated expenditure for this domain. Other categories exist, so the rows do not add up to the domain total.",
     "nature_share": "Share of domain",
@@ -384,6 +384,7 @@
     "peers_title": "Comparison with other countries",
     "peers_hint": "In {unit}, for Belgium, neighbouring countries and the EU-27 average.",
     "peers_hint_eur": "Euro amounts are not comparable across countries of different size, so this is shown as % of GDP.",
+    "peers_hint_eur_tot": "Euro amounts are not comparable across countries of different size, so this is shown as % of total expenditure.",
     "country": "Country",
     "difference": "Difference"
   }
