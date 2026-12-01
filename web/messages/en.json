@@ -7,7 +7,7 @@
   "seo": {
     "home_title": "Belgian government budget and public finances in numbers",
     "home_desc": "Where does the Belgian government's money go? Spending by function, deficit and public debt compared with other countries, plus party proposals and their cost.",
-    "budget_title": "Belgium government spending by function vs peers",
+    "budget_title": "Belgian public finances and budget",
     "budget_desc": "Belgian government spending by function (COFOG) as % of GDP, compared with NL, DE, DK, AT, SE and the EU-27, plus the budget deficit and public debt.",
     "domain_title": "{domain}: Belgium government spending vs EU",
     "domain_title_short": "{domain}: Belgian spending (% of GDP)",
@@ -35,15 +35,18 @@
     "federal_title": "Federal budget vs actual spending by department ({range})",
     "federal_desc": "Belgian federal expenditure budget (initial and adjusted) next to actual spending by department and programme, {range} (cash basis, federal state only). Source: FPS BOSA.",
     "federal_history_title": "{name}: federal budget vs actual",
-    "federal_history_desc": "Budgeted (initial and adjusted) versus actually spent for {name}, by year (cash basis, federal state only). Source: FPS BOSA."
+    "federal_history_desc": "Budgeted (initial and adjusted) versus actually spent for {name}, by year (cash basis, federal state only). Source: FPS BOSA.",
+    "federal_version_title": "{name}: federal budget by department",
+    "federal_version_desc": "{name}: federal spending by department, with the government, the sources and the law (cash basis, federal state only)."
   },
   "nav": {
     "label": "Main navigation",
     "language": "Language",
     "home": "Home",
-    "budget": "Budget",
+    "budget": "Public finances",
     "proposals": "Proposals",
-    "methodology": "Methodology"
+    "methodology": "Methodology",
+    "federal": "Federal budget"
   },
   "theme": {
     "dark": "Dark mode",
@@ -98,10 +101,9 @@
     "entry_methodology": "Data sources, definitions, consolidation caveats and the rules used to select proposals."
   },
   "budget": {
-    "title": "Budget explorer",
-    "intro": "Start from the total and drill down. Belgium is shown as a bar; peer countries are shown as markers on the same scale. Open a domain page for trends, government levels and linked proposals.",
-    "federal_link": "Federal budget vs actual spending by department",
-    "federal_link_desc": "Budgeted (initial and adjusted) versus actually spent, by department and programme, {range} (cash basis, federal state only)."
+    "title": "Belgian public finances and budget",
+    "intro": "All governments together, on the European standard (ESA), compared with the EU and other countries.",
+    "federal_link": "Federal state only, by department → Federal budget"
   },
   "explorer": {
     "loading": "Loading data…",
@@ -395,7 +397,6 @@
   },
   "federal": {
     "title": "Federal budget vs actual spending by department ({range})",
-    "breadcrumb": "Federal budget",
     "intro": "What the federal state budgeted per department and what it actually spent, in the same year.",
     "scope_line": "Federal state only, cash basis: not comparable with the Eurostat figures elsewhere on the site.",
     "scope_1": "Federal state only: not social security, communities, regions or local government. Transfers to those entities do count as federal spending (e.g. the endowments in section 01).",
@@ -419,15 +420,10 @@
     "history_intro": "Budgeted (initial and adjusted) and actually spent, by year.",
     "earlier_years": "Earlier years will follow (GitHub issue",
     "year": "Year",
-    "include_debt": "Include public debt (section 51)",
-    "debt_excluded": "Public debt (section 51: interest and repayments) is not included: initial {initial}, adjusted {adjusted}, actual {realised} in {year}.",
-    "debt_included": "Public debt (section 51) included: initial {initial}, adjusted {adjusted}, actual {realised} in {year}.",
     "col_adjusted": "{year} budget, adjusted",
     "col_realised": "Actual {year}",
     "col_vs_adjusted": "Actual vs adjusted",
     "col_vs_initial": "Actual vs initial",
-    "total_incl": "Total (incl. debt)",
-    "total_excl": "Total (excl. debt)",
     "label_fallback": "The source has no English label: the French (or Dutch) label is shown.",
     "not_matched": "Not matched",
     "not_matched_hint": "These amounts are included in the figures.",
@@ -440,6 +436,30 @@
     "kind_budget_only": "budgeted only",
     "kind_realised_only": "actual only",
     "source_years": "budget and actual {year}",
-    "source_note": "liquidation credits (cash), million euro; actual = the 'Real T-2' columns of the budget file two years later"
+    "source_note": "liquidation credits (cash), million euro; actual = the 'Real T-2' columns of the budget file two years later",
+    "back_line": "All governments together, comparable with the EU → Public finances",
+    "mode": "View",
+    "mode_approved": "Approved",
+    "mode_actual": "Actual",
+    "version": "Budget",
+    "kind_initial": "initial",
+    "kind_adjusted": "adjusted",
+    "version_name": "{year} – {kind}",
+    "version_open": "See this budget version, with sources",
+    "version_intro": "Spending by department according to this {year} budget version (cash basis, federal state only).",
+    "heading_actual": "Actual spending, {year}",
+    "heading_approved": "Approved budget, {year}",
+    "heading_version": "{name}: spending by department",
+    "actual_vs": "Actual {pct} vs budget",
+    "soon_revenue": "Federal revenue: coming soon. The data is still being researched.",
+    "soon_balance": "Federal balance: coming soon.",
+    "total": "Total (excl. debt repayments)",
+    "total_info": "Not counted: repayments of public debt ({repayment}) and other financial transactions on the debt ({financial}). This is refinancing of maturing debt and financial transactions, not spending in the everyday sense. Interest on the debt is counted.",
+    "note_01": "Much federal tax revenue goes straight to other governments: this row holds those transfers to communities and regions, plus endowments to the Royal Family, parliaments and others.",
+    "government": "Government",
+    "resigned": "Prime Minister resigned on {date}",
+    "pm": "Prime Minister",
+    "law_date": "law of",
+    "back_to_federal": "Back to the federal budget"
   }
 }

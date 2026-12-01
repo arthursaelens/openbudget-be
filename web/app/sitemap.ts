@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getActorIds, getCofogCodes, getFederalYears, getMeta, getProposalsData } from "@/lib/data";
+import { getActorIds, getCofogCodes, getFederal, getFederalYears, getMeta, getProposalsData } from "@/lib/data";
 import { LOCALES } from "@/lib/format";
 import { reviewMode } from "@/lib/review";
 import { absoluteUrl, languageAlternates, localeUrl } from "@/lib/seo";
@@ -24,7 +24,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   add("", generated, 1);
   add("budget/", generated, 0.9);
-  if (getFederalYears().length) add("budget/federal/", generated, 0.8);
+  const fedYears = getFederalYears();
+  if (fedYears.length) {
+    add("federal/", generated, 0.8);
+    for (const y of fedYears) for (const v of ["initial", "adjusted"]) add(`federal/versions/${y}-${v}/`, generated, 0.5);
+    const codes = new Set(fedYears.flatMap((y) => getFederal(y)?.sections.filter((s) => !s.excluded).map((s) => s.code) ?? []));
+    for (const c of codes) add(`federal/${c}/history/`, generated, 0.4);
+  }
   add("proposals/", generated, 0.9);
   if (reviewMode()) add("unverified/", generated, 0.4);
   add("methodology/", generated, 0.5);

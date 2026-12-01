@@ -9,7 +9,7 @@
     "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgian public finances in numbers. Kies je taal · Choisissez · Choose.",
     "home_title": "Belgische begroting en overheidsfinanciën in cijfers",
     "home_desc": "Waar gaat het geld van de Belgische overheid heen? Uitgaven per domein, tekort en schuld vergeleken met andere landen, plus partijvoorstellen en hun kostprijs.",
-    "budget_title": "Overheidsuitgaven België per domein, vs. NL, DE en EU",
+    "budget_title": "Belgische overheidsfinanciën en begroting",
     "budget_desc": "Belgische overheidsuitgaven per functie (COFOG) in % van het bbp, vergeleken met NL, DE, DK, AT, SE en de EU-27, met het begrotingstekort en de staatsschuld.",
     "domain_title": "{domain}: overheidsuitgaven België vs. EU",
     "domain_title_short": "{domain}: uitgaven België (% bbp)",
@@ -35,15 +35,18 @@
     "federal_title": "Federale begroting vs werkelijke uitgaven per departement ({range})",
     "federal_desc": "Federale uitgavenbegroting (initieel en aangepast) naast de werkelijke uitgaven per departement en programma, {range} (kasbasis, enkel de federale staat). Bron: FOD BOSA.",
     "federal_history_title": "{name}: federale begroting vs werkelijk",
-    "federal_history_desc": "Begroot (initieel en aangepast) versus werkelijk uitgegeven voor {name}, per jaar (kasbasis, enkel de federale staat). Bron: FOD BOSA."
+    "federal_history_desc": "Begroot (initieel en aangepast) versus werkelijk uitgegeven voor {name}, per jaar (kasbasis, enkel de federale staat). Bron: FOD BOSA.",
+    "federal_version_title": "{name}: federale begroting per departement",
+    "federal_version_desc": "{name}: federale uitgaven per departement, met de regering, de bronnen en de wet (kasbasis, enkel de federale staat)."
   },
   "nav": {
     "label": "Hoofdnavigatie",
     "language": "Taal",
     "home": "Home",
-    "budget": "Begroting",
+    "budget": "Overheidsfinanciën",
     "proposals": "Voorstellen",
-    "methodology": "Methodologie"
+    "methodology": "Methodologie",
+    "federal": "Federale begroting"
   },
   "theme": {
     "dark": "Donkere modus",
@@ -98,10 +101,9 @@
     "entry_methodology": "Databronnen, definities, consolidatievoorbehouden en de regels voor de selectie van voorstellen."
   },
   "budget": {
-    "title": "Begrotingsverkenner",
-    "intro": "Begin bij het totaal en ga stap voor stap dieper. België wordt als balk getoond; andere landen als markeringen op dezelfde schaal. Open een domeinpagina voor evoluties, overheidsniveaus en gekoppelde voorstellen.",
-    "federal_link": "Federale begroting vs werkelijke uitgaven per departement",
-    "federal_link_desc": "Begroot (initieel en aangepast) versus werkelijk uitgegeven per departement en programma, {range} (kasbasis, enkel de federale staat)."
+    "title": "Belgische overheidsfinanciën en begroting",
+    "intro": "Alle overheden samen, volgens de Europese standaard (ESR), vergeleken met de EU en andere landen.",
+    "federal_link": "Alleen de federale staat, per departement → Federale begroting"
   },
   "explorer": {
     "loading": "Gegevens laden…",
@@ -395,7 +397,6 @@
   },
   "federal": {
     "title": "Federale begroting vs werkelijke uitgaven per departement ({range})",
-    "breadcrumb": "Federale begroting",
     "intro": "Wat de federale staat per departement begrootte en wat hij werkelijk uitgaf, in hetzelfde jaar.",
     "scope_line": "Enkel de federale staat, kasbasis: niet vergelijkbaar met de Eurostat-cijfers elders op de site.",
     "scope_1": "Enkel de federale staat: niet de sociale zekerheid, gemeenschappen, gewesten of lokale besturen. Overdrachten aan die entiteiten staan wel als uitgave in de federale begroting (bv. dotaties in sectie 01).",
@@ -419,15 +420,10 @@
     "history_intro": "Begroot (initieel en aangepast) en werkelijk uitgegeven, per jaar.",
     "earlier_years": "Eerdere jaren volgen (GitHub-issue",
     "year": "Jaar",
-    "include_debt": "Overheidsschuld meetellen (sectie 51)",
-    "debt_excluded": "Overheidsschuld (sectie 51: intresten en aflossingen) is niet inbegrepen: initieel {initial}, aangepast {adjusted}, werkelijk {realised} in {year}.",
-    "debt_included": "Inclusief overheidsschuld (sectie 51): initieel {initial}, aangepast {adjusted}, werkelijk {realised} in {year}.",
     "col_adjusted": "Begroting {year}, aangepast",
     "col_realised": "Werkelijk {year}",
     "col_vs_adjusted": "Werkelijk t.o.v. aangepast",
     "col_vs_initial": "Werkelijk t.o.v. initieel",
-    "total_incl": "Totaal (incl. schuld)",
-    "total_excl": "Totaal (excl. schuld)",
     "label_fallback": "Geen Engelse benaming in de bron: de Franse (of Nederlandse) benaming wordt getoond.",
     "not_matched": "Niet gekoppeld",
     "not_matched_hint": "Deze bedragen zitten wel in de cijfers.",
@@ -440,6 +436,30 @@
     "kind_budget_only": "enkel begroot",
     "kind_realised_only": "enkel werkelijk",
     "source_years": "begroting en werkelijk {year}",
-    "source_note": "vereffeningskredieten (kas), miljoen euro; werkelijk = kolommen 'Real T-2' van het begrotingsbestand twee jaar later"
+    "source_note": "vereffeningskredieten (kas), miljoen euro; werkelijk = kolommen 'Real T-2' van het begrotingsbestand twee jaar later",
+    "back_line": "Alle overheden samen, vergelijkbaar met de EU → Overheidsfinanciën",
+    "mode": "Weergave",
+    "mode_approved": "Goedgekeurd",
+    "mode_actual": "Werkelijk",
+    "version": "Begroting",
+    "kind_initial": "initieel",
+    "kind_adjusted": "aangepast",
+    "version_name": "{year} – {kind}",
+    "version_open": "Bekijk deze begrotingsversie, met bronnen",
+    "version_intro": "Uitgaven per departement volgens deze begrotingsversie van {year} (kasbasis, enkel de federale staat).",
+    "heading_actual": "Werkelijke uitgaven, {year}",
+    "heading_approved": "Goedgekeurde begroting, {year}",
+    "heading_version": "{name}: uitgaven per departement",
+    "actual_vs": "Werkelijk {pct} t.o.v. begroting",
+    "soon_revenue": "Federale ontvangsten: binnenkort. De gegevens worden nog onderzocht.",
+    "soon_balance": "Federaal saldo: binnenkort.",
+    "total": "Totaal (zonder schuldaflossingen)",
+    "total_info": "Niet meegeteld: aflossingen van de overheidsschuld ({repayment}) en andere financiële verrichtingen op de schuld ({financial}). Dat is herfinanciering van vervallen schuld en financiële verrichtingen, geen uitgaven in de gewone zin. Intresten op de schuld zijn wel meegeteld.",
+    "note_01": "Een groot deel van de federale belastingopbrengst gaat rechtstreeks naar andere overheden: hier staan die overdrachten aan gemeenschappen en gewesten, plus de dotaties aan o.a. het Koningshuis en de parlementen.",
+    "government": "Regering",
+    "resigned": "ontslag van de premier op {date}",
+    "pm": "premier",
+    "law_date": "wet van",
+    "back_to_federal": "Terug naar de federale begroting"
   }
 }

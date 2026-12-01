@@ -8,9 +8,9 @@ LEG_HEAD = ["Year", "RefDate", "SPF", "SPF/FOD FR", "SPF/FOD NL", "DO", "DO FR",
             "ACT", "SEC1", "SEC2", "NO", "LIT", "Omschrijving", "Libellé", "{y} CE/VK", "{y} CL/VeK"]
 
 
-def leg_line(year, spf, do, prog, act, nl, fr, ce, cl):
+def leg_line(year, spf, do, prog, act, nl, fr, ce, cl, sec1="11"):
     return [str(year), None, spf, "JUSTICE", "JUSTITIE", do, "DIV FR", "DIV NL", prog, "Prog fr", "Prog nl",
-            act, "11", "01", "01", "#", nl, fr, ce, cl]
+            act, sec1, "01", "01", "#", nl, fr, ce, cl]
 
 
 def legacy(year, cycle, lines):
@@ -23,8 +23,8 @@ RICH_HEAD = ["AB", "Year", "SPF", "DO", "PROG", "COFOG", "LIB NL", "LIB FR", "Re
              "TOTAL_ERRATA_CE", "TOTAL_ERRATA_CL"]
 
 
-def rich_line(year, spf, do, prog, act, cofog, nl, fr, rce, rcl, bce, bcl):
-    ab = f"{spf}{do}{prog}{act}11" + "01" + "01" + "#"
+def rich_line(year, spf, do, prog, act, cofog, nl, fr, rce, rcl, bce, bcl, sec1="11"):
+    ab = f"{spf}{do}{prog}{act}{sec1}" + "01" + "01" + "#"
     return [ab, str(year), spf, do, prog, cofog, nl, fr, rce, rcl, bce, bcl]
 
 
@@ -41,17 +41,20 @@ def rich(year, cycle, lines, totals="auto"):
 # budget 2024 lines (legacy); realised 2024 comes from the rich 2026 file
 INI = [leg_line(2024, "12", "21", "1", "1", "Wedden", "Traitements", 100, 100),
        leg_line(2024, "12", "21", "1", "2", "Werking", "Fonct.", 50, 50),
-       leg_line(2024, "51", "10", "1", "1", "Rente", "Intérêts", 900, 900),
+       leg_line(2024, "51", "10", "1", "1", "Rente", "Intérêts", 900, 900, sec1="21"),
+       leg_line(2024, "51", "10", "1", "3", "Aflossing", "Amort.", 5000, 5000, sec1="91"),
        leg_line(2024, "25", "22", "1", "1", "Vaccins", "Vaccins", 40, 40),   # budget only
        leg_line(2024, "25", "22", "1", "2", "Nul", "Zéro", 0, 0)]
 ADJ = [leg_line(2024, "12", "21", "1", "1", "Wedden", "Traitements", 110, 110),
        leg_line(2024, "12", "21", "1", "2", "Werking", "Fonct.", 50, 50),
-       leg_line(2024, "51", "10", "1", "1", "Rente", "Intérêts", 950, 950),
+       leg_line(2024, "51", "10", "1", "1", "Rente", "Intérêts", 950, 950, sec1="21"),
+       leg_line(2024, "51", "10", "1", "3", "Aflossing", "Amort.", 5000, 5000, sec1="91"),
        leg_line(2024, "25", "22", "1", "1", "Vaccins", "Vaccins", 30, 30),
        leg_line(2024, "25", "22", "1", "2", "Nul", "Zéro", 0, 0)]
 REAL = [rich_line(2026, "12", "21", "1", "1", "03300", "Wedden", "Traitements", 95, 90, 999, 999),
         rich_line(2026, "12", "21", "1", "2", "03300", "Werking", "Fonct.", 60, 55, 999, 999),
-        rich_line(2026, "51", "10", "1", "1", "01710", "Rente", "Intérêts", 800, 800, 999, 999),
+        rich_line(2026, "51", "10", "1", "1", "01710", "Rente", "Intérêts", 800, 800, 999, 999, sec1="21"),
+        rich_line(2026, "51", "10", "1", "3", "01720", "Aflossing", "Amort.", 4800, 4800, 999, 999, sec1="91"),
         rich_line(2026, "25", "99", "1", "1", "07400", "Zorgpersoneel", "Blouse blanche", 20, 20, 5, 5)]  # realised only
 
 
@@ -65,18 +68,21 @@ def test_layouts_and_cycles_detected():
     assert (ini["layout"], ini["cycle"], ini["year"]) == ("legacy", 0, 2024)
     assert (adj["layout"], adj["cycle"]) == ("legacy", 1)
     assert (real["layout"], real["year"], real["report_totals_checked"]) == ("rich", 2026, True)
-    assert ini["sums"] == {"budget_cl": 1090, "budget_ce": 1090}
-    assert real["sums"]["realised_cl"] == 965
+    assert ini["sums"] == {"budget_cl": 6090, "budget_ce": 6090}
+    assert real["sums"]["realised_cl"] == 5765
 
 
 def test_join_totals_and_match():
     d = bosa.build_year(2024, files())
-    assert d["totals"] == {"initial_cl": 1090, "initial_ce": 1090, "adjusted_cl": 1140, "adjusted_ce": 1140,
-                           "realised_cl": 965, "realised_ce": 975}
-    assert d["totals_ex_debt"]["realised_cl"] == 165
+    assert d["totals"] == {"initial_cl": 6090, "initial_ce": 6090, "adjusted_cl": 6140, "adjusted_ce": 6140,
+                           "realised_cl": 5765, "realised_ce": 5775}
+    # interest (51) is counted, repayment (51R) is left out of the included totals
+    assert d["totals_included"]["initial_cl"] == 1090 and d["totals_included"]["realised_cl"] == 965
     assert d["control"]["ok"]
     secs = {s["code"]: s for s in d["sections"]}
-    assert secs["51"]["debt"] and not secs["12"]["debt"]
+    assert secs["51"]["excluded"] is None and secs["51R"]["excluded"] == "repayment" and secs["12"]["excluded"] is None
+    assert secs["51"]["label"]["en"] == "Interest on public debt"
+    assert secs["51R"]["adjusted_cl_keur"] == 5000 and secs["51R"]["realised_cl_keur"] == 4800
     p = secs["12"]["programmes"][0]
     assert p["code"] == "12.21.1" and p["label"]["nl"] == "Prog nl" and p["label_basis"] == "source"
     assert (p["adjusted_cl_keur"], p["realised_cl_keur"]) == (160, 145)
@@ -88,8 +94,8 @@ def test_join_totals_and_match():
     assert secs["25"]["unmatched"]["realised_only_cl_keur"] == 20
     assert {u["match"] for u in d["unmatched_lines"]} == {"budget_only", "realised_only"}
     m = d["match"]["adjusted"]
-    assert m["budget_abs_share_matched"] == round(1110 / 1140, 5)
-    assert m["realised_abs_share_matched"] == round(945 / 965, 5)
+    assert m["budget_abs_share_matched"] == round(6110 / 6140, 5)
+    assert m["realised_abs_share_matched"] == round(5745 / 5765, 5)
 
 
 def test_missing_budget_or_realised_gives_none():

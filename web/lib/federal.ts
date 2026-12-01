@@ -38,7 +38,8 @@ export interface FederalRaw {
   sections: (Amounts & {
     code: string;
     label: { nl: string; fr: string; en: string };
-    debt: boolean;
+    /** null = counted; "repayment" / "financial" = section 51 parts left out of the totals */
+    excluded: "repayment" | "financial" | null;
     unmatched: Unmatched;
     programmes: (Amounts & {
       code: string;
@@ -66,7 +67,7 @@ export interface FedProgramme extends Fig {
 export interface FedSection extends Fig {
   code: string;
   label: { nl: string; fr: string; en?: string };
-  debt: boolean;
+  excluded: "repayment" | "financial" | null;
   programmes: FedProgramme[];
 }
 export interface FedUnmatchedLine {
@@ -109,7 +110,7 @@ export function toView(raw: FederalRaw): FedYear {
     sections: raw.sections.map((s) => ({
       code: s.code,
       label: s.label,
-      debt: s.debt,
+      excluded: s.excluded,
       ...fig(s, s.unmatched),
       programmes: s.programmes.map((p) => ({
         code: p.code,
@@ -159,8 +160,9 @@ export function sortRows<T extends Cmp & { code: string }>(rows: T[], key: SortK
   });
 }
 
-export function sumSections(sections: FedSection[], includeDebt: boolean): Fig {
-  const used = sections.filter((s) => includeDebt || !s.debt);
+/** Totals of the counted sections (section 51 repayments and financial transactions are left out). */
+export function sumSections(sections: FedSection[]): Fig {
+  const used = sections.filter((s) => !s.excluded);
   const add = (k: keyof Fig) => used.reduce((a, s) => a + s[k], 0);
   return { initial: add("initial"), adjusted: add("adjusted"), realised: add("realised"), budgetOnly: add("budgetOnly"), realisedOnly: add("realisedOnly") };
 }
@@ -184,11 +186,29 @@ export function topContributors(programmes: FedProgramme[], n = 3): { programme:
     .slice(0, n);
 }
 
+/** Amounts of the sections that are left out of the totals, per kind. */
+export function excludedAmounts(sections: FedSection[]): Record<"repayment" | "financial", Fig> {
+  const zero = (): Fig => ({ initial: 0, adjusted: 0, realised: 0, budgetOnly: 0, realisedOnly: 0 });
+  const out = { repayment: zero(), financial: zero() };
+  for (const s of sections) {
+    if (!s.excluded) continue;
+    for (const k of ["initial", "adjusted", "realised"] as const) out[s.excluded][k] += s[k];
+  }
+  return out;
+}
+
+export type Version = "initial" | "adjusted";
+export const versionSlug = (year: number, v: Version) => `${year}-${v}`;
+export function parseVersionSlug(slug: string): { year: number; version: Version } | null {
+  const m = /^(\d{4})-(initial|adjusted)$/.exec(slug);
+  return m ? { year: Number(m[1]), version: m[2] as Version } : null;
+}
+
 export interface SectionPoint extends Fig {
   year: number;
 }
 /** One department over the available years (ascending). */
-export function sectionSeries(years: FedYear[], code: string): { label: FedSection["label"]; debt: boolean; points: SectionPoint[] } | null {
+export function sectionSeries(years: FedYear[], code: string): { label: FedSection["label"]; excluded: FedSection["excluded"]; points: SectionPoint[] } | null {
   const pts: SectionPoint[] = [];
   let first: FedSection | undefined;
   for (const y of years) {
@@ -197,5 +217,5 @@ export function sectionSeries(years: FedYear[], code: string): { label: FedSecti
     first ??= s;
     pts.push({ year: y.year, initial: s.initial, adjusted: s.adjusted, realised: s.realised, budgetOnly: s.budgetOnly, realisedOnly: s.realisedOnly });
   }
-  return first ? { label: first.label, debt: first.debt, points: pts } : null;
+  return first ? { label: first.label, excluded: first.excluded, points: pts } : null;
 }

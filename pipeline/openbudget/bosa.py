@@ -28,8 +28,18 @@ BOSA_URL = ("https://bosa.belgium.be/nl/themas/begroting-en-boek-houding/federal
 PUBLISHER = "FOD BOSA / SPF BOSA"
 UNIT = "keur"
 
-# Section that holds the public debt (interest and repayments). Excluded by default in the UI.
-DEBT_SECTIONS = {"51"}
+# Section 51 (public debt) is split by economic code (SEC1, characters 7-8 of the line code):
+#   21 = interest on the public debt         -> group "51"  (counted as spending)
+#   91 = repayment of maturing debt          -> group "51R" (excluded from totals: refinancing)
+#   other (81 financial transactions, 85 credit to public bodies, 12 fees, 41 endowment) -> group "51F" (excluded)
+EXCLUDED_GROUPS = {"51R": "repayment", "51F": "financial"}
+
+
+def group_of(section: str, key: str) -> str:
+    if section != "51":
+        return section
+    sec1 = key[6:8]
+    return "51" if sec1 == "21" else "51R" if sec1 == "91" else "51F"
 
 MEASURES = ["initial_cl", "initial_ce", "adjusted_cl", "adjusted_ce", "realised_cl", "realised_ce"]
 KEY_FIELDS = ["SPF", "DO", "PROG", "ACT", "SEC1", "SEC2", "NO", "LIT"]
@@ -40,9 +50,9 @@ RICH_COLS = {"realised_cl": "Real T-2 _CL", "realised_ce": "Real T-2 _CE"}
 # Section names, written by hand (flagged label_basis "manual"): the sources only carry terse,
 # upper-case abbreviations, which are kept as `source_label`.
 SECTION_LABELS = {
-    "01": ("Dotaties (Koningshuis, parlementen, gemeenschappen en gewesten)",
-           "Dotations (Famille royale, parlements, communautés et régions)",
-           "Endowments (Royal Family, parliaments, communities and regions)"),
+    "01": ("Overdrachten aan gemeenschappen en gewesten (+ dotaties)",
+           "Transferts aux communautés et régions (+ dotations)",
+           "Transfers to communities and regions (+ endowments)"),
     "02": ("FOD Kanselarij van de Eerste Minister", "SPF Chancellerie du Premier Ministre",
            "FPS Chancellery of the Prime Minister"),
     "06": ("FOD Beleid en Ondersteuning (BOSA) en interdepartementale provisies",
@@ -70,7 +80,12 @@ SECTION_LABELS = {
     "33": ("FOD Mobiliteit en Vervoer", "SPF Mobilité et Transports", "FPS Mobility and Transport"),
     "44": ("POD Maatschappelijke Integratie", "SPP Intégration sociale", "PPS Social Integration"),
     "46": ("POD Wetenschapsbeleid", "SPP Politique scientifique", "PPS Science Policy"),
-    "51": ("Overheidsschuld", "Dette publique", "Public debt"),
+    "51": ("Intresten op de overheidsschuld", "Intérêts de la dette publique", "Interest on public debt"),
+    "51R": ("Aflossingen van de overheidsschuld (herfinanciering)", "Remboursements de la dette publique (refinancement)",
+            "Repayments of public debt (refinancing)"),
+    "51F": ("Financiële verrichtingen op de schuld (aankoop effecten, derivaten, wisselkoersen, ...)",
+            "Opérations financières sur la dette (achat de titres, dérivés, change, ...)",
+            "Financial transactions on the debt (securities, derivatives, exchange, ...)"),
     "52": ("Financiering van de Europese Unie", "Financement de l'Union européenne", "Financing of the European Union"),
     "62": ("Provisies", "Provisions", "Provisions"),
 }
@@ -293,6 +308,7 @@ def build_year(year: int, files: list[dict]) -> dict | None:
         line["realised_cl_keur"] = rl["realised_cl"] if rl else 0
         line["realised_ce_keur"] = rl["realised_ce"] if rl else 0
         has_budget = k in bi or k in ba
+        line["group"] = group_of(src["section"], k)
         line["match"] = "both" if (has_budget and rl) else ("budget_only" if has_budget else "realised_only")
         base[k] = line
 
@@ -341,7 +357,7 @@ def build_year(year: int, files: list[dict]) -> dict | None:
     nonzero = [x for x in all_lines if any(x[f"{m}_keur"] for m in MEASURES)]
     tree: dict[str, dict[tuple, list]] = {}
     for x in nonzero:
-        tree.setdefault(x["section"], {}).setdefault((x["division"], x["programme"]), []).append(x)
+        tree.setdefault(x["group"], {}).setdefault((x["division"], x["programme"]), []).append(x)
 
     def unmatched(items):
         return {
@@ -355,8 +371,9 @@ def build_year(year: int, files: list[dict]) -> dict | None:
         progs = []
         for (do, prog), items in sorted(tree[scode].items()):
             items.sort(key=lambda a: (-max(abs(a["adjusted_cl_keur"]), abs(a["realised_cl_keur"])), a["code"]))
-            pl = label_of("programme", (scode, do, prog))
-            dl = label_of("division", (scode, do))
+            osec = items[0]["section"]
+            pl = label_of("programme", (osec, do, prog))
+            dl = label_of("division", (osec, do))
             main = items[0]["label"]
             by_l2: dict[str, int] = {}
             for a in items:
@@ -375,7 +392,7 @@ def build_year(year: int, files: list[dict]) -> dict | None:
             })
         progs.sort(key=lambda p: -max(abs(p["adjusted_cl_keur"]), abs(p["realised_cl_keur"])))
         lab = SECTION_LABELS.get(scode)
-        src_lab = label_of("section", scode)
+        src_lab = label_of("section", scode[:2])
         if lab:
             label, basis = {"nl": lab[0], "fr": lab[1], "en": lab[2]}, "manual"
         elif src_lab:
@@ -385,7 +402,7 @@ def build_year(year: int, files: list[dict]) -> dict | None:
         sec_items = [a for p in progs for a in p["allocations"]]
         out_sections.append({
             "code": scode, "label": label, "label_basis": basis, "source_label": src_lab,
-            "debt": scode in DEBT_SECTIONS,
+            "excluded": EXCLUDED_GROUPS.get(scode),  # null = counted; "repayment"/"financial" = left out of totals
             **{f"{m}_keur": v for m, v in sums(sec_items).items()},
             "unmatched": unmatched(sec_items),
             "programmes": progs,
@@ -394,7 +411,7 @@ def build_year(year: int, files: list[dict]) -> dict | None:
 
     flat = [a for s in out_sections for p in s["programmes"] for a in p["allocations"]]
     totals = sums(flat)
-    totals_ex_debt = sums([a for s in out_sections if not s["debt"] for p in s["programmes"] for a in p["allocations"]])
+    totals_included = sums([a for s in out_sections if not s["excluded"] for p in s["programmes"] for a in p["allocations"]])
     if totals != sums(all_lines):
         raise BosaError("tree totals differ from line totals")
     for s in out_sections:  # hierarchy control: section = sum of programmes = sum of allocations
@@ -418,7 +435,7 @@ def build_year(year: int, files: list[dict]) -> dict | None:
             "cl": "Liquidation credits / realised liquidations = cash payments", "ce": "Commitment credits / realised commitments",
         },
         "sources": {"initial": _src(ini), "adjusted": _src(adj), "realised": _src(real)},
-        "totals": totals, "totals_ex_debt": totals_ex_debt,
+        "totals": totals, "totals_included": totals_included,
         "match": match, "control": control,
         "unmatched_lines": [{"code": x["code"], "section": x["section"], "match": x["match"], "label": x["label"],
                              **{f"{m}_cl_keur": x[f"{m}_cl_keur"] for m in ("initial", "adjusted", "realised")}}

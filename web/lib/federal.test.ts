@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fedLabel, realisedVs, sortRows, sumSections, toView, type FedSection, type FederalRaw } from "./federal";
+import { excludedAmounts, fedLabel, parseVersionSlug, realisedVs, sortRows, sumSections, toView, type FedSection, type FederalRaw } from "./federal";
 
 const un = { budget_only_adjusted_cl_keur: 0, budget_only_initial_cl_keur: 0, realised_only_cl_keur: 500 };
 const raw = {
@@ -10,12 +10,12 @@ const raw = {
   unmatched_lines: [{ code: "x", section: "12", match: "realised_only", label: { nl: "a", fr: "b" }, initial_cl_keur: 0, adjusted_cl_keur: 0, realised_cl_keur: 500 }],
   sections: [
     {
-      code: "12", label: { nl: "Justitie", fr: "Justice", en: "Justice" }, debt: false,
+      code: "12", label: { nl: "Justitie", fr: "Justice", en: "Justice" }, excluded: null,
       initial_cl_keur: 3000, adjusted_cl_keur: 4000, realised_cl_keur: 2000, unmatched: un,
       programmes: [{ code: "12.56.1", label: { nl: "A", fr: "B" }, division_label: null, initial_cl_keur: 3000, adjusted_cl_keur: 4000, realised_cl_keur: 2000, unmatched: un }],
     },
     {
-      code: "51", label: { nl: "Schuld", fr: "Dette", en: "Debt" }, debt: true,
+      code: "51", label: { nl: "Schuld", fr: "Dette", en: "Debt" }, excluded: "repayment",
       initial_cl_keur: 10000, adjusted_cl_keur: 0, realised_cl_keur: 9000, unmatched: { ...un, realised_only_cl_keur: 0 }, programmes: [],
     },
   ],
@@ -29,9 +29,9 @@ describe("federal helpers", () => {
     expect(v.sections[0]!.programmes[0]!.realised).toBe(2);
     expect(v.unmatchedLines[0]!).toMatchObject({ kind: "realised_only", realised: 0.5 });
   });
-  it("sums with and without debt", () => {
-    expect(sumSections(v.sections, false)).toMatchObject({ initial: 3, adjusted: 4, realised: 2 });
-    expect(sumSections(v.sections, true)).toMatchObject({ initial: 13, adjusted: 4, realised: 11 });
+  it("sums counted sections and reports excluded ones", () => {
+    expect(sumSections(v.sections)).toMatchObject({ initial: 3, adjusted: 4, realised: 2 });
+    expect(excludedAmounts(v.sections).repayment).toMatchObject({ initial: 10, realised: 9 });
   });
   it("compares realised with a budget and ignores a zero budget", () => {
     expect(realisedVs({ initial: 3, adjusted: 4, realised: 2 }, "adjusted")).toBeCloseTo(-50);
@@ -75,5 +75,12 @@ describe("notes and series", () => {
     const s = sectionSeries([v, { ...v, year: 2025 }], "12");
     expect(s?.points.map((p) => p.year)).toEqual([2024, 2025]);
     expect(sectionSeries([v], "99")).toBeNull();
+  });
+});
+
+describe("versions", () => {
+  it("parses version slugs", () => {
+    expect(parseVersionSlug("2024-adjusted")).toEqual({ year: 2024, version: "adjusted" });
+    expect(parseVersionSlug("2024-final")).toBeNull();
   });
 });

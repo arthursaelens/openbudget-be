@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {};
   const t = serverT(locale);
   const vars = { range: rangeOf(allYears()) };
-  return pageMetadata({ locale, path: "budget/federal/", title: t("seo.federal_title", vars), description: t("seo.federal_desc", vars) });
+  return pageMetadata({ locale, path: "federal/", title: t("seo.federal_title", vars), description: t("seo.federal_desc", vars) });
 }
 
 export default async function FederalPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -36,15 +36,14 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
   const vars = { range: rangeOf(years) };
   const crumbs = [
     { name: t("nav.home"), url: localeUrl(locale) },
-    { name: t("nav.budget"), url: localeUrl(locale, "budget/") },
-    { name: t("federal.title", vars), url: localeUrl(locale, "budget/federal/") },
+    { name: t("nav.federal"), url: localeUrl(locale, "federal/") },
   ];
   return (
     <div className="space-y-6">
       <JsonLd data={[breadcrumbJsonLd(crumbs)]} />
-      <nav aria-label="breadcrumb" className="text-sm">
-        <Link href={`/${locale}/budget/`}>{t("nav.budget")}</Link>
-      </nav>
+      <p className="text-sm">
+        <Link href={`/${locale}/budget/`}>{t("federal.back_line")}</Link>
+      </p>
       <header>
         <h1 className="text-2xl font-semibold">{t("federal.title", vars)}</h1>
         <p className="mt-2 max-w-3xl text-muted">{t("federal.intro")}</p>

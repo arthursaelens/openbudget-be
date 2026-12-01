@@ -7,6 +7,7 @@ import { formatEurBn, formatPct } from "@/lib/format";
 import { useI18n } from "./I18nProvider";
 import { Track, type PeerMark } from "./Track";
 import { TrendChart, type Series } from "./TrendChart";
+import { ViewTabs } from "./ViewTabs";
 import { DataTable, SelectField, Segmented } from "./ui";
 import { Provisional, SourceNote, TableToggle } from "./uiClient";
 
@@ -161,21 +162,13 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
 
   return (
     <div className="space-y-6">
-      <div role="tablist" aria-label={t("explorer.views")} className="flex flex-wrap gap-2">
-        {(["expenditure", "revenue", "balance"] as View[]).map((v) => (
-          <button
-            key={v}
-            role="tab"
-            aria-selected={view === v}
-            type="button"
-            onClick={() => change({ view: v })}
-            onPointerEnter={() => warm(v)}
-            className={`rounded border px-4 py-2 text-sm font-semibold ${view === v ? "border-accent bg-accent text-accentfg" : "border-line bg-surface hover:bg-surface2"}`}
-          >
-            {t(`explorer.view_${v}`)}
-          </button>
-        ))}
-      </div>
+      <ViewTabs
+        label={t("explorer.views")}
+        value={view}
+        onChange={(v) => change({ view: v })}
+        onWarm={warm}
+        options={(["expenditure", "revenue", "balance"] as View[]).map((v) => ({ value: v, label: t(`explorer.view_${v}`) }))}
+      />
 
       <div className="grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-2" onPointerEnter={() => warm(view)} onFocus={() => warm(view)}>
         <SelectField label={t("explorer.year")} value={year} onChange={(y) => change({ year: y })} options={[...data.years].reverse().map((y) => ({ value: y, label: y }))} />

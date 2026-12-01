@@ -111,6 +111,14 @@ def do_compile_content(out: Path = config.GENERATED, content_dir: Path | None = 
         p["verification"] = {"status": r["status"], "checks": [c for c in r["checks"] if c["status"] != "pass"]} if r \
             else {"status": "unverified", "checks": []}
     dump_stable(out / "proposals.json", compiled)
+    gov, gerrors = content.compile_governments(content_dir or config.CONTENT, {a.get("id") for a in compiled["actors"]})
+    for e in gerrors:
+        print("error:", e)
+    if gerrors and strict:
+        raise content.ContentError(gerrors)
+    if gov is not None:
+        gov["generated_at"] = compiled["generated_at"]
+        dump_stable(out / "governments.json", gov)
     return compiled
 
 
@@ -127,10 +135,10 @@ def do_bosa(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dict]:
     results = bosa.build_all(files)
     for d in results:
         dump_stable(out / "federal" / f"expenditure-{d['year']}.json", d)
-        t, x = d["totals"], d["totals_ex_debt"]
+        t, x = d["totals"], d["totals_included"]
         bn = lambda v: f"{v / 1e6:.2f}"  # noqa: E731
         print(f"bosa {d['year']}: CL bn initial {bn(t['initial_cl'])} adjusted {bn(t['adjusted_cl'])} realised {bn(t['realised_cl'])}"
-              f" (ex debt {bn(x['initial_cl'])} / {bn(x['adjusted_cl'])} / {bn(x['realised_cl'])}); control totals ok")
+              f" (counted {bn(x['initial_cl'])} / {bn(x['adjusted_cl'])} / {bn(x['realised_cl'])}); control totals ok")
         for k, m in d["match"].items():
             print(f"  match {k}: budget {m['budget_abs_share_matched']:.2%}, realised {m['realised_abs_share_matched']:.2%}")
     skipped = sorted({f["year"] for f in files} - {d["year"] for d in results})

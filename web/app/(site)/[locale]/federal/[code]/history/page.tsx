@@ -20,7 +20,7 @@ function views() {
 }
 
 export function generateStaticParams() {
-  const found = [...new Set(views().flatMap((v) => v.sections.map((s) => s.code)))];
+  const found = [...new Set(views().flatMap((v) => v.sections.filter((s) => !s.excluded).map((s) => s.code)))];
   // Static export needs at least one param set; without federal data (fixture build) the page is a 404.
   const codes = found.length ? found : ["none"];
   return LOCALES.flatMap((locale) => codes.map((code) => ({ locale, code })));
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const name = fedLabel(s.label, locale);
   return pageMetadata({
     locale,
-    path: `budget/federal/${code}/history/`,
+    path: `federal/${code}/history/`,
     title: truncate(t("seo.federal_history_title", { name }), MAX_TITLE),
     description: t("seo.federal_history_desc", { name }),
   });
@@ -46,7 +46,7 @@ export default async function FederalHistoryPage({ params }: { params: Promise<{
   if (!isLocale(locale)) notFound();
   const vs = views();
   const s = sectionSeries(vs, code);
-  if (!s) notFound();
+  if (!s || s.excluded) notFound();
   const t = serverT(locale);
   const name = fedLabel(s.label, locale);
   const sources = vs
@@ -56,17 +56,14 @@ export default async function FederalHistoryPage({ params }: { params: Promise<{
   if (!sources.length) notFound();
   const crumbs = [
     { name: t("nav.home"), url: localeUrl(locale) },
-    { name: t("nav.budget"), url: localeUrl(locale, "budget/") },
-    { name: t("federal.breadcrumb"), url: localeUrl(locale, "budget/federal/") },
-    { name: t("history.button"), url: localeUrl(locale, `budget/federal/${code}/history/`) },
+    { name: t("nav.federal"), url: localeUrl(locale, "federal/") },
+    { name: t("history.button"), url: localeUrl(locale, `federal/${code}/history/`) },
   ];
   return (
     <div className="space-y-8">
       <JsonLd data={[breadcrumbJsonLd(crumbs)]} />
       <nav aria-label="breadcrumb" className="text-sm">
-        <Link href={`/${locale}/budget/`}>{t("nav.budget")}</Link>
-        {" / "}
-        <Link href={`/${locale}/budget/federal/`}>{t("federal.breadcrumb")}</Link>
+        <Link href={`/${locale}/federal/`}>{t("nav.federal")}</Link>
       </nav>
       <header>
         <h1 className="text-2xl font-semibold">

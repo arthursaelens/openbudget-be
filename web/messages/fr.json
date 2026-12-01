@@ -7,7 +7,7 @@
   "seo": {
     "home_title": "Budget de la Belgique et finances publiques belges",
     "home_desc": "Où va l'argent de l'État belge ? Dépenses par fonction, déficit et dette publique comparés à d'autres pays, et propositions des partis avec leur coût estimé.",
-    "budget_title": "Dépenses publiques belges par fonction, vs NL, DE, UE",
+    "budget_title": "Finances publiques et budget de la Belgique",
     "budget_desc": "Dépenses publiques de la Belgique par fonction (COFOG) en % du PIB, comparées à NL, DE, DK, AT, SE et à l'UE-27, avec le déficit public et la dette publique.",
     "domain_title": "{domain} : dépenses publiques belges vs UE",
     "domain_title_short": "{domain} : dépenses belges (% PIB)",
@@ -35,15 +35,18 @@
     "federal_title": "Budget fédéral vs dépenses réelles par département ({range})",
     "federal_desc": "Budget fédéral des dépenses (initial et ajusté) à côté des dépenses réalisées par département et programme, {range} (base caisse, État fédéral uniquement). Source : SPF BOSA.",
     "federal_history_title": "{name} : budget fédéral vs réel",
-    "federal_history_desc": "Budgété (initial et ajusté) comparé au réellement dépensé pour {name}, par année (base caisse, État fédéral uniquement). Source : SPF BOSA."
+    "federal_history_desc": "Budgété (initial et ajusté) comparé au réellement dépensé pour {name}, par année (base caisse, État fédéral uniquement). Source : SPF BOSA.",
+    "federal_version_title": "{name} : budget fédéral par département",
+    "federal_version_desc": "{name} : dépenses fédérales par département, avec le gouvernement, les sources et la loi (base caisse, État fédéral uniquement)."
   },
   "nav": {
     "label": "Navigation principale",
     "language": "Langue",
     "home": "Accueil",
-    "budget": "Budget",
+    "budget": "Finances publiques",
     "proposals": "Propositions",
-    "methodology": "Méthodologie"
+    "methodology": "Méthodologie",
+    "federal": "Budget fédéral"
   },
   "theme": {
     "dark": "Mode sombre",
@@ -98,10 +101,9 @@
     "entry_methodology": "Sources de données, définitions, réserves sur la consolidation et règles de sélection des propositions."
   },
   "budget": {
-    "title": "Explorateur du budget",
-    "intro": "Partez du total et descendez par étapes. La Belgique est représentée par une barre ; les autres pays par des repères sur la même échelle. Ouvrez une page de domaine pour les évolutions, les niveaux de pouvoir et les propositions liées.",
-    "federal_link": "Budget fédéral vs dépenses réelles par département",
-    "federal_link_desc": "Budgété (initial et ajusté) comparé au réellement dépensé par département et programme, {range} (base caisse, État fédéral uniquement)."
+    "title": "Finances publiques et budget de la Belgique",
+    "intro": "Tous les pouvoirs publics ensemble, selon la norme européenne (SEC), comparés à l'UE et à d'autres pays.",
+    "federal_link": "L'État fédéral seul, par département → Budget fédéral"
   },
   "explorer": {
     "loading": "Chargement des données…",
@@ -395,7 +397,6 @@
   },
   "federal": {
     "title": "Budget fédéral vs dépenses réelles par département ({range})",
-    "breadcrumb": "Budget fédéral",
     "intro": "Ce que l'État fédéral a budgété par département et ce qu'il a réellement dépensé, la même année.",
     "scope_line": "État fédéral uniquement, base caisse : non comparable aux chiffres Eurostat ailleurs sur le site.",
     "scope_1": "État fédéral uniquement : ni la sécurité sociale, ni les communautés, régions ou pouvoirs locaux. Les transferts vers ces entités figurent bien comme dépenses du budget fédéral (p. ex. les dotations de la section 01).",
@@ -419,15 +420,10 @@
     "history_intro": "Budgété (initial et ajusté) et réellement dépensé, par année.",
     "earlier_years": "Les années antérieures suivent (issue GitHub",
     "year": "Année",
-    "include_debt": "Inclure la dette publique (section 51)",
-    "debt_excluded": "La dette publique (section 51 : intérêts et amortissements) n'est pas incluse : initial {initial}, ajusté {adjusted}, réalisé {realised} en {year}.",
-    "debt_included": "Dette publique (section 51) incluse : initial {initial}, ajusté {adjusted}, réalisé {realised} en {year}.",
     "col_adjusted": "Budget {year}, ajusté",
     "col_realised": "Réalisé {year}",
     "col_vs_adjusted": "Réalisé vs ajusté",
     "col_vs_initial": "Réalisé vs initial",
-    "total_incl": "Total (dette incl.)",
-    "total_excl": "Total (dette excl.)",
     "label_fallback": "Pas de libellé anglais dans la source : le libellé français (ou néerlandais) est affiché.",
     "not_matched": "Non appariés",
     "not_matched_hint": "Ces montants sont bien inclus dans les chiffres.",
@@ -440,6 +436,30 @@
     "kind_budget_only": "budgété seulement",
     "kind_realised_only": "réalisé seulement",
     "source_years": "budget et réalisé {year}",
-    "source_note": "crédits de liquidation (caisse), millions d'euros ; réalisé = colonnes « Real T-2 » du fichier budgétaire deux ans plus tard"
+    "source_note": "crédits de liquidation (caisse), millions d'euros ; réalisé = colonnes « Real T-2 » du fichier budgétaire deux ans plus tard",
+    "back_line": "Tous les pouvoirs publics ensemble, comparables à l'UE → Finances publiques",
+    "mode": "Affichage",
+    "mode_approved": "Approuvé",
+    "mode_actual": "Réalisé",
+    "version": "Budget",
+    "kind_initial": "initial",
+    "kind_adjusted": "ajusté",
+    "version_name": "{year} – {kind}",
+    "version_open": "Voir cette version du budget, avec les sources",
+    "version_intro": "Dépenses par département selon cette version du budget {year} (base caisse, État fédéral uniquement).",
+    "heading_actual": "Dépenses réalisées, {year}",
+    "heading_approved": "Budget approuvé, {year}",
+    "heading_version": "{name} : dépenses par département",
+    "actual_vs": "Réalisé {pct} vs budget",
+    "soon_revenue": "Recettes fédérales : bientôt. Les données sont à l'étude.",
+    "soon_balance": "Solde fédéral : bientôt.",
+    "total": "Total (hors remboursements de la dette)",
+    "total_info": "Non comptés : remboursements de la dette publique ({repayment}) et autres opérations financières sur la dette ({financial}). Il s'agit du refinancement de dette arrivée à échéance et d'opérations financières, pas de dépenses au sens courant. Les intérêts de la dette sont comptés.",
+    "note_01": "Une grande partie des recettes fiscales fédérales va directement à d'autres pouvoirs publics : ce sont ici les transferts aux communautés et régions, plus les dotations à la Famille royale, aux parlements, etc.",
+    "government": "Gouvernement",
+    "resigned": "démission du Premier ministre le {date}",
+    "pm": "Premier ministre",
+    "law_date": "loi du",
+    "back_to_federal": "Retour au budget fédéral"
   }
 }

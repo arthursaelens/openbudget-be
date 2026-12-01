@@ -1,0 +1,19 @@
+# Federal governments, factual. All coalition parties are listed with equal treatment.
+# `parties` use actor ids from content/actors/. Every entry needs a source page that was actually opened.
+governments:
+  - id: de-croo-i
+    name:
+      nl: Regering-De Croo
+      fr: Gouvernement De Croo
+      en: De Croo Government ("Vivaldi" coalition)
+    start: 2020-10-01
+    end: 2025-02-03
+    # The source gives 10 June 2024 as the date of the Prime Minister's resignation; the government then stayed on until 3 February 2025.
+    resignation: 2024-06-10
+    prime_minister: Alexander De Croo
+    prime_minister_party: open-vld
+    parties: [open-vld, mr, vooruit, ps, cd-v, ecolo, groen]
+    source:
+      title: De Croo Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/De_Croo_Government
+      accessed: 2026-12-01

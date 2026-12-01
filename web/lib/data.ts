@@ -227,6 +227,32 @@ export function getFederalYears(): number[] {
     .map(Number)
     .sort((a, b) => a - b);
 }
+export interface Government {
+  id: string;
+  name: L10n;
+  start: string;
+  end: string;
+  resignation?: string;
+  prime_minister: string;
+  prime_minister_party?: string;
+  parties: string[];
+  source: { title: string; url: string; accessed?: string };
+}
+export interface BudgetLaw {
+  year: number;
+  kind: "initial" | "adjusted";
+  title: string;
+  dossier: string;
+  submitted?: string;
+  chamber_vote?: string;
+  law_date?: string;
+  published?: string;
+  url: string;
+}
+/** Federal governments and budget laws (content/governments.yaml, content/budget-laws.yaml). */
+export function getGovernments(): { governments: Government[]; budget_laws: BudgetLaw[] } {
+  return readJson<{ governments: Government[]; budget_laws: BudgetLaw[] }>("governments.json", true) ?? { governments: [], budget_laws: [] };
+}
 export function getSubsectors(): Subsectors | null {
   return readJson<Subsectors>("subsectors/BE.json", true);
 }

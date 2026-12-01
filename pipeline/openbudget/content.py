@@ -122,3 +122,29 @@ def compile_content(content_dir: Path | None = None, known_cofog: set[str] | Non
         "index": {"by_cofog": by_cofog, "by_actor": by_actor},
     }
     return compiled, errors, warnings
+
+
+def compile_governments(cdir: Path, actor_ids: set[str]) -> tuple[dict | None, list[str]]:
+    """content/governments.yaml + content/budget-laws.yaml -> data/generated/governments.json (None if absent)."""
+    gp, bp = cdir / "governments.yaml", cdir / "budget-laws.yaml"
+    if not gp.exists():
+        return None, []
+    errors: list[str] = []
+    g = _plain(yaml.safe_load(gp.read_text(encoding="utf-8")) or {})
+    b = _plain(yaml.safe_load(bp.read_text(encoding="utf-8")) or {}) if bp.exists() else {}
+    for x in g.get("governments", []):
+        for k in ("id", "name", "start", "end", "prime_minister", "parties", "source"):
+            if not x.get(k):
+                errors.append(f"governments.yaml: {x.get('id')}: missing '{k}'")
+        for pid in x.get("parties", []) + [x.get("prime_minister_party")]:
+            if pid and pid not in actor_ids:
+                errors.append(f"governments.yaml: {x.get('id')}: unknown actor '{pid}'")
+        if x.get("start") and x.get("end") and x["start"] >= x["end"]:
+            errors.append(f"governments.yaml: {x.get('id')}: start after end")
+        if not str((x.get("source") or {}).get("url", "")).startswith("https://"):
+            errors.append(f"governments.yaml: {x.get('id')}: source url missing")
+    for x in b.get("budget_laws", []):
+        for k in ("year", "kind", "dossier", "url"):
+            if not x.get(k):
+                errors.append(f"budget-laws.yaml: {x.get('year')}: missing '{k}'")
+    return {"governments": g.get("governments", []), "budget_laws": b.get("budget_laws", [])}, errors
