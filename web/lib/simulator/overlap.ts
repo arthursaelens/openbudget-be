@@ -2,8 +2,7 @@
  * Party overlap: which parties' measures are in the user's plan. Deliberately no score,
  * no ranking: counts per party, alphabetical (see tracking issue #47).
  */
-import type { Actor, Proposal } from "../data";
-import type { PartyOverlap, Plan } from "./types";
+import type { PartyOverlap, Plan, ProposalLike } from "./types";
 
 const AUTHOR_ROLES = new Set(["author", "co-author"]);
 
@@ -13,12 +12,12 @@ export function plannedIds(plan: Plan, includesProposals: string[]): Set<string>
   return new Set([...Object.keys(plan.add), ...includesProposals.filter((id) => !scrapped.has(id))]);
 }
 
-export function partyOverlap(
+export function partyOverlap<A extends { id: string; type: string }>(
   plan: Plan,
   includesProposals: string[],
-  proposals: Proposal[],
-  actors: Actor[],
-  nameOf: (a: Actor) => string,
+  proposals: Pick<ProposalLike, "id" | "proposers">[],
+  actors: A[],
+  nameOf: (a: A) => string,
 ): PartyOverlap[] {
   const planned = plannedIds(plan, includesProposals);
   const scrapped = new Set(plan.scrap);

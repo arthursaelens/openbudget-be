@@ -89,3 +89,9 @@ h1, h2, h3 { line-height: 1.25; }
 .line-be .recharts-line-curve { stroke: var(--accent); }
 .line-be .recharts-dot { fill: var(--accent); stroke: var(--accent); }
 .line-be .recharts-line-dots circle { fill: var(--accent); stroke: var(--accent); }
+
+/* Simulator: the visitor's own (unsourced) figures get a hatched background, never colour alone. */
+.sim-own {
+  background-image: repeating-linear-gradient(135deg, var(--warn-bg) 0 6px, transparent 6px 12px);
+  outline: 1px dashed var(--warn-border);
+}

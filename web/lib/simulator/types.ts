@@ -4,7 +4,12 @@
  *
  * Sign convention (same as proposals): a positive amount improves the budget balance.
  */
-import type { L10n } from "../data";
+import type { Estimate, L10n, Proposal } from "../data";
+
+/** What the engine needs from a proposal (the page sends a slimmed-down copy to the client). */
+export type ProposalLike = Pick<Proposal, "id" | "proposers" | "cofog" | "direction"> & {
+  estimates: Pick<Estimate, "estimator" | "independent" | "amount_mio_eur" | "horizon_year" | "basis">[];
+};
 
 export type RuleLevel = "eu-law" | "eu-exception" | "political-commitment" | "realism";
 

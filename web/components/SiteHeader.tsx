@@ -9,6 +9,7 @@ const NAV = [
   { href: "", key: "nav.home" },
   { href: "/budget", key: "nav.budget" },
   { href: "/proposals", key: "nav.proposals" },
+  { href: "/simulator", key: "nav.simulator" },
   { href: "/methodology", key: "nav.methodology" },
 ];
 

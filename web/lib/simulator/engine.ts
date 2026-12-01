@@ -10,8 +10,9 @@
  * - Extra debt carries interest at the baseline implicit interest rate (snowball).
  * - No macroeconomic feedback (static).
  */
-import type { Estimate, Proposal } from "../data";
+
 import type {
+  ProposalLike,
   ItemEffect,
   Plan,
   Projection,
@@ -34,8 +35,10 @@ export function yearsOf(data: SimulatorData): string[] {
 }
 
 /** Default estimate: independent first, then the latest horizon; only estimates with an amount. */
-export function defaultEstimateIndex(p: Pick<Proposal, "estimates">): number | null {
-  let best: { e: Estimate; i: number } | null = null;
+type Est = ProposalLike["estimates"][number];
+
+export function defaultEstimateIndex(p: Pick<ProposalLike, "estimates">): number | null {
+  let best: { e: Est; i: number } | null = null;
   p.estimates.forEach((e, i) => {
     if (e.amount_mio_eur == null) return;
     if (
@@ -49,7 +52,7 @@ export function defaultEstimateIndex(p: Pick<Proposal, "estimates">): number | n
   return (best as { i: number } | null)?.i ?? null;
 }
 
-function usableEstimate(p: Proposal, index: number | undefined): { e: Estimate; i: number } | null {
+function usableEstimate(p: ProposalLike, index: number | undefined): { e: Est; i: number } | null {
   const chosen = index != null ? p.estimates[index] : undefined;
   if (index != null && chosen && chosen.amount_mio_eur != null) return { e: chosen, i: index };
   const d = defaultEstimateIndex(p);
@@ -84,8 +87,8 @@ const SPENDING = new Set(["spending-increase", "spending-decrease"]);
 function proposalEffect(
   data: SimulatorData,
   years: string[],
-  p: Proposal,
-  est: { e: Estimate; i: number },
+  p: ProposalLike,
+  est: { e: Est; i: number },
   kind: "added" | "scrapped",
   mode: Plan["phaseIn"],
 ): ItemEffect {
@@ -136,7 +139,7 @@ function implicitRate(data: SimulatorData, year: string, prevYear: string | null
   return b.implicit_interest_rate ?? 0;
 }
 
-export function project(data: SimulatorData, proposals: Proposal[], plan: Plan): Projection {
+export function project(data: SimulatorData, proposals: ProposalLike[], plan: Plan): Projection {
   const years = yearsOf(data);
   const byId = new Map(proposals.map((p) => [p.id, p]));
   const inBaseline = new Set(data.baseline.includes_proposals);
