@@ -60,6 +60,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <div className="mx-auto max-w-6xl space-y-1 px-4 py-6 text-sm text-muted">
               <p>{t("footer.neutral")}</p>
               <p>
+                <Link href={`/${locale}/budget/`}>{t("nav.budget")}</Link> ·{" "}
+                <Link href={`/${locale}/proposals/`}>{t("nav.proposals")}</Link> ·{" "}
+                <Link href={`/${locale}/methodology/`}>{t("nav.methodology")}</Link> ·{" "}
                 {t("footer.generated", { date: formatDate(meta.generated_at, locale) })} ·{" "}
                 <a href="https://github.com/arthursaelens/openbudget-be" rel="noreferrer">
                   {t("footer.opensource")}
