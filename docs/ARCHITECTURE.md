@@ -162,6 +162,49 @@ the UI; `summary` stays neutral and descriptive.
 
 `content/actors/<id>.yaml`: `{ id, type: party|government|institution|politician, name, short, language_community: nl|fr|de|national, color, website, members_of?: [] }`.
 
+## Simulator (`/[locale]/simulator/`, issues #47–#50)
+
+Visitors build a 2025–2029 budget as a counter-proposal to the current federal government.
+Engine: `web/lib/simulator/` (pure TypeScript, unit-tested); data: `simulator.json`.
+
+`simulator.json` (compiled from `content/simulator/`, #48; fictional copy in `web/fixtures/`)
+```json
+{ "start_year": "2025", "first_policy_year": "2026", "end_year": "2029",
+  "baseline": { "id": "...", "label": {"nl":"..."}, "publisher": "...", "source": "<source id>",
+    "includes_proposals": ["be-fed-2025-..."], "implicit_interest_rate": null,
+    "years": { "2025": { "balance_pc_gdp": -5.2, "debt_pc_gdp": 108.1, "gdp_mio_eur": 0,
+                         "interest_pc_gdp": null, "defence_pc_gdp": null } } },
+  "comparisons": [ { "...": "same shape as baseline, without includes_proposals" } ],
+  "rules": [ { "id": "deficit-3", "level": "eu-law", "check": "deficit-max",
+               "params": { "threshold_pc_gdp": 3 }, "title": {}, "explanation": {},
+               "consequence": {}, "legal_basis": {}, "sources": ["<source id>"] } ],
+  "sources": [ { "id": "...", "title": "...", "url": "...", "publisher": "...", "date": "..." } ] }
+```
+Rule levels: `eu-law` | `eu-exception` | `political-commitment` | `realism`. Checks and their
+params: `deficit-max` (threshold_pc_gdp), `debt-max` (threshold_pc_gdp), `debt-reduction`
+(above_pc_gdp, min_avg_reduction_pp), `net-expenditure` (tolerance_pc_gdp),
+`escape-clause-defence` (max_pc_gdp, from_year, to_year), `defence-min` (threshold_pc_gdp,
+target_year?), `peer-range`, `entitlement-cut` (domains). Thresholds are content with sources,
+never constants in code.
+
+Model (shown to the user):
+- Baseline = the government's own trajectory; `includes_proposals` are already in it and can
+  only be *scrapped* (effect reversed). Other proposals can be *added*.
+- A measure's amount is converted to % of GDP of its horizon year and phased in linearly from
+  `first_policy_year` to the horizon (or applied in full).
+- Own assumptions (`GF..` = spending, + is more; revenue codes, + is more revenue) apply from
+  `first_policy_year` as a constant share of GDP. Always labelled "your assumption, no source"
+  and totalled separately from sourced measures.
+- Extra debt carries interest at the baseline implicit rate (interest_t / debt_t-1). Static:
+  no macroeconomic feedback.
+- Net expenditure check = change in the primary balance vs the baseline (the baseline is taken
+  as compliant with the Council-endorsed path), with extra defence spending exempted up to the
+  escape-clause cap.
+- Values are compared at one decimal.
+- Party overlap: per party, authored/supported measures in the plan (k of n), alphabetical,
+  no score.
+- Plan state lives in the URL (`?v=1&a=id:idx&s=id&x=GF07:-500&p=i`).
+
 ## Website (`web/`)
 
 - Next.js App Router, TypeScript, `output: "export"` (static), locale routes `/nl`, `/fr`, `/en`.
