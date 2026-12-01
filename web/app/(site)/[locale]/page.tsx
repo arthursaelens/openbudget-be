@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PeerList } from "@/components/PeerList";
 import { getFiscal, getLabels, getMeta, getSource } from "@/lib/data";
@@ -78,19 +77,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      <section aria-labelledby="entry" className="grid gap-4 md:grid-cols-3">
-        <h2 id="entry" className="sr-only">{t("home.entry_points")}</h2>
-        {[
-          { href: "budget", title: t("nav.budget"), text: t("home.entry_budget") },
-          { href: "proposals", title: t("nav.proposals"), text: t("home.entry_proposals") },
-          { href: "methodology", title: t("nav.methodology"), text: t("home.entry_methodology") },
-        ].map((e) => (
-          <Link key={e.href} href={`/${locale}/${e.href}/`} className="block rounded border border-line bg-surface p-4 text-ink no-underline hover:border-accent">
-            <span className="block text-lg font-semibold text-accent underline">{e.title}</span>
-            <span className="mt-1 block text-sm text-muted">{e.text}</span>
-          </Link>
-        ))}
-      </section>
       <p className="text-xs text-muted">{t("footer.data_updated", { date: formatDate(meta.generated_at, locale) })}</p>
     </div>
   );

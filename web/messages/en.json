@@ -87,11 +87,7 @@
     "deficit": "Government balance (net lending / borrowing)",
     "debt": "Gross government debt",
     "spending": "Total government expenditure",
-    "vs_peers": "Compared with peers",
-    "entry_points": "Sections",
-    "entry_budget": "Explore revenue, expenditure and balance, from the total down to functional domains (COFOG), against peer countries.",
-    "entry_proposals": "Political proposals with a budget impact: what they are, who made them, status and cost estimates by source.",
-    "entry_methodology": "Data sources, definitions, consolidation caveats and the rules used to select proposals."
+    "vs_peers": "Compared with peers"
   },
   "budget": {
     "title": "Budget explorer",
