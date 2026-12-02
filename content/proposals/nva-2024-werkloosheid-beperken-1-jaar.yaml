@@ -3,10 +3,12 @@ title:
   nl: We beperken de werkloosheidsuitkering in de tijd
   fr: Nous limitons les allocations de chômage dans le temps (N-VA)
   en: '"We limit unemployment benefits in time" (N-VA)'
+  de: "„Wir begrenzen das Arbeitslosengeld zeitlich“ (N-VA)"
 summary:
   nl: De duur van werkloosheidsuitkeringen wordt beperkt tot één jaar, met maximaal één jaar verlenging voor wie een opleiding voor een knelpuntberoep volgt. Niet voor oudere werkzoekenden dicht bij hun pensioendatum.
   fr: La durée des allocations de chômage serait limitée à un an, avec une prolongation maximale d'un an pour les personnes en formation vers un métier en pénurie. Exceptions pour les chômeurs âgés proches de la pension.
   en: Unemployment benefit duration would be limited to one year, extendable by up to one year for people training for a shortage occupation. Older jobseekers close to their pension date are exempt.
+  de: "Die Bezugsdauer des Arbeitslosengeldes würde auf ein Jahr begrenzt, um bis zu ein Jahr verlängerbar für Personen in einer Ausbildung für einen Mangelberuf. Ältere Arbeitssuchende kurz vor dem Rentenalter sind ausgenommen."
 proposers:
 - actor: n-va
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) 0 2490 2490 2490 2490
   source_location: Measure fiche 203, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 2490 mio €

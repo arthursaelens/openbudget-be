@@ -1,7 +1,15 @@
 id: walloon-government
 type: government
-name: Walloon Government (2024-)
-short: Walloon gov.
+name:
+  nl: "Waalse Regering (2024-)"
+  fr: "Gouvernement wallon (2024-)"
+  de: "Wallonische Regierung (2024-)"
+  en: "Walloon Government (2024-)"
+short:
+  nl: "Waalse reg."
+  fr: "Gouv. wallon"
+  de: "Wallonische Reg."
+  en: "Walloon gov."
 language_community: fr
 color: '#7B8A74'
 website: https://www.wallonie.be

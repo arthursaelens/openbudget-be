@@ -1,7 +1,15 @@
 id: fpb
 type: institution
-name: Federaal Planbureau / Bureau fédéral du Plan
-short: FPB
+name:
+  nl: "Federaal Planbureau"
+  fr: "Bureau fédéral du Plan"
+  de: "Föderales Planbüro"
+  en: "Federal Planning Bureau"
+short:
+  nl: "FPB"
+  fr: "BFP"
+  de: "FPB"
+  en: "FPB"
 language_community: national
 color: '#2F6F8F'
 website: https://www.plan.be

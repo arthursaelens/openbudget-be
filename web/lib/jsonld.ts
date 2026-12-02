@@ -27,7 +27,7 @@ export function homeJsonLd(locale: Locale, description: string) {
         "@id": `${absoluteUrl()}#website`,
         name: "openbudget-be",
         url: absoluteUrl(),
-        inLanguage: ["nl", "fr", "en"],
+        inLanguage: ["nl", "fr", "de", "en"],
         description,
         license: "https://opensource.org/license/mit",
         publisher: { "@id": org["@id"] },

@@ -3,10 +3,12 @@ title:
   nl: Meerwaarden belasten
   fr: Taxer les plus-values
   en: '"Taxing capital gains" (PS)'
+  de: "„Kapitalgewinne besteuern“ (PS)"
 summary:
   nl: Plus-values worden belast tegen 30% via een wijziging van het Wetboek van de inkomstenbelastingen.
   fr: Les plus-values seraient soumises à une imposition de 30%, par modification du Code des impôts sur les revenus.
   en: Capital gains would be taxed at 30%, by amending the Income Tax Code.
+  de: "Kapitalgewinne würden mit 30 % besteuert, durch Änderung des Einkommensteuergesetzbuchs."
 proposers:
 - actor: ps
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Impulsion budgétaire (mio €) 2889 2889 2889 2889 2889
   source_location: Measure fiche 103, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 2889 mio €

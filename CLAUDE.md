@@ -172,8 +172,11 @@ Examples found in this session:
       2025-01-31 came from a search snippet; MR/Les Engagés programme dates guessed from upload paths.
 - [ ] Web: subsectors/BE.json unused; proposal filters not in URL; dark mode and keyboard
       navigation untested. (Done 2026-11-28: /budget 1.3 MB → ~170 KB, 404 page, favicon.)
-- [ ] Short actor names are English on NL/FR pages ("Federal gov.") → shows in page titles;
-      fix in actor labels.
+- [x] Short actor names were English on NL/FR pages: governments and institutions now have
+      per-language `name`/`short` maps (party names stay plain strings), #67.
+- [ ] German (#67): agent-written DE texts (web/messages/de.json, content `de:` fields, pipeline
+      labels) need native-speaker review. Federal BOSA labels have no DE: they fall back to FR,
+      with the same fallback note as EN.
 - [ ] Root `/` is a JS language redirect; Googlebot may follow it to /en/ instead of indexing
       the root (x-default). Consider a server-side default or leaving the chooser without redirect.
 - [ ] CSP needs 'unsafe-inline' for scripts (Next RSC inline payload); revisit if Next supports

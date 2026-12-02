@@ -3,10 +3,12 @@ title:
   nl: Gratis openbaar vervoer (bus, tram en metro)
   fr: Gratuité des transports publics (bus, tram et métro)
   en: '"Free public transport (bus, tram and metro)" (PVDA-PTB)'
+  de: "„Kostenloser öffentlicher Verkehr (Bus, Straßenbahn und Metro)“ (PVDA-PTB)"
 summary:
   nl: Het vervoer georganiseerd door De Lijn (Vlaanderen) wordt gratis.
   fr: Les transports organisés par De Lijn (Flandre) deviendraient gratuits.
   en: Transport organised by De Lijn (Flanders) would become free of charge.
+  de: "Die von De Lijn (Flandern) betriebenen Verkehrsmittel würden kostenlos."
 proposers:
 - actor: pvda-ptb
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Impulsion budgétaire / Budgettaire impuls (mio €) -232 -232 -232 -232 -232
   source_location: Measure fiche 801, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -232 mio €

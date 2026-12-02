@@ -3,677 +3,810 @@
     "TOTAL": {
       "nl": "Totaal",
       "fr": "Total",
-      "en": "Total"
+      "en": "Total",
+      "de": "Insgesamt"
     },
     "GF01": {
       "nl": "Algemene overheidsdiensten",
       "fr": "Services généraux des administrations publiques",
-      "en": "General public services"
+      "en": "General public services",
+      "de": "Allgemeine öffentliche Verwaltung"
     },
     "GF0101": {
       "nl": "Uitvoerende en wetgevende organen, financiële en fiscale zaken, buitenlandse zaken",
       "fr": "Fonctionnement des organes exécutifs et législatifs, affaires financières et fiscales, affaires étrangères",
-      "en": "Executive and legislative organs, financial and fiscal affairs, external affairs"
+      "en": "Executive and legislative organs, financial and fiscal affairs, external affairs",
+      "de": "Exekutiv- und Legislativorgane, Finanz- und Steuerwesen, auswärtige Angelegenheiten"
     },
     "GF0102": {
       "nl": "Economische hulp aan het buitenland",
       "fr": "Aide économique extérieure",
-      "en": "Foreign economic aid"
+      "en": "Foreign economic aid",
+      "de": "Wirtschaftshilfe für das Ausland"
     },
     "GF0103": {
       "nl": "Algemene diensten",
       "fr": "Services généraux",
-      "en": "General services"
+      "en": "General services",
+      "de": "Allgemeine Dienste"
     },
     "GF0104": {
       "nl": "Fundamenteel onderzoek",
       "fr": "Recherche fondamentale",
-      "en": "Basic research"
+      "en": "Basic research",
+      "de": "Grundlagenforschung"
     },
     "GF0105": {
       "nl": "O&O algemene overheidsdiensten",
       "fr": "R & D concernant des services généraux des administrations publiques",
-      "en": "R&D General public services"
+      "en": "R&D General public services",
+      "de": "Angewandte Forschung und experimentelle Entwicklung im Bereich allgemeine öffentliche Verwaltung"
     },
     "GF0106": {
       "nl": "Algemene overheidsdiensten, niet elders genoemd",
       "fr": "Services généraux des administrations publiques n.c.a.",
-      "en": "General public services n.e.c."
+      "en": "General public services n.e.c.",
+      "de": "Allgemeine öffentliche Verwaltung, a.n.g."
     },
     "GF0107": {
       "nl": "Transacties inzake de overheidsschuld",
       "fr": "Opérations concernant la dette publique",
-      "en": "Public debt transactions"
+      "en": "Public debt transactions",
+      "de": "Staatsschuldentransaktionen"
     },
     "GF0108": {
       "nl": "Overdrachten van algemene aard tussen overheidsniveaus",
       "fr": "Transferts de caractère général entre administrations publiques",
-      "en": "Transfers of a general character between different levels of government"
+      "en": "Transfers of a general character between different levels of government",
+      "de": "Transfers allgemeiner Art zwischen verschiedenen staatlichen Ebenen"
     },
     "GF02": {
       "nl": "Defensie",
       "fr": "Défense",
-      "en": "Defence"
+      "en": "Defence",
+      "de": "Verteidigung"
     },
     "GF0201": {
       "nl": "Militaire defensie",
       "fr": "Défense militaire",
-      "en": "Military defence"
+      "en": "Military defence",
+      "de": "Militärische Verteidigung"
     },
     "GF0202": {
       "nl": "Civiele defensie",
       "fr": "Défense civile",
-      "en": "Civil defence"
+      "en": "Civil defence",
+      "de": "Zivile Verteidigung"
     },
     "GF0203": {
       "nl": "Militaire hulp aan het buitenland",
       "fr": "Aide militaire à des pays étrangers",
-      "en": "Foreign military aid"
+      "en": "Foreign military aid",
+      "de": "Militärhilfe für das Ausland"
     },
     "GF0204": {
       "nl": "O&O defensie",
       "fr": "R & D concernant la défense",
-      "en": "R&D Defence"
+      "en": "R&D Defence",
+      "de": "Angewandte Forschung und experimentelle Entwicklung im Bereich Verteidigung"
     },
     "GF0205": {
       "nl": "Defensie, niet elders genoemd",
       "fr": "Défense n.c.a.",
-      "en": "Defence n.e.c."
+      "en": "Defence n.e.c.",
+      "de": "Verteidigung, a.n.g."
     },
     "GF03": {
       "nl": "Openbare orde en veiligheid",
       "fr": "Ordre et sécurité publics",
-      "en": "Public order and safety"
+      "en": "Public order and safety",
+      "de": "Öffentliche Ordnung und Sicherheit"
     },
     "GF0301": {
       "nl": "Politie",
       "fr": "Services de police",
-      "en": "Police services"
+      "en": "Police services",
+      "de": "Polizei"
     },
     "GF0302": {
       "nl": "Brandweer",
       "fr": "Services de protection civile",
-      "en": "Fire-protection services"
+      "en": "Fire-protection services",
+      "de": "Feuerwehr"
     },
     "GF0303": {
       "nl": "Rechtbanken",
       "fr": "Tribunaux",
-      "en": "Law courts"
+      "en": "Law courts",
+      "de": "Gerichte"
     },
     "GF0304": {
       "nl": "Gevangenissen",
       "fr": "Administration pénitentiaire",
-      "en": "Prisons"
+      "en": "Prisons",
+      "de": "Justizvollzug"
     },
     "GF0305": {
       "nl": "O&O openbare orde en veiligheid",
       "fr": "R & D concernant l'ordre et la sécurité publics",
-      "en": "R&D Public order and safety"
+      "en": "R&D Public order and safety",
+      "de": "Angewandte Forschung und experimentelle Entwicklung im Bereich öffentliche Ordnung und Sicherheit"
     },
     "GF0306": {
       "nl": "Openbare orde en veiligheid, niet elders genoemd",
       "fr": "Ordre et sécurité publics n.c.a.",
-      "en": "Public order and safety n.e.c."
+      "en": "Public order and safety n.e.c.",
+      "de": "Öffentliche Ordnung und Sicherheit, a.n.g."
     },
     "GF04": {
       "nl": "Economische zaken",
       "fr": "Affaires économiques",
-      "en": "Economic affairs"
+      "en": "Economic affairs",
+      "de": "Wirtschaftliche Angelegenheiten"
     },
     "GF0401": {
       "nl": "Algemene economische zaken, handel en arbeid",
       "fr": "Tutelle de l'économie générale, des échanges et de l'emploi",
-      "en": "General economic, commercial and labour affairs"
+      "en": "General economic, commercial and labour affairs",
+      "de": "Allgemeine Angelegenheiten der Wirtschaft und des Arbeitsmarkts"
     },
     "GF0402": {
       "nl": "Landbouw, bosbouw, visserij en jacht",
       "fr": "Agriculture, sylviculture, pêche et chasse",
-      "en": "Agriculture, forestry, fishing and hunting"
+      "en": "Agriculture, forestry, fishing and hunting",
+      "de": "Land- und Forstwirtschaft, Fischerei und Jagd"
     },
     "GF0403": {
       "nl": "Brandstoffen en energie",
       "fr": "Combustibles et énergie",
-      "en": "Fuel and energy"
+      "en": "Fuel and energy",
+      "de": "Brennstoffe und Energie"
     },
     "GF0404": {
       "nl": "Delfstoffenwinning, industrie en bouwnijverheid",
       "fr": "Industries extractives et manufacturières, construction",
-      "en": "Mining, manufacturing and construction"
+      "en": "Mining, manufacturing and construction",
+      "de": "Bergbau, Herstellung von Waren und Bauwesen"
     },
     "GF0405": {
       "nl": "Vervoer",
       "fr": "Transports",
-      "en": "Transport"
+      "en": "Transport",
+      "de": "Verkehr"
     },
     "GF0406": {
       "nl": "Communicatie",
       "fr": "Communications",
-      "en": "Communication"
+      "en": "Communication",
+      "de": "Nachrichtenübermittlung"
     },
     "GF0407": {
       "nl": "Overige bedrijfstakken",
       "fr": "Autres branches d'activité",
-      "en": "Other industries"
+      "en": "Other industries",
+      "de": "Andere Wirtschaftsbereiche"
     },
     "GF0408": {
       "nl": "O&O economische zaken",
       "fr": "R & D concernant les affaires économiques",
-      "en": "R&D Economic affairs"
+      "en": "R&D Economic affairs",
+      "de": "Angewandte Forschung und experimentelle Entwicklung im Bereich wirtschaftliche Angelegenheiten"
     },
     "GF0409": {
       "nl": "Economische zaken, niet elders genoemd",
       "fr": "Affaires économiques n.c.a.",
-      "en": "Economic affairs n.e.c."
+      "en": "Economic affairs n.e.c.",
+      "de": "Wirtschaftliche Angelegenheiten, a.n.g."
     },
     "GF05": {
       "nl": "Milieubescherming",
       "fr": "Protection de l'environnement",
-      "en": "Environmental protection"
+      "en": "Environmental protection",
+      "de": "Umweltschutz"
     },
     "GF0501": {
       "nl": "Afvalbeheer",
       "fr": "Gestion des déchets",
-      "en": "Waste management"
+      "en": "Waste management",
+      "de": "Abfallwirtschaft"
     },
     "GF0502": {
       "nl": "Afvalwaterbeheer",
       "fr": "Gestion des eaux usées",
-      "en": "Waste water management"
+      "en": "Waste water management",
+      "de": "Abwasserwirtschaft"
     },
     "GF0503": {
       "nl": "Bestrijding van verontreiniging",
       "fr": "Lutte contre la pollution",
-      "en": "Pollution abatement"
+      "en": "Pollution abatement",
+      "de": "Vermeidung und Beseitigung von Umweltverunreinigungen"
     },
     "GF0504": {
       "nl": "Bescherming van biodiversiteit en landschap",
       "fr": "Préservation de la diversité biologique et protection de la nature",
-      "en": "Protection of biodiversity and landscape"
+      "en": "Protection of biodiversity and landscape",
+      "de": "Arten- und Landschaftsschutz"
     },
     "GF0505": {
       "nl": "O&O milieubescherming",
       "fr": "R & D dans le domaine de la protection de l'environnement",
-      "en": "R&D Environmental protection"
+      "en": "R&D Environmental protection",
+      "de": "Angewandte Forschung und experimentelle Entwicklung im Bereich Umweltschutz"
     },
     "GF0506": {
       "nl": "Milieubescherming, niet elders genoemd",
       "fr": "Protection de l'environnement n.c.a.",
-      "en": "Environmental protection n.e.c."
+      "en": "Environmental protection n.e.c.",
+      "de": "Umweltschutz, a.n.g."
     },
     "GF06": {
       "nl": "Huisvesting en gemeenschapsvoorzieningen",
       "fr": "Logements et équipements collectifs",
-      "en": "Housing and community amenities"
+      "en": "Housing and community amenities",
+      "de": "Wohnungswesen und kommunale Einrichtungen"
     },
     "GF0601": {
       "nl": "Woningbouw",
       "fr": "Logements",
-      "en": "Housing development"
+      "en": "Housing development",
+      "de": "Wohnungswesen"
     },
     "GF0602": {
       "nl": "Gemeenschapsontwikkeling",
       "fr": "Équipements collectifs",
-      "en": "Community development"
+      "en": "Community development",
+      "de": "Raumplanung"
     },
     "GF0603": {
       "nl": "Watervoorziening",
       "fr": "Alimentation en eau",
-      "en": "Water supply"
+      "en": "Water supply",
+      "de": "Wasserversorgung"
     },
     "GF0604": {
       "nl": "Straatverlichting",
       "fr": "Éclairage public",
-      "en": "Street lighting"
+      "en": "Street lighting",
+      "de": "Straßenbeleuchtung"
     },
     "GF0605": {
       "nl": "O&O huisvesting en gemeenschapsvoorzieningen",
       "fr": "R & D dans le domaine du logement et des équipements collectifs",
-      "en": "R&D Housing and community amenities"
+      "en": "R&D Housing and community amenities",
+      "de": "Angewandte Forschung und experimentelle Entwicklung im Bereich Wohnungswesen und kommunale Einrichtungen"
     },
     "GF0606": {
       "nl": "Huisvesting en gemeenschapsvoorzieningen, niet elders genoemd",
       "fr": "Logement et équipements collectifs n.c.a.",
-      "en": "Housing and community amenities n.e.c."
+      "en": "Housing and community amenities n.e.c.",
+      "de": "Wohnungswesen und kommunale Einrichtungen, a.n.g."
     },
     "GF07": {
       "nl": "Gezondheid",
       "fr": "Santé",
-      "en": "Health"
+      "en": "Health",
+      "de": "Gesundheitswesen"
     },
     "GF0701": {
       "nl": "Medische producten, apparatuur en hulpmiddelen",
       "fr": "Produits, appareils et matériels médicaux",
-      "en": "Medical products, appliances and equipment"
+      "en": "Medical products, appliances and equipment",
+      "de": "Medizinische Erzeugnisse, Geräte und Ausrüstungen"
     },
     "GF0702": {
       "nl": "Ambulante diensten",
       "fr": "Services ambulatoires",
-      "en": "Outpatient services"
+      "en": "Outpatient services",
+      "de": "Ambulante Behandlung"
     },
     "GF0703": {
       "nl": "Ziekenhuisdiensten",
       "fr": "Services hospitaliers",
-      "en": "Hospital services"
+      "en": "Hospital services",
+      "de": "Stationäre Behandlung"
     },
     "GF0704": {
       "nl": "Volksgezondheidsdiensten",
       "fr": "Services de santé publique",
-      "en": "Public health services"
+      "en": "Public health services",
+      "de": "Öffentlicher Gesundheitsdienst"
     },
     "GF0705": {
       "nl": "O&O gezondheid",
       "fr": "R & D dans le domaine de la santé",
-      "en": "R&D Health"
+      "en": "R&D Health",
+      "de": "Angewandte Forschung und experimentelle Entwicklung im Bereich Gesundheitswesen"
     },
     "GF0706": {
       "nl": "Gezondheid, niet elders genoemd",
       "fr": "Santé n.c.a.",
-      "en": "Health n.e.c."
+      "en": "Health n.e.c.",
+      "de": "Gesundheitswesen, a.n.g."
     },
     "GF08": {
       "nl": "Recreatie, cultuur en religie",
       "fr": "Loisirs, culture et culte",
-      "en": "Recreation, culture and religion"
+      "en": "Recreation, culture and religion",
+      "de": "Freizeitgestaltung, Kultur und Religion"
     },
     "GF0801": {
       "nl": "Recreatieve en sportieve diensten",
       "fr": "Services récréatifs et sportifs",
-      "en": "Recreational and sporting services"
+      "en": "Recreational and sporting services",
+      "de": "Freizeitgestaltung und Sport"
     },
     "GF0802": {
       "nl": "Culturele diensten",
       "fr": "Services culturels",
-      "en": "Cultural services"
+      "en": "Cultural services",
+      "de": "Kultur"
     },
     "GF0803": {
       "nl": "Omroep- en uitgeversdiensten",
       "fr": "Services de radiodiffusion, de télévision et d'édition",
-      "en": "Broadcasting and publishing services"
+      "en": "Broadcasting and publishing services",
+      "de": "Rundfunk- und Verlagswesen"
     },
     "GF0804": {
       "nl": "Religieuze en andere gemeenschapsdiensten",
       "fr": "Culte et autres services communautaires",
-      "en": "Religious and other community services"
+      "en": "Religious and other community services",
+      "de": "Religiöse und andere Gemeinschaftsangelegenheiten"
     },
     "GF0805": {
       "nl": "O&O recreatie, cultuur en religie",
       "fr": "R & D dans le domaine des loisirs, de la culture et du culte",
-      "en": "R&D Recreation, culture and religion"
+      "en": "R&D Recreation, culture and religion",
+      "de": "Angewandte Forschung und experimentelle Entwicklung im Bereich Freizeitgestaltung, Sport, Kultur und Religion"
     },
     "GF0806": {
       "nl": "Recreatie, cultuur en religie, niet elders genoemd",
       "fr": "Loisirs, culture et culte n.c.a.",
-      "en": "Recreation, culture and religion n.e.c."
+      "en": "Recreation, culture and religion n.e.c.",
+      "de": "Freizeitgestaltung, Sport, Kultur und Religion, a.n.g."
     },
     "GF09": {
       "nl": "Onderwijs",
       "fr": "Enseignement",
-      "en": "Education"
+      "en": "Education",
+      "de": "Bildungswesen"
     },
     "GF0901": {
       "nl": "Voorschools en lager onderwijs",
       "fr": "Enseignement préélémentaire et primaire",
-      "en": "Pre-primary and primary education"
+      "en": "Pre-primary and primary education",
+      "de": "Elementar- und Primärbereich"
     },
     "GF0902": {
       "nl": "Secundair onderwijs",
       "fr": "Enseignement secondaire",
-      "en": "Secondary education"
+      "en": "Secondary education",
+      "de": "Sekundarbereich"
     },
     "GF0903": {
       "nl": "Post-secundair niet-hoger onderwijs",
       "fr": "Enseignement postsecondaire non supérieur",
-      "en": "Post-secondary non-tertiary education"
+      "en": "Post-secondary non-tertiary education",
+      "de": "Post-sekundarer, nicht-tertiärer Bereich"
     },
     "GF0904": {
       "nl": "Hoger onderwijs",
       "fr": "Enseignement supérieur",
-      "en": "Tertiary education"
+      "en": "Tertiary education",
+      "de": "Tertiärbereich"
     },
     "GF0905": {
       "nl": "Onderwijs dat niet naar niveau kan worden ingedeeld",
       "fr": "Enseignement non défini par niveau",
-      "en": "Education not definable by level"
+      "en": "Education not definable by level",
+      "de": "Nicht zuordenbares Bildungswesen"
     },
     "GF0906": {
       "nl": "Ondersteunende diensten voor onderwijs",
       "fr": "Services annexes à l'enseignement",
-      "en": "Subsidiary services to education"
+      "en": "Subsidiary services to education",
+      "de": "Hilfsdienstleistungen für das Bildungswesen"
     },
     "GF0907": {
       "nl": "O&O onderwijs",
       "fr": "R & D dans le domaine de l'enseignement",
-      "en": "R&D Education"
+      "en": "R&D Education",
+      "de": "Angewandte Forschung und experimentelle Entwicklung im Bereich Bildungswesen"
     },
     "GF0908": {
       "nl": "Onderwijs, niet elders genoemd",
       "fr": "Enseignement n.c.a.",
-      "en": "Education n.e.c."
+      "en": "Education n.e.c.",
+      "de": "Bildungswesen, a.n.g."
     },
     "GF10": {
       "nl": "Sociale bescherming",
       "fr": "Protection sociale",
-      "en": "Social protection"
+      "en": "Social protection",
+      "de": "Soziale Sicherung"
     },
     "GF1001": {
       "nl": "Ziekte en invaliditeit",
       "fr": "Maladie et invalidité",
-      "en": "Sickness and disability"
+      "en": "Sickness and disability",
+      "de": "Krankheit und Erwerbsunfähigkeit"
     },
     "GF1002": {
       "nl": "Ouderdom",
       "fr": "Vieillesse",
-      "en": "Old age"
+      "en": "Old age",
+      "de": "Alter"
     },
     "GF1003": {
       "nl": "Nabestaanden",
       "fr": "Survivants",
-      "en": "Survivors"
+      "en": "Survivors",
+      "de": "Hinterbliebene"
     },
     "GF1004": {
       "nl": "Gezin en kinderen",
       "fr": "Famille et enfants",
-      "en": "Family and children"
+      "en": "Family and children",
+      "de": "Familien und Kinder"
     },
     "GF1005": {
       "nl": "Werkloosheid",
       "fr": "Chômage",
-      "en": "Unemployment"
+      "en": "Unemployment",
+      "de": "Arbeitslosigkeit"
     },
     "GF1006": {
       "nl": "Huisvesting",
       "fr": "Logement",
-      "en": "Housing"
+      "en": "Housing",
+      "de": "Wohnraum"
     },
     "GF1007": {
       "nl": "Sociale uitsluiting, niet elders genoemd",
       "fr": "Exclusion sociale n.c.a.",
-      "en": "Social exclusion n.e.c."
+      "en": "Social exclusion n.e.c.",
+      "de": "Soziale Hilfe, a.n.g."
     },
     "GF1008": {
       "nl": "O&O sociale bescherming",
       "fr": "R & D dans le domaine de la protection sociale",
-      "en": "R&D Social protection"
+      "en": "R&D Social protection",
+      "de": "Angewandte Forschung und experimentelle Entwicklung im Bereich soziale Sicherung"
     },
     "GF1009": {
       "nl": "Sociale bescherming, niet elders genoemd",
       "fr": "Protection sociale n.c.a.",
-      "en": "Social protection n.e.c."
+      "en": "Social protection n.e.c.",
+      "de": "Soziale Sicherung, a.n.g."
     }
   },
   "sector": {
     "S13": {
       "nl": "Algemene overheid",
       "fr": "Administrations publiques",
-      "en": "General government"
+      "en": "General government",
+      "de": "Staat"
     },
     "S1311": {
       "nl": "Federale overheid",
       "fr": "Pouvoir fédéral (administration centrale)",
-      "en": "Federal (central) government"
+      "en": "Federal (central) government",
+      "de": "Zentralstaat (Föderalstaat)"
     },
     "S1312": {
       "nl": "Gemeenschappen en gewesten",
       "fr": "Communautés et régions (États fédérés)",
-      "en": "Communities and regions (state government)"
+      "en": "Communities and regions (state government)",
+      "de": "Gemeinschaften und Regionen (Länder)"
     },
     "S1313": {
       "nl": "Lokale overheden",
       "fr": "Pouvoirs locaux",
-      "en": "Local government"
+      "en": "Local government",
+      "de": "Lokale Gebietskörperschaften"
     },
     "S1314": {
       "nl": "Sociale zekerheid",
       "fr": "Sécurité sociale",
-      "en": "Social security funds"
+      "en": "Social security funds",
+      "de": "Sozialversicherung"
     }
   },
   "revenue": {
     "TR": {
       "nl": "Totale ontvangsten",
       "fr": "Recettes totales",
-      "en": "Total revenue"
+      "en": "Total revenue",
+      "de": "Gesamteinnahmen"
     },
     "D2": {
       "nl": "Belastingen op productie en invoer",
       "fr": "Impôts sur la production et les importations",
-      "en": "Taxes on production and imports"
+      "en": "Taxes on production and imports",
+      "de": "Produktions- und Importabgaben"
     },
     "D211": {
       "nl": "BTW",
       "fr": "TVA",
-      "en": "Value added tax (VAT)"
+      "en": "Value added tax (VAT)",
+      "de": "Mehrwertsteuer (MwSt.)"
     },
     "D214A": {
       "nl": "Accijnzen en verbruiksbelastingen",
       "fr": "Accises et taxes de consommation",
-      "en": "Excise duties and consumption taxes"
+      "en": "Excise duties and consumption taxes",
+      "de": "Verbrauchsteuern und Akzisen"
     },
     "D214": {
       "nl": "Productbelastingen (excl. BTW en invoerrechten)",
       "fr": "Impôts sur les produits (hors TVA et droits d'importation)",
-      "en": "Taxes on products (excl. VAT and import duties)"
+      "en": "Taxes on products (excl. VAT and import duties)",
+      "de": "Gütersteuern (ohne MwSt. und Importabgaben)"
     },
     "D29": {
       "nl": "Overige belastingen op de productie",
       "fr": "Autres impôts sur la production",
-      "en": "Other taxes on production"
+      "en": "Other taxes on production",
+      "de": "Sonstige Produktionsabgaben"
     },
     "D5": {
       "nl": "Lopende belastingen op inkomen en vermogen",
       "fr": "Impôts courants sur le revenu et le patrimoine",
-      "en": "Current taxes on income and wealth"
+      "en": "Current taxes on income and wealth",
+      "de": "Laufende Einkommen- und Vermögensteuern"
     },
     "D51": {
       "nl": "Inkomstenbelastingen",
       "fr": "Impôts sur le revenu",
-      "en": "Taxes on income"
+      "en": "Taxes on income",
+      "de": "Einkommensteuern"
     },
     "D51A": {
       "nl": "Personenbelasting (huishoudens)",
       "fr": "Impôt sur le revenu des ménages",
-      "en": "Personal (household) income tax"
+      "en": "Personal (household) income tax",
+      "de": "Einkommensteuer der privaten Haushalte"
     },
     "D51B": {
       "nl": "Vennootschapsbelasting",
       "fr": "Impôt sur les sociétés",
-      "en": "Corporate income tax"
+      "en": "Corporate income tax",
+      "de": "Körperschaftsteuer"
     },
     "D59": {
       "nl": "Overige lopende belastingen",
       "fr": "Autres impôts courants",
-      "en": "Other current taxes"
+      "en": "Other current taxes",
+      "de": "Sonstige laufende Steuern"
     },
     "D61": {
       "nl": "Netto sociale bijdragen",
       "fr": "Cotisations sociales nettes",
-      "en": "Net social contributions"
+      "en": "Net social contributions",
+      "de": "Nettosozialbeiträge"
     },
     "D611": {
       "nl": "Werkgeversbijdragen",
       "fr": "Cotisations sociales des employeurs",
-      "en": "Employers' social contributions"
+      "en": "Employers' social contributions",
+      "de": "Sozialbeiträge der Arbeitgeber"
     },
     "D613": {
       "nl": "Bijdragen van huishoudens",
       "fr": "Cotisations sociales des ménages",
-      "en": "Households' social contributions"
+      "en": "Households' social contributions",
+      "de": "Sozialbeiträge der privaten Haushalte"
     },
     "D91": {
       "nl": "Kapitaalbelastingen",
       "fr": "Impôts en capital",
-      "en": "Capital taxes"
+      "en": "Capital taxes",
+      "de": "Vermögensteuern (Kapitalsteuern)"
     },
     "D4REC": {
       "nl": "Vermogensinkomsten",
       "fr": "Revenus de la propriété",
-      "en": "Property income"
+      "en": "Property income",
+      "de": "Vermögenseinkommen"
     },
     "P11_P12_P131": {
       "nl": "Verkopen en marktproductie",
       "fr": "Ventes et production marchande",
-      "en": "Sales and market output"
+      "en": "Sales and market output",
+      "de": "Verkäufe und Marktproduktion"
     },
     "OTHER_REV": {
       "nl": "Overige ontvangsten (restpost)",
       "fr": "Autres recettes (solde)",
-      "en": "Other revenue (residual)"
+      "en": "Other revenue (residual)",
+      "de": "Sonstige Einnahmen (Restposten)"
     }
   },
   "na_item": {
     "D1": {
       "nl": "Beloning van werknemers",
       "fr": "Rémunération des salariés",
-      "en": "Compensation of employees"
+      "en": "Compensation of employees",
+      "de": "Arbeitnehmerentgelt"
     },
     "D62": {
       "nl": "Sociale uitkeringen in geld",
       "fr": "Prestations sociales autres que transferts sociaux en nature",
-      "en": "Social benefits other than in kind"
+      "en": "Social benefits other than in kind",
+      "de": "Monetäre Sozialleistungen"
     },
     "D632": {
       "nl": "Sociale overdrachten in natura via marktproducenten",
       "fr": "Transferts sociaux en nature via producteurs marchands",
-      "en": "Social transfers in kind via market producers"
+      "en": "Social transfers in kind via market producers",
+      "de": "Soziale Sachleistungen über Marktproduzenten"
     },
     "D4": {
       "nl": "Vermogensinkomsten (uitgaven, grotendeels rente)",
       "fr": "Revenus de la propriété (dépenses, surtout intérêts)",
-      "en": "Property income paid (mostly interest)"
+      "en": "Property income paid (mostly interest)",
+      "de": "Vermögenseinkommen (Ausgaben, überwiegend Zinsen)"
     },
     "D41PAY": {
       "nl": "Rentelasten",
       "fr": "Charges d'intérêts",
-      "en": "Interest expenditure"
+      "en": "Interest expenditure",
+      "de": "Zinsausgaben"
     },
     "P51G": {
       "nl": "Bruto-investeringen in vaste activa",
       "fr": "Formation brute de capital fixe",
-      "en": "Gross fixed capital formation"
+      "en": "Gross fixed capital formation",
+      "de": "Bruttoanlageinvestitionen"
     },
     "B9": {
       "nl": "Vorderingensaldo (+) / financieringstekort (-)",
       "fr": "Capacité (+) / besoin (-) de financement",
-      "en": "Net lending (+) / net borrowing (-)"
+      "en": "Net lending (+) / net borrowing (-)",
+      "de": "Finanzierungssaldo (+) / Finanzierungsdefizit (-)"
     },
     "GD": {
       "nl": "Bruto consolideerde overheidsschuld",
       "fr": "Dette brute consolidée des administrations publiques",
-      "en": "Consolidated gross government debt"
+      "en": "Consolidated gross government debt",
+      "de": "Konsolidierter Bruttoschuldenstand des Staates"
     },
     "TE": {
       "nl": "Totale uitgaven",
       "fr": "Dépenses totales",
-      "en": "Total expenditure"
+      "en": "Total expenditure",
+      "de": "Gesamtausgaben"
     },
     "TR": {
       "nl": "Totale ontvangsten",
       "fr": "Recettes totales",
-      "en": "Total revenue"
+      "en": "Total revenue",
+      "de": "Gesamteinnahmen"
     },
     "B1GQ": {
       "nl": "Bruto binnenlands product (bbp)",
       "fr": "Produit intérieur brut (PIB)",
-      "en": "Gross domestic product (GDP)"
+      "en": "Gross domestic product (GDP)",
+      "de": "Bruttoinlandsprodukt (BIP)"
     }
   },
   "geo": {
     "BE": {
       "nl": "België",
       "fr": "Belgique",
-      "en": "Belgium"
+      "en": "Belgium",
+      "de": "Belgien"
     },
     "NL": {
       "nl": "Nederland",
       "fr": "Pays-Bas",
-      "en": "Netherlands"
+      "en": "Netherlands",
+      "de": "Niederlande"
     },
     "DK": {
       "nl": "Denemarken",
       "fr": "Danemark",
-      "en": "Denmark"
+      "en": "Denmark",
+      "de": "Dänemark"
     },
     "AT": {
       "nl": "Oostenrijk",
       "fr": "Autriche",
-      "en": "Austria"
+      "en": "Austria",
+      "de": "Österreich"
     },
     "DE": {
       "nl": "Duitsland",
       "fr": "Allemagne",
-      "en": "Germany"
+      "en": "Germany",
+      "de": "Deutschland"
     },
     "SE": {
       "nl": "Zweden",
       "fr": "Suède",
-      "en": "Sweden"
+      "en": "Sweden",
+      "de": "Schweden"
     },
     "EU27_2020": {
       "nl": "Europese Unie (27 landen)",
       "fr": "Union européenne (27 pays)",
-      "en": "European Union (27 countries)"
+      "en": "European Union (27 countries)",
+      "de": "Europäische Union (27 Länder)"
     }
   },
   "nbb_item": {
     "TOR": {
       "nl": "Ontvangsten",
       "fr": "Recettes",
-      "en": "Receipts"
+      "en": "Receipts",
+      "de": "Recettes"
     },
     "TOE": {
       "nl": "Uitgaven",
       "fr": "Dépenses",
-      "en": "Expenditure"
+      "en": "Expenditure",
+      "de": "Dépenses"
     },
     "DEF": {
       "nl": "Vorderingenoverschot (+) of -tekort (-)",
       "fr": "Capacité (+) ou besoin (-) de financement",
-      "en": "Net lending (+) or net borrowing (-)"
+      "en": "Net lending (+) or net borrowing (-)",
+      "de": "Capacité (+) ou besoin (-) de financement"
     },
     "COE": {
       "nl": "Beloning van werknemers",
       "fr": "Rémunérations des salariés",
-      "en": "Compensation of employees"
+      "en": "Compensation of employees",
+      "de": "Rémunérations des salariés"
     },
     "1SB": {
       "nl": "Sociale uitkeringen",
       "fr": "Prestations sociales",
-      "en": "Social benefits"
+      "en": "Social benefits",
+      "de": "Prestations sociales"
     },
     "CTE": {
       "nl": "Subsidies",
       "fr": "Subventions",
-      "en": "Subsidies"
+      "en": "Subsidies",
+      "de": "Subventions"
     },
     "INT_C": {
       "nl": "Rentelasten",
       "fr": "Charges d'intérêts",
-      "en": "Interest charges"
+      "en": "Interest charges",
+      "de": "Charges d'intérêts"
     },
     "INV": {
       "nl": "Bruto-investeringen in vaste activa",
       "fr": "Formation brute de capital fixe",
-      "en": "Gross fixed capital formation"
+      "en": "Gross fixed capital formation",
+      "de": "Formation brute de capital fixe"
     },
     "1FP": {
       "nl": "Fiscale en parafiscale ontvangsten",
       "fr": "Recettes fiscales et parafiscales",
-      "en": "Fiscal and parafiscal receipts"
+      "en": "Fiscal and parafiscal receipts",
+      "de": "Recettes fiscales et parafiscales"
     },
     "SCA": {
       "nl": "Werkelijke sociale premies",
       "fr": "Cotisations sociales effectives",
-      "en": "Actual social contributions"
+      "en": "Actual social contributions",
+      "de": "Cotisations sociales effectives"
     },
     "1FT_T": {
       "nl": "Inkomensoverdrachten van fiscale ontvangsten aan andere overheden",
       "fr": "Transferts de recettes fiscales aux autres administrations publiques",
-      "en": "Current transfers of fiscal receipts to other government"
+      "en": "Current transfers of fiscal receipts to other government",
+      "de": "Transferts de recettes fiscales aux autres administrations publiques"
     },
     "1FT_F": {
       "nl": "Inkomensoverdrachten van fiscale ontvangsten afkomstig van andere overheden",
       "fr": "Transferts de recettes fiscales en provenance des autres administrations publiques",
-      "en": "Current transfers of fiscal receipts coming from other government"
+      "en": "Current transfers of fiscal receipts coming from other government",
+      "de": "Transferts de recettes fiscales en provenance des autres administrations publiques"
     }
   }
 }

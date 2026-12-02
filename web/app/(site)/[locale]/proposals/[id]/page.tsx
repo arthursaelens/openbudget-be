@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActorBadge, Badge, Callout } from "@/components/ui";
-import { getLabels, getProposalIds, getProposalsData, getVerification, type Estimate, type Proposal } from "@/lib/data";
+import { getLabels, getProposalIds, getProposalsData, getVerification, type Estimate, type Locale, type Proposal } from "@/lib/data";
 import { label } from "@/lib/budget";
 import { formatDate, formatSignedAmount, isLocale, LOCALES, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({ locale, path: `proposals/${id}/`, title, description });
 }
 
-function EstimateCard({ e, p, locale }: { e: Estimate; p: Proposal; locale: "nl" | "fr" | "en" }) {
+function EstimateCard({ e, p, locale }: { e: Estimate; p: Proposal; locale: Locale }) {
   const t = serverT(locale);
   const actors = new Map(getProposalsData().actors.map((a) => [a.id, a]));
   const a = actors.get(e.estimator);

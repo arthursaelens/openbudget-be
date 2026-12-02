@@ -1,7 +1,15 @@
 id: brussels-government
 type: government
-name: Brussels-Capital Region Government (2026-)
-short: Brussels gov.
+name:
+  nl: "Brusselse Hoofdstedelijke Regering (2026-)"
+  fr: "Gouvernement de la Région de Bruxelles-Capitale (2026-)"
+  de: "Regierung der Region Brüssel-Hauptstadt (2026-)"
+  en: "Brussels-Capital Region Government (2026-)"
+short:
+  nl: "Brusselse reg."
+  fr: "Gouv. bruxellois"
+  de: "Brüsseler Reg."
+  en: "Brussels gov."
 language_community: national
 color: '#8A7F9B'
 website: https://www.brussels.be

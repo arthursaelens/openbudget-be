@@ -39,12 +39,12 @@ export interface FederalRaw {
     Partial<Amounts>[];
   sections: (Amounts & {
     code: string;
-    label: { nl: string; fr: string; en: string };
+    label: { nl: string; fr: string; de?: string; en: string };
     /** null = counted; "repayment" / "securities" = section 51 parts left out of the totals */
     excluded: "repayment" | "securities" | null;
     unmatched: Unmatched;
     /** what the counted public-debt row is made of (section 51 only) */
-    components?: (Amounts & { kind: "interest" | "other"; label: { nl: string; fr: string; en?: string } })[];
+    components?: (Amounts & { kind: "interest" | "other"; label: { nl: string; fr: string; de?: string; en?: string } })[];
     programmes: (Amounts & {
       code: string;
       label: { nl: string; fr: string };
@@ -72,16 +72,16 @@ export interface Fig {
 }
 export interface FedProgramme extends Fig {
   code: string;
-  label: { nl: string; fr: string; en?: string };
+  label: { nl: string; fr: string; de?: string; en?: string };
   division: { nl: string; fr: string } | null;
   /** label of the programme's largest basic allocation */
   main: { nl: string; fr: string } | null;
 }
 export interface FedSection extends Fig {
   code: string;
-  label: { nl: string; fr: string; en?: string };
+  label: { nl: string; fr: string; de?: string; en?: string };
   excluded: "repayment" | "securities" | null;
-  components?: { kind: "interest" | "other"; label: { nl: string; fr: string; en?: string }; initial: number; adjusted: number; realised: number }[];
+  components?: { kind: "interest" | "other"; label: { nl: string; fr: string; de?: string; en?: string }; initial: number; adjusted: number; realised: number }[];
   programmes: FedProgramme[];
 }
 export interface FedUnmatchedLine {
@@ -149,12 +149,14 @@ export function toView(raw: FederalRaw): FedYear {
   };
 }
 
-/** Labels exist in NL and FR only (the sources have no English): English falls back to FR, then NL. */
-export function fedLabel(l: { nl?: string; fr?: string; en?: string }, locale: Locale): string {
+/** Labels exist in NL and FR only (the sources have no English or German): EN and DE fall back to FR, then NL. */
+export function fedLabel(l: { nl?: string; fr?: string; de?: string; en?: string }, locale: Locale): string {
   if (locale === "en") return l.en ?? l.fr ?? l.nl ?? "";
+  if (locale === "de") return l.de ?? l.fr ?? l.nl ?? "";
   return (locale === "nl" ? (l.nl ?? l.fr) : (l.fr ?? l.nl)) ?? "";
 }
-export const labelIsFallback = (l: { en?: string }, locale: Locale) => locale === "en" && !l.en;
+export const labelIsFallback = (l: { en?: string; de?: string }, locale: Locale) =>
+  (locale === "en" && !l.en) || (locale === "de" && !l.de);
 
 export type SortKey = "name" | "initial" | "adjusted" | "realised" | "vsAdjusted" | "vsInitial";
 export type SortDir = "asc" | "desc";

@@ -14,7 +14,7 @@ export interface RevenueRaw {
   sources: Record<string, { doc?: string; title: string; url: string; file?: string }>;
   rows: {
     id: string;
-    label: { nl: string; fr: string; en: string };
+    label: { nl: string; fr: string; de?: string; en: string };
     approx: boolean;
     initial: Split | null;
     adjusted: Split | null;
@@ -43,7 +43,7 @@ export type RevenueMeasure = "gross" | "net";
 
 export interface RevenueRow {
   id: string;
-  label: { nl: string; fr: string; en: string };
+  label: { nl: string; fr: string; de?: string; en: string };
   approx: boolean;
   initial: Split | null;
   adjusted: Split | null;

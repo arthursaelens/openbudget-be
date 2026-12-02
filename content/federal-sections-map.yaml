@@ -16,6 +16,7 @@ mappings:
       nl: FOD Budget en Beheerscontrole
       fr: SPF Budget et Contrôle de la gestion
       en: FPS Budget and Management Control
+      de: "FÖD Haushalt und Verwaltungskontrolle"
     reason: >-
       Sections 03, 04 and 05 appear in the 2017 budget and general account only; from budget year 2018 they
       are gone and section 06 (FOD Beleid en Ondersteuning / SPF Stratégie et Appui, BOSA) appears. They are
@@ -27,6 +28,7 @@ mappings:
       nl: FOD Personeel en Organisatie
       fr: SPF Personnel et Organisation
       en: FPS Personnel and Organisation
+      de: "FÖD Personal und Organisation"
     reason: See section 03.
   - source: "05"
     target: "06"
@@ -35,6 +37,7 @@ mappings:
       nl: FOD Informatie- en Communicatietechnologie
       fr: SPF Technologie de l'Information et de la Communication
       en: FPS Information and Communication Technology
+      de: "FÖD Informations- und Kommunikationstechnologie"
     reason: See section 03.
   - source: "21"
     target: null
@@ -53,11 +56,14 @@ notes:
     nl: Sectie 07 (onafhankelijke organen) bestaat pas vanaf begrotingsjaar 2018.
     fr: La section 07 (organes indépendants) n'existe qu'à partir de l'année budgétaire 2018.
     en: Section 07 (independent bodies) only exists from budget year 2018.
+    de: "Sektion 07 (unabhängige Einrichtungen) besteht erst ab dem Haushaltsjahr 2018."
   "06":
     nl: In 2017 is dit de som van de secties 03 (Budget en Beheerscontrole), 04 (Personeel en Organisatie) en 05 (Informatie- en Communicatietechnologie).
     fr: En 2017, c'est la somme des sections 03 (Budget et Contrôle de la gestion), 04 (Personnel et Organisation) et 05 (Technologie de l'Information et de la Communication).
     en: For 2017 this is the sum of sections 03 (Budget and Management Control), 04 (Personnel and Organisation) and 05 (Information and Communication Technology).
+    de: "Für 2017 ist dies die Summe der Sektionen 03 (Haushalt und Verwaltungskontrolle), 04 (Personal und Organisation) und 05 (Informations- und Kommunikationstechnologie)."
   "62":
     nl: Sectie 62 (provisies) staat alleen in de begroting; de algemene rekening vermeldt geen uitgaven onder sectie 62.
     fr: La section 62 (provisions) ne figure qu'au budget ; le compte général ne mentionne aucune dépense sous la section 62.
     en: Section 62 (provisions) appears only in the budget; the general account lists no spending under section 62.
+    de: "Sektion 62 (Rückstellungen) erscheint nur im Haushalt; die Gesamtrechnung weist unter Sektion 62 keine Ausgaben aus."

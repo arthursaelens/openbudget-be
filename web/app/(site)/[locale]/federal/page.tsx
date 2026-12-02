@@ -8,6 +8,7 @@ import { budgetYearView } from "@/lib/federalHistory";
 import { toRevenueView } from "@/lib/federalRevenue";
 import { toView, type FedGov, type FedGovVersion, type FedLawRef, type FedYear } from "@/lib/federal";
 import { isLocale, pick } from "@/lib/format";
+import type { Locale } from "@/lib/data";
 import { serverT } from "@/lib/i18n";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { localeUrl, pageMetadata } from "@/lib/seo";
@@ -27,7 +28,7 @@ function allYears(): FedYear[] {
     .map((b) => budgetYearView(b, hist));
   return [...full, ...older].sort((a, b) => a.year - b.year);
 }
-function govsFor(years: FedYear[], revenueKinds: Set<string>, locale: "nl" | "fr" | "en"): FedGov[] {
+function govsFor(years: FedYear[], revenueKinds: Set<string>, locale: Locale): FedGov[] {
   const actors = getProposalsData().actors;
   const { governments, budget_laws, no_budget_years } = getGovernments();
   const name = (id: string) => pick(governments.find((x) => x.id === id)?.name ?? id, locale);

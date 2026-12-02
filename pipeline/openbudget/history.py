@@ -102,11 +102,11 @@ def canonical(code: str, smap: dict, year: int) -> str | None:
 def section_label(code: str, smap: dict) -> tuple[dict, str]:
     lab = SECTION_LABELS.get(code)
     if lab:
-        return {"nl": lab[0], "fr": lab[1], "en": lab[2]}, "manual"
+        return {"nl": lab[0], "fr": lab[1], "en": lab[2], "de": lab[1]}, "manual"
     m = smap["mappings"].get(code)
     if m and m.get("label"):
         return dict(m["label"]), "manual"
-    return {"nl": f"Sectie {code}", "fr": f"Section {code}", "en": f"Section {code}"}, "code"
+    return {"nl": f"Sectie {code}", "fr": f"Section {code}", "en": f"Section {code}", "de": f"Sektion {code}"}, "code"
 
 
 # ------------------------------------------------------------------------------ COFOG lookup

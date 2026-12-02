@@ -558,7 +558,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
               year={t("federal.source_years", { year })}
               note={t(level === "line" ? "federal.source_note" : level === "section" ? "federal.source_note_section" : "federal.source_note_budget")}
             />
-            {locale === "en" && <p className="text-xs text-muted">{t("federal.label_fallback")}</p>}
+            {(locale === "en" || locale === "de") && <p className="text-xs text-muted">{t("federal.label_fallback")}</p>}
           </section>
 
           {level === "line" && (

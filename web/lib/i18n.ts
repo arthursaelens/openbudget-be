@@ -1,10 +1,11 @@
 import type { Locale } from "./data";
 import nl from "../messages/nl.json";
 import fr from "../messages/fr.json";
+import de from "../messages/de.json";
 import en from "../messages/en.json";
 
 export type Messages = typeof en;
-const dictionaries: Record<Locale, Messages> = { nl, fr, en } as Record<Locale, Messages>;
+const dictionaries: Record<Locale, Messages> = { nl, fr, de, en } as Record<Locale, Messages>;
 
 export function getMessages(locale: Locale): Messages {
   return dictionaries[locale];

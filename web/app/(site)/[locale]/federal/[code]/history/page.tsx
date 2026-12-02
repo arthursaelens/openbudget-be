@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { getFederal, getFederalHistory, getFederalYears, getGdp, getPopulation, type Locale } from "@/lib/data";
 import { fedLabel, sectionSeries, toView } from "@/lib/federal";
 import { historyCodes, lineDetailPending, mergedPoints, yearList } from "@/lib/federalHistory";
-import { formatEurMio, isLocale, LOCALES } from "@/lib/format";
+import { formatEurMio, isLocale, LOCALES, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { localeUrl, pageMetadata, truncate, MAX_TITLE } from "@/lib/seo";
@@ -78,7 +78,7 @@ function notesFor(code: string, locale: Locale, years: number[]): { notes: strin
     }
   }
   const note = hist?.sections.find((s) => s.code === code)?.note;
-  if (note) notes.push(note[locale]);
+  if (note) notes.push(pick(note, locale));
   const sourceNote = sectionYears.length
     ? { key: "federal.history_sources_note", vars: { years: yearList(sectionYears) } }
     : { key: "federal.history_source_note_bosa", vars: {} as Record<string, number | string> };

@@ -1,7 +1,15 @@
 id: nbb
 type: institution
-name: Nationale Bank van België / Banque nationale de Belgique
-short: NBB
+name:
+  nl: "Nationale Bank van België"
+  fr: "Banque nationale de Belgique"
+  de: "Nationalbank Belgiens"
+  en: "National Bank of Belgium"
+short:
+  nl: "NBB"
+  fr: "BNB"
+  de: "NBB"
+  en: "NBB"
 language_community: national
 color: '#3F5D45'
 website: https://www.nbb.be

@@ -1,7 +1,15 @@
 id: flemish-government
 type: government
-name: Flemish Government (Diependaele government, 2024-)
-short: Flemish gov.
+name:
+  nl: "Vlaamse Regering (regering-Diependaele, 2024-)"
+  fr: "Gouvernement flamand (gouvernement Diependaele, 2024-)"
+  de: "Flämische Regierung (Regierung Diependaele, 2024-)"
+  en: "Flemish Government (Diependaele government, 2024-)"
+short:
+  nl: "Vlaamse reg."
+  fr: "Gouv. flamand"
+  de: "Flämische Reg."
+  en: "Flemish gov."
 language_community: nl
 color: '#6E7F8D'
 website: https://www.vlaanderen.be

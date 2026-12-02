@@ -3,10 +3,12 @@ title:
   nl: 'Bonus bosseur: invoering van een ''bonus bosseur'' in Wallonië en Brussel'
   fr: 'Bonus bosseur : instauration d''un ''bonus bosseur'' en Wallonie et à Bruxelles'
   en: '"Bonus bosseur": introducing a ''bonus bosseur'' in Wallonia and Brussels (Les Engagés)'
+  de: "„Bonus bosseur“: Einführung eines „Bonus bosseur“ in der Wallonie und in Brüssel (Les Engagés)"
 summary:
   nl: 'Degressieve ''bonus bosseur'' bovenop de sociale en fiscale werkbonus in Wallonië en Brussel: 450 euro totaal bij 2.000 euro brutoloon, lineair dalend tot 5.000 euro. Start 2027.'
   fr: '''Bonus bosseur'' dégressif ajouté à la prime de travail sociale et fiscale en Wallonie et à Bruxelles: 450 euros au total pour 2.000 euros brut, décroissant linéairement jusqu''à 5.000 euros. Dès 2027.'
   en: 'Degressive ''bonus bosseur'' added to the social and tax work bonus in Wallonia and Brussels: EUR 450 in total at EUR 2,000 gross, falling linearly to EUR 5,000. From 2027.'
+  de: "Degressiver „Bonus bosseur“ zusätzlich zum sozialen und steuerlichen Arbeitsbonus in der Wallonie und in Brüssel: insgesamt 450 EUR bei 2.000 EUR brutto, linear sinkend bis 5.000 EUR. Ab 2027."
 proposers:
 - actor: les-engages
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Impulsion budgétaire (mio €) 0 0 -1821 -1821 -1821
   source_location: Measure fiche 101, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -1821 mio €

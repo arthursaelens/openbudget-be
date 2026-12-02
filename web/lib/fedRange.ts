@@ -23,11 +23,13 @@ export const addRange = (a: Range, b: Range): Range => ({ low: a.low + b.low, hi
 const PER_RANGE: Record<Locale, (a: string, b: string) => string> = {
   nl: (a, b) => `€${a} – €${b} per inwoner`,
   fr: (a, b) => `${a} – ${b} € par habitant`,
+  de: (a, b) => `${a} – ${b} € pro Einwohner`,
   en: (a, b) => `€${a} – €${b} per inhabitant`,
 };
 const MIO_RANGE: Record<Locale, (a: string, b: string) => string> = {
   nl: (a, b) => `${a} – ${b} mln. €`,
   fr: (a, b) => `${a} – ${b} M €`,
+  de: (a, b) => `${a} – ${b} Mio. €`,
   en: (a, b) => `€${a} – ${b} m`,
 };
 

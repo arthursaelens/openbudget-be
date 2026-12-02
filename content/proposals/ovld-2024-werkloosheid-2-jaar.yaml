@@ -3,10 +3,12 @@ title:
   nl: 'Het verschil tussen werken en niet-werken vergroten: werkloosheid in de tijd beperken tot 2 jaar'
   fr: 'Accroître l''écart entre travailler et ne pas travailler: limiter le chômage dans le temps à 2 ans (Open Vld)'
   en: '"Widening the gap between working and not working: limiting unemployment to 2 years" (Open Vld)'
+  de: "„Den Abstand zwischen Arbeiten und Nichtarbeiten vergrößern: Arbeitslosigkeit auf 2 Jahre begrenzen“ (Open Vld)"
 summary:
   nl: Een werkloosheidsuitkering wordt voor nieuwe instromers hoogstens 24 maanden uitgekeerd; geen budgettair effect in 2025-2026.
   fr: Une allocation de chômage serait versée au maximum 24 mois pour les nouveaux entrants; pas d'effet budgétaire en 2025-2026.
   en: An unemployment benefit would be paid for at most 24 months for new entrants; no budgetary effect in 2025-2026.
+  de: "Ein Arbeitslosengeld würde für Neueinsteiger höchstens 24 Monate gezahlt; keine budgetäre Wirkung in den Jahren 2025-2026."
 proposers:
 - actor: open-vld
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) 0 0 216 539 757
   source_location: Measure fiche 201, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 757 mio €

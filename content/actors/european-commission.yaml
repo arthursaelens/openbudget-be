@@ -1,7 +1,15 @@
 id: european-commission
 type: institution
-name: European Commission
-short: EC
+name:
+  nl: "Europese Commissie"
+  fr: "Commission européenne"
+  de: "Europäische Kommission"
+  en: "European Commission"
+short:
+  nl: "EC"
+  fr: "CE"
+  de: "EK"
+  en: "EC"
 language_community: national
 color: '#1F4E9E'
 website: https://commission.europa.eu

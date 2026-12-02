@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T16:44:11Z",
+  "generated_at": "2026-12-02T11:55:28Z",
   "latest_year": "2024",
   "latest_year_by_geo": {
     "BE": "2024",
@@ -52,7 +52,7 @@
       "id": "nbb_nfgov_net_diss",
       "name": "National Bank of Belgium (NBB.Stat) - Government deficit/surplus overview, DF_NFGOV_NET_DISS",
       "url": "https://stat.nbb.be",
-      "updated": "2026-11-28",
+      "updated": "2026-12-02",
       "licence": "NBB statistics: free reuse with source citation"
     }
   ]
