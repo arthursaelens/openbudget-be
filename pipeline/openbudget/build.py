@@ -203,17 +203,19 @@ def do_revenue(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dic
         return []
     texts = {d: revenue.pdf_text(p) for d, p in pdfs.items()}
     results = []
-    for year in (2023, 2024):
+    for year in sorted(revenue.YEARS):
         d = revenue.build_year(year, texts, fps)
         if not d:
+            print(f"revenue {year}: documents missing, skipped")
             continue
         if not d["control"]["ok"]:
             raise revenue.RevenueError(f"revenue {year}: control checks failed: {[c for c in d['control']['checks'] if not c['ok']]}")
         dump_stable(out / "federal" / f"revenue-{year}.json", d)
         results.append(d)
         t = d["totals"]
-        exp_path = out / "federal" / f"expenditure-{year}.json"
-        if exp_path.exists():
+        # expenditure as counted in the federal expenditure view: the full BOSA year file, else the older-years budget file
+        exp_path = next((p for p in (out / "federal" / f"expenditure-{year}.json", out / "federal" / f"budget-{year}.json") if p.exists()), None)
+        if exp_path:
             bal = balance.build_balance(d, json.loads(exp_path.read_text(encoding="utf-8")))
             dump_stable(out / "federal" / f"balance-{year}.json", bal)
             for k, v in bal["kinds"].items():
@@ -221,8 +223,11 @@ def do_revenue(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dic
                     o = v["official"]
                     print(f"  balance {year} {k}: computed {v['balance']:.0f}, official {o['balance']:.0f}, gap {o['gap']:.0f} "
                           f"(receipts {o['gap_receipts']:.0f}, expenditure {o['gap_expenditure']:.0f})")
-        print(f"revenue {year}: gross bn actual {t['actual']['gross'] / 1e3:.1f} (net {t['actual']['net'] / 1e3:.1f}); "
-              f"initial {t['initial']['gross'] / 1e3:.1f}" + (f"; adjusted {t['adjusted']['gross'] / 1e3:.1f}" if t["adjusted"] else "; no adjusted")
+                elif k in bal["unavailable"]:
+                    print(f"  balance {year} {k}: not available ({bal['unavailable'][k]['code']})")
+        fmt = lambda x: f"{x['gross'] / 1e3:.1f}" if x else "-"
+        print(f"revenue {year}: gross bn actual {fmt(t['actual'])} (net {(t['actual'] or {'net': 0})['net'] / 1e3:.1f}); initial {fmt(t['initial'])}; adjusted {fmt(t['adjusted'])}; "
+              + "; ".join(f"FPS diff {c['a'] - c['b']:+.1f}" for c in d["control"]["checks"] if c["name"].startswith("FPS"))
               + "; control ok")
     return results
 
