@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 import { useI18n } from "./I18nProvider";
 import { LOCALES } from "@/lib/format";
+import { reviewMode } from "@/lib/review";
 
 const NAV = [
   { href: "", key: "nav.home" },
@@ -12,6 +13,7 @@ const NAV = [
   { href: "/methodology", key: "nav.methodology" },
 ];
 
+/** Dark mode toggle; review mode only (production is always light). */
 function ThemeToggle() {
   const { t } = useI18n();
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -91,7 +93,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <ThemeToggle />
+          {reviewMode() && <ThemeToggle />}
         </div>
       </div>
     </header>
