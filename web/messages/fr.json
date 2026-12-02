@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "openbudget-be",
-    "tagline": "Le budget public belge, de haut en bas, comparé à celui de pays voisins et comparables, et un registre neutre des propositions politiques à impact budgétaire et de leur coût selon les différentes sources.",
+    "tagline": "Le budget décide de l'usage de notre argent, mais peu de gens peuvent le suivre. openbudget-be le rend compréhensible et vérifiable : chaque chiffre avec sa source, chaque parti selon les mêmes règles.",
     "lang_name": "Français"
   },
   "seo": {
@@ -81,7 +81,6 @@
     "alt_hint": "Un tableau reprenant les mêmes valeurs suit le graphique."
   },
   "home": {
-    "scope": "Périmètre : administrations publiques (secteur SEC S13), consolidées, telles que déclarées à Eurostat. Pays de comparaison : NL, DK, AT, DE, SE et la moyenne UE-27.",
     "key_numbers": "Chiffres clés",
     "key_numbers_hint": "Belgique, administrations publiques, dernière année disponible, en part du PIB.",
     "deficit": "Solde des administrations publiques (capacité/besoin de financement)",
@@ -97,7 +96,8 @@
       "cap_src": "Eurostat, {year}",
       "info": "Plus d'explications sur ces chiffres",
       "note": "Le déficit couvre tous les niveaux de pouvoir (fédéral, régions, communautés, sécurité sociale, local) et existe indépendamment des négociations budgétaires. Le montant par jour est le déficit annuel divisé par le nombre de jours de cette année."
-    }
+    },
+    "purpose_title": "Notre objectif"
   },
   "budget": {
     "title": "Explorateur du budget",

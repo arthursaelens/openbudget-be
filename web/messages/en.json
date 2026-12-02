@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "openbudget-be",
-    "tagline": "The Belgian public budget, top-down, compared with peer countries, and a neutral register of budget-related political proposals and what they cost according to whom.",
+    "tagline": "The budget decides where our money goes, yet few people can follow it. openbudget-be makes it understandable and verifiable: every figure sourced, every party held to the same rules.",
     "lang_name": "English"
   },
   "seo": {
@@ -81,7 +81,6 @@
     "alt_hint": "A data table with the same values follows the chart."
   },
   "home": {
-    "scope": "Scope: general government (ESA sector S13), consolidated, as reported to Eurostat. Peers: NL, DK, AT, DE, SE and the EU-27 average.",
     "key_numbers": "Key figures",
     "key_numbers_hint": "Belgium, general government, latest available year, as a share of GDP.",
     "deficit": "Government balance (net lending / borrowing)",
@@ -97,7 +96,8 @@
       "cap_src": "Eurostat, {year}",
       "info": "More about these figures",
       "note": "The deficit covers all levels of government (federal, regions, communities, social security, local) and exists regardless of the budget negotiations. The amount per day is the annual deficit divided by the number of days in that year."
-    }
+    },
+    "purpose_title": "Our goal"
   },
   "budget": {
     "title": "Budget explorer",

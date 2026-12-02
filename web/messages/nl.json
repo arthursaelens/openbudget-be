@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "openbudget-be",
-    "tagline": "De Belgische overheidsbegroting van boven naar onder, vergeleken met buurlanden en vergelijkbare landen, en een neutraal overzicht van politieke voorstellen met budgettaire impact en wat ze kosten volgens wie.",
+    "tagline": "De begroting bepaalt waar ons geld naartoe gaat, maar weinigen kunnen ze volgen. openbudget-be maakt ze begrijpelijk en controleerbaar: elk cijfer met bron, elke partij volgens dezelfde regels.",
     "lang_name": "Nederlands"
   },
   "seo": {
@@ -81,7 +81,6 @@
     "alt_hint": "Onder de grafiek staat een tabel met dezelfde waarden."
   },
   "home": {
-    "scope": "Afbakening: algemene overheid (ESR-sector S13), geconsolideerd, zoals gerapporteerd aan Eurostat. Vergelijkingslanden: NL, DK, AT, DE, SE en het EU-27-gemiddelde.",
     "key_numbers": "Kerncijfers",
     "key_numbers_hint": "België, algemene overheid, laatst beschikbare jaar, als aandeel van het bbp.",
     "deficit": "Overheidssaldo (netto-lenen / -uitlenen)",
@@ -97,7 +96,8 @@
       "cap_src": "Eurostat, {year}",
       "info": "Meer uitleg over deze cijfers",
       "note": "Het tekort omvat alle overheidsniveaus (federaal, gewesten, gemeenschappen, sociale zekerheid, lokaal) en bestaat los van de begrotingsonderhandelingen. Het bedrag per dag is het jaartekort gedeeld door het aantal dagen van dat jaar."
-    }
+    },
+    "purpose_title": "Ons doel"
   },
   "budget": {
     "title": "Begrotingsverkenner",
