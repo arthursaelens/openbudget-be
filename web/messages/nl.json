@@ -546,6 +546,10 @@
     "section_level_info": "Voor {year} zijn de werkelijke uitgaven alleen per departement bekend (algemene rekening); detail per programma en begrotingslijn bestaat vanaf 2023.",
     "total_unknown_info": "Het totaal is niet gegeven: de algemene rekening vermeldt aankopen van effecten niet apart, dus de lijn intresten en andere schuldkosten is niet bekend.",
     "source_note_section": "vereffeningskredieten (kas); begroting per begrotingslijn (BOSA), werkelijk per departement (algemene rekening, Kamer, tabel D)",
-    "source_note_budget": "vereffeningskredieten (kas); begroting per begrotingslijn (BOSA); nog geen werkelijke uitgaven"
+    "source_note_budget": "vereffeningskredieten (kas); begroting per begrotingslijn (BOSA); nog geen werkelijke uitgaven",
+    "balance_deficit_smaller_vs_initial": "tekort {pct} kleiner t.o.v. initiële begroting",
+    "balance_deficit_larger_vs_initial": "tekort {pct} groter t.o.v. initiële begroting",
+    "balance_deficit_smaller_vs_initial_year": "tekort {pct} kleiner t.o.v. initieel {year}",
+    "balance_deficit_larger_vs_initial_year": "tekort {pct} groter t.o.v. initieel {year}"
   }
 }

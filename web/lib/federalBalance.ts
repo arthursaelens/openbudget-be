@@ -25,3 +25,17 @@ export interface BalanceRaw {
   sources: Record<string, { doc?: string; title: string; url: string }>;
 }
 export type BalanceKind = "initial" | "adjusted" | "actual";
+
+/** Comparison of a balance with a base balance. Deficits (negative): change in the size of the deficit in %, so that
+ *  "larger" never reads as a positive number. Surplus, sign flip, zero change or no base: plain difference (million euro). */
+export type BalanceDelta = { kind: "smaller" | "larger"; pct: number } | { kind: "diff"; delta: number };
+
+export function balanceDelta(current: number, base: number | null | undefined): BalanceDelta | null {
+  if (base == null || Number.isNaN(current) || Number.isNaN(base)) return null;
+  if (current < 0 && base < 0) {
+    const pct = ((Math.abs(current) - Math.abs(base)) / Math.abs(base)) * 100;
+    if (pct > 0) return { kind: "larger", pct };
+    if (pct < 0) return { kind: "smaller", pct: Math.abs(pct) };
+  }
+  return { kind: "diff", delta: current - base };
+}

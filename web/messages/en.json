@@ -546,6 +546,10 @@
     "section_level_info": "For {year} actual spending is known per department only (general account); detail per programme and budget line exists from 2023.",
     "total_unknown_info": "The total is not given: the general account does not report purchases of securities separately, so the row for interest and other debt costs is not known.",
     "source_note_section": "liquidation credits (cash); budget per budget line (BOSA), actual per department (general account, Chamber, table D)",
-    "source_note_budget": "liquidation credits (cash); budget per budget line (BOSA); no actual spending yet"
+    "source_note_budget": "liquidation credits (cash); budget per budget line (BOSA); no actual spending yet",
+    "balance_deficit_smaller_vs_initial": "deficit {pct} smaller than initial budget",
+    "balance_deficit_larger_vs_initial": "deficit {pct} larger than initial budget",
+    "balance_deficit_smaller_vs_initial_year": "deficit {pct} smaller than initial {year}",
+    "balance_deficit_larger_vs_initial_year": "deficit {pct} larger than initial {year}"
   }
 }

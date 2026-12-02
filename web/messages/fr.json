@@ -546,6 +546,10 @@
     "section_level_info": "Pour {year}, les dépenses réalisées ne sont connues que par département (compte général) ; le détail par programme et par ligne budgétaire existe à partir de 2023.",
     "total_unknown_info": "Le total n'est pas indiqué : le compte général ne mentionne pas séparément les achats de titres, la ligne intérêts et autres charges de la dette n'est donc pas connue.",
     "source_note_section": "crédits de liquidation (caisse) ; budget par ligne budgétaire (SPF BOSA), réalisé par département (compte général, Chambre, tableau D)",
-    "source_note_budget": "crédits de liquidation (caisse) ; budget par ligne budgétaire (SPF BOSA) ; pas encore de dépenses réalisées"
+    "source_note_budget": "crédits de liquidation (caisse) ; budget par ligne budgétaire (SPF BOSA) ; pas encore de dépenses réalisées",
+    "balance_deficit_smaller_vs_initial": "déficit {pct} plus petit par rapport au budget initial",
+    "balance_deficit_larger_vs_initial": "déficit {pct} plus grand par rapport au budget initial",
+    "balance_deficit_smaller_vs_initial_year": "déficit {pct} plus petit par rapport à initial {year}",
+    "balance_deficit_larger_vs_initial_year": "déficit {pct} plus grand par rapport à initial {year}"
   }
 }
