@@ -1,0 +1,23 @@
+# The initial federal expenditure budget as a law (Chamber dossier). Only dossier pages that were opened are listed.
+# The adjusted budgets are only documented by the BOSA workbook here (no Chamber page was opened for them).
+budget_laws:
+  - year: 2023
+    kind: initial
+    title: Wetsontwerp houdende de Algemene uitgavenbegroting voor het begrotingsjaar 2023
+    dossier: DOC 55 2932
+    submitted: 2022-11-10
+    chamber_vote: 2022-12-22
+    law_date: 2022-12-26
+    published: 2022-12-30
+    url: https://www.dekamer.be/kvvcr/showpage.cfm?section=/flwb&language=nl&cfm=/site/wwwcfm/flwb/flwbn.cfm?lang=N&legislat=55&dossierID=2932
+    accessed: 2026-12-01
+  - year: 2024
+    kind: initial
+    title: Wetsontwerp houdende de Algemene uitgavenbegroting voor het begrotingsjaar 2024
+    dossier: DOC 55 3647
+    submitted: 2023-11-10
+    chamber_vote: 2023-12-21
+    law_date: 2023-12-22
+    published: 2023-12-29
+    url: https://www.dekamer.be/kvvcr/showpage.cfm?section=/flwb&language=nl&cfm=/site/wwwcfm/flwb/flwbn.cfm?lang=N&legislat=55&dossierID=3647
+    accessed: 2026-12-01

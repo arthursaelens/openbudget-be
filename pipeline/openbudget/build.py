@@ -5,7 +5,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from . import config, content, eurostat, nbb
+from . import balance, bosa, config, revenue, content, eurostat, nbb
 from .labels import build_labels
 from .transform import (add_interest_to_nature, build_expenditure, build_fiscal, build_revenue, latest_year)
 
@@ -111,11 +111,106 @@ def do_compile_content(out: Path = config.GENERATED, content_dir: Path | None = 
         p["verification"] = {"status": r["status"], "checks": [c for c in r["checks"] if c["status"] != "pass"]} if r \
             else {"status": "unverified", "checks": []}
     dump_stable(out / "proposals.json", compiled)
+    gov, gerrors = content.compile_governments(content_dir or config.CONTENT, {a.get("id") for a in compiled["actors"]})
+    for e in gerrors:
+        print("error:", e)
+    if gerrors and strict:
+        raise content.ContentError(gerrors)
+    if gov is not None:
+        gov["generated_at"] = compiled["generated_at"]
+        dump_stable(out / "governments.json", gov)
     return compiled
+
+
+def do_bosa(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dict]:
+    """Parse the BOSA budget workbooks in data/raw/bosa/ -> federal/expenditure-<year>.json.
+
+    One file per year for which the budget (initial and/or adjusted) and the realised amounts are both
+    available. Skips quietly when no workbook is present (the committed JSON is kept)."""
+    paths = bosa.find_workbooks(raw)
+    if not paths:
+        print(f"bosa: no workbook in {raw / 'bosa'}, keeping committed federal/ JSON")
+        return []
+    files = [bosa.parse_file(p) for p in paths]
+    results = bosa.build_all(files)
+    for d in results:
+        dump_stable(out / "federal" / f"expenditure-{d['year']}.json", d)
+        t, x = d["totals"], d["totals_included"]
+        bn = lambda v: f"{v / 1e6:.2f}"  # noqa: E731
+        print(f"bosa {d['year']}: CL bn initial {bn(t['initial_cl'])} adjusted {bn(t['adjusted_cl'])} realised {bn(t['realised_cl'])}"
+              f" (counted {bn(x['initial_cl'])} / {bn(x['adjusted_cl'])} / {bn(x['realised_cl'])}); control totals ok")
+        for k, m in d["match"].items():
+            print(f"  match {k}: budget {m['budget_abs_share_matched']:.2%}, realised {m['realised_abs_share_matched']:.2%}")
+    skipped = sorted({f["year"] for f in files} - {d["year"] for d in results})
+    if skipped:
+        print(f"bosa: no output for budget years {skipped} (realised amounts not available yet or no budget file)")
+    return results
+
+
+def do_population(refresh=False, offline=False, out: Path = config.GENERATED) -> dict | None:
+    """Belgian population on 1 January -> population/BE.json (yardstick for per-inhabitant amounts).
+    Keeps the committed file when Eurostat is unreachable or the cache is missing offline."""
+    try:
+        js = eurostat.fetch_population(refresh=refresh, offline=offline)
+    except (FileNotFoundError, RuntimeError) as e:
+        print(f"population: not updated ({e}); keeping the committed population/BE.json")
+        return None
+    values = {str(r["time"]): int(r["value"]) for r in js.rows() if r.get("age") == "TOTAL" and r.get("sex") == "T"}
+    if not values:
+        print("population: Eurostat returned no values; keeping the committed file")
+        return None
+    obj = {
+        "geo": "BE", "unit": "persons on 1 January", "values": dict(sorted(values.items())),
+        "source": {"id": "eurostat_demo_pjan", "name": "Eurostat - Population on 1 January by age and sex, demo_pjan (total)",
+                   "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table",
+                   "updated": (js.updated or "")[:10] or None, "licence": EUROSTAT_LICENCE},
+        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    dump_stable(out / "population" / "BE.json", obj)
+    print(f"population: {min(values)}-{max(values)} written ({len(values)} years)")
+    return obj
+
+
+def do_revenue(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dict]:
+    """Parse the toelichting PDFs (data/raw/dekamer/) and FPS Finance open data (data/raw/finance/) into
+    federal/revenue-<year>.json. Skips quietly when the inputs or pdftotext are missing (committed JSON kept)."""
+    import shutil
+
+    pdfs, fps = revenue.find_inputs(raw)
+    if not pdfs or "56K0852001" not in pdfs or shutil.which("pdftotext") is None:
+        print(f"revenue: inputs missing in {raw} (dekamer PDFs, pdftotext), keeping committed federal/revenue-*.json")
+        return []
+    texts = {d: revenue.pdf_text(p) for d, p in pdfs.items()}
+    results = []
+    for year in (2023, 2024):
+        d = revenue.build_year(year, texts, fps)
+        if not d:
+            continue
+        if not d["control"]["ok"]:
+            raise revenue.RevenueError(f"revenue {year}: control checks failed: {[c for c in d['control']['checks'] if not c['ok']]}")
+        dump_stable(out / "federal" / f"revenue-{year}.json", d)
+        results.append(d)
+        t = d["totals"]
+        exp_path = out / "federal" / f"expenditure-{year}.json"
+        if exp_path.exists():
+            bal = balance.build_balance(d, json.loads(exp_path.read_text(encoding="utf-8")))
+            dump_stable(out / "federal" / f"balance-{year}.json", bal)
+            for k, v in bal["kinds"].items():
+                if v and v["official"]:
+                    o = v["official"]
+                    print(f"  balance {year} {k}: computed {v['balance']:.0f}, official {o['balance']:.0f}, gap {o['gap']:.0f} "
+                          f"(receipts {o['gap_receipts']:.0f}, expenditure {o['gap_expenditure']:.0f})")
+        print(f"revenue {year}: gross bn actual {t['actual']['gross'] / 1e3:.1f} (net {t['actual']['net'] / 1e3:.1f}); "
+              f"initial {t['initial']['gross'] / 1e3:.1f}" + (f"; adjusted {t['adjusted']['gross'] / 1e3:.1f}" if t["adjusted"] else "; no adjusted")
+              + "; control ok")
+    return results
 
 
 def do_build(refresh=False, offline=False):
     fetched, labels, sub = do_fetch(refresh, offline)
     meta = do_transform(fetched, labels, sub)
     do_compile_content()
+    do_bosa()
+    do_revenue()
+    do_population(refresh, offline)
     return meta

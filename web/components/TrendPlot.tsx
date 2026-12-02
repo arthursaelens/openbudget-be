@@ -2,7 +2,7 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { Series } from "./TrendChart";
 
-const DASH: Record<string, string | undefined> = { EU27_2020: "6 3" };
+const DASH: Record<string, string | undefined> = { EU27_2020: "6 3", ADJ: "6 3", INI: "2 3" };
 
 /** The Recharts part of TrendChart. Loaded lazily (see TrendChart) so Recharts stays out of the initial bundle. */
 export default function TrendPlot({ series, years, format }: { series: Series[]; years: string[]; format: (v: number | null) => string }) {

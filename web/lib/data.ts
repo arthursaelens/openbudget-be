@@ -6,6 +6,9 @@ import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
 import type { HomeCounter } from "./home";
+import type { FederalRaw } from "./federal";
+import type { RevenueRaw } from "./federalRevenue";
+import type { BalanceRaw } from "./federalBalance";
 
 export type Locale = "nl" | "fr" | "en";
 export type L10n = Partial<Record<Locale, string>>;
@@ -211,6 +214,66 @@ export function getFiscal(geo: string): Fiscal | null {
 /** Verification results keyed by proposal id ({} when the file is absent). */
 export function getVerification(): Verification {
   return readJson<Verification>("verification.json", true) ?? {};
+}
+/** Federal budget per department (BOSA workbook), or null when no file for that year is committed. */
+export function getFederal(year: number): FederalRaw | null {
+  return readJson<FederalRaw>(`federal/expenditure-${year}.json`, true);
+}
+/** Budget years with federal data (committed under data/generated/federal/), ascending. */
+export function getFederalYears(): number[] {
+  const { dir } = dataLocation();
+  const d = path.join(dir, "federal");
+  if (!fs.existsSync(d)) return [];
+  return fs
+    .readdirSync(d)
+    .map((f) => /^expenditure-(\d{4})\.json$/.exec(f)?.[1])
+    .filter((y): y is string => !!y)
+    .map(Number)
+    .sort((a, b) => a - b);
+}
+export interface Government {
+  id: string;
+  name: L10n;
+  start: string;
+  end: string;
+  resignation?: string;
+  prime_minister: string;
+  prime_minister_party?: string;
+  parties: string[];
+  source: { title: string; url: string; accessed?: string };
+}
+export interface BudgetLaw {
+  year: number;
+  kind: "initial" | "adjusted";
+  title: string;
+  dossier: string;
+  submitted?: string;
+  chamber_vote?: string;
+  law_date?: string;
+  published?: string;
+  url: string;
+}
+/** Federal governments and budget laws (content/governments.yaml, content/budget-laws.yaml). */
+export function getGovernments(): { governments: Government[]; budget_laws: BudgetLaw[] } {
+  return readJson<{ governments: Government[]; budget_laws: BudgetLaw[] }>("governments.json", true) ?? { governments: [], budget_laws: [] };
+}
+/** Federal tax revenue (toelichting + FPS Finance) for a year, or null. */
+export function getFederalRevenue(year: number): RevenueRaw | null {
+  return readJson<RevenueRaw>(`federal/revenue-${year}.json`, true);
+}
+export function getFederalBalance(year: number): BalanceRaw | null {
+  return readJson<BalanceRaw>(`federal/balance-${year}.json`, true);
+}
+/** Belgian population on 1 January per year (Eurostat demo_pjan), {} when the file is absent. */
+export function getPopulation(): { values: Record<string, number>; source?: SourceInfo } {
+  return readJson<{ values: Record<string, number>; source?: SourceInfo }>("population/BE.json", true) ?? { values: {} };
+}
+/** Belgian nominal GDP (ESA B1GQ), million euro per year; only a yardstick for the federal cash amounts. */
+export function getGdp(): Record<string, number> {
+  const f = getFiscal("BE");
+  const out: Record<string, number> = {};
+  for (const [y, c] of Object.entries(f?.values.S13?.B1GQ ?? {})) if (c?.mio_eur != null) out[y] = c.mio_eur;
+  return out;
 }
 export function getSubsectors(): Subsectors | null {
   return readJson<Subsectors>("subsectors/BE.json", true);

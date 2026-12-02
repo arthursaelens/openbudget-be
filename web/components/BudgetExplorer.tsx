@@ -7,6 +7,7 @@ import { formatEurBn, formatPct } from "@/lib/format";
 import { useI18n } from "./I18nProvider";
 import { Track, type PeerMark } from "./Track";
 import { TrendChart, type Series } from "./TrendChart";
+import { ViewTabs } from "./ViewTabs";
 import { DataTable, SelectField, Segmented } from "./ui";
 import { Provisional, SourceNote, TableToggle } from "./uiClient";
 
@@ -69,7 +70,7 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
   const src = { exp: full.exp ?? data.exp, rev: full.rev ?? data.rev, fiscal: full.fiscal ?? data.fiscal };
 
   const effSector = "S13";
-  const effUnit: Unit = view === "balance" && unit === "pc_tot" ? "pc_gdp" : unit;
+  const effUnit: Unit = view === "balance" ? "pc_gdp" : unit; // the balance view only has % of GDP
   const relative = effUnit !== "mio_eur";
   const geoLabel = (g: string) => label(data.labels.geo, g, locale);
   // The table compares Belgium with the EU-27 only; the peer countries are on the domain pages.
@@ -164,30 +165,21 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
 
   return (
     <div className="space-y-6">
-      <div role="tablist" aria-label={t("explorer.views")} className="flex flex-wrap gap-2">
-        {(["expenditure", "revenue", "balance"] as View[]).map((v) => (
-          <button
-            key={v}
-            role="tab"
-            aria-selected={view === v}
-            type="button"
-            onClick={() => change({ view: v })}
-            onPointerEnter={() => warm(v)}
-            className={`rounded border px-4 py-2 text-sm font-semibold ${view === v ? "border-accent bg-accent text-accentfg" : "border-line bg-surface hover:bg-surface2"}`}
-          >
-            {t(`explorer.view_${v}`)}
-          </button>
-        ))}
-      </div>
+      <ViewTabs
+        label={t("explorer.views")}
+        value={view}
+        onChange={(v) => change({ view: v })}
+        onWarm={warm}
+        options={(["expenditure", "revenue", "balance"] as View[]).map((v) => ({ value: v, label: t(`explorer.view_${v}`) }))}
+      />
 
       <div className="grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-2" onPointerEnter={() => warm(view)} onFocus={() => warm(view)}>
         <SelectField label={t("explorer.year")} value={year} onChange={(y) => change({ year: y })} options={[...data.years].reverse().map((y) => ({ value: y, label: y }))} />
-        <Segmented label={t("explorer.unit")} value={effUnit} onChange={(u) => change({ unit: u })} options={unitOptions.filter((o) => !(view === "balance" && o.value === "pc_tot"))} />
+        <Segmented label={t("explorer.unit")} value={effUnit} onChange={(u) => change({ unit: u })} options={unitOptions.filter((o) => view !== "balance" || o.value === "pc_gdp")} />
       </div>
       <p role="status" className="text-sm text-muted empty:hidden">
         {status === "loading" ? t("explorer.loading") : status === "error" ? t("explorer.load_error") : ""}
       </p>
-      {view === "balance" && unit === "pc_tot" && <p className="text-sm text-muted">{t("explorer.balance_no_pctot")}</p>}
 
       {!relative && <p className="text-sm text-muted">{t("explorer.peers_relative_only")}</p>}
 
