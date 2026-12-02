@@ -2,7 +2,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { formatRange, isRange } from "@/lib/fedRange";
 import { formatNumber } from "@/lib/format";
-import { formatUnit, unitFactor, type FedUnit, type Yardstick } from "@/lib/fedUnits";
+import { formatUnit, unitFactor, yardstickFallbacks, type FedUnit, type Yardstick } from "@/lib/fedUnits";
 import { mainBudget, vsBudget, vsBudgetRange, type HistPoint } from "@/lib/federalHistory";
 import type { SourceInfo } from "@/lib/data";
 import { InfoToggle } from "./InfoToggle";
@@ -42,7 +42,10 @@ export function FederalHistoryView({ data }: { data: FedHistoryData }) {
     return v === null || k === null ? null : v * k;
   };
   const fmt = (v: number | null) => (v === null ? "–" : formatUnit(v, unit, locale));
-  const money = (v: number | null, year: number) => fmt(conv(v, year));
+  const fallbacks = yardstickFallbacks(unit, data.points.map((p) => p.year), data.yardstick);
+  const fbYears = new Set(fallbacks.map(([y]) => y));
+  /** a value converted with a fallback yardstick year is marked with "*" */
+  const money = (v: number | null, year: number) => (v !== null && fbYears.has(year) ? `${fmt(conv(v, year))}*` : fmt(conv(v, year)));
   /** actual of a point: "X" or "X – Y" when only a range is known (debt row in general-account years) */
   const realisedText = (p: HistPoint) => {
     const lo = conv(p.realised, p.year);
@@ -60,6 +63,13 @@ export function FederalHistoryView({ data }: { data: FedHistoryData }) {
     ...(unit === "mio" ? [] : [t(`federal.unit_source_${unit}`)]),
   ].join("; ");
   const missing = data.points.filter((p) => unitFactor(unit, p.year, data.yardstick) === null).map((p) => p.year);
+  const fallbackNote = fallbacks.length > 0 && (
+    <>
+      {fallbacks.map(([y, u]) => (
+        <p key={y}>{t(unit === "gdp" ? "federal.unit_fallback_gdp" : "federal.unit_fallback_population", { year: y, used: u })}</p>
+      ))}
+    </>
+  );
   const pct = (v: number | null) => {
     if (v === null) return "–";
     const n = formatNumber(Math.abs(v), locale);
@@ -105,8 +115,10 @@ export function FederalHistoryView({ data }: { data: FedHistoryData }) {
         <InfoToggle label={t("federal.info_label", { name: t("federal.unit") })}>
           <p>{t("federal.unit_info")}</p>
           {missing.length > 0 && <p>{t("federal.unit_missing", { year: missing.join(", ") })}</p>}
+          {fallbackNote}
         </InfoToggle>
       </div>
+      {fallbacks.length > 0 && <div className="space-y-0.5 text-xs text-muted" role="note">{fallbacks.map(([y, u]) => <p key={y}>* ⓘ {t(unit === "gdp" ? "federal.unit_fallback_gdp" : "federal.unit_fallback_population", { year: y, used: u })}</p>)}</div>}
       {latest && (
         <section aria-labelledby="fh-summary" className="rounded border border-line bg-surface p-4">
           <h2 id="fh-summary" className="sr-only">{t("history.summary")}</h2>

@@ -493,6 +493,8 @@
     "unit_mio": "€ million",
     "unit_info": "GDP is an ESA (Eurostat) figure used here only as a yardstick for these federal cash amounts; population (1 January) also comes from Eurostat. The federal amounts themselves stay on a cash basis and are never combined with Eurostat spending.",
     "unit_missing": "No population or GDP is available for {year}: nothing is extrapolated.",
+    "unit_fallback_population": "Population on 1 January {used} used ({year} not yet published by Eurostat).",
+    "unit_fallback_gdp": "GDP of {used} used ({year} not yet published by Eurostat).",
     "vs_initial_year": "{pct} vs initial {year}",
     "legend_bar_actual": "Actual {year}",
     "note_versions": "Initial: {initial}; adjusted: {adjusted}; actual: {actual}.",

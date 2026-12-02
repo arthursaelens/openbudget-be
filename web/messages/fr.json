@@ -493,6 +493,8 @@
     "unit_mio": "€ millions",
     "unit_info": "Le PIB est un chiffre SEC (Eurostat) utilisé ici uniquement comme repère pour ces montants de caisse fédéraux ; la population (1er janvier) provient aussi d'Eurostat. Les montants fédéraux restent en base caisse et ne sont pas combinés aux dépenses Eurostat.",
     "unit_missing": "Pour {year}, ni population ni PIB ne sont disponibles : rien n'est extrapolé.",
+    "unit_fallback_population": "Population au 1er janvier {used} utilisée ({year} pas encore disponible chez Eurostat).",
+    "unit_fallback_gdp": "PIB de {used} utilisé ({year} pas encore disponible chez Eurostat).",
     "vs_initial_year": "{pct} vs initial {year}",
     "legend_bar_actual": "Réalisé {year}",
     "note_versions": "Initial : {initial} ; ajusté : {adjusted} ; réalisé : {actual}.",

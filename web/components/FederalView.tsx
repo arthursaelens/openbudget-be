@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { extent } from "@/lib/budget";
 import { formatDate, formatNumber, formatPct } from "@/lib/format";
-import { formatSignedUnit, formatUnit, unitFactor, type FedUnit, type Yardstick } from "@/lib/fedUnits";
+import { barValue, formatSignedUnit, formatUnit, yardstickUse, type FedUnit, type Yardstick } from "@/lib/fedUnits";
 import { pctChange } from "@/lib/history";
 import { formatRange, isRange, pctRange, shareRange } from "@/lib/fedRange";
 import type { BalanceRaw } from "@/lib/federalBalance";
@@ -89,13 +89,15 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   const barHighOf = (f: Fig, depth = 1): number | null => (mode === "actual" ? actualHighOf(f, depth) : null);
 
   // unit: euro per inhabitant (default), % of GDP or million euro; a year without a yardstick value shows "–"
-  const k = unitFactor(unit, view.year, yardstick);
+  const yUse = yardstickUse(unit, view.year, yardstick);
+  const k = yUse.factor;
   const money = (v: number | null) => (k === null || v === null ? "–" : formatUnit(v * k, unit, locale));
   const moneyRange = (lo: number | null, hi: number | null) => (lo === null || hi === null || k === null ? money(lo) : formatRange(lo * k, hi * k, unit, locale));
   /** actual as text: "X" or "X – Y" when only a range is known */
   const actualText = (f: Fig, depth: number) => moneyRange(actualOf(f, depth), actualHighOf(f, depth) ?? actualOf(f, depth));
   const signedMoney = (v: number) => (k === null ? "–" : formatSignedUnit(v * k, unit, locale));
-  const sc = (v: number | null) => (k === null || v === null ? null : v * k);
+  // bars: scaled on the euro amounts, independent of the unit's yardstick
+  const sc = barValue;
 
   // comparison under each value. Actual mode: actual vs the initial budget of the same year.
   // Approved mode: adjusted vs initial of the same year; initial vs initial of the previous year.
@@ -308,8 +310,10 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
           <InfoToggle label={t("federal.info_label", { name: t("federal.unit") })}>
             <p>{t("federal.unit_info")}</p>
             {k === null && <p>{t("federal.unit_missing", { year: view.year })}</p>}
+            {yUse.fallback && <p>{t(unit === "gdp" ? "federal.unit_fallback_gdp" : "federal.unit_fallback_population", { year: view.year, used: yUse.usedYear ?? "" })}</p>}
           </InfoToggle>
         </div>
+        {yUse.fallback && <p className="text-xs text-muted" role="note">ⓘ {t(unit === "gdp" ? "federal.unit_fallback_gdp" : "federal.unit_fallback_population", { year: view.year, used: yUse.usedYear ?? "" })}</p>}
         {mode === "actual" ? (
           <div className="max-w-xs">
             <SelectField label={t("federal.year")} value={String(year)} onChange={(y) => setYear(Number(y))} options={[...actualYears].reverse().map((y) => ({ value: String(y.year), label: String(y.year) }))} />

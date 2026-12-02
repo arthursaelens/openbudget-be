@@ -493,6 +493,8 @@
     "unit_mio": "€ miljoen",
     "unit_info": "Het bbp is een ESR-cijfer (Eurostat) en dient hier enkel als maatstaf voor deze federale kasbedragen; de bevolking (1 januari) komt ook van Eurostat. De federale bedragen zelf blijven kasbasis en worden niet met Eurostat-uitgaven gecombineerd.",
     "unit_missing": "Voor {year} is er geen inwonersaantal of bbp beschikbaar: er wordt niets geëxtrapoleerd.",
+    "unit_fallback_population": "Bevolking op 1 januari {used} gebruikt ({year} nog niet beschikbaar bij Eurostat).",
+    "unit_fallback_gdp": "Bbp van {used} gebruikt ({year} nog niet beschikbaar bij Eurostat).",
     "vs_initial_year": "{pct} t.o.v. initieel {year}",
     "legend_bar_actual": "Werkelijk {year}",
     "note_versions": "Initieel: {initial}; aangepast: {adjusted}; werkelijk: {actual}.",
