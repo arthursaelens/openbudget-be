@@ -1,3 +1,4 @@
+import yaml
 import json
 from pathlib import Path
 
@@ -47,3 +48,16 @@ def test_budget_versions_attributed_to_the_government_that_tabled_them():
     assert by[(2019, "provisional")]["government_ids"] == ["michel-ii"]
     assert by[(2021, "initial")]["government_ids"] == ["de-croo-i"]  # tabled 2020-11-13, not the 1 July government
     assert out["no_budget_years"][0]["year"] == 2027 and out["no_budget_years"][0]["status"] == "provisional_twelfths"
+
+
+def test_every_federal_year_has_a_budget_law_entry():
+    """A year with generated budget/expenditure data but no budget-laws.yaml entry silently drops out of the version dropdown."""
+    import re
+
+    root = Path(__file__).resolve().parents[2]
+    fed = root / "data" / "generated" / "federal"
+    years = {int(m.group(1)) for p in fed.glob("*.json") if (m := re.fullmatch(r"(?:budget|expenditure)-(\d{4})\.json", p.name))}
+    laws = yaml.safe_load((root / "content" / "budget-laws.yaml").read_text())
+    covered = {x["year"] for x in laws.get("budget_laws", [])} | {x["year"] for x in laws.get("no_budget_years", [])}
+    assert years, "no federal year files found"
+    assert not years - covered, f"years with data but no budget-law entry: {sorted(years - covered)}"
