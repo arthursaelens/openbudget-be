@@ -12,6 +12,7 @@ export function generateStaticParams() {
 const SUB = {
   nl: "Bronnen: Eurostat · Federaal Planbureau · Rekenhof",
   fr: "Sources : Eurostat · Bureau fédéral du Plan · Cour des comptes",
+  de: "Quellen: Eurostat · Föderales Planbüro · Rechnungshof",
   en: "Sources: Eurostat · Federal Planning Bureau · Court of Audit",
 } as const;
 

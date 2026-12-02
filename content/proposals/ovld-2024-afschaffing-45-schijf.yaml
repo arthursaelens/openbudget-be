@@ -3,10 +3,12 @@ title:
   nl: Werken meer laten lonen door de afschaffing van de 45%-schijf
   fr: Faire mieux payer le travail par la suppression de la tranche de 45% (Open Vld)
   en: '"Making work pay more by abolishing the 45% bracket" (Open Vld)'
+  de: "„Arbeit stärker lohnen durch Abschaffung der 45-%-Stufe“ (Open Vld)"
 summary:
   nl: De 45%-schijf van de personenbelasting wordt in 4 gelijke stappen (2025-2028) afgeschaft door de 40%-schijf door te trekken tot 48.320 euro.
   fr: La tranche de 45% de l'impôt des personnes physiques est supprimée en 4 étapes égales (2025-2028) en prolongeant la tranche de 40% jusqu'à 48.320 euros.
   en: The 45% personal income tax bracket is abolished in 4 equal steps (2025-2028) by extending the 40% bracket up to EUR 48,320.
+  de: "Die 45-%-Stufe der Einkommensteuer wird in 4 gleichen Schritten (2025-2028) abgeschafft, indem die 40-%-Stufe bis 48.320 EUR verlängert wird."
 proposers:
 - actor: open-vld
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) -578 -1156 -1734 -2312 -2312
   source_location: Measure fiche 101, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -2312 mio €

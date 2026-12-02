@@ -3,10 +3,12 @@ title:
   nl: Globalisering van financiële inkomsten en belasting op reële huurinkomsten
   fr: Globalisation des revenus financiers et taxation des loyers réels
   en: '"Globalisation of financial income and taxation of actual rents" (DéFI)'
+  de: "„Globalisierung der Finanzeinkünfte und Besteuerung der tatsächlichen Mieten“ (DéFI)"
 summary:
   nl: Globalisering van inkomsten voor de belasting met reële huurinkomsten en aftrek van eigenaarslasten; het FPB past het tarief van 49% enkel toe op interesten en dividenden.
   fr: Globalisation des revenus pour le calcul de l'impôt avec prise en compte des loyers réels et d'une déduction des charges de propriétaire; le BFP applique le taux de 49% aux seuls intérêts et dividendes.
   en: Globalisation of income for tax purposes, including actual rents and a deduction for owner's costs; the FPB applies the 49% rate to interest and dividends only.
+  de: "Globalisierung der Einkünfte für steuerliche Zwecke, einschließlich tatsächlicher Mieten und eines Abzugs für Eigentümerkosten; das Planbüro wendet den Satz von 49 % nur auf Zinsen und Dividenden an."
 proposers:
 - actor: defi
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Impulsion budgétaire (mio €) 6369 6369 6369 6369 6369
   source_location: Measure fiche 105, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 6369 mio €

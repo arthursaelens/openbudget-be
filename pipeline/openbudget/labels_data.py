@@ -85,8 +85,8 @@ COFOG_NL = {
 }
 
 
-def L(nl, fr, en):
-    return {"nl": nl, "fr": fr, "en": en}
+def L(nl, fr, en, de=None):
+    return {"nl": nl, "fr": fr, "en": en, "de": de}
 
 
 SECTOR = {
@@ -142,3 +142,29 @@ NA_ITEM = {
     "TR": L("Totale ontvangsten", "Recettes totales", "Total revenue"),
     "B1GQ": L("Bruto binnenlands product (bbp)", "Produit intérieur brut (PIB)", "Gross domestic product (GDP)"),
 }
+
+
+# German labels (hand-written; COFOG DE comes from Eurostat). Applied below to every L() entry.
+_DE = {
+    "S13": "Staat", "S1311": "Zentralstaat (Föderalstaat)", "S1312": "Gemeinschaften und Regionen (Länder)",
+    "S1313": "Lokale Gebietskörperschaften", "S1314": "Sozialversicherung",
+    "BE": "Belgien", "NL": "Niederlande", "DK": "Dänemark", "AT": "Österreich", "DE": "Deutschland",
+    "SE": "Schweden", "EU27_2020": "Europäische Union (27 Länder)",
+    "TR": "Gesamteinnahmen", "D2": "Produktions- und Importabgaben", "D211": "Mehrwertsteuer (MwSt.)",
+    "D214A": "Verbrauchsteuern und Akzisen", "D214": "Gütersteuern (ohne MwSt. und Importabgaben)",
+    "D29": "Sonstige Produktionsabgaben", "D5": "Laufende Einkommen- und Vermögensteuern",
+    "D51": "Einkommensteuern", "D51A": "Einkommensteuer der privaten Haushalte", "D51B": "Körperschaftsteuer",
+    "D59": "Sonstige laufende Steuern", "D61": "Nettosozialbeiträge", "D611": "Sozialbeiträge der Arbeitgeber",
+    "D613": "Sozialbeiträge der privaten Haushalte", "D91": "Vermögensteuern (Kapitalsteuern)",
+    "D4REC": "Vermögenseinkommen", "P11_P12_P131": "Verkäufe und Marktproduktion",
+    "OTHER_REV": "Sonstige Einnahmen (Restposten)",
+    "D1": "Arbeitnehmerentgelt", "D62": "Monetäre Sozialleistungen", "D632": "Soziale Sachleistungen über Marktproduzenten",
+    "D4": "Vermögenseinkommen (Ausgaben, überwiegend Zinsen)", "D41PAY": "Zinsausgaben",
+    "P51G": "Bruttoanlageinvestitionen", "B9": "Finanzierungssaldo (+) / Finanzierungsdefizit (-)",
+    "GD": "Konsolidierter Bruttoschuldenstand des Staates", "TE": "Gesamtausgaben",
+    "B1GQ": "Bruttoinlandsprodukt (BIP)",
+}
+_DE["TR_NA"] = _DE["TR"]
+for _d in (SECTOR, GEO, NA_ITEM, *({c: lab} for c, (_, lab) in REVENUE.items())):
+    for _c, _lab in _d.items():
+        _lab["de"] = _DE[_c]

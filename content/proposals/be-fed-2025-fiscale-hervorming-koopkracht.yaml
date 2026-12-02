@@ -3,10 +3,12 @@ title:
   nl: Fiscale hervorming om werk te laten lonen (koopkracht werknemers)
   fr: Réforme fiscale pour valoriser le travail (pouvoir d'achat des travailleurs)
   en: Tax reform to make work pay (employees' purchasing power) (federal government agreement)
+  de: "Steuerreform zur Stärkung der Kaufkraft von Arbeitnehmern (Arbeit muss sich lohnen) (Regierungsabkommen der Föderalregierung)"
 summary:
   nl: Maatregelen om de koopkracht van werknemers te verhogen (ongeveer 100 euro per maand voor een alleenstaande), grotendeels pas in 2029 volledig doorgevoerd.
   fr: Mesures destinées à augmenter le pouvoir d'achat des travailleurs (environ 100 euros par mois pour un isolé), largement concrétisées seulement en 2029.
   en: Measures to raise employees' purchasing power (about EUR 100 per month for a single person), largely taking full effect only in 2029.
+  de: "Maßnahmen zur Stärkung der Kaufkraft von Arbeitnehmern (rund 100 EUR pro Monat für eine alleinstehende Person), die größtenteils erst 2029 voll wirksam werden."
 proposers:
 - actor: federal-government
   role: government
@@ -41,6 +43,7 @@ estimates:
     nl: 'Raming van de regering: 4,6 van de beoogde 5,5 miljard euro koopkrachtmaatregelen valt in 2029; de maatregelen moesten nog wetgevend bekrachtigd worden.'
     fr: 'Estimation du gouvernement: 4,6 des 5,5 milliards d''euros prévus pour le pouvoir d''achat tombent en 2029; les mesures devaient encore être consacrées par la loi.'
     en: 'Government estimate: EUR 4.6 of the targeted EUR 5.5 billion purchasing-power measures falls in 2029; the measures still had to be enacted into law.'
+    de: "Schätzung der Regierung: Von den angestrebten 5,5 Mrd. EUR für Kaufkraftmaßnahmen fallen 4,6 Mrd. EUR auf das Jahr 2029; die Maßnahmen mussten noch gesetzlich verankert werden."
   quote: worden in 2029 (4,6 van de vooropgestelde 5,5 miljard euro)
   source_location: Sectie 1.1 (c), printed p. 18 (DOC 56 0853/004)
   amount_in_source: 4,6 miljard euro

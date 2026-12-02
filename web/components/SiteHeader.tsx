@@ -52,7 +52,7 @@ function ThemeToggle() {
 export function SiteHeader() {
   const { locale, t } = useI18n();
   const pathname = usePathname() ?? `/${locale}/`;
-  const rest = pathname.replace(/^\/(nl|fr|en)(?=\/|$)/, "");
+  const rest = pathname.replace(/^\/(nl|fr|de|en)(?=\/|$)/, "");
   const restWithSlash = rest === "" ? "/" : rest;
   return (
     <header className="border-b border-line bg-surface">

@@ -3,10 +3,12 @@ title:
   nl: Lastenverlaging op arbeid - luik hervorming belastingschijven
   fr: Baisse des charges sur le travail - volet réforme des tranches d'imposition (CD&V)
   en: '"Lowering the burden on labour - tax bracket reform" (CD&V)'
+  de: "„Die Belastung der Arbeit senken – Reform der Steuerstufen“ (CD&V)"
 summary:
   nl: Belastingvrije som naar 13.500 euro, verbreding van de 45%-schijf tot 60.000 euro, en aanpassing van de belastingvermindering voor vervangingsinkomens; gefaseerd 2025-2027.
   fr: Quotité exemptée portée à 13.500 euros, élargissement de la tranche de 45% jusqu'à 60.000 euros et adaptation de la réduction d'impôt sur les revenus de remplacement; phasage 2025-2027.
   en: Tax-free allowance raised to EUR 13,500, the 45% bracket widened to EUR 60,000 and the tax reduction for replacement incomes adjusted; phased over 2025-2027.
+  de: "Steuerfreibetrag auf 13.500 EUR angehoben, die 45-%-Stufe auf 60.000 EUR ausgeweitet und die Steuerermäßigung für Ersatzeinkommen angepasst; schrittweise über 2025-2027."
 proposers:
 - actor: cd-v
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) -4417 -4873 -5649 -5649 -5649
   source_location: Measure fiche 104, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -5649 mio €

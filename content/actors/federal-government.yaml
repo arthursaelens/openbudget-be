@@ -1,7 +1,15 @@
 id: federal-government
 type: government
-name: Federal government (De Wever government, 2025-)
-short: Federal gov.
+name:
+  nl: "Federale regering (regering-De Wever, 2025-)"
+  fr: "Gouvernement fédéral (gouvernement De Wever, 2025-)"
+  de: "Föderalregierung (Regierung De Wever, 2025-)"
+  en: "Federal government (De Wever government, 2025-)"
+short:
+  nl: "Federale reg."
+  fr: "Gouv. fédéral"
+  de: "Föderalreg."
+  en: "Federal gov."
 language_community: national
 color: '#4A5A6A'
 website: https://www.belgium.be

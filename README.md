@@ -24,8 +24,8 @@ These rules apply to every new page or feature. CI (`.github/workflows/web.yml`)
 ### SEO
 
 - Every page calls `pageMetadata()` from `web/lib/seo.ts` in `generateMetadata`: unique title
-  (≤ 60 chars), description (120–160 chars), canonical URL, hreflang for nl/fr/en + `x-default`.
-- Titles and descriptions live in `web/messages/*.json` under `seo.*`, in all three languages.
+  (≤ 60 chars), description (120–160 chars), canonical URL, hreflang for nl/fr/de/en + `x-default`.
+- Titles and descriptions live in `web/messages/*.json` under `seo.*`, in all four languages (nl, fr, de, en).
   Write them for what people search for, in their own words ("staatsschuld", "dette publique"),
   without keyword stuffing and without political framing.
 - The same pages exist in all three locales (`dynamicParams = false`); never add a page in one
@@ -59,7 +59,7 @@ These rules apply to every new page or feature. CI (`.github/workflows/web.yml`)
 - Analytics only cookieless and aggregate: Cloudflare Web Analytics (enabled with
   `NEXT_PUBLIC_CF_BEACON_TOKEN`) and Google Search Console; both described on the privacy page.
 - Anything that adds processing of personal data (forms, comments, newsletter, new third-party
-  request) needs an update of the privacy page in all three languages **before** it ships.
+  request) needs an update of the privacy page in all four languages **before** it ships.
 - Security headers and CSP are in `web/customHttp.yml`; a new external origin must be
   added to the CSP explicitly.
 

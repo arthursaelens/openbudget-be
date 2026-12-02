@@ -105,9 +105,9 @@ def fetch_all(refresh: bool = False, offline: bool = False, workers: int = 4) ->
 
 
 def fetch_cofog_labels(refresh: bool = False, offline: bool = False) -> dict[str, dict[str, str]]:
-    """Official COFOG labels (Eurostat) in EN and FR: {lang: {code: label}}."""
+    """Official COFOG labels (Eurostat) in EN, FR and DE: {lang: {code: label}}."""
     res = {}
-    for lang in ("EN", "FR"):
+    for lang in ("EN", "FR", "DE"):
         js = fetch_json("gov_10a_exp", dict(geo="BE", sector="S13", na_item="TE", unit="PC_GDP", time="2024"),
                         since=None, lang=lang, refresh=refresh, offline=offline)
         res[lang.lower()] = decode(js).dim_labels("cofog99")

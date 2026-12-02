@@ -59,6 +59,7 @@ export function barValue(v: number | null): number | null {
 const PER: Record<Locale, (n: string) => string> = {
   nl: (n) => `€${n} per inwoner`,
   fr: (n) => `${n} € par habitant`,
+  de: (n) => `${n} € pro Einwohner`,
   en: (n) => `€${n} per inhabitant`,
 };
 

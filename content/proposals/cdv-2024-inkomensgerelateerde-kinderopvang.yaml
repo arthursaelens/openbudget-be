@@ -3,10 +3,12 @@ title:
   nl: Versterking inkomensgerelateerde kinderopvang
   fr: Renforcement de l'accueil d'enfants lié au revenu (CD&V)
   en: '"Strengthening income-related childcare" (CD&V)'
+  de: "„Einkommensabhängige Kinderbetreuung stärken“ (CD&V)"
 summary:
   nl: Tegen 2029 alle T1-plaatsen omzetten naar T2-plaatsen (met inkomenstarief), 10.000 extra T2-plaatsen en een lagere kindratio (1 begeleider per 5 kinderen).
   fr: D'ici 2029, conversion de toutes les places T1 en places T2 (tarif lié au revenu), 10.000 places T2 supplémentaires et réduction du ratio enfants/accompagnant à 1/5.
   en: By 2029 convert all T1 childcare places to T2 (income-based tariff), create 10,000 extra T2 places and lower the child-staff ratio to 1/5.
+  de: "Bis 2029 alle Betreuungsplätze des Tarifs T1 in T2 (einkommensabhängiger Tarif) umwandeln, 10.000 zusätzliche T2-Plätze schaffen und den Betreuungsschlüssel auf 1/5 senken."
 proposers:
 - actor: cd-v
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) -73 -145 -218 -382 -730
   source_location: Measure fiche 301, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -730 mio €

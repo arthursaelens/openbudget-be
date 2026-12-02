@@ -3,10 +3,12 @@ title:
   nl: Bijdrage op grote nettovermogens boven 1 miljoen euro
   fr: Contribution des gros patrimoines nets supérieurs à 1 million d'euros
   en: '"Contribution on large net fortunes above EUR 1 million" (Ecolo)'
+  de: "„Beitrag auf große Nettovermögen über 1 Million EUR“ (Ecolo)"
 summary:
   nl: Belasting van 0,5% tot 2% op nettovermogen boven 1 miljoen euro, met vrijstelling van de hoofdwoning, beroepsactiva en landbouwgrond en -uitrusting; vanaf 2025.
   fr: Imposition de 0,5% à 2% des patrimoines nets supérieurs à 1 million d'euros, avec exonération de l'habitation principale, des biens professionnels et des terres et outils des agriculteurs; dès 2025.
   en: Tax of 0.5% to 2% on net wealth above EUR 1 million, exempting the main home, professional assets and farmers' land and tools; from 2025.
+  de: "Steuer von 0,5 % bis 2 % auf Nettovermögen über 1 Mio. EUR, ausgenommen Hauptwohnsitz, Betriebsvermögen sowie Land und Geräte von Landwirten; ab 2025."
 proposers:
 - actor: ecolo
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Impulsion budgétaire (mio €) 3658 3658 3658 3658 3658
   source_location: Measure fiche 103, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 3658 mio €

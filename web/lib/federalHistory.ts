@@ -7,7 +7,7 @@ import type { FedYear } from "./federal";
 import { pctRange } from "./fedRange";
 import { pctChange } from "./history";
 
-type L3 = { nl: string; fr: string; en: string };
+type L3 = { nl: string; fr: string; de?: string; en: string };
 export type Excluded = "repayment" | "securities" | "financial" | null;
 export type HistKind = "initial" | "adjusted" | "provisional";
 export const HIST_KINDS: HistKind[] = ["initial", "adjusted", "provisional"];

@@ -5,18 +5,126 @@
   "description": "A party, government, institution or politician referenced by proposals (content/actors/<id>.yaml).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "type", "name", "short", "language_community", "color", "website"],
+  "required": [
+    "id",
+    "type",
+    "name",
+    "short",
+    "language_community",
+    "color",
+    "website"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Equals the filename without .yaml" },
-    "type": { "enum": ["party", "government", "institution", "politician"] },
-    "name": { "type": "string", "minLength": 1 },
-    "short": { "type": "string", "minLength": 1 },
-    "language_community": { "enum": ["nl", "fr", "de", "national"] },
-    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
-    "website": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Equals the filename without .yaml"
+    },
+    "type": {
+      "enum": [
+        "party",
+        "government",
+        "institution",
+        "politician"
+      ]
+    },
+    "name": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "A proper name that is the same in every language (e.g. a party name)."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nl",
+            "fr",
+            "de",
+            "en"
+          ],
+          "properties": {
+            "nl": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fr": {
+              "type": "string",
+              "minLength": 1
+            },
+            "de": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "short": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "A proper name that is the same in every language (e.g. a party name)."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nl",
+            "fr",
+            "de",
+            "en"
+          ],
+          "properties": {
+            "nl": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fr": {
+              "type": "string",
+              "minLength": 1
+            },
+            "de": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "language_community": {
+      "enum": [
+        "nl",
+        "fr",
+        "de",
+        "national"
+      ]
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "website": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
     "members_of": {
       "type": "array",
-      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
       "description": "Actor ids: parties in a government, or the party/parties a politician belongs to."
     }
   }

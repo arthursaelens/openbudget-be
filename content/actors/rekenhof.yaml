@@ -1,7 +1,15 @@
 id: rekenhof
 type: institution
-name: Rekenhof / Cour des comptes
-short: Rekenhof
+name:
+  nl: "Rekenhof"
+  fr: "Cour des comptes"
+  de: "Rechnungshof"
+  en: "Court of Audit"
+short:
+  nl: "Rekenhof"
+  fr: "Cour des comptes"
+  de: "Rechnungshof"
+  en: "Court of Audit"
 language_community: national
 color: '#6B5B3E'
 website: https://www.ccrek.be

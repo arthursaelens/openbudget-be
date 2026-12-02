@@ -399,11 +399,11 @@ def build_year(year: int, files: list[dict]) -> dict | None:
         lab = SECTION_LABELS.get(scode)
         src_lab = label_of("section", scode[:2])
         if lab:
-            label, basis = {"nl": lab[0], "fr": lab[1], "en": lab[2]}, "manual"
+            label, basis = {"nl": lab[0], "fr": lab[1], "en": lab[2], "de": lab[1]}, "manual"
         elif src_lab:
-            label, basis = {**src_lab, "en": src_lab["fr"]}, "source"
+            label, basis = {**src_lab, "en": src_lab["fr"], "de": src_lab["fr"]}, "source"
         else:
-            label, basis = {"nl": f"Sectie {scode}", "fr": f"Section {scode}", "en": f"Section {scode}"}, "code"
+            label, basis = {"nl": f"Sectie {scode}", "fr": f"Section {scode}", "en": f"Section {scode}", "de": f"Sektion {scode}"}, "code"
         sec_items = [a for p in progs for a in p["allocations"]]
         out_sections.append({
             "code": scode, "label": label, "label_basis": basis, "source_label": src_lab,
@@ -457,7 +457,7 @@ def _debt_components(items: list[dict]) -> list[dict]:
         interest = a["code"][6:8] == "21"
         key = "interest" if interest else a["label"]["fr"] + "|" + a["label"]["nl"]
         c = comps.setdefault(key, {"kind": "interest" if interest else "other",
-                                   "label": {"nl": "Intresten", "fr": "Intérêts", "en": "Interest"} if interest else dict(a["label"]),
+                                   "label": {"nl": "Intresten", "fr": "Intérêts", "en": "Interest", "de": "Zinsen"} if interest else dict(a["label"]),
                                    **{f"{m}_keur": 0 for m in MEASURES}})
         for m in MEASURES:
             c[f"{m}_keur"] += a[f"{m}_keur"]

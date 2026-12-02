@@ -3,10 +3,12 @@ title:
   nl: Beperking van de werkloosheidsuitkeringen in de tijd en versterkte degressiviteit
   fr: Limitation des allocations de chômage dans le temps et dégressivité renforcée
   en: Time limit on unemployment benefits and stronger degressivity (federal government agreement)
+  de: "Zeitliche Begrenzung des Arbeitslosengeldes und stärkere Degressivität (Regierungsabkommen der Föderalregierung)"
 summary:
   nl: Werkloosheidsuitkeringen worden vanaf 1 januari 2026 beperkt tot maximaal 24 maanden (twee periodes) met versterkte degressiviteit; uitzonderingen o.a. vanaf 55 jaar met een loopbaan van minstens 31 jaar.
   fr: Les allocations de chômage seraient limitées à 24 mois maximum (deux périodes) dès le 1er janvier 2026 avec dégressivité renforcée; exceptions notamment dès 55 ans avec une carrière d'au moins 31 ans.
   en: Unemployment benefits are limited to at most 24 months (two periods) from 1 January 2026 with stronger degressivity; exceptions include people aged 55+ with a career of at least 31 years.
+  de: "Das Arbeitslosengeld wird ab dem 1. Januar 2026 auf höchstens 24 Monate (zwei Zeiträume) begrenzt, bei stärkerer Degressivität; Ausnahmen gelten unter anderem für Personen ab 55 Jahren mit einer Laufbahn von mindestens 31 Jahren."
 proposers:
 - actor: federal-government
   role: government
@@ -40,6 +42,7 @@ estimates:
     nl: Raming van de regering (begrotingsnotificaties); het Rekenhof kon geen informatie verkrijgen over onrechtstreekse effecten (bv. meer leefloon).
     fr: Estimation du gouvernement (notifications budgétaires); la Cour des comptes n'a pu obtenir d'information sur les effets indirects (p. ex. plus de revenus d'intégration).
     en: Government estimate (budget notifications); the Court of Audit could not obtain information on indirect effects (e.g. more social-assistance claims).
+    de: "Schätzung der Regierung (Haushaltsnotifizierungen); der Rechnungshof konnte keine Informationen zu indirekten Effekten (z. B. mehr Anträge auf Sozialhilfe) erhalten."
   quote: zou in 2029 op kruissnelheid komen met 1.917 miljoen euro
   source_location: Section 3.2.1 C "Budgettair rendement", printed p. 76 (DOC 56 0853/004)
   amount_in_source: 1.917 miljoen euro
@@ -55,6 +58,7 @@ estimates:
     nl: Het FPB-resultaat van maart 2025 wordt hier weergegeven zoals vermeld door het Rekenhof, niet rechtstreeks uit een FPB-publicatie.
     fr: Résultat du BFP de mars 2025 tel que rapporté par la Cour des comptes, et non directement depuis une publication du BFP.
     en: FPB's March 2025 result as reported by the Rekenhof, not taken directly from an FPB publication.
+    de: "Ergebnis des Föderalen Planbüros vom März 2025, wie vom Rechnungshof berichtet, nicht unmittelbar einer Veröffentlichung des Planbüros entnommen."
   quote: Die raming bevestigde het bedrag van 1.917 miljoen euro
   source_location: Section 3.2.1 C, printed p. 76-77 (FPB estimate of March 2025 as reported by the Rekenhof)
   amount_in_source: 1.917 miljoen euro

@@ -3,10 +3,12 @@ title:
   nl: Gratis gezonde schoolmaaltijd in het kleuter- en lager onderwijs
   fr: Repas scolaire sain gratuit dans l'enseignement maternel et primaire (Vooruit)
   en: '"Free healthy school meal in nursery and primary education" (Vooruit)'
+  de: "„Kostenlose gesunde Schulmahlzeit in Kindergarten und Grundschule“ (Vooruit)"
 summary:
   nl: Een gratis gezonde maaltijd in kleuter- en lager onderwijs, uitgaande van 85% deelname en 4 dagen per week; start 1 september 2024.
   fr: Un repas sain gratuit dans l'enseignement maternel et primaire, sur base de 85% de participation et 4 jours par semaine; début le 1er septembre 2024.
   en: A free healthy meal in nursery and primary school, assuming 85% take-up and 4 days a week; start 1 September 2024.
+  de: "Eine kostenlose gesunde Mahlzeit in Kindergarten und Grundschule, bei angenommener Teilnahme von 85 % und 4 Tagen pro Woche; Beginn am 1. September 2024."
 proposers:
 - actor: vooruit
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) -260 -260 -260 -260 -260
   source_location: Measure fiche 301, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -260 mio €

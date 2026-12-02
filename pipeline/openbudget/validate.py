@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import config
 
-LANGS = ("nl", "fr", "en")
+LANGS = ("nl", "fr", "en", "de")
 
 
 def _load(p: Path):

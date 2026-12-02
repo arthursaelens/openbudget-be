@@ -3,10 +3,12 @@ title:
   nl: Besparing op bedrijfssubsidies
   fr: Économie sur les subventions aux entreprises (Vooruit)
   en: '"Savings on business subsidies" (Vooruit)'
+  de: "„Einsparungen bei Unternehmenssubventionen“ (Vooruit)"
 summary:
   nl: Rationalisering van bedrijfssubsidies, onder meer door de plusplannen +1 tot +3 in de tijd te beperken tot 24 maanden vanaf 1 januari 2025.
   fr: Rationalisation des subventions aux entreprises, notamment en limitant les plans plus +1 à +3 à 24 mois dès le 1er janvier 2025.
   en: Rationalisation of business subsidies, including limiting the Plusplan wage subsidies +1 to +3 to 24 months from 1 January 2025.
+  de: "Rationalisierung der Unternehmenssubventionen, darunter die Begrenzung der Lohnzuschüsse des Plusplans +1 bis +3 auf 24 Monate ab dem 1. Januar 2025."
 proposers:
 - actor: vooruit
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) 0 0 677 807 936
   source_location: Measure fiche 603, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 936 mio €

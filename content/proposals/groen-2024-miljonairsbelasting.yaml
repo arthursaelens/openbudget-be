@@ -3,10 +3,12 @@ title:
   nl: Een miljonairsbelasting op grote vermogens
   fr: Une taxe des millionnaires sur les grands patrimoines (Groen)
   en: '"A millionaire tax on large fortunes" (Groen)'
+  de: "„Eine Millionärssteuer auf große Vermögen“ (Groen)"
 summary:
   nl: 'De effectentaks wordt omgevormd tot een progressieve belasting op het nettovermogen: 0% tot 2,5 miljoen euro, daarna 0,4%, 0,8% en 1,2% vanaf 10 miljoen euro.'
   fr: 'La taxe sur les comptes-titres est transformée en impôt progressif sur le patrimoine net: 0% jusqu''à 2,5 millions d''euros, puis 0,4%, 0,8% et 1,2% à partir de 10 millions.'
   en: 'The securities-account tax is turned into a progressive tax on net wealth: 0% up to EUR 2.5 million, then 0.4%, 0.8% and 1.2% from EUR 10 million.'
+  de: "Die Wertpapierkontensteuer wird in eine progressive Steuer auf das Nettovermögen umgewandelt: 0 % bis 2,5 Mio. EUR, danach 0,4 %, 0,8 % und 1,2 % ab 10 Mio. EUR."
 proposers:
 - actor: groen
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) 2013 2013 2013 2013 2013
   source_location: Measure fiche 105, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 2013 mio €

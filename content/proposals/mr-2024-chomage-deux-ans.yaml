@@ -3,10 +3,12 @@ title:
   nl: Werkloosheidsuitkeringen beperkt tot twee jaar
   fr: Des allocations de chômage limitées à deux ans
   en: '"Unemployment benefits limited to two years" (MR)'
+  de: "„Arbeitslosengeld auf zwei Jahre begrenzt“ (MR)"
 summary:
   nl: De uitkeringen voor werkloosheid worden beperkt tot maximaal twee jaar, behalve voor werkzoekenden van 55 jaar en ouder; invoering op 1 januari 2026.
   fr: Le versement des allocations de chômage serait limité à deux ans maximum, sauf pour les demandeurs d'emploi de 55 ans et plus; entrée en vigueur au 1er janvier 2026.
   en: Unemployment benefits would be paid for at most two years, except for jobseekers aged 55 and over; start on 1 January 2026.
+  de: "Das Arbeitslosengeld würde höchstens zwei Jahre gezahlt, außer für Arbeitssuchende ab 55 Jahren; Beginn am 1. Januar 2026."
 proposers:
 - actor: mr
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Impulsion budgétaire (mio €) 0 1478 1478 1478 1478
   source_location: Measure fiche 201, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 1478 mio €

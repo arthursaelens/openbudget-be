@@ -3,10 +3,12 @@ title:
   nl: Het vermogen belasten
   fr: Taxer le patrimoine
   en: '"Taxing wealth" (PS)'
+  de: "„Vermögen besteuern“ (PS)"
 summary:
   nl: Progressieve belasting op nettovermogen vanaf 1,25 miljoen euro (tarieven van 0,40% tot 1,50%), zonder eigen woning en beroepsactiva.
   fr: Impôt progressif sur les patrimoines nets à partir de 1,25 million d'euros (taux de 0,40% à 1,50%), hors habitation et biens professionnels.
   en: Progressive tax on net wealth from EUR 1.25 million (rates from 0.40% to 1.50%), excluding the home and professional assets.
+  de: "Progressive Steuer auf das Nettovermögen ab 1,25 Mio. EUR (Sätze von 0,40 % bis 1,50 %), ohne Wohnung und Betriebsvermögen."
 proposers:
 - actor: ps
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Impulsion budgétaire (mio €) 7558 7558 7558 7558 7558
   source_location: Measure fiche 102, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 7558 mio €

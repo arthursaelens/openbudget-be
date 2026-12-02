@@ -25,6 +25,7 @@ describe("seo", () => {
     expect(languageAlternates("budget/")).toEqual({
       nl: "https://example.be/nl/budget/",
       fr: "https://example.be/fr/budget/",
+      de: "https://example.be/de/budget/",
       en: "https://example.be/en/budget/",
       "x-default": "https://example.be/",
     });

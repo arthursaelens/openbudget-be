@@ -6,6 +6,7 @@ governments:
       nl: Regering-De Wever
       fr: Gouvernement De Wever
       en: De Wever Government
+      de: "Regierung De Wever"
     start: 2025-02-03
     # In office: no end date.
     prime_minister: Bart De Wever
@@ -21,6 +22,7 @@ governments:
       nl: Regering-Michel I
       fr: Gouvernement Michel I
       en: Michel I Government
+      de: "Regierung Michel I"
     start: 2014-10-11
     # The source gives 9 December 2018 as the de facto end (N-VA left the government) and 21 December 2018 de jure.
     end: 2018-12-09
@@ -36,6 +38,7 @@ governments:
       nl: Regering-Michel II
       fr: Gouvernement Michel II
       en: Michel II Government
+      de: "Regierung Michel II"
     start: 2018-12-09
     end: 2019-10-27
     # The source gives 18 December 2018 as the resignation (accepted 21 December); a caretaker government afterwards.
@@ -54,6 +57,7 @@ governments:
       nl: Regering-Wilmès I
       fr: Gouvernement Wilmès I
       en: Wilmès I Government
+      de: "Regierung Wilmès I"
     start: 2019-10-27
     end: 2020-03-17
     # Caretaker minority government, continuation of Michel II (per the source).
@@ -71,6 +75,7 @@ governments:
       nl: Regering-Wilmès II
       fr: Gouvernement Wilmès II
       en: Wilmès II Government
+      de: "Regierung Wilmès II"
     start: 2020-03-17
     end: 2020-10-01
     # Minority government with emergency plenary powers granted by opposition parties (per the source); only the
@@ -89,6 +94,7 @@ governments:
       nl: Regering-De Croo
       fr: Gouvernement De Croo
       en: De Croo Government ("Vivaldi" coalition)
+      de: "Regierung De Croo („Vivaldi“-Koalition)"
     start: 2020-10-01
     end: 2025-02-03
     # The source gives 10 June 2024 as the date of the Prime Minister's resignation; the government then stayed on until 3 February 2025.

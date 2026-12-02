@@ -11,7 +11,7 @@ import type { RevenueRaw } from "./federalRevenue";
 import type { BalanceRaw } from "./federalBalance";
 import type { FederalBudgetRaw, FederalHistoryRaw } from "./federalHistory";
 
-export type Locale = "nl" | "fr" | "en";
+export type Locale = "nl" | "fr" | "de" | "en";
 export type L10n = Partial<Record<Locale, string>>;
 export type Unit = "pc_gdp" | "mio_eur" | "pc_tot";
 

@@ -3,10 +3,12 @@ title:
   nl: We vergroten het verschil werken en niet-werken door de belasting op arbeid te verlagen
   fr: Nous augmentons l'écart entre travailler et ne pas travailler en réduisant la fiscalité sur le travail (N-VA)
   en: '"We increase the difference between working and not working by lowering the tax on labour" (N-VA)'
+  de: "„Wir vergrößern den Unterschied zwischen Arbeiten und Nichtarbeiten durch niedrigere Steuern auf Arbeit“ (N-VA)"
 summary:
   nl: Volledige afschaffing van de bijzondere bijdrage voor de sociale zekerheid (BBSZ) vanaf 2025, volgens het verkiezingsprogramma van N-VA.
   fr: Suppression complète de la cotisation spéciale de sécurité sociale (CSSS) dès 2025, selon le programme électoral de la N-VA.
   en: Full abolition of the special social security contribution (BBSZ) from 2025, according to N-VA's election programme.
+  de: "Vollständige Abschaffung des besonderen Sozialversicherungsbeitrags (BBSZ) ab 2025 gemäß dem Wahlprogramm der N-VA."
 proposers:
 - actor: n-va
   role: author
@@ -29,6 +31,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) -1234 -1234 -1234 -1234 -1234
   source_location: Measure fiche 101, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -1234 mio €
