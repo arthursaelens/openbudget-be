@@ -4,6 +4,7 @@
  * Federal state only, cash basis: never combine with Eurostat/ESA figures. Pure helpers, safe for client and server.
  */
 import type { FedYear } from "./federal";
+import { pctRange } from "./fedRange";
 import { pctChange } from "./history";
 
 type L3 = { nl: string; fr: string; en: string };
@@ -84,11 +85,20 @@ export interface HistPoint {
   adjusted: number | null;
   provisional: number | null;
   realised: number | null;
+  /** upper bound when the actual is only known as a range (then `realised` is the lower bound) */
+  realisedHigh?: number | null;
   /** "line": budget and actual per basic allocation (BOSA files); "section": actual only per department (general account) */
   detail: "line" | "section";
 }
 
 const mio = (k: number | null | undefined) => (k === undefined || k === null ? null : k / 1000);
+
+/** Debt row (section 51) in a general-account year: actual lies between two bounds, million euro. Else null. */
+export function debtBounds(info: HistYearInfo | undefined, code: string, r: HistRow): { low: number; high: number } | null {
+  if (code !== "51" || !info?.actual || r.actual_cl_keur !== null) return null;
+  const d = info.actual.debt;
+  return d.securities_separable ? null : { low: d.included_excl_all_881700_keur / 1000, high: d.included_incl_securities_keur / 1000 };
+}
 
 /** Merge: years with a full BOSA file (per-line actuals) win; the history file fills earlier years. */
 export function mergedPoints(current: FedYear[], hist: FederalHistoryRaw | null, code: string): HistPoint[] {
@@ -96,13 +106,15 @@ export function mergedPoints(current: FedYear[], hist: FederalHistoryRaw | null,
   const row = hist?.sections.find((s) => s.code === code);
   for (const [y, r] of Object.entries(row?.years ?? {})) {
     const info = hist?.years.find((i) => i.year === Number(y));
+    const bounds = debtBounds(info, code, r);
     out.set(Number(y), {
       year: Number(y),
       initial: info?.budget.initial ? (mio(r.initial_cl_keur) ?? 0) : null,
       adjusted: info?.budget.adjusted ? (mio(r.adjusted_cl_keur) ?? 0) : null,
       provisional: info?.budget.provisional ? (mio(r.provisional_cl_keur) ?? 0) : null,
       // null when the source cannot separate this row (debt) or has no actual for the year
-      realised: info?.actual ? (r.actual_cl_keur === null ? null : (mio(r.actual_cl_keur) ?? 0)) : null,
+      realised: bounds ? bounds.low : info?.actual ? (r.actual_cl_keur === null ? null : (mio(r.actual_cl_keur) ?? 0)) : null,
+      realisedHigh: bounds?.high ?? null,
       detail: "section",
     });
   }
@@ -125,6 +137,13 @@ export function mergedPoints(current: FedYear[], hist: FederalHistoryRaw | null,
 export function vsBudget(p: HistPoint, base: HistKind): number | null {
   const b = p[base];
   return b !== null && b > 0 && p.realised !== null ? pctChange(p.realised, b) : null;
+}
+
+/** Actual vs a budget in %, as a range when the actual is one: [low, high]; null when not computable. */
+export function vsBudgetRange(p: HistPoint, base: HistKind): { low: number; high: number } | null {
+  const b = p[base];
+  if (b === null || !(b > 0) || p.realised === null) return null;
+  return pctRange({ low: p.realised, high: p.realisedHigh ?? p.realised }, b);
 }
 
 /** The budget the year actually ran on: adjusted, else initial, else the provisional credits. */
@@ -159,17 +178,19 @@ export function budgetVersionSections(
   b: FederalBudgetRaw,
   kind: HistKind,
   hist: FederalHistoryRaw | null,
-): { code: string; label: L3; excluded: Excluded; amount: number; realised: number | null; sourceSections: string[] }[] {
+): { code: string; label: L3; excluded: Excluded; amount: number; realised: number | null; realisedHigh: number | null; sourceSections: string[] }[] {
   const year = String(b.year);
   return b.sections
     .map((s) => {
       const h = hist?.sections.find((x) => x.code === s.code)?.years[year];
+      const bounds = h ? debtBounds(hist?.years.find((i) => i.year === b.year), s.code, h) : null;
       return {
         code: s.code,
         label: s.label,
         excluded: s.excluded,
         amount: ((s[`${kind}_cl_keur`] as number | undefined) ?? 0) / 1000,
-        realised: h?.actual_cl_keur !== undefined && h.actual_cl_keur !== null ? h.actual_cl_keur / 1000 : null,
+        realised: bounds ? bounds.low : h?.actual_cl_keur !== undefined && h.actual_cl_keur !== null ? h.actual_cl_keur / 1000 : null,
+        realisedHigh: bounds?.high ?? null,
         sourceSections: s.source_sections,
       };
     })
@@ -186,9 +207,12 @@ const k2m = (r: KeurRow, key: string) => ((r[key] as number | undefined) ?? 0) /
 export function budgetYearView(b: FederalBudgetRaw, hist: FederalHistoryRaw | null): FedYear {
   const info = hist?.years.find((y) => y.year === b.year);
   const level: "section" | "none" = info?.actual ? "section" : "none";
-  const actualOf = (code: string): { realised: number; realisedUnknown?: boolean } => {
-    const v = hist?.sections.find((s) => s.code === code)?.years[String(b.year)]?.actual_cl_keur;
+  const actualOf = (code: string): { realised: number; realisedUnknown?: boolean; realisedHigh?: number } => {
+    const row = hist?.sections.find((s) => s.code === code)?.years[String(b.year)];
+    const v = row?.actual_cl_keur;
     if (level === "none") return { realised: 0 };
+    const bounds = row ? debtBounds(info, code, row) : null;
+    if (bounds) return { realised: bounds.low, realisedHigh: bounds.high };
     return v === null || v === undefined ? { realised: 0, realisedUnknown: v === null } : { realised: v / 1000 };
   };
   const src = (k: HistKind) => {

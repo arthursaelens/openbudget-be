@@ -550,6 +550,13 @@
     "balance_deficit_smaller_vs_initial": "tekort {pct} kleiner t.o.v. initiële begroting",
     "balance_deficit_larger_vs_initial": "tekort {pct} groter t.o.v. initiële begroting",
     "balance_deficit_smaller_vs_initial_year": "tekort {pct} kleiner t.o.v. initieel {year}",
-    "balance_deficit_larger_vs_initial_year": "tekort {pct} groter t.o.v. initieel {year}"
+    "balance_deficit_larger_vs_initial_year": "tekort {pct} groter t.o.v. initieel {year}",
+    "vs_initial_budget_range": "{low} tot {high} t.o.v. initiële begroting",
+    "range_aria": "tussen {low} en {high}",
+    "range_info_debt": "De algemene rekening vermeldt aankopen van effecten niet apart; het werkelijke bedrag ligt tussen {low} en {high}. Het lichtere deel van de balk loopt van de ondergrens tot de bovengrens.",
+    "range_info_total": "Dit totaal is de som van de andere lijnen plus de schuldlijn, die alleen tussen twee grenzen bekend is: het werkelijke totaal ligt tussen {low} en {high}. De aandelen van de totalen zijn berekend tegen dat bereik, niet tegen een middelpunt.",
+    "legend_actual_low": "Werkelijk (ondergrens)",
+    "legend_actual_high": "Werkelijk (bovengrens)",
+    "range_pct": "{low} tot {high}"
   }
 }

@@ -550,6 +550,13 @@
     "balance_deficit_smaller_vs_initial": "deficit {pct} smaller than initial budget",
     "balance_deficit_larger_vs_initial": "deficit {pct} larger than initial budget",
     "balance_deficit_smaller_vs_initial_year": "deficit {pct} smaller than initial {year}",
-    "balance_deficit_larger_vs_initial_year": "deficit {pct} larger than initial {year}"
+    "balance_deficit_larger_vs_initial_year": "deficit {pct} larger than initial {year}",
+    "vs_initial_budget_range": "{low} to {high} vs initial budget",
+    "range_aria": "between {low} and {high}",
+    "range_info_debt": "The general account does not report purchases of securities separately; the actual is between {low} and {high}. The lighter part of the bar runs from the lower to the upper bound.",
+    "range_info_total": "This total is the sum of the other rows plus the debt row, which is only known between two bounds: the actual total is between {low} and {high}. Shares of the total are computed against that range, not against a midpoint.",
+    "legend_actual_low": "Actual (lower bound)",
+    "legend_actual_high": "Actual (upper bound)",
+    "range_pct": "{low} to {high}"
   }
 }

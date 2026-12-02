@@ -5,6 +5,7 @@ import { extent } from "@/lib/budget";
 import { formatDate, formatNumber, formatPct } from "@/lib/format";
 import { formatSignedUnit, formatUnit, unitFactor, type FedUnit, type Yardstick } from "@/lib/fedUnits";
 import { pctChange } from "@/lib/history";
+import { formatRange, isRange, pctRange, shareRange } from "@/lib/fedRange";
 import type { BalanceRaw } from "@/lib/federalBalance";
 import type { RevenueYear } from "@/lib/federalRevenue";
 import { budgetOf, dominantIncrease, excludedAmounts, fedLabel, notableDeviation, realisedVs, sortRows, sumSections, topContributors, versionSlug, type FedGov, type FedGovVersion, type FedLawRef, type FedProgramme, type FedSection, type FedYear, type Fig, type Version } from "@/lib/federal";
@@ -80,10 +81,19 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   const actualKnown = (f: Fig, depth: number) => level !== "none" && !f.realisedUnknown && (level === "line" || depth < 2);
   const actualOf = (f: Fig, depth: number): number | null => (actualKnown(f, depth) ? f.realised : null);
   const barOf = (f: Fig, depth = 1): number | null => (mode === "actual" ? actualOf(f, depth) : budgetOf(f, version));
+  // upper bound of an actual that is only known as a range (debt row and total in general-account years); `actualOf` is then the lower bound
+  const actualHighOf = (f: Fig, depth: number): number | null => {
+    const lo = actualOf(f, depth);
+    return lo !== null && isRange(lo, f.realisedHigh) ? f.realisedHigh : null;
+  };
+  const barHighOf = (f: Fig, depth = 1): number | null => (mode === "actual" ? actualHighOf(f, depth) : null);
 
   // unit: euro per inhabitant (default), % of GDP or million euro; a year without a yardstick value shows "–"
   const k = unitFactor(unit, view.year, yardstick);
   const money = (v: number | null) => (k === null || v === null ? "–" : formatUnit(v * k, unit, locale));
+  const moneyRange = (lo: number | null, hi: number | null) => (lo === null || hi === null || k === null ? money(lo) : formatRange(lo * k, hi * k, unit, locale));
+  /** actual as text: "X" or "X – Y" when only a range is known */
+  const actualText = (f: Fig, depth: number) => moneyRange(actualOf(f, depth), actualHighOf(f, depth) ?? actualOf(f, depth));
   const signedMoney = (v: number) => (k === null ? "–" : formatSignedUnit(v * k, unit, locale));
   const sc = (v: number | null) => (k === null || v === null ? null : v * k);
 
@@ -97,8 +107,13 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
     const sec = prevView.sections.find((x) => x.code === r.code.split(".")[0]);
     return sec?.programmes.find((x) => x.code === r.code) ?? null;
   };
-  const compare = (r: RowData): { pct: number | null; labelKey: string; year?: number } => {
-    if (mode === "actual") return { pct: actualKnown(r, r.depth) ? realisedVs(r, "initial") : null, labelKey: "federal.vs_initial_budget" };
+  const compare = (r: RowData): { pct: number | null; pctHigh?: number; labelKey: string; year?: number } => {
+    if (mode === "actual") {
+      const hi = actualHighOf(r, r.depth);
+      const rng = hi !== null ? pctRange({ low: r.realised, high: hi }, r.initial) : null;
+      if (rng) return { pct: rng.low, pctHigh: rng.high, labelKey: "federal.vs_initial_budget_range" };
+      return { pct: actualKnown(r, r.depth) && hi === null ? realisedVs(r, "initial") : null, labelKey: "federal.vs_initial_budget" };
+    }
     if (version === "provisional") return { pct: null, labelKey: "" };
     if (version === "adjusted") return { pct: r.initial > 0 ? pctChange(r.adjusted, r.initial) : null, labelKey: "federal.vs_initial_year", year: view.year };
     const prev = prevFig(r);
@@ -128,7 +143,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   }
   const domains = new Map<number, [number, number]>();
   for (const d of [0, 1, 2]) {
-    domains.set(d, extent(rows.filter((r) => r.depth === d).flatMap((r) => [sc(barOf(r, d)), sc(mode === "actual" ? r.initial : actualOf(r, d))])));
+    domains.set(d, extent(rows.filter((r) => r.depth === d).flatMap((r) => [sc(barOf(r, d)), sc(barHighOf(r, d)), sc(mode === "actual" ? r.initial : actualOf(r, d)), sc(mode === "actual" ? null : actualHighOf(r, d))])));
   }
 
   const notes = (r: RowData): ReactNode[] => {
@@ -151,6 +166,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
         </div>,
       );
     }
+    if (r.depth > 0 && mode === "actual" && actualHighOf(r, r.depth) !== null) out.push(<p key="range">{t("federal.range_info_debt", { low: money(r.realised), high: money(r.realisedHigh ?? r.realised) })}</p>);
     if (r.section?.code === "01") out.push(<p key="01">{t("federal.note_01")}</p>);
     if (r.section?.code === "06") out.push(<p key="06">{t("federal.note_06")}</p>);
     if (r.section && level === "line") {
@@ -177,7 +193,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
     if (r.depth > 0) {
       out.push(
         <p key="versions">
-          {t("federal.note_versions", { initial: money(r.initial), adjusted: money(r.adjusted), actual: money(actualOf(r, r.depth)) })}
+          {t("federal.note_versions", { initial: money(r.initial), adjusted: money(r.adjusted), actual: actualText(r, r.depth) })}
         </p>,
       );
     }
@@ -400,20 +416,35 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
               {rows.map((r) => {
                 const isRoot = r.depth === 0;
                 const marker = mode === "actual" ? (view.sources.initial ? r.initial : null) : actualOf(r, r.depth);
+                const markerHigh = mode === "actual" ? null : actualHighOf(r, r.depth);
                 const marks: PeerMark[] =
                   marker === null
                     ? []
-                    : [{ geo: mode === "actual" ? "INI" : "ACT", label: mode === "actual" ? vLabel("initial") : t("federal.legend_actual_short"), value: sc(marker), text: money(marker), style: "bar" }];
+                    : [
+                        { geo: mode === "actual" ? "INI" : "ACT", label: mode === "actual" ? vLabel("initial") : t("federal.legend_actual_short"), value: sc(marker), text: mode === "actual" ? money(marker) : actualText(r, r.depth), style: "bar" },
+                        ...(markerHigh !== null ? [{ geo: "ACT_HI", label: t("federal.legend_actual_short"), value: sc(markerHigh), text: actualText(r, r.depth), style: "bar-light" as const }] : []),
+                      ];
                 const cmp = compare(r);
                 const n = r.depth === 0 ? [] : notes(r);
                 const bar = barOf(r, r.depth);
                 const totBar = barOf(total, 0);
-                const share = bar !== null && totBar !== null && totBar > 0 && r.depth === 1 ? (bar / totBar) * 100 : null;
+                const barHigh = barHighOf(r, r.depth);
+                const totHigh = barHighOf(total, 0);
+                // share of the total: a range when the row or the total is one (never against a midpoint)
+                const shareR =
+                  bar !== null && totBar !== null && totBar > 0 && r.depth === 1
+                    ? totHigh !== null
+                      ? shareRange({ low: bar, high: barHigh ?? bar }, { low: totBar, high: totHigh })
+                      : { low: (bar / totBar) * 100, high: (bar / totBar) * 100 }
+                    : null;
+                const shareText = shareR === null ? null : formatPct(shareR.low, locale) === formatPct(shareR.high, locale) ? formatPct(shareR.low, locale) : `${formatNumber(shareR.low, locale, 1)} – ${formatPct(shareR.high, locale)}`;
+                const rangeText = bar !== null && barHigh !== null ? moneyRange(bar, barHigh) : null;
                 const hasProgs = r.depth === 1 && (r.section?.programmes.length ?? 0) > 0;
                 const expandable = hasProgs && (mode === "approved" || level === "line");
                 return (
                   <li key={`${r.depth}-${r.code}`} className={`px-3 py-2 ${isRoot ? "bg-surface2" : ""}`} style={{ paddingLeft: `${0.75 + Math.max(r.depth - 1, 0) * 1.25}rem` }}>
-                    <div className="grid gap-x-4 gap-y-1 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_minmax(0,11rem)] md:items-center">
+                    <div className="flex items-start gap-3">
+                    <div className="grid min-w-0 flex-1 gap-x-4 gap-y-1 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_minmax(0,11rem)] md:items-center">
                       <div className="flex items-start gap-2 text-sm">
                         {expandable ? (
                           <button
@@ -449,24 +480,43 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
                               {r.realisedUnknown && <p>{t("federal.total_unknown_info")}</p>}
                             </InfoToggle>
                           )}
-                          {r.depth === 1 && (
-                            <Link
-                              href={`/${locale}/federal/${r.code}/history/${mode === "approved" ? "?view=approved" : ""}`}
-                              aria-label={t("history.button_aria", { domain: r.name })}
-                              className="ml-2 inline-block rounded border border-line px-1.5 py-0.5 text-xs font-normal text-muted no-underline hover:bg-surface2 hover:text-ink"
-                            >
-                              {t("history.button")}
-                            </Link>
+                          {isRoot && mode === "actual" && barHigh !== null && bar !== null && (
+                            <InfoToggle label={t("federal.info_label", { name: r.name })}>
+                              <p>{t("federal.range_info_total", { low: money(bar), high: money(barHigh) })}</p>
+                            </InfoToggle>
                           )}
                         </span>
                       </div>
-                      <Track value={sc(bar)} peers={marks} domain={domains.get(r.depth) ?? [0, 1]} />
+                      <Track value={sc(bar)} valueHigh={sc(barHigh)} peers={marks} domain={domains.get(r.depth) ?? [0, 1]} />
                       <div className="tnum text-sm md:text-right">
-                        <span className="font-semibold">{money(bar)}</span>
-                        {share !== null && <span className="text-xs text-muted"> · {formatPct(share, locale)}</span>}
-                        {cmp.pct !== null && <span className="block text-xs text-muted">{t(cmp.labelKey, { pct: pct(cmp.pct), year: cmp.year ?? "" })}</span>}
+                        {rangeText !== null && bar !== null && barHigh !== null ? (
+                          <>
+                            <span className="font-semibold" aria-hidden="true">{rangeText}</span>
+                            <span className="sr-only">{t("federal.range_aria", { low: money(bar), high: money(barHigh) })}</span>
+                          </>
+                        ) : (
+                          <span className="font-semibold">{money(bar)}</span>
+                        )}
+                        {shareText !== null && <span className="text-xs text-muted"> · {shareText}</span>}
+                        {cmp.pct !== null && (
+                          <span className="block text-xs text-muted">
+                            {cmp.pctHigh !== undefined
+                              ? t(cmp.labelKey, { low: pct(cmp.pct), high: pct(cmp.pctHigh) })
+                              : t(cmp.labelKey, { pct: pct(cmp.pct), year: cmp.year ?? "" })}
+                          </span>
+                        )}
                         {marks[0] && <span className="sr-only">{marks[0].label}: {marks[0].text}</span>}
                       </div>
+                    </div>
+                    {r.depth === 1 && (
+                      <Link
+                        href={`/${locale}/federal/${r.code}/history/${mode === "approved" ? "?view=approved" : ""}`}
+                        aria-label={t("history.button_aria", { domain: r.name })}
+                        className="shrink-0 rounded border border-line px-1.5 py-0.5 text-xs font-normal text-muted no-underline hover:bg-surface2 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                      >
+                        {t("history.button")}
+                      </Link>
+                    )}
                     </div>
                   </li>
                 );

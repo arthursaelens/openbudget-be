@@ -6,6 +6,7 @@ import { extent } from "@/lib/budget";
 import type { Actor, BudgetLaw, Government, Locale } from "@/lib/data";
 import { fedLabel } from "@/lib/federal";
 import { budgetVersionSections, type FederalBudgetRaw, type FederalHistoryRaw, type HistKind } from "@/lib/federalHistory";
+import { formatRange, isRange } from "@/lib/fedRange";
 import { formatDate, formatEurMio, formatPct, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 
@@ -34,12 +35,20 @@ export function FederalOldVersion({
   const year = budget.year;
   const name = t("federal.version_name", { year, kind: t(`federal.kind_${kind}`) });
   const money = (v: number | null) => (v === null ? "–" : formatEurMio(v, locale));
+  const mioRange = (lo: number | null, hi: number | null | undefined) => (lo !== null && isRange(lo, hi) ? formatRange(lo, hi, "mio", locale) : money(lo));
   const all = budgetVersionSections(budget, kind, hist);
   const sections = all.filter((s) => !s.excluded);
   const total = sections.reduce((a, s) => a + s.amount, 0);
   const excluded = (k: "repayment" | "securities") => all.filter((s) => s.excluded === k).reduce((a, s) => a + s.amount, 0);
-  const dom = extent(sections.flatMap((s) => [s.amount, s.realised ?? 0]));
+  const dom = extent(sections.flatMap((s) => [s.amount, s.realised ?? 0, s.realisedHigh ?? 0]));
   const info = hist?.years.find((y) => y.year === year);
+  // total actual: known total, else other rows plus the debt range
+  const exact = info?.actual?.total_included_cl_keur;
+  const totalActual: { low: number; high: number } | null = info?.actual
+    ? exact != null
+      ? { low: exact / 1000, high: exact / 1000 }
+      : { low: info.actual.total_excl_debt_cl_keur / 1000 + info.actual.debt.included_excl_all_881700_keur / 1000, high: info.actual.total_excl_debt_cl_keur / 1000 + info.actual.debt.included_incl_securities_keur / 1000 }
+    : null;
   const src = budget.sources[kind];
   return (
     <>
@@ -85,17 +94,18 @@ export function FederalOldVersion({
             </span>
             <span className="tnum md:text-right">
               <span className="block text-xs text-muted">{t("federal.actual_ga")}</span>
-              {money(info?.actual?.total_included_cl_keur != null ? info.actual.total_included_cl_keur / 1000 : null)}
-              {info?.actual && info.actual.total_included_cl_keur == null && (
+              {totalActual ? (
+                <>
+                  <span aria-hidden="true">{mioRange(totalActual.low, totalActual.high)}</span>
+                  {isRange(totalActual.low, totalActual.high) && <span className="sr-only">{t("federal.range_aria", { low: money(totalActual.low), high: money(totalActual.high) })}</span>}
+                </>
+              ) : (
+                money(null)
+              )}
+              {info?.actual && totalActual && isRange(totalActual.low, totalActual.high) && (
                 <InfoToggle label={t("federal.info_label", { name: t("federal.actual_ga") })}>
-                  <p>
-                    {t("federal.actual_debt_unknown", {
-                      year,
-                      excl: money(info.actual.total_excl_debt_cl_keur / 1000),
-                      low: money(info.actual.debt.included_excl_all_881700_keur / 1000),
-                      high: money(info.actual.debt.included_incl_securities_keur / 1000),
-                    })}
-                  </p>
+                  <p>{t("federal.range_info_total", { low: money(totalActual.low), high: money(totalActual.high) })}</p>
+                  <p>{t("federal.history_debt_note")}</p>
                 </InfoToggle>
               )}
             </span>
@@ -108,12 +118,31 @@ export function FederalOldVersion({
                   <span className="block text-xs text-muted">{t("federal.merged_from", { codes: s.sourceSections.join(", ") })}</span>
                 )}
               </span>
-              <Track value={s.amount} peers={s.realised !== null ? [{ geo: "ACT", label: t("federal.actual_ga"), value: s.realised, text: money(s.realised), style: "bar" }] : []} domain={dom} />
+              <Track
+                value={s.amount}
+                peers={[
+                  ...(s.realised !== null ? [{ geo: "ACT", label: t("federal.actual_ga"), value: s.realised, text: mioRange(s.realised, s.realisedHigh), style: "bar" as const }] : []),
+                  ...(s.realised !== null && isRange(s.realised, s.realisedHigh) ? [{ geo: "ACT_HI", label: t("federal.actual_ga"), value: s.realisedHigh, text: mioRange(s.realised, s.realisedHigh), style: "bar-light" as const }] : []),
+                ]}
+                domain={dom}
+              />
               <span className="tnum md:text-right">
                 <span className="font-semibold">{money(s.amount)}</span>
                 <span className="text-xs text-muted"> · {formatPct(total > 0 ? (s.amount / total) * 100 : 0, locale)}</span>
               </span>
-              <span className="tnum text-muted md:text-right">{money(s.realised)}</span>
+              <span className="tnum text-muted md:text-right">
+                {isRange(s.realised ?? 0, s.realisedHigh) && s.realised !== null ? (
+                  <>
+                    <span aria-hidden="true">{mioRange(s.realised, s.realisedHigh)}</span>
+                    <span className="sr-only">{t("federal.range_aria", { low: money(s.realised), high: money(s.realisedHigh) })}</span>
+                    <InfoToggle label={t("federal.info_label", { name: fedLabel(s.label, locale) })}>
+                      <p>{t("federal.range_info_debt", { low: money(s.realised), high: money(s.realisedHigh) })}</p>
+                    </InfoToggle>
+                  </>
+                ) : (
+                  money(s.realised)
+                )}
+              </span>
             </li>
           ))}
         </ul>

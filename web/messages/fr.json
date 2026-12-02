@@ -550,6 +550,13 @@
     "balance_deficit_smaller_vs_initial": "déficit {pct} plus petit par rapport au budget initial",
     "balance_deficit_larger_vs_initial": "déficit {pct} plus grand par rapport au budget initial",
     "balance_deficit_smaller_vs_initial_year": "déficit {pct} plus petit par rapport à initial {year}",
-    "balance_deficit_larger_vs_initial_year": "déficit {pct} plus grand par rapport à initial {year}"
+    "balance_deficit_larger_vs_initial_year": "déficit {pct} plus grand par rapport à initial {year}",
+    "vs_initial_budget_range": "{low} à {high} vs budget initial",
+    "range_aria": "entre {low} et {high}",
+    "range_info_debt": "Le compte général ne mentionne pas séparément les achats de titres ; le montant réalisé se situe entre {low} et {high}. La partie plus claire de la barre va de la borne basse à la borne haute.",
+    "range_info_total": "Ce total est la somme des autres lignes et de la ligne de la dette, connue seulement entre deux bornes : le total réalisé se situe entre {low} et {high}. Les parts du total sont calculées sur cette fourchette, pas sur un point médian.",
+    "legend_actual_low": "Réalisé (borne basse)",
+    "legend_actual_high": "Réalisé (borne haute)",
+    "range_pct": "{low} à {high}"
   }
 }

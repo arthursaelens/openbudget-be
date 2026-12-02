@@ -64,6 +64,8 @@ export interface Fig {
   provisional?: number;
   /** true when the source does not give this actual (e.g. debt row in general-account years): show "–" */
   realisedUnknown?: boolean;
+  /** upper bound of the actual when it is only known as a range (general-account years: debt row); `realised` is then the lower bound */
+  realisedHigh?: number;
   /** million euro on lines without a partner in the other file (kept in the figures above) */
   budgetOnly: number;
   realisedOnly: number;
@@ -180,9 +182,12 @@ export function sortRows<T extends Cmp & { code: string }>(rows: T[], key: SortK
 export function sumSections(sections: FedSection[]): Fig {
   const used = sections.filter((s) => !s.excluded);
   const add = (k: "initial" | "adjusted" | "realised" | "provisional" | "budgetOnly" | "realisedOnly") => used.reduce((a, s) => a + (s[k] ?? 0), 0);
+  const ranged = used.some((s) => s.realisedHigh !== undefined);
   return {
     initial: add("initial"), adjusted: add("adjusted"), realised: add("realised"), provisional: add("provisional"),
     budgetOnly: add("budgetOnly"), realisedOnly: add("realisedOnly"),
+    // a range as soon as one counted row is one (lower bounds add up to the lower bound of the total)
+    realisedHigh: ranged ? used.reduce((a, s) => a + (s.realisedHigh ?? s.realised), 0) : undefined,
     // the total is unknown as soon as one counted row is
     realisedUnknown: used.some((s) => s.realisedUnknown) || undefined,
   };

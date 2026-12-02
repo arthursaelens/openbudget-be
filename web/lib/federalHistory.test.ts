@@ -77,7 +77,7 @@ describe("federal history", () => {
       sections: [{ code: "12", label: L, excluded: null, source_sections: ["12"], adjusted_cl_keur: 2_000_000 }],
     } as unknown as FederalBudgetRaw;
     expect(budgetVersionSections(b, "adjusted", hist)).toEqual([
-      { code: "12", label: L, excluded: null, amount: 2000, realised: 1800, sourceSections: ["12"] },
+      { code: "12", label: L, excluded: null, amount: 2000, realised: 1800, realisedHigh: null, sourceSections: ["12"] },
     ]);
   });
 });
@@ -92,14 +92,18 @@ const read = <T,>(f: string): T | null => (fs.existsSync(path.join(gen, f)) ? (J
 
 describe.skipIf(!read("history.json"))("budget years on the federal tab (generated data)", () => {
   const h = read<FederalHistoryRaw>("history.json");
-  it("2019: provisional credits, actual per department, debt row and total unknown", () => {
+  it("2019: provisional credits, actual per department, debt row and total as ranges", () => {
     const v = budgetYearView(read<FederalBudgetRaw>("budget-2019.json")!, h);
     expect(v.realisedLevel).toBe("section");
     expect(v.sources.provisional).toBeTruthy();
     expect(v.sources.initial).toBeNull();
-    expect(v.sections.find((s) => s.code === "51")?.realisedUnknown).toBe(true);
+    const debt = v.sections.find((s) => s.code === "51")!;
+    expect(debt.realisedUnknown).toBeUndefined();
+    expect(debt.realised).toBeLessThan(debt.realisedHigh!);
     expect(v.sections.find((s) => s.code === "12")?.realised).toBeGreaterThan(1000);
-    expect(sumSections(v.sections).realisedUnknown).toBe(true);
+    const tot = sumSections(v.sections);
+    expect(tot.realisedUnknown).toBeUndefined();
+    expect(tot.realisedHigh! - tot.realised).toBeCloseTo(debt.realisedHigh! - debt.realised, 6);
     expect(sumSections(v.sections).provisional).toBeGreaterThan(60000);
   });
   it("2026: budget only, no actuals", () => {
