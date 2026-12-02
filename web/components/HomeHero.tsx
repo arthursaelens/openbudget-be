@@ -19,7 +19,7 @@ interface Props {
 
 const noopSubscribe = () => () => {};
 
-/** Two neutral stat cards (same style as the key figures): days since the federal elections, deficit per day. */
+/** Intro: site goal + day count since the federal elections in the text, deficit-per-day card underneath. */
 export function HomeHero({ rate, provisional, sources, counter }: Props) {
   const { t, locale } = useI18n();
   // Server/hydration snapshot = build-time value; the browser then switches to today's value.
@@ -29,25 +29,31 @@ export function HomeHero({ rate, provisional, sources, counter }: Props) {
     () => counter?.buildDays ?? 0,
   );
   const showRate = !!rate && !rate.surplus;
-  if (!showRate && !counter) return null;
   const eurostat = sources[0];
 
+  const [beforeN, afterN] = t("home.hero.intro_days").split("{n}");
+  const withLink = (text: string) =>
+    text.split("{elections}").flatMap((part, i) =>
+      i === 0 ? [part] : [<a key="el" href={counter?.sourceUrl} rel="noreferrer">{t("home.hero.cap_elections")}</a>, part],
+    );
+
   return (
-    <section className="grid gap-4 md:grid-cols-2">
-      {counter && (
-        <article className="rounded border border-line bg-surface p-4">
-          <h2 className="text-sm font-semibold text-muted">{t("home.hero.days_title")}</h2>
-          <p className="tnum mt-1 text-3xl font-semibold">{days.toLocaleString(locale)}</p>
-          <p className="text-sm text-muted">
-            {t("home.hero.days_pre")}
-            <a href={counter.sourceUrl} rel="noreferrer">{t("home.hero.cap_elections")}</a>
-            {t("home.hero.days_post")}
+    <section aria-labelledby="about-site" className="space-y-4">
+      <div className="max-w-3xl space-y-2">
+        <h1 className="text-3xl font-semibold tracking-tight">{t("site.name")}</h1>
+        <h2 id="about-site" className="text-sm font-semibold text-muted">{t("home.purpose_title")}</h2>
+        <p className="text-lg">{t("site.tagline")}</p>
+        {counter && (
+          <p className="text-lg">
+            {withLink(beforeN ?? "")}
+            <strong className="tnum">{days.toLocaleString(locale)}</strong>
+            {withLink(afterN ?? "")}
           </p>
-        </article>
-      )}
+        )}
+      </div>
       {showRate && (
-        <article className="rounded border border-line bg-surface p-4">
-          <h2 className="text-sm font-semibold text-muted">{t("home.hero.deficit_title")}</h2>
+        <article className="rounded border border-line bg-surface p-4 md:max-w-md">
+          <h3 className="text-sm font-semibold text-muted">{t("home.hero.deficit_title")}</h3>
           <p className="tnum mt-1 text-3xl font-semibold">
             {formatEurMio(Math.round(rate.perDayMio), locale)}
             {provisional && <abbr title={t("source.provisional")} className="text-sm align-super no-underline">p</abbr>}

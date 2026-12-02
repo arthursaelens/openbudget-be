@@ -87,9 +87,7 @@
     "debt": "Gross government debt",
     "vs_peers": "Compared with peers",
     "hero": {
-      "days_title": "Days since the federal elections",
-      "days_pre": "Since the federal ",
-      "days_post": " of 9 June 2024",
+      "intro_days": "{n} days have passed since the federal {elections} of 9 June 2024.",
       "deficit_title": "Deficit per day",
       "deficit_sub": "All government levels combined",
       "cap_elections": "elections",

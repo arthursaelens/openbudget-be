@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "openbudget-be",
-    "tagline": "Le budget décide de l'usage de notre argent, mais peu de gens peuvent le suivre. openbudget-be le rend compréhensible et vérifiable : chaque chiffre avec sa source, chaque parti selon les mêmes règles.",
+    "tagline": "Le budget décide de l'usage de notre argent, mais peu de gens peuvent le suivre. openbudget-be le rend compréhensible et vérifiable : chaque chiffre renvoie à sa source, et tous les partis sont traités selon les mêmes règles.",
     "lang_name": "Français"
   },
   "seo": {
@@ -87,9 +87,7 @@
     "debt": "Dette publique brute",
     "vs_peers": "Comparé aux autres pays",
     "hero": {
-      "days_title": "Jours depuis les élections fédérales",
-      "days_pre": "Depuis les ",
-      "days_post": " fédérales du 9 juin 2024",
+      "intro_days": "{n} jours se sont écoulés depuis les {elections} fédérales du 9 juin 2024.",
       "deficit_title": "Déficit par jour",
       "deficit_sub": "Ensemble des administrations publiques",
       "cap_elections": "élections",

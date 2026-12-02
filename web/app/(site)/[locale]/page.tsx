@@ -55,8 +55,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <div className="space-y-10">
       <JsonLd data={homeJsonLd(locale, t("seo.home_desc"))} />
-      <h1 className="sr-only">{t("site.name")}: {t("site.tagline")}</h1>
-
       <HomeHero rate={rate} provisional={!!hy && isProvisional(be?.flags, "S13", "B9", hy)} sources={fiscalSources} counter={counter} />
 
       <section aria-labelledby="key-numbers">
@@ -89,13 +87,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             );
           })}
         </div>
-      </section>
-
-      <section aria-labelledby="about-site">
-        <article className="rounded border border-line bg-surface p-4">
-          <h2 id="about-site" className="text-sm font-semibold text-muted">{t("home.purpose_title")}</h2>
-          <p className="mt-1 max-w-3xl text-lg">{t("site.tagline")}</p>
-        </article>
       </section>
 
       <p className="text-xs text-muted">{t("footer.data_updated", { date: formatDate(meta.generated_at, locale) })}</p>

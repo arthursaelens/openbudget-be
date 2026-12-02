@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "openbudget-be",
-    "tagline": "De begroting bepaalt waar ons geld naartoe gaat, maar weinigen kunnen ze volgen. openbudget-be maakt ze begrijpelijk en controleerbaar: elk cijfer met bron, elke partij volgens dezelfde regels.",
+    "tagline": "De begroting bepaalt waar ons geld naartoe gaat, maar weinigen kunnen ze volgen. openbudget-be maakt ze begrijpelijk en controleerbaar: bij elk cijfer staat de bron, en alle partijen worden volgens dezelfde regels behandeld.",
     "lang_name": "Nederlands"
   },
   "seo": {
@@ -87,9 +87,7 @@
     "debt": "Bruto overheidsschuld",
     "vs_peers": "Vergeleken met andere landen",
     "hero": {
-      "days_title": "Dagen sinds de federale verkiezingen",
-      "days_pre": "Sinds de federale ",
-      "days_post": " van 9 juni 2024",
+      "intro_days": "Sinds de federale {elections} van 9 juni 2024 zijn {n} dagen verstreken.",
       "deficit_title": "Tekort per dag",
       "deficit_sub": "Alle overheden samen",
       "cap_elections": "verkiezingen",
