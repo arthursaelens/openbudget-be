@@ -142,7 +142,11 @@
     "intro": "Propositions politiques à impact budgétaire, sélectionnées selon les règles publiées dans la méthodologie. Chaque estimation de coût indique qui l'a réalisée et si cette source est indépendante.",
     "count": "{n} propositions sur {total}",
     "empty": "Aucune proposition ne correspond à ces filtres.",
-    "none_yet": "Aucune proposition n'a encore été publiée."
+    "none_yet": "Aucune proposition n'a encore été publiée.",
+    "soon_label": "Bientôt",
+    "soon_body": "Nous rassemblons actuellement tous les chiffres et sources pertinents pour les propositions politiques.",
+    "soon_next": "Vous trouverez bientôt ici un aperçu des chiffres et propositions actuels, chacun avec des montants concrets et la source de chaque estimation.",
+    "soon_link": "En attendant, consultez les finances publiques →"
   },
   "filters": {
     "label": "Filtrer les propositions",

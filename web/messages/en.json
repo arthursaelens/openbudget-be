@@ -142,7 +142,11 @@
     "intro": "Political proposals with a budget impact, selected by the published rules in the methodology. Each cost estimate is labelled by who made it and whether that source is independent.",
     "count": "{n} of {total} proposals",
     "empty": "No proposals match these filters.",
-    "none_yet": "No proposals have been published yet."
+    "none_yet": "No proposals have been published yet.",
+    "soon_label": "Coming soon",
+    "soon_body": "We are currently gathering all the relevant figures and sources for political proposals.",
+    "soon_next": "Soon this page will list the current figures and proposals, each with concrete amounts and the source of every estimate.",
+    "soon_link": "Meanwhile, explore the public finances →"
   },
   "filters": {
     "label": "Filter proposals",
