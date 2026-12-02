@@ -51,9 +51,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   });
   // Revenue and balance only exist for the budget versions that have a revenue estimate
   const revenueHas = (v: FedGovVersion) => v.kind === "nobudget" || (v.kind !== "provisional" && revenue.find((r) => r.year === v.year)?.totals[v.kind] != null);
-  const versionList = gov ? (tab === "expenditure" ? gov.versions : gov.versions.filter(revenueHas)) : [];
-  const hiddenVersions = gov && tab !== "expenditure" ? gov.versions.filter((v) => !revenueHas(v)) : [];
-  const hiddenDoc = revenue.find((r) => hiddenVersions.some((v) => v.year === r.year))?.adjustedDoc ?? null;
+  const versionList = gov ? gov.versions : [];
   const chosenV = versionList.find((v) => versionKey(v) === chosen) ?? versionList.filter((v) => v.kind === "adjusted").pop() ?? versionList[versionList.length - 1];
   const isNoBudget = mode === "approved" && chosenV?.kind === "nobudget";
   const version: Version = chosenV && chosenV.kind !== "nobudget" ? chosenV.kind : "adjusted";
@@ -232,9 +230,31 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   // revenue and balance exist only for some years (and never for provisional credits)
   const revVersion: "initial" | "adjusted" = version === "provisional" ? "adjusted" : version;
   const noRevenue =
-    (tab === "revenue" && !revenue.some((r) => r.year === shownYear)) ||
-    (tab === "balance" && !balances.some((b) => b.year === shownYear)) ||
-    (mode === "approved" && !chosenV);
+    mode === "approved"
+      ? !chosenV || !revenueHas(chosenV)
+      : (tab === "revenue" && !revenue.some((r) => r.year === shownYear)) || (tab === "balance" && !balances.some((b) => b.year === shownYear));
+  // why a selected version has no revenue/balance data (shown instead of the bars)
+  const noRevenueReason = () => {
+    if (!chosenV || mode !== "approved") return <p className="text-sm text-muted">{t("federal.not_available_yet", { year: shownYear })}</p>;
+    if (chosenV.kind === "provisional") return <p className="text-sm">{t("federal.norev_provisional", { year: chosenV.year })}</p>;
+    const ry = revenue.find((r) => r.year === chosenV.year);
+    if (chosenV.kind === "adjusted" && ry?.adjustedDoc) {
+      return (
+        <div className="space-y-2 text-sm">
+          <p>{t("federal.norev_targeted", { year: chosenV.year })}</p>
+          <p><a href={ry.adjustedDoc.url} rel="noreferrer">{ry.adjustedDoc.title}</a></p>
+          <p className="text-muted">{t("federal.versions_hidden_quote", { quote: ry.adjustedDoc.quote })}</p>
+        </div>
+      );
+    }
+    const law = chosenV.laws[0];
+    return (
+      <p className="text-sm">
+        {t("federal.norev_pending")}
+        {law && <> <a href={law.url} rel="noreferrer">{law.dossier}</a></>}
+      </p>
+    );
+  };
   const dateOf = (d: string) => formatDate(d, locale);
   const caretakerTag = (caretaker: boolean) => (caretaker ? ` (${t("federal.caretaker")})` : "");
   const govLabel = (g: FedGov) =>
@@ -338,22 +358,6 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
                 )}
               </div>
             </div>
-            {hiddenVersions.length > 0 && (
-              <div className="text-xs text-muted">
-                {t("federal.versions_hidden", { versions: hiddenVersions.map((v) => t("federal.version_name", { year: v.year, kind: t(`federal.kind_${v.kind}`) })).join(", ") })}
-                <InfoToggle label={t("federal.info_label", { name: t("federal.version") })}>
-                  <p>{t("federal.versions_hidden_info")}</p>
-                  {hiddenDoc && (
-                    <>
-                      <p>
-                        <a href={hiddenDoc.url} rel="noreferrer">{hiddenDoc.title}</a>
-                      </p>
-                      <p>{t("federal.versions_hidden_quote", { quote: hiddenDoc.quote })}</p>
-                    </>
-                  )}
-                </InfoToggle>
-              </div>
-            )}
             <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
               {gov.parties.map((p) => (
                 <ActorBadge key={p.id} name={p.label} color={p.color} />
@@ -376,13 +380,13 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
         </section>
       ) : tab === "balance" ? (
         noRevenue ? (
-          <p className="text-sm text-muted">{t("federal.not_available_yet", { year: shownYear })}</p>
+          noRevenueReason()
         ) : (
           <BalanceSection balances={balances} year={shownYear} mode={mode} version={revVersion} vLabel={vLabel} legendLink={legendLink} unit={unit} k={k} />
         )
       ) : tab === "revenue" ? (
         noRevenue ? (
-          <p className="text-sm text-muted">{t("federal.not_available_yet", { year: shownYear })}</p>
+          noRevenueReason()
         ) : (
         <RevenueSection
           years={revenue}
