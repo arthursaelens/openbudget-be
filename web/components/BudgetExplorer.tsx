@@ -46,9 +46,14 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
   const warm = (v: View) => {
     loadFull(KIND[v]).then((d) => setFull((f) => (f[KIND[v]] ? f : { ...f, [KIND[v]]: d }))).catch(() => {});
   };
+  // Each view only offers the years it has data for (COFOG expenditure ends earlier than revenue/fiscal).
+  const yearsFor = (v: View) => (data.yearsByView?.[v]?.length ? data.yearsByView[v] : data.years);
   const change = (patch: { view?: View; year?: string; unit?: Unit }) => {
     const nv = patch.view ?? view;
-    const ny = patch.year ?? year;
+    const avail = yearsFor(nv);
+    const wanted = patch.year ?? year;
+    const ny = avail.includes(wanted) ? wanted : (avail[avail.length - 1] ?? wanted);
+    if (ny !== year) patch = { ...patch, year: ny };
     const apply = () => {
       if (patch.view !== undefined) setView(patch.view);
       if (patch.year !== undefined) setYear(patch.year);
@@ -174,7 +179,7 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
       />
 
       <div className="grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-2" onPointerEnter={() => warm(view)} onFocus={() => warm(view)}>
-        <SelectField label={t("explorer.year")} value={year} onChange={(y) => change({ year: y })} options={[...data.years].reverse().map((y) => ({ value: y, label: y }))} />
+        <SelectField label={t("explorer.year")} value={year} onChange={(y) => change({ year: y })} options={[...yearsFor(view)].reverse().map((y) => ({ value: y, label: y }))} />
         <Segmented label={t("explorer.unit")} value={effUnit} onChange={(u) => change({ unit: u })} options={unitOptions.filter((o) => view !== "balance" || o.value === "pc_gdp")} />
       </div>
       <p role="status" className="text-sm text-muted empty:hidden">
