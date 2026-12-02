@@ -14,7 +14,7 @@ export function ogCard(tagline: string, sub: string) {
           {bar(120, "#b9c4d3")}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 92, fontWeight: 700, color: "#1d4e89", display: "flex" }}>openbudget-be</div>
+          <div style={{ fontSize: 92, fontWeight: 700, color: "#1d4e89", display: "flex" }}>openbudget.be</div>
           <div style={{ fontSize: 40, marginTop: 20, lineHeight: 1.3, display: "flex", maxWidth: 1000 }}>{tagline}</div>
         </div>
         <div style={{ fontSize: 28, color: "#475160", display: "flex" }}>{sub}</div>

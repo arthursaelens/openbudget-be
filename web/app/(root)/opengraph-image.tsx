@@ -1,6 +1,6 @@
 import { OG_SIZE, ogCard } from "@/lib/og";
 
-export const alt = "openbudget-be";
+export const alt = "openbudget.be";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 export const dynamic = "force-static";

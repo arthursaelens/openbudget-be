@@ -1,7 +1,7 @@
 {
   "site": {
-    "name": "openbudget-be",
-    "tagline": "Le budget décide de l'usage de notre argent, mais peu de gens peuvent le suivre. openbudget-be le rend compréhensible et vérifiable : chaque chiffre renvoie à sa source, et tous les partis sont traités selon les mêmes règles.",
+    "name": "openbudget.be",
+    "tagline": "Le budget décide de l'usage de notre argent, mais peu de gens peuvent le suivre. openbudget.be le rend compréhensible et vérifiable : chaque chiffre renvoie à sa source, et tous les partis sont traités selon les mêmes règles.",
     "lang_name": "Français"
   },
   "seo": {
@@ -21,8 +21,8 @@
     "actor_title": "{party} : propositions et leur coût",
     "actor_desc": "Propositions de {party} à impact budgétaire et leur coût selon le Bureau du Plan, le parti lui-même et d'autres sources. Nombre de propositions : {n}.",
     "methodology_title": "Méthodologie et sources des chiffres budgétaires",
-    "methodology_desc": "Comment openbudget-be présente le budget belge et le chiffrage des propositions : sources (Eurostat, Bureau du Plan, Cour des comptes), signe et limites.",
-    "dataset_budget": "Dépenses publiques belges par fonction (COFOG), recettes, déficit et dette, comparées à NL, DK, AT, DE, SE et à l'UE-27. Source : Eurostat, traité par openbudget-be.",
+    "methodology_desc": "Comment openbudget.be présente le budget belge et le chiffrage des propositions : sources (Eurostat, Bureau du Plan, Cour des comptes), signe et limites.",
+    "dataset_budget": "Dépenses publiques belges par fonction (COFOG), recettes, déficit et dette, comparées à NL, DK, AT, DE, SE et à l'UE-27. Source : Eurostat, traité par openbudget.be.",
     "not_found_title": "Page introuvable",
     "not_found_text": "Cette page n'existe pas (ou plus). Retournez à l'accueil :",
     "root_tagline": "Les finances publiques belges en chiffres : le budget par fonction, comparé à d'autres pays, et un registre neutre des propositions des partis et de leur coût.",

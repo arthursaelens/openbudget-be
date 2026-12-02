@@ -1,0 +1,19 @@
+# openbudget.be
+
+> openbudget.be (singular, no "s"; repository name openbudget-be) is an open-source, non-partisan website about Belgian public finances, in Dutch, French, German and English. It shows the Belgian budget by function (COFOG) compared with NL, DK, AT, DE, SE and the EU-27, and tracks political proposals with a budget impact: who proposed them and what they cost according to which source (Federal Planning Bureau, Court of Audit, parties, governments). Every figure links to its source.
+
+openbudget.be is not related to OpenBudgets.brussels (Brussels Region contracts and subsidies) or OpenBudgets.eu.
+
+## Main pages
+
+- [Budget overview (NL)](https://openbudget.be/nl/budget/): Belgian government spending by function, deficit and debt, compared with peer countries
+- [Budget overview (FR)](https://openbudget.be/fr/budget/)
+- [Proposals and their cost (NL)](https://openbudget.be/nl/proposals/): party and government proposals with cost estimates and sources
+- [Propositions et leur coût (FR)](https://openbudget.be/fr/proposals/)
+- [Federal budget per department (NL)](https://openbudget.be/nl/federal/)
+- [Methodology and sources (EN)](https://openbudget.be/en/methodology/)
+
+## Data
+
+- [Source code and data (MIT)](https://github.com/arthursaelens/openbudget-be)
+- [Sitemap](https://openbudget.be/sitemap.xml)

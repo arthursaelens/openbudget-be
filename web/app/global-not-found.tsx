@@ -4,7 +4,7 @@ import { serverT } from "@/lib/i18n";
 import { LOCALES } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: { absolute: "404 – openbudget-be" },
+  title: { absolute: "404 – openbudget.be" },
   robots: { index: false, follow: true },
 };
 
@@ -16,7 +16,7 @@ export default function GlobalNotFound() {
     <html lang="en">
       <body className="p-6">
         <main className="mx-auto max-w-3xl space-y-6">
-          <h1 className="text-2xl font-semibold">404 – openbudget-be</h1>
+          <h1 className="text-2xl font-semibold">404 – openbudget.be</h1>
           {LOCALES.map((l) => {
             const t = serverT(l);
             return (

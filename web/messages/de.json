@@ -1,7 +1,7 @@
 {
   "site": {
-    "name": "openbudget-be",
-    "tagline": "Der Haushalt entscheidet, wohin unser Geld fließt, und doch können nur wenige ihm folgen. openbudget-be macht ihn verständlich und überprüfbar: jede Zahl mit Quelle, alle Parteien nach denselben Regeln.",
+    "name": "openbudget.be",
+    "tagline": "Der Haushalt entscheidet, wohin unser Geld fließt, und doch können nur wenige ihm folgen. openbudget.be macht ihn verständlich und überprüfbar: jede Zahl mit Quelle, alle Parteien nach denselben Regeln.",
     "lang_name": "Deutsch"
   },
   "seo": {
@@ -21,8 +21,8 @@
     "actor_title": "{party}: Vorschläge und ihre Kosten",
     "actor_desc": "Vorschläge von {party} mit Haushaltsauswirkung und Kosten laut Planbüro, der Partei selbst und anderen Quellen. Anzahl der Vorschläge: {n}.",
     "methodology_title": "Methodik und Quellen der Haushaltszahlen",
-    "methodology_desc": "Wie openbudget-be belgische Haushaltszahlen und Kostenschätzungen von Vorschlägen darstellt: Quellen (Eurostat, Planbüro, Rechnungshof), Vorzeichenkonvention und Grenzen.",
-    "dataset_budget": "Belgische Staatsausgaben nach Funktion (COFOG), Einnahmen, Defizit und Schuld, im Vergleich mit NL, DK, AT, DE, SE und der EU-27. Quelle: Eurostat, aufbereitet von openbudget-be.",
+    "methodology_desc": "Wie openbudget.be belgische Haushaltszahlen und Kostenschätzungen von Vorschlägen darstellt: Quellen (Eurostat, Planbüro, Rechnungshof), Vorzeichenkonvention und Grenzen.",
+    "dataset_budget": "Belgische Staatsausgaben nach Funktion (COFOG), Einnahmen, Defizit und Schuld, im Vergleich mit NL, DK, AT, DE, SE und der EU-27. Quelle: Eurostat, aufbereitet von openbudget.be.",
     "not_found_title": "Seite nicht gefunden",
     "not_found_text": "Diese Seite existiert nicht (mehr). Zur Startseite:",
     "root_tagline": "Belgische öffentliche Finanzen in Zahlen: der Haushalt nach Funktion, im Vergleich mit anderen Ländern, und ein neutrales Verzeichnis der Parteivorschläge und ihrer Kosten.",

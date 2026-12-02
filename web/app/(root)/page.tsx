@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-3xl space-y-8">
       <LangRedirect />
-      <h1 className="text-2xl font-semibold">openbudget-be</h1>
+      <h1 className="text-2xl font-semibold">openbudget.be</h1>
       {LOCALES.map((l) => {
         const t = serverT(l);
         return (

@@ -1,7 +1,7 @@
 {
   "site": {
-    "name": "openbudget-be",
-    "tagline": "De begroting bepaalt waar ons geld naartoe gaat, maar weinigen kunnen ze volgen. openbudget-be maakt ze begrijpelijk en controleerbaar: bij elk cijfer staat de bron.",
+    "name": "openbudget.be",
+    "tagline": "De begroting bepaalt waar ons geld naartoe gaat, maar weinigen kunnen ze volgen. openbudget.be maakt ze begrijpelijk en controleerbaar: bij elk cijfer staat de bron.",
     "lang_name": "Nederlands"
   },
   "seo": {
@@ -23,8 +23,8 @@
     "actor_title": "{party}: voorstellen en hun kostprijs",
     "actor_desc": "Voorstellen van {party} met budgettaire impact en wat ze kosten volgens het Planbureau, de partij zelf en andere bronnen. Aantal voorstellen: {n}.",
     "methodology_title": "Methodologie en bronnen van de begrotingscijfers",
-    "methodology_desc": "Hoe openbudget-be Belgische begrotingscijfers en doorrekeningen van voorstellen toont: bronnen (Eurostat, Planbureau, Rekenhof), tekenconventie en beperkingen.",
-    "dataset_budget": "Belgische overheidsuitgaven per functie (COFOG), overheidsinkomsten, begrotingstekort en schuld, met vergelijking met NL, DK, AT, DE, SE en de EU-27. Bron: Eurostat, bewerkt door openbudget-be.",
+    "methodology_desc": "Hoe openbudget.be Belgische begrotingscijfers en doorrekeningen van voorstellen toont: bronnen (Eurostat, Planbureau, Rekenhof), tekenconventie en beperkingen.",
+    "dataset_budget": "Belgische overheidsuitgaven per functie (COFOG), overheidsinkomsten, begrotingstekort en schuld, met vergelijking met NL, DK, AT, DE, SE en de EU-27. Bron: Eurostat, bewerkt door openbudget.be.",
     "not_found_title": "Pagina niet gevonden",
     "not_found_text": "Deze pagina bestaat niet (meer). Ga naar de startpagina:",
     "root_tagline": "Belgische overheidsfinanciën in cijfers: de begroting per domein, vergeleken met andere landen, en een neutraal overzicht van partijvoorstellen en hun kostprijs.",

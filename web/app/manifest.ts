@@ -6,7 +6,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "openbudget-be",
+    name: "openbudget.be",
     short_name: "openbudget",
     description: "Belgian public finances and political proposals, with sources.",
     start_url: `${base}/`,

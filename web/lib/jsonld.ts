@@ -5,11 +5,16 @@ import { GITHUB_RAW_DATA, GITHUB_URL, absoluteUrl, localeUrl, siteUrl } from "./
 const EUROSTAT = { "@type": "Organization", name: "Eurostat", url: "https://ec.europa.eu/eurostat" };
 const EUROSTAT_LICENCE = "https://eur-lex.europa.eu/eli/dec/2011/833/oj";
 
+/** Other names people may search for; helps search engines and AI tools tell this site apart
+ * from similarly named projects (e.g. OpenBudgets.brussels). */
+const ALTERNATE_NAMES = ["openbudget-be", "OpenBudget België", "OpenBudget Belgique", "OpenBudget Belgien"];
+
 export function organization() {
   return {
     "@type": "Organization",
     "@id": `${absoluteUrl()}#organization`,
-    name: "openbudget-be",
+    name: "openbudget.be",
+    alternateName: ALTERNATE_NAMES,
     url: absoluteUrl(),
     logo: `${siteUrl()}/icon.svg`,
     sameAs: [GITHUB_URL],
@@ -25,7 +30,8 @@ export function homeJsonLd(locale: Locale, description: string) {
       {
         "@type": "WebSite",
         "@id": `${absoluteUrl()}#website`,
-        name: "openbudget-be",
+        name: "openbudget.be",
+        alternateName: ALTERNATE_NAMES,
         url: absoluteUrl(),
         inLanguage: ["nl", "fr", "de", "en"],
         description,
@@ -66,7 +72,7 @@ export function datasetJsonLd(d: DatasetInput) {
     url: localeUrl(d.locale, d.path),
     inLanguage: d.locale,
     creator: EUROSTAT,
-    publisher: { "@type": "Organization", name: "openbudget-be", url: absoluteUrl() },
+    publisher: { "@type": "Organization", name: "openbudget.be", url: absoluteUrl() },
     license: EUROSTAT_LICENCE,
     isAccessibleForFree: true,
     spatialCoverage: { "@type": "Place", name: "Belgium" },

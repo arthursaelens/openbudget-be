@@ -1,7 +1,7 @@
 {
   "site": {
-    "name": "openbudget-be",
-    "tagline": "The budget decides where our money goes, yet few people can follow it. openbudget-be makes it understandable and verifiable: every figure sourced, every party held to the same rules.",
+    "name": "openbudget.be",
+    "tagline": "The budget decides where our money goes, yet few people can follow it. openbudget.be makes it understandable and verifiable: every figure sourced, every party held to the same rules.",
     "lang_name": "English"
   },
   "seo": {
@@ -21,8 +21,8 @@
     "actor_title": "{party}: proposals and what they cost",
     "actor_desc": "Proposals by {party} with budget impact and what they cost according to the Planning Bureau, the party itself and other sources. Number of proposals: {n}.",
     "methodology_title": "Methodology and sources of the budget figures",
-    "methodology_desc": "How openbudget-be presents Belgian budget figures and proposal costings: sources (Eurostat, Planning Bureau, Court of Audit), sign convention and limits.",
-    "dataset_budget": "Belgian government spending by function (COFOG), revenue, deficit and debt, compared with NL, DK, AT, DE, SE and the EU-27. Source: Eurostat, processed by openbudget-be.",
+    "methodology_desc": "How openbudget.be presents Belgian budget figures and proposal costings: sources (Eurostat, Planning Bureau, Court of Audit), sign convention and limits.",
+    "dataset_budget": "Belgian government spending by function (COFOG), revenue, deficit and debt, compared with NL, DK, AT, DE, SE and the EU-27. Source: Eurostat, processed by openbudget.be.",
     "not_found_title": "Page not found",
     "not_found_text": "This page does not exist (any more). Go to the home page:",
     "root_tagline": "Belgian public finances in numbers: the budget by function, compared with other countries, and a neutral register of party proposals and what they cost.",

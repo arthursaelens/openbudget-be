@@ -69,7 +69,7 @@ export function truncate(text: string, max: number): string {
   return `${base}…`;
 }
 
-/** Title with the brand suffix ("%s – openbudget-be") if it still fits in MAX_TITLE, else without it. */
+/** Title with the brand suffix ("%s – openbudget.be") if it still fits in MAX_TITLE, else without it. */
 export function fitTitle(title: string, locale: Locale): Metadata["title"] {
   const name = serverT(locale)("site.name");
   const t = truncate(title, MAX_TITLE);
@@ -122,7 +122,7 @@ export function rootMetadata(title: string, description: string): Metadata {
     alternates: { canonical: url, languages: languageAlternates("") },
     openGraph: {
       type: "website",
-      siteName: "openbudget-be",
+      siteName: "openbudget.be",
       title,
       description,
       url,
