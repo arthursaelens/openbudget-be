@@ -270,6 +270,13 @@
     "title": "Methodologie",
     "sources": "Databronnen",
     "licence": "licentie",
+    "sources_intro": "Alle bronnen waarop de cijfers en teksten van deze site steunen. Bij elk cijfer staat ook de precieze bron.",
+    "sources_datasets": "Statistieken (Eurostat, Nationale Bank)",
+    "sources_federal": "Federale begroting (kasbasis)",
+    "sources_governments": "Regeringen en begrotingswetten",
+    "sources_home": "Startpagina (begrotingsteller)",
+    "sources_proposals": "Voorstellen en kostenramingen",
+    "documents": "{n} documenten",
     "intro": "Deze pagina legt uit waar de cijfers vandaan komen, hoe ze gedefinieerd zijn en hoe voorstellen geselecteerd worden.",
     "sections": [
       {
