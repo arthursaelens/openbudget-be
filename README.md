@@ -49,12 +49,13 @@ These rules apply to every new page or feature. CI (`.github/workflows/web.yml`)
 - Every chart has a text or table equivalent.
 - Headings in order (h1 → h2 → h3), links in running text underlined, contrast ≥ 4.5:1
   (party badges choose black or white text from the party colour).
-- Check keyboard navigation and dark mode for every new component.
+- Check keyboard navigation for every new component. Dark mode is review-only (toggle and
+  no-flash script only in review mode; production is always light), but keep it readable there.
 
 ### Privacy (GDPR)
 
 - No cookies, no tracking, no third-party embeds, no ads. `localStorage` only for
-  user-chosen preferences (theme).
+  user-chosen preferences (theme, review mode only; production stores nothing).
 - Analytics only cookieless and aggregate: Cloudflare Web Analytics (enabled with
   `NEXT_PUBLIC_CF_BEACON_TOKEN`) and Google Search Console; both described on the privacy page.
 - Anything that adds processing of personal data (forms, comments, newsletter, new third-party
