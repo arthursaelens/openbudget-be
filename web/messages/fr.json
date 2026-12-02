@@ -63,6 +63,7 @@
     "generated": "Données compilées le {date}",
     "data_updated": "Données compilées le {date}.",
     "opensource": "Open source",
+    "report_error": "Une erreur ? Signalez-la",
     "privacy": "Vie privée & mentions légales",
     "unverified": "Vérification manuelle"
   },
@@ -319,7 +320,9 @@
     "analytics_h": "2. Statistiques de fréquentation (sans cookies)",
     "analytics_p": "Le site utilise Cloudflare Web Analytics (Cloudflare, Inc., États-Unis, en tant que sous-traitant) pour compter les pages vues. Aucun cookie ni stockage local n'est utilisé et aucun profil n'est constitué ; vous n'êtes pas reconnu d'une visite à l'autre. Cloudflare traite votre adresse IP et les données de votre navigateur uniquement pour traiter la requête et ne conserve que des chiffres agrégés (pages, site référent, pays, type de navigateur, temps de chargement). Le transfert vers les États-Unis s'effectue dans le cadre du EU-U.S. Data Privacy Framework. Comme rien n'est enregistré sur votre appareil ni lu depuis celui-ci, aucun consentement n'est requis. Base légale : intérêt légitime (art. 6, par. 1, f RGPD), pour savoir quels contenus sont utiles et si le site est assez rapide. Vous pouvez vous y opposer à tout moment (voir ci-dessous) et la plupart des navigateurs permettent de bloquer le script sans incidence sur le fonctionnement du site.",
     "analytics_off": "Les statistiques de fréquentation ne sont pas activées sur ce site : aucun script d'analyse n'est chargé.",
-    "theme_h": "3. Préférence de thème (stockage local)",
+    "feedback_h": "3. Signalement d'erreurs (Google Forms)",
+    "feedback_p": "Pour signaler une erreur, vous utilisez un formulaire Google Forms (Google Ireland Ltd., en tant que sous-traitant). Aucune connexion n'est requise. Nous ne recevons que ce que vous saisissez : la page, votre remarque et, si vous le souhaitez, votre adresse e-mail pour une réponse. Ces données servent uniquement à vérifier et corriger l'erreur, et sont supprimées une fois le signalement traité. Google traite en outre des données techniques comme votre adresse IP selon sa propre politique de confidentialité ; les transferts vers les États-Unis ont lieu dans le cadre du EU-U.S. Data Privacy Framework. Base juridique : intérêt légitime (art. 6, §1, f RGPD), pour garder les chiffres du site exacts.",
+    "theme_h": "4. Préférence de thème (stockage local)",
     "theme_p": "Si vous choisissez le mode clair ou sombre, ce choix est conservé dans le stockage local de votre navigateur sous la clé « ob-theme ». Il ne quitte jamais votre navigateur et n'est transmis ni à nous ni à des tiers. Il est strictement nécessaire pour fournir la fonction demandée ; aucun consentement n'est donc requis au titre de l'art. 5, par. 3 de la directive ePrivacy (art. 129 de la loi belge relative aux communications électroniques). Vous pouvez l'effacer à tout moment dans les paramètres de votre navigateur.",
     "none_h": "Ce que nous ne faisons pas",
     "none_p": "Pas de cookies, pas de publicité, pas de widgets de réseaux sociaux, pas de polices externes ni de requêtes vers des tiers, pas de profilage, pas de vente ni de transmission de données. Les liens vers des sources externes (Eurostat, GitHub, etc.) quittent ce site et relèvent de la politique de confidentialité de ceux-ci.",

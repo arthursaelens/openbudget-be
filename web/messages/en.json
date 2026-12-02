@@ -63,6 +63,7 @@
     "generated": "Data built on {date}",
     "data_updated": "Data built on {date}.",
     "opensource": "Open source",
+    "report_error": "Spotted an error? Report it",
     "privacy": "Privacy & legal",
     "unverified": "Manual review"
   },
@@ -319,7 +320,9 @@
     "analytics_h": "2. Audience statistics (cookieless)",
     "analytics_p": "The site uses Cloudflare Web Analytics (Cloudflare, Inc., USA, as processor) to count page views. It uses no cookies and no local storage and does not build a profile or recognise you from one visit to the next. Cloudflare processes your IP address and browser data only to handle the request and keeps only aggregated figures (pages, referrer, country, browser type, load time). Transfers to the US take place under the EU-U.S. Data Privacy Framework. Because nothing is stored on or read from your device, no consent is required. Legal basis: legitimate interest (art. 6(1)(f) GDPR), to understand which content is useful and whether the site is fast enough. You can object at any time (see below) and most browsers let you block the script, which has no effect on how the site works.",
     "analytics_off": "Audience statistics are not enabled on this site: no analytics script is loaded.",
-    "theme_h": "3. Theme preference (local storage)",
+    "feedback_h": "3. Error reports (Google Forms)",
+    "feedback_p": "To report an error you use a Google Forms form (Google Ireland Ltd., as processor). No sign-in is needed. We receive only what you enter: the page, your comment and, if you wish, your email address for a reply. We use this data only to check and correct the error, and delete it once the report has been handled. Google also processes technical data such as your IP address under its own privacy policy; transfers to the US take place under the EU-U.S. Data Privacy Framework. Legal basis: legitimate interest (art. 6(1)(f) GDPR), to keep the figures on the site correct.",
+    "theme_h": "4. Theme preference (local storage)",
     "theme_p": "If you choose the light or dark mode, your choice is stored in your browser's local storage under the key \"ob-theme\". It never leaves your browser and is not sent to us or to anyone else. It is strictly necessary to provide the function you asked for, so no consent is required under art. 5(3) of the ePrivacy Directive (art. 129 of the Belgian Electronic Communications Act). You can delete it at any time via your browser settings.",
     "none_h": "What we do not do",
     "none_p": "No cookies, no advertising, no social-media widgets, no external fonts or third-party requests, no profiling and no sale or sharing of data. Links to external sources (such as Eurostat or GitHub) leave this site and are governed by the privacy policy of those sites.",
