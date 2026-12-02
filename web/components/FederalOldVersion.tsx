@@ -3,9 +3,9 @@ import { InfoToggle } from "@/components/InfoToggle";
 import { Track } from "@/components/Track";
 import { ActorBadge } from "@/components/ui";
 import { extent } from "@/lib/budget";
-import type { Actor, BudgetLaw, Government, Locale } from "@/lib/data";
+import { getFederalYears, type Actor, type BudgetLaw, type Government, type Locale } from "@/lib/data";
 import { fedLabel } from "@/lib/federal";
-import { budgetVersionSections, type FederalBudgetRaw, type FederalHistoryRaw, type HistKind } from "@/lib/federalHistory";
+import { budgetVersionSections, lineDetailPending, yearList, type FederalBudgetRaw, type FederalHistoryRaw, type HistKind } from "@/lib/federalHistory";
 import { formatRange, isRange } from "@/lib/fedRange";
 import { formatDate, formatEurMio, formatPct, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
@@ -105,7 +105,7 @@ export function FederalOldVersion({
               {info?.actual && totalActual && isRange(totalActual.low, totalActual.high) && (
                 <InfoToggle label={t("federal.info_label", { name: t("federal.actual_ga") })}>
                   <p>{t("federal.range_info_total", { low: money(totalActual.low), high: money(totalActual.high) })}</p>
-                  <p>{t("federal.history_debt_note")}</p>
+                  <p>{t("federal.history_debt_note", { years: yearList([year]) })}</p>
                 </InfoToggle>
               )}
             </span>
@@ -146,7 +146,8 @@ export function FederalOldVersion({
             </li>
           ))}
         </ul>
-        {info?.actual && <p className="mt-2 text-xs text-muted">{t("federal.history_section_level", { first: year, last: year })}</p>}
+        {info?.actual && <p className="mt-2 text-xs text-muted">{t("federal.history_section_level", { years: yearList([year]) })}</p>}
+        {info?.actual && lineDetailPending(year, getFederalYears()) && <p className="mt-1 text-xs text-muted">{t("federal.section_level_pending", { year, next: year + 2 })}</p>}
       </section>
 
       <section aria-labelledby="src-h" className="space-y-1 text-sm">
@@ -170,7 +171,7 @@ export function FederalOldVersion({
             </li>
           ))}
         </ul>
-        <p className="text-xs text-muted">{t("federal.history_sources_note", { first: year, last: year, unit: t("federal.unit_text_mio") })}</p>
+        <p className="text-xs text-muted">{t("federal.history_sources_note", { years: yearList([year]), unit: t("federal.unit_text_mio") })}</p>
         <p className="text-xs">
           <Link href={`/${locale}/federal/`}>{t("federal.back_to_federal")}</Link>
         </p>

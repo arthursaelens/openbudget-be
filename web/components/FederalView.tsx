@@ -7,6 +7,7 @@ import { barValue, formatSignedUnit, formatUnit, yardstickUse, type FedUnit, typ
 import { pctChange } from "@/lib/history";
 import { formatRange, isRange, pctRange, shareRange } from "@/lib/fedRange";
 import type { BalanceRaw } from "@/lib/federalBalance";
+import { lineDetailPending } from "@/lib/federalHistory";
 import type { RevenueYear } from "@/lib/federalRevenue";
 import { budgetOf, dominantIncrease, excludedAmounts, fedLabel, notableDeviation, realisedVs, sortRows, sumSections, topContributors, versionSlug, type FedGov, type FedGovVersion, type FedLawRef, type FedProgramme, type FedSection, type FedYear, type Fig, type Version } from "@/lib/federal";
 import { InfoToggle } from "./InfoToggle";
@@ -34,6 +35,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   const { t, locale } = useI18n();
   // Actual mode only offers years with actual spending; Approved mode offers every budget version
   const actualYears = years.filter((y) => (y.realisedLevel ?? "line") !== "none");
+  const lineYears = years.filter((y) => (y.realisedLevel ?? "line") === "line").map((y) => y.year);
   const latest = (actualYears[actualYears.length - 1] ?? years[years.length - 1]) as FedYear;
   const [year, setYear] = useState(latest.year);
   const [tab, setTab] = useState<"expenditure" | "revenue" | "balance">("expenditure");
@@ -485,6 +487,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
                           {isRoot && mode === "actual" && level === "section" && (
                             <InfoToggle label={t("federal.info_label", { name: t("federal.detail_section") })}>
                               <p>{t("federal.section_level_info", { year: view.year })}</p>
+              {lineDetailPending(view.year, lineYears) && <p>{t("federal.section_level_pending", { year: view.year, next: view.year + 2 })}</p>}
                               {r.realisedUnknown && <p>{t("federal.total_unknown_info")}</p>}
                             </InfoToggle>
                           )}

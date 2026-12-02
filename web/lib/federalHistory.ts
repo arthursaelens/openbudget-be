@@ -91,6 +91,22 @@ export interface HistPoint {
   detail: "line" | "section";
 }
 
+/** "2017–2022, 2025": consecutive years collapsed into runs. */
+export function yearList(years: number[]): string {
+  const ys = [...new Set(years)].sort((a, b) => a - b);
+  const runs: string[] = [];
+  for (let i = 0; i < ys.length; ) {
+    let j = i;
+    while (j + 1 < ys.length && (ys[j + 1] ?? 0) === (ys[j] ?? 0) + 1) j++;
+    runs.push(j > i ? `${ys[i]}–${ys[j]}` : `${ys[i]}`);
+    i = j + 1;
+  }
+  return runs.join(", ");
+}
+
+/** True when a general-account year is newer than every year with per-line actuals (BOSA files): its line detail is still to come. */
+export const lineDetailPending = (year: number, lineYears: number[]) => lineYears.length > 0 && year > Math.max(...lineYears);
+
 const mio = (k: number | null | undefined) => (k === undefined || k === null ? null : k / 1000);
 
 /** Debt row (section 51) in a general-account year: actual lies between two bounds, million euro. Else null. */

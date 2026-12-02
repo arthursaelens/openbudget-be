@@ -5,7 +5,7 @@ import { FederalHistoryView } from "@/components/FederalHistoryView";
 import { JsonLd } from "@/components/JsonLd";
 import { getFederal, getFederalHistory, getFederalYears, getGdp, getPopulation, type Locale } from "@/lib/data";
 import { fedLabel, sectionSeries, toView } from "@/lib/federal";
-import { historyCodes, mergedPoints } from "@/lib/federalHistory";
+import { historyCodes, lineDetailPending, mergedPoints, yearList } from "@/lib/federalHistory";
 import { formatEurMio, isLocale, LOCALES } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-function notesFor(code: string, locale: Locale, years: number[]): { notes: string[]; info: string[]; sourceNote: { key: string; vars: Record<string, number> } } {
+function notesFor(code: string, locale: Locale, years: number[]): { notes: string[]; info: string[]; sourceNote: { key: string; vars: Record<string, number | string> } } {
   const t = serverT(locale);
   const hist = getFederalHistory();
   const lineYears = new Set(getFederalYears());
@@ -58,11 +58,11 @@ function notesFor(code: string, locale: Locale, years: number[]): { notes: strin
   const notes: string[] = [];
   const info: string[] = [];
   if (sectionYears.length) {
-    const first = Math.min(...sectionYears);
     const last = Math.max(...sectionYears);
-    notes.push(t("federal.history_section_level", { first, last }));
+    notes.push(t("federal.history_section_level", { years: yearList(sectionYears) }));
+    if (lineDetailPending(last, [...lineYears])) notes.push(t("federal.section_level_pending", { year: last, next: last + 2 }));
     if (code === "51") {
-      info.push(t("federal.history_debt_note"));
+      info.push(t("federal.history_debt_note", { years: yearList(sectionYears) }));
       for (const y of hist?.years ?? []) {
         if (!sectionYears.includes(y.year) || !y.actual) continue;
         const m = (k: number) => formatEurMio(k / 1000, locale);
@@ -80,8 +80,8 @@ function notesFor(code: string, locale: Locale, years: number[]): { notes: strin
   const note = hist?.sections.find((s) => s.code === code)?.note;
   if (note) notes.push(note[locale]);
   const sourceNote = sectionYears.length
-    ? { key: "federal.history_sources_note", vars: { first: Math.min(...sectionYears), last: Math.max(...sectionYears) } }
-    : { key: "federal.history_source_note_bosa", vars: {} as Record<string, number> };
+    ? { key: "federal.history_sources_note", vars: { years: yearList(sectionYears) } }
+    : { key: "federal.history_source_note_bosa", vars: {} as Record<string, number | string> };
   return { notes, info, sourceNote };
 }
 

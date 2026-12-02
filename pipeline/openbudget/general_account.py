@@ -36,6 +36,7 @@ DOCUMENTS = {
     2022: {"doc": "DOC 55 3550/001", "file": "55K3550001.pdf", "date": "2023-09-11"},
     2023: {"doc": "DOC 56 0216/001", "file": "56K0216001.pdf", "date": "2024-09-16"},
     2024: {"doc": "DOC 56 1038/001", "file": "56K1038001.pdf", "date": "2025-09-17"},
+    2025: {"doc": "DOC 56 1736/001", "file": "56K1736001.pdf", "date": "2026-09-16"},
 }
 
 
@@ -164,7 +165,7 @@ def _line_amount(text: str, pattern: str, what: str, year) -> int:
     for ln in text.splitlines():
         m = re.match(pattern, ln)
         if m:
-            nums = _numbers(m.group(1))
+            nums = _numbers(next(g for g in m.groups() if g is not None))
             if nums:
                 return nums[0]
     raise GeneralAccountError(f"{year}: economic line {what} not found")
@@ -173,12 +174,14 @@ def _line_amount(text: str, pattern: str, what: str, year) -> int:
 def parse_economic(text: str, year: int | None = None) -> dict:
     """Class 8 lines 821 (interest on public debt) and 891 (repayment of consolidated debt), in cents."""
     text = _deglyph(text)
+    # the table is printed French-left (2017-2024) or Dutch-left (2025): accept both label languages
     return {
-        "interest_821": _line_amount(text, r"\s*821\s+Int\S+rêts de la dette publique\s+(.*)$", "821", year),
-        "repayment_891": _line_amount(text, r"\s*891\s+Remboursement de la dette publique\D*?\s{2,}(.*)$", "891", year),
+        "interest_821": _line_amount(text, r"\s*821\s+(?:Int\S+rêts de la dette publique|Renten op overheidsschuld)\s+(.*)$", "821", year),
+        "repayment_891": _line_amount(
+            text, r"\s*891\s+(?:Remboursement de la dette publique|Aflossingen van de geconsolideerde overheidsschuld)\D*?\s{2,}(.*)$", "891", year),
         # 881700 "other financial products": includes purchases of securities, but also derivatives and exchange differences
-        "other_financial_881700": _line_amount(text, r"\s*881700\s+Autres produits financiers\s+(.*)$", "881700", year),
-        "class8_total": _line_amount(text, r"\s*CLASSE 8\s+(.*?)\s*KLASSE 8", "class 8", year),
+        "other_financial_881700": _line_amount(text, r"\s*881700\s+(?:Autres produits financiers|Andere financiële producten)\s+(.*)$", "881700", year),
+        "class8_total": _line_amount(text, r"\s*(?:CLASSE 8\s+(.*?)\s*KLASSE 8|KLASSE 8\s+(.*?)\s*CLASSE 8)", "class 8", year),
     }
 
 
