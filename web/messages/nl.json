@@ -310,6 +310,62 @@
         "body": [
           "Een voorstel kan nul of meerdere ramingen hebben. Elke raming vermeldt haar auteur en of die bron onafhankelijk is (bijvoorbeeld openbare begrotingsinstellingen en onafhankelijke academici). Als er geen onafhankelijke raming is, wordt dat expliciet gezegd. Statische ramingen houden geen rekening met gedragseffecten; dynamische wel."
         ]
+      },
+      {
+        "title": "Federale begroting",
+        "body": [
+          "Reikwijdte. Alleen de federale staat (niet de sociale zekerheid, gemeenschappen, gewesten of lokale overheden), op kasbasis (betalingen). Niet vergelijkbaar met de Eurostat-cijfers onder Overheidsfinanciën; beide worden nooit in één grafiek getoond.",
+          "Bronnen. De begrotingsbestanden van BOSA, documenten van de Kamer van volksvertegenwoordigers (begrotingswetten, Algemene toelichting, algemene rekeningen) en open data van de FOD Financiën. Eurostat-bevolking en -bbp dienen alleen als maatstaf.",
+          "Overheidsschuld. Volgens de officiële definitie 'Rijksschuld zonder herfinanciering' zijn aflossingen van vervallen schuld en aankopen van effecten uitgesloten; intresten en andere schuldkosten zijn inbegrepen.",
+          "Toewijzing. Een begrotingsversie hoort bij de regering die het ontwerp in de Kamer indiende, niet bij de regering in functie bij de stemming."
+        ],
+        "bullets_title": "Bekende beperkingen",
+        "bullets": [
+          "De werkelijke uitgaven 2017–2022 zijn alleen per departement bekend; de schuldrij en het totaal zijn bereiken.",
+          "Geen goedgekeurde begroting voor 2019 en 2020 (enkel voorlopige twaalfden); geen bestand van de initiële begroting 2018; Wilmès I en II delen één bestand.",
+          "Ontvangstcijfers bestaan maar voor sommige jaren; data en samenstelling van regeringen komen van Wikipedia.",
+          "Een verschil tussen begroting en werkelijkheid is geen oordeel: het weerspiegelt ook eenmalige posten, provisies en boekhoudkundige keuzes."
+        ],
+        "details": [
+          {
+            "title": "Goedgekeurd versus werkelijk",
+            "body": [
+              "'Goedgekeurd' toont een begrotingsversie: de initiële begroting (het oorspronkelijke plan) of de aangepaste begroting (de herziening tijdens het jaar). 'Werkelijk' toont wat betaald is.",
+              "Weergave werkelijk: werkelijke uitgaven tegenover de initiële begroting. Weergave goedgekeurd: de aangepaste begroting tegenover de initiële begroting van hetzelfde jaar, en de initiële begroting tegenover de initiële begroting van het vorige jaar.",
+              "Zonder goedgekeurde begroting werkt de staat met voorlopige twaalfden (maximaal een twaalfde van de laatst goedgekeurde begroting per maand). Een regering krijgt het label 'lopende zaken' vanaf de datum in de bron. De begrotingsbestanden vermelden niet welke aanpassing ze bevatten; had een jaar er meerdere, dan staan ze allemaal vermeld."
+            ]
+          },
+          {
+            "title": "Werkelijke cijfers 2017–2022",
+            "body": [
+              "Deze komen uit de door de Kamer goedgekeurde algemene rekening en zijn alleen per departement bekend. De algemene rekening vermeldt aankopen van effecten niet apart, dus de schuldrij en het totaal zijn bereiken, zonder schatting of middelpunt.",
+              "Ondergrens: sectie 51 min aflossingen min economische code 881700 ('overige financiële producten', met o.a. de aankopen van effecten). Bovengrens: sectie 51 min aflossingen. Vanaf 2023 zijn de werkelijke uitgaven exact per begrotingslijn (kolommen 'Real T-2' van het BOSA-bestand twee jaar later)."
+            ]
+          },
+          {
+            "title": "Ontvangsten",
+            "body": [
+              "Belastingontvangsten worden getoond als bruto (geïnd), doorgestort aan anderen (EU, gewesten, gemeenschappen, sociale zekerheid, overige) en netto (blijft federaal), volgens de Algemene toelichting en de data van de FOD Financiën. Niet-fiscale ontvangsten worden getoond als lopend en kapitaal.",
+              "Personen- en vennootschapsbelasting zijn benaderingen, omdat de bronnen geen opsplitsing per type belastingplichtige geven: personenbelasting is bedrijfsvoorheffing plus de kohieren van natuurlijke personen; vennootschapsbelasting is voorafbetalingen plus de kohieren van vennootschappen (voorafbetalingen omvatten ook een deel natuurlijke personen).",
+              "Waar de documenten geen gerealiseerd cijfer bevatten (2023), wordt de toenmalige raming ('vermoedelijk') gebruikt en gelabeld. Waar geen volledige herraming van de ontvangsten voor een aangepaste begroting bestaat, worden geen aangepaste ontvangsten getoond."
+            ]
+          },
+          {
+            "title": "Begrotingssaldo",
+            "body": [
+              "Saldo = netto belastingontvangsten + niet-fiscale ontvangsten − uitgaven zoals geteld op de tab (zonder aflossingen en aankopen van effecten).",
+              "Het wordt getoetst aan het officiële saldo in de Algemene toelichting (ontvangsten − uitgaven, vóór thesaurieverrichtingen en de overgang naar kasbasis; niet het 'netto financieringssaldo'). De pagina vermeldt het verschil; wat overblijft na afstemming van de definities is niet verklaard.",
+              "Bevatten de documenten geen officieel gerealiseerd saldo, dan wordt er geen getoond."
+            ]
+          },
+          {
+            "title": "Eenheden en terugval",
+            "body": [
+              "Standaard: euro per inwoner (Eurostat-bevolking op 1 januari). Andere eenheden: procent van het bbp (nominaal bbp, ESR, Eurostat; alleen een maatstaf, de federale bedragen blijven op kasbasis) en miljoen euro.",
+              "Heeft een jaar nog geen bevolkings- of bbp-cijfer, dan wordt het laatst beschikbare eerdere jaar gebruikt en de pagina zegt welk; er wordt niets geëxtrapoleerd."
+            ]
+          }
+        ]
       }
     ]
   },

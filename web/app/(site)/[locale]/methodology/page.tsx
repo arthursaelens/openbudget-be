@@ -5,6 +5,14 @@ import { formatDate, isLocale } from "@/lib/format";
 import { getMessages, serverT } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
+interface Section {
+  title: string;
+  body: string[];
+  bullets_title?: string;
+  bullets?: string[];
+  details?: { title: string; body: string[] }[];
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
@@ -22,11 +30,31 @@ export default async function MethodologyPage({ params }: { params: Promise<{ lo
     <div className="max-w-3xl space-y-8">
       <h1 className="text-2xl font-semibold">{t("methodology.title")}</h1>
       <p className="text-muted">{m.intro}</p>
-      {m.sections.map((s) => (
+      {(m.sections as Section[]).map((s) => (
         <section key={s.title} className="space-y-2">
           <h2 className="text-lg font-semibold">{s.title}</h2>
           {s.body.map((para, i) => (
             <p key={i}>{para}</p>
+          ))}
+          {s.bullets && (
+            <>
+              <h3 className="pt-1 font-semibold">{s.bullets_title}</h3>
+              <ul className="list-disc space-y-1 pl-5">
+                {s.bullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {s.details?.map((d) => (
+            <details key={d.title} className="rounded border border-line px-3 py-2">
+              <summary className="cursor-pointer font-medium">{d.title}</summary>
+              <div className="mt-2 space-y-2 text-sm">
+                {d.body.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+            </details>
           ))}
         </section>
       ))}
