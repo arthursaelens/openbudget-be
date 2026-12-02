@@ -89,3 +89,11 @@ h1, h2, h3 { line-height: 1.25; }
 .line-be .recharts-line-curve { stroke: var(--accent); }
 .line-be .recharts-dot { fill: var(--accent); stroke: var(--accent); }
 .line-be .recharts-line-dots circle { fill: var(--accent); stroke: var(--accent); }
+
+/* Home hero: "i" toggle for the explanatory note. */
+.info-toggle {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; cursor: pointer;
+  border: 1px solid var(--line, currentColor); border-radius: 50%; font-style: italic; font-weight: 600; list-style: none;
+}
+.info-toggle::-webkit-details-marker { display: none; }
+.info-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

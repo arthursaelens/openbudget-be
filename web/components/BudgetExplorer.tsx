@@ -35,7 +35,7 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
   const { t, locale } = useI18n();
   const [view, setView] = useState<View>("expenditure");
   const [year, setYear] = useState(data.defaultYear);
-  const [unit, setUnit] = useState<Unit>("pc_gdp");
+  const [unit, setUnit] = useState<Unit>("pc_tot");
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [full, setFull] = useState<Partial<Record<ExplorerKind, ExplorerSeries>>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
@@ -90,10 +90,13 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
     view === "expenditure" ? src.exp[geo]?.flags : view === "revenue" ? src.rev[geo]?.flags : src.fiscal[geo]?.flags;
   const rootCode = view === "revenue" ? "TR" : "TOTAL";
 
+  // The root row (total expenditure / total revenue) is always 100% of itself, so it keeps % of GDP.
+  const rowUnit = (code: string): Unit => (view !== "balance" && code === rootCode && effUnit === "pc_tot" ? "pc_gdp" : effUnit);
   const value = (geo: string, code: string, sec = effSector, y = year): number | null => {
     const cell: Cell | undefined = treeFor(geo)?.[sec]?.[code]?.[y];
-    if (view === "revenue" && effUnit === "pc_tot") return shareOf(cell, treeFor(geo)?.[sec]?.[rootCode]?.[y]);
-    return metric(cell, effUnit);
+    const u = rowUnit(code);
+    if (view === "revenue" && u === "pc_tot") return shareOf(cell, treeFor(geo)?.[sec]?.[rootCode]?.[y]);
+    return metric(cell, u);
   };
   const fmt = (v: number | null) => (effUnit === "mio_eur" ? formatEurBn(v, locale) : formatPct(v, locale));
   const nodeLabel = (code: string) => {
@@ -197,7 +200,8 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
             const href = view === "expenditure" && r.code !== "TOTAL" ? `/${locale}/budget/${r.code}/` : undefined;
             return (
               <li key={r.code} className={`px-3 py-2 ${isRoot ? "bg-surface2" : ""}`} style={{ paddingLeft: `${0.75 + Math.max(r.depth - 1, 0) * 1.25}rem` }}>
-                <div className="grid gap-x-4 gap-y-1 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_minmax(0,11rem)] md:items-center">
+                <div className="flex items-start gap-3">
+                <div className="grid min-w-0 flex-1 gap-x-4 gap-y-1 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_minmax(0,11rem)] md:items-center">
                   <div className="flex items-start gap-2 text-sm">
                     {r.expandable ? (
                       <button
@@ -215,15 +219,6 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
                     <span className={isRoot ? "font-semibold" : ""}>
                       {href ? <Link href={href}>{nodeLabel(r.code)}</Link> : nodeLabel(r.code)}
                       {view === "expenditure" && r.code !== "TOTAL" && <span className="ml-1 text-xs text-muted">{r.code}</span>}
-                      {view === "expenditure" && (
-                        <Link
-                          href={`/${locale}/budget/${r.code}/history/`}
-                          aria-label={t("history.button_aria", { domain: nodeLabel(r.code) })}
-                          className="ml-2 inline-block rounded border border-line px-1.5 py-0.5 text-xs font-normal text-muted no-underline hover:bg-surface2 hover:text-ink"
-                        >
-                          {t("history.button")}
-                        </Link>
-                      )}
                     </span>
                   </div>
                   <Track value={be} peers={peerMarks} domain={domains.get(r.depth) ?? [0, 1]} />
@@ -234,6 +229,16 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
                       <span className="block text-xs text-muted">{geoLabel("EU27_2020")}: {fmt(eu)}</span>
                     )}
                   </div>
+                </div>
+                {view === "expenditure" && (
+                  <Link
+                    href={`/${locale}/budget/${r.code}/history/`}
+                    aria-label={t("history.button_aria", { domain: nodeLabel(r.code) })}
+                    className="shrink-0 rounded border border-line px-1.5 py-0.5 text-xs font-normal text-muted no-underline hover:bg-surface2 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                  >
+                    {t("history.button")}
+                  </Link>
+                )}
                 </div>
               </li>
             );
@@ -251,7 +256,7 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
           <DataTable
             caption={`${t(`explorer.view_${view}`)} – ${year}`}
             head={[t("table.item"), ...(relative ? data.geos : ["BE"]).map(geoLabel)]}
-            rows={allCodes.map((c) => [nodeLabel(c), ...(relative ? data.geos : ["BE"]).map((g) => fmt(value(g, c)))])}
+            rows={allCodes.map((c) => [rowUnit(c) !== effUnit ? `${nodeLabel(c)} (${t("unit.pc_gdp")})` : nodeLabel(c), ...(relative ? data.geos : ["BE"]).map((g) => fmt(value(g, c)))])}
           />
         </TableToggle>
       </section>

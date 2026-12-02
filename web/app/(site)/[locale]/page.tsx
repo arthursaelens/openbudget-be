@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PeerList } from "@/components/PeerList";
-import { getFiscal, getLabels, getMeta, getSource } from "@/lib/data";
+import { getFiscal, getHomeCounter, getLabels, getMeta, getSources } from "@/lib/data";
 import { formatDate, formatEurBn, formatPct, isLocale } from "@/lib/format";
 import { isProvisional, label, metric } from "@/lib/budget";
 import { serverT } from "@/lib/i18n";
 import { SourceNote } from "@/components/uiClient";
+import { HomeHero } from "@/components/HomeHero";
+import { daysSince, deficitRate } from "@/lib/home";
 import { JsonLd } from "@/components/JsonLd";
 import { homeJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
@@ -30,26 +31,36 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const cards = [
     { key: "B9", title: t("home.deficit"), item: "B9" },
     { key: "GD", title: t("home.debt"), item: "GD" },
-    { key: "TE", title: t("home.spending"), item: "TE" },
   ];
+  // Latest year for which Belgium has a value (fiscal series run to 2025; COFOG-based meta.latest_year is 2024).
   const yearFor = (item: string) => {
     const years = Object.keys(be?.values.S13?.[item] ?? {}).filter((y) => metric(be?.values.S13?.[item]?.[y], "pc_gdp") !== null).sort();
-    return years.includes(meta.latest_year) ? meta.latest_year : years[years.length - 1];
+    return years[years.length - 1];
   };
+  const fiscalSources = getSources(be?.source ?? "");
+
+  const b9Years = Object.keys(be?.values.S13?.B9 ?? {}).filter((y) => metric(be?.values.S13?.B9?.[y], "mio_eur") !== null).sort();
+  const hy = b9Years[b9Years.length - 1];
+  const b9 = hy ? metric(be?.values.S13?.B9?.[hy], "mio_eur") : null;
+  const rate = hy && b9 !== null ? deficitRate(hy, b9) : null;
+  const home = getHomeCounter();
+  const counter = home
+    ? {
+        startDate: home.start_date,
+        sourceUrl: home.source_url,
+        buildDays: daysSince(home.start_date, new Date()),
+      }
+    : null;
 
   return (
     <div className="space-y-10">
       <JsonLd data={homeJsonLd(locale, t("seo.home_desc"))} />
-      <section>
-        <h1 className="text-2xl font-semibold sm:text-3xl">{t("site.name")}</h1>
-        <p className="mt-2 max-w-3xl text-muted">{t("site.tagline")}</p>
-        <p className="mt-1 max-w-3xl text-sm text-muted">{t("home.scope")}</p>
-      </section>
+      <HomeHero rate={rate} provisional={!!hy && isProvisional(be?.flags, "S13", "B9", hy)} sources={fiscalSources} counter={counter} />
 
       <section aria-labelledby="key-numbers">
         <h2 id="key-numbers" className="mb-1 text-xl font-semibold">{t("home.key_numbers")}</h2>
         <p className="mb-4 text-sm text-muted">{t("home.key_numbers_hint")}</p>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           {cards.map((c) => {
             const y = yearFor(c.item);
             const val = y ? be?.values.S13?.[c.item]?.[y] : undefined;
@@ -71,26 +82,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     provisional: !!y && isProvisional(fiscal[g]?.flags, "S13", c.item, y),
                   }))}
                 />
-                <SourceNote sources={[getSource(be?.source ?? "")]} year={y} />
+                <SourceNote sources={fiscalSources} year={y} />
               </article>
             );
           })}
         </div>
       </section>
 
-      <section aria-labelledby="entry" className="grid gap-4 md:grid-cols-3">
-        <h2 id="entry" className="sr-only">{t("home.entry_points")}</h2>
-        {[
-          { href: "budget", title: t("nav.budget"), text: t("home.entry_budget") },
-          { href: "proposals", title: t("nav.proposals"), text: t("home.entry_proposals") },
-          { href: "methodology", title: t("nav.methodology"), text: t("home.entry_methodology") },
-        ].map((e) => (
-          <Link key={e.href} href={`/${locale}/${e.href}/`} className="block rounded border border-line bg-surface p-4 text-ink no-underline hover:border-accent">
-            <span className="block text-lg font-semibold text-accent underline">{e.title}</span>
-            <span className="mt-1 block text-sm text-muted">{e.text}</span>
-          </Link>
-        ))}
-      </section>
       <p className="text-xs text-muted">{t("footer.data_updated", { date: formatDate(meta.generated_at, locale) })}</p>
     </div>
   );

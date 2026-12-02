@@ -4,6 +4,8 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import yaml from "js-yaml";
+import type { HomeCounter } from "./home";
 import type { FederalRaw } from "./federal";
 import type { RevenueRaw } from "./federalRevenue";
 import type { BalanceRaw } from "./federalBalance";
@@ -336,6 +338,29 @@ export function getProposalIds(): string[] {
 }
 export function getSource(id: string): SourceInfo | undefined {
   return getMeta().sources.find((s) => s.id === id);
+}
+
+/**
+ * Sources named by a dataset's `source` field, which may join several ids with "+"
+ * ("eurostat_gov_10dd_edpt1+gov_10a_main"); later parts inherit the first part's prefix.
+ */
+export function getSources(joined: string): SourceInfo[] {
+  const [first, ...rest] = joined.split("+").filter(Boolean);
+  if (!first) return [];
+  const prefix = first.slice(0, first.lastIndexOf("_gov_") + 1);
+  const ids = [first, ...rest.map((r) => (getSource(r) ? r : `${prefix}${r}`))];
+  return ids.map((id) => getSource(id)).filter((s): s is SourceInfo => !!s);
+}
+
+/** Home counter config from content/home.yaml (null when absent or malformed). */
+export function getHomeCounter(): HomeCounter | null {
+  const file = path.resolve(process.cwd(), "..", "content", "home.yaml");
+  if (!fs.existsSync(file)) return null;
+  const doc = yaml.load(fs.readFileSync(file, "utf8")) as { counter?: Omit<Partial<HomeCounter>, "start_date"> & { start_date?: unknown } } | undefined;
+  const c = doc?.counter;
+  if (!c?.start_date || !c.label || !c.source_url) return null;
+  const start = c.start_date instanceof Date ? c.start_date.toISOString().slice(0, 10) : String(c.start_date);
+  return { start_date: start, label: c.label, source_publisher: c.source_publisher ?? "", source_name: c.source_name ?? "", source_url: c.source_url };
 }
 
 export function clearDataCache(): void {

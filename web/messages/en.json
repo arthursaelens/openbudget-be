@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "openbudget-be",
-    "tagline": "The Belgian public budget, top-down, compared with peer countries, and a neutral register of budget-related political proposals and what they cost according to whom.",
+    "tagline": "The budget decides where our money goes, yet few people can follow it. openbudget-be makes it understandable and verifiable: every figure sourced, every party held to the same rules.",
     "lang_name": "English"
   },
   "seo": {
@@ -88,17 +88,21 @@
     "alt_hint": "A data table with the same values follows the chart."
   },
   "home": {
-    "scope": "Scope: general government (ESA sector S13), consolidated, as reported to Eurostat. Peers: NL, DK, AT, DE, SE and the EU-27 average.",
     "key_numbers": "Key figures",
     "key_numbers_hint": "Belgium, general government, latest available year, as a share of GDP.",
     "deficit": "Government balance (net lending / borrowing)",
     "debt": "Gross government debt",
-    "spending": "Total government expenditure",
     "vs_peers": "Compared with peers",
-    "entry_points": "Sections",
-    "entry_budget": "Explore revenue, expenditure and balance, from the total down to functional domains (COFOG), against peer countries.",
-    "entry_proposals": "Political proposals with a budget impact: what they are, who made them, status and cost estimates by source.",
-    "entry_methodology": "Data sources, definitions, consolidation caveats and the rules used to select proposals."
+    "hero": {
+      "intro_days": "{n} days have passed since the federal {elections} of 9 June 2024.",
+      "deficit_title": "Deficit per day",
+      "deficit_sub": "All government levels combined",
+      "cap_elections": "elections",
+      "cap_src": "Eurostat, {year}",
+      "info": "More about these figures",
+      "note": "The deficit covers all levels of government (federal, regions, communities, social security, local) and exists regardless of the budget negotiations. The amount per day is the annual deficit divided by the number of days in that year."
+    },
+    "purpose_title": "Our goal"
   },
   "budget": {
     "title": "Belgian public finances and budget",
@@ -130,7 +134,7 @@
     "peers": "Belgium versus peers",
     "peers_hint_pc_gdp": "Share of GDP; the same domain for each country.",
     "peers_hint_pc_tot": "Share of each country's total government expenditure.",
-    "peers_unit_note": "Absolute amounts are not comparable across countries; shown as % of GDP.",
+    "peers_unit_note": "Absolute amounts are not comparable across countries; shown as % of total expenditure.",
     "nature": "By economic nature",
     "nature_hint": "Selected categories of consolidated expenditure for this domain. Other categories exist, so the rows do not add up to the domain total.",
     "nature_share": "Share of domain",
@@ -390,6 +394,7 @@
     "peers_title": "Comparison with other countries",
     "peers_hint": "In {unit}, for Belgium, neighbouring countries and the EU-27 average.",
     "peers_hint_eur": "Euro amounts are not comparable across countries of different size, so this is shown as % of GDP.",
+    "peers_hint_eur_tot": "Euro amounts are not comparable across countries of different size, so this is shown as % of total expenditure.",
     "country": "Country",
     "difference": "Difference"
   },

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "../../globals.css";
 import { I18nProvider } from "@/components/I18nProvider";
+import { InlineScript } from "@/components/InlineScript";
 import { Analytics } from "@/components/Analytics";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getMeta } from "@/lib/data";
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+/** No-flash theme script (review mode only). */
 const THEME_SCRIPT = `try{var s=localStorage.getItem("ob-theme");if(s==="dark"||s==="light")document.documentElement.dataset.theme=s}catch(e){}`;
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
@@ -36,11 +38,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
   const t = serverT(locale);
   const meta = getMeta();
+  // Dark mode is review-only. In production the site is always light: data-theme="light" overrides
+  // prefers-color-scheme, a theme stored earlier is ignored, and no inline theme script is emitted.
+  const review = reviewMode();
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
+    <html lang={locale} data-theme={review ? undefined : "light"} suppressHydrationWarning>
+      <head>{review && <InlineScript html={THEME_SCRIPT} />}</head>
       <body className="min-h-screen">
         <Analytics />
         <I18nProvider locale={locale} messages={getMessages(locale)}>
