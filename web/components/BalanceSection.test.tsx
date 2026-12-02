@@ -26,6 +26,6 @@ describe.skipIf(!has)("BalanceSection", () => {
     expect(html).toContain("same definition of debt costs");
   });
   it("has no figure for the adjusted 2024 budget (no revenue re-estimate)", () => {
-    expect(render("approved", "adjusted")).toContain("no full revenue re-estimate");
+    expect(render("approved", "adjusted")).toContain("Balance not available for 2024");
   });
 });

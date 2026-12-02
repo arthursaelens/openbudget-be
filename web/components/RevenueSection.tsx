@@ -39,14 +39,14 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink,
     const n = formatNumber(Math.abs(v), locale);
     return `${v > 0 ? "+" : v < 0 ? "−" : ""}${locale === "en" ? `${n}%` : `${n} %`}`;
   };
-  const missing = mode === "approved" && view.totals[version] === null;
+  const missing = mode === "approved" ? view.totals[version] === null : view.totals.actual === null;
   const adjustedMissing = view.adjustedMissing && (mode === "actual" || version === "adjusted");
 
   // what is drawn as the bar, and the marker(s)
-  const barSplit = (r: { actual: Split; initial: Split | null; adjusted: Split | null }): Split | null => (mode === "actual" ? r.actual : r[version]);
+  const barSplit = (r: { actual: Split | null; initial: Split | null; adjusted: Split | null }): Split | null => (mode === "actual" ? r.actual : r[version]);
   const segs = (s: Split | null) =>
     s === null || k === null ? [] : measure === "gross" ? [{ value: s.net * k, className: "rounded-l-sm bg-accent" }, { value: s.passed_on * k, className: "rounded-r-sm bg-bar" }] : [{ value: s.net * k, className: "rounded-sm bg-accent" }];
-  const marks = (r: { actual: Split; initial: Split | null; adjusted: Split | null }): PeerMark[] => {
+  const marks = (r: { actual: Split | null; initial: Split | null; adjusted: Split | null }): PeerMark[] => {
     const split = mode === "actual" ? r.initial : r.actual;
     const v = amountOf(split, measure);
     return [
@@ -59,7 +59,7 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink,
       },
     ];
   };
-  const barValue = (r: { actual: Split; initial: Split | null; adjusted: Split | null }) => amountOf(barSplit(r), measure);
+  const barValue = (r: { actual: Split | null; initial: Split | null; adjusted: Split | null }) => amountOf(barSplit(r), measure);
   // actual mode: actual vs the initial budget of the same year; approved mode: adjusted vs initial of the same year,
   // initial vs the initial of the previous year (nothing when the reference does not exist)
   const prevYear = years.find((y) => y.year === year - 1);
@@ -69,7 +69,7 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink,
     if (id.startsWith("non_tax_")) return nonTaxSplit(prevYear.nonTax.initial?.[id.slice(8) as "current" | "capital"]);
     return prevYear.rows.find((r) => r.id === id)?.initial ?? null;
   };
-  const compare = (id: string, r: { actual: Split; initial: Split | null; adjusted: Split | null }): { pct: number | null; key: string; year?: number } => {
+  const compare = (id: string, r: { actual: Split | null; initial: Split | null; adjusted: Split | null }): { pct: number | null; key: string; year?: number } => {
     if (mode === "actual") return { pct: actualVs(r.actual, r.initial, measure), key: "federal.vs_initial_budget" };
     if (version === "adjusted") {
       const a = amountOf(r.adjusted, measure);
@@ -89,9 +89,11 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink,
     label: t(`federal.rev_non_tax_${part}`),
     initial: nonTaxSplit(nt.initial?.[part]),
     adjusted: nonTaxSplit(nt.adjusted?.[part]),
-    actual: nonTaxSplit(nt.actual?.[part]) as Split,
+    actual: nonTaxSplit(nt.actual?.[part]),
   }));
   const probable = nt.actual_basis === "probable";
+  const taxProbable = view.actualTaxBasis === "probable";
+  const noNonTaxActual = nt.actual === null && view.totals.actual !== null;
   const totalRow = { actual: view.totals.actual, initial: view.totals.initial, adjusted: view.totals.adjusted };
   const domain = extent([...[...rows, ...nonTaxRows].flatMap((r) => [sc(barValue(r)), ...marks(r).map((m) => m.value)])]);
   const totalDomain = extent([sc(barValue(totalRow)), ...marks(totalRow).map((m) => m.value)]);
@@ -112,7 +114,7 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink,
     .filter(([k]) => k === "fps_finance" || k === "actual" || (mode === "actual" ? true : k === version))
     .map(([k, s]) => ({ id: k, name: s.doc ? `${s.title} (${s.doc})` : s.title, url: k === "fps_finance" ? FPS_PAGE : s.url }));
 
-  const row = (id: string, name: string, r: { actual: Split; initial: Split | null; adjusted: Split | null }, opts: { root?: boolean; info?: ReactNode; dom: [number, number] }) => {
+  const row = (id: string, name: string, r: { actual: Split | null; initial: Split | null; adjusted: Split | null }, opts: { root?: boolean; info?: ReactNode; dom: [number, number] }) => {
     const bar = barValue(r);
     const cmp = compare(id, r);
     const money3 = (m: Split | null) => (m === null ? "–" : money(m[measure]));
@@ -144,6 +146,12 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink,
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 id="rev-h" className="text-lg font-semibold">
           {t(mode === "actual" ? "federal.rev_heading_actual" : "federal.rev_heading_approved", { year })}
+          {mode === "actual" && (taxProbable || noNonTaxActual) && (
+            <InfoToggle label={t("federal.info_label", { name: t("federal.rev_heading_actual", { year }) })}>
+              {taxProbable && <p>{t("federal.rev_tax_probable", { year, fps: view.fps ? money(view.fps.total_before_corrections) : "–", diff: view.fps ? money(Math.abs(view.fps.total_diff)) : "–" })}</p>}
+              {noNonTaxActual && <p>{t("federal.rev_non_tax_none", { year })}</p>}
+            </InfoToggle>
+          )}
           {adjustedMissing && (
             <InfoToggle label={t("federal.info_label", { name: t("federal.rev_heading_actual", { year }) })}>
               <p>{t("federal.rev_adjusted_missing")}</p>
@@ -170,7 +178,7 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink,
         )}
       </p>
       {missing ? (
-        <p className="rounded border border-line bg-surface p-4 text-sm text-muted">{t("federal.rev_adjusted_missing")}</p>
+        <p className="rounded border border-line bg-surface p-4 text-sm text-muted">{t(mode === "actual" ? "federal.rev_no_actual" : "federal.rev_adjusted_missing", { year })}</p>
       ) : (
         <ul className="divide-y divide-line rounded border border-line bg-surface">
           {row("TOTAL", t("federal.rev_total"), totalRow, { root: true, dom: totalDomain, info: recipientText ? <p>{recipientText}</p> : undefined })}
@@ -183,7 +191,7 @@ export function RevenueSection({ years, year, mode, version, vLabel, legendLink,
           {nonTaxRows.map((r) =>
             row(r.id, r.label, r, {
               dom: domain,
-              info: probable ? <p>{t("federal.rev_non_tax_probable")}</p> : undefined,
+              info: probable ? <p>{t("federal.rev_non_tax_probable", { year })}</p> : noNonTaxActual ? <p>{t("federal.rev_non_tax_none", { year })}</p> : undefined,
             }),
           )}
         </ul>

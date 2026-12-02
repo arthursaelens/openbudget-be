@@ -27,7 +27,7 @@ function allYears(): FedYear[] {
     .map((b) => budgetYearView(b, hist));
   return [...full, ...older].sort((a, b) => a.year - b.year);
 }
-function govsFor(years: FedYear[], locale: "nl" | "fr" | "en"): FedGov[] {
+function govsFor(years: FedYear[], revenueKinds: Set<string>, locale: "nl" | "fr" | "en"): FedGov[] {
   const actors = getProposalsData().actors;
   const { governments, budget_laws, no_budget_years } = getGovernments();
   const name = (id: string) => pick(governments.find((x) => x.id === id)?.name ?? id, locale);
@@ -38,8 +38,9 @@ function govsFor(years: FedYear[], locale: "nl" | "fr" | "en"): FedGov[] {
     .map((g) => {
       // a version belongs to the government that tabled the bill(s) in the Chamber, not the one in office on 1 July
       const versions: FedGovVersion[] = budget_laws
-        .filter((l) => l.government_ids.includes(g.id) && years.find((y) => y.year === l.year)?.sources[l.kind])
+        .filter((l) => l.government_ids.includes(g.id) && (years.find((y) => y.year === l.year)?.sources[l.kind] || revenueKinds.has(`${l.year}-${l.kind}`)))
         .map((l) => ({
+          revenueOnly: !years.find((y) => y.year === l.year)?.sources[l.kind],
           year: l.year,
           kind: l.kind,
           // a version tabled by several governments shows each one's own bills under it
@@ -79,6 +80,8 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
   const years = allYears();
   if (!years.length) notFound();
+  const revenueRaw = years.map((y) => getFederalRevenue(y.year)).filter((r) => r !== null);
+  const revenueKinds = new Set(revenueRaw.flatMap((r) => (["initial", "adjusted"] as const).filter((k) => r.totals[k] !== null).map((k) => `${r.year}-${k}`)));
   const t = serverT(locale);
   const crumbs = [
     { name: t("nav.home"), url: localeUrl(locale) },
@@ -100,7 +103,7 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
           </InfoToggle>
         </div>
       </header>
-      <FederalView years={years} governments={govsFor(years, locale)} revenue={years.map((y) => getFederalRevenue(y.year)).filter((r) => r !== null).map(toRevenueView)} balances={years.map((y) => getFederalBalance(y.year)).filter((b) => b !== null)} yardstick={{ population: getPopulation().values, gdp: getGdp() }} />
+      <FederalView years={years} governments={govsFor(years, revenueKinds, locale)} revenue={revenueRaw.map(toRevenueView)} balances={years.map((y) => getFederalBalance(y.year)).filter((b) => b !== null)} yardstick={{ population: getPopulation().values, gdp: getGdp() }} />
     </div>
   );
 }
