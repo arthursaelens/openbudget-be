@@ -31,14 +31,16 @@
     "unverified_title": "Proposals still under manual review",
     "unverified_desc": "Proposals whose sources or figures are still being checked by hand, with the reason for each and what the automatic verification does and does not check.",
     "history_title": "{domain}: spending history since 2005",
-    "history_desc": "{domain}: how Belgian government expenditure evolved since 2005, per year in euro and as % of GDP, with the percentage change against a year of your choice. Source: Eurostat."
+    "history_desc": "{domain}: how Belgian government expenditure evolved since 2005, per year in euro and as % of GDP, with the percentage change against a year of your choice. Source: Eurostat.",
+    "gov_title": "Government proposal: measures from the De Wever agreement",
+    "gov_desc": "What do the measures in the De Wever government agreement cost? Every figure with its source: Court of Audit, government and press."
   },
   "nav": {
     "label": "Main navigation",
     "language": "Language",
     "home": "Home",
     "budget": "Budget",
-    "proposals": "Proposals",
+    "proposals": "Government proposal",
     "methodology": "Methodology"
   },
   "theme": {
@@ -91,7 +93,8 @@
     "entry_points": "Sections",
     "entry_budget": "Explore revenue, expenditure and balance, from the total down to functional domains (COFOG), against peer countries.",
     "entry_proposals": "Political proposals with a budget impact: what they are, who made them, status and cost estimates by source.",
-    "entry_methodology": "Data sources, definitions, consolidation caveats and the rules used to select proposals."
+    "entry_methodology": "Data sources, definitions, consolidation caveats and the rules used to select proposals.",
+    "entry_proposals_gov": "Measures from the De Wever government agreement, with cost estimates and sources."
   },
   "budget": {
     "title": "Budget explorer",
@@ -138,7 +141,13 @@
     "intro": "Political proposals with a budget impact, selected by the published rules in the methodology. Each cost estimate is labelled by who made it and whether that source is independent.",
     "count": "{n} of {total} proposals",
     "empty": "No proposals match these filters.",
-    "none_yet": "No proposals have been published yet."
+    "pending": "We are currently working on mapping the proposals as completely and accurately as we can. Each proposal is checked before it appears here.",
+    "none_yet": "No proposals have been published yet.",
+    "gov_title": "Government proposal: measures from the De Wever government agreement",
+    "gov_intro": "Measures from the federal De Wever government agreement (\"Arizona\"), concluded on {date}. Each measure shows the source of its figures.",
+    "gov_coalition": "Coalition parties",
+    "gov_sources": "Sources are listed on the page of each measure.",
+    "parties_pending": "Party proposals will follow once they have been checked."
   },
   "filters": {
     "label": "Filter proposals",
@@ -326,7 +335,8 @@
     "title": "This proposal is still under manual review. Click for details.",
     "count_one": "{n} proposal is still under manual review",
     "count": "{n} proposals are still under manual review",
-    "see": "See which and why"
+    "see": "See which and why",
+    "under_review": "Under review"
   },
   "unverified": {
     "title": "Proposals under manual review",

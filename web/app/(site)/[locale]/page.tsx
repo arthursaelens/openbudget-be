@@ -1,3 +1,4 @@
+import { proposalsPublished } from "@/lib/review";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -82,7 +83,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <h2 id="entry" className="sr-only">{t("home.entry_points")}</h2>
         {[
           { href: "budget", title: t("nav.budget"), text: t("home.entry_budget") },
-          { href: "proposals", title: t("nav.proposals"), text: t("home.entry_proposals") },
+          { href: "proposals", title: t("nav.proposals"), text: t(proposalsPublished() ? "home.entry_proposals" : "home.entry_proposals_gov") },
           { href: "methodology", title: t("nav.methodology"), text: t("home.entry_methodology") },
         ].map((e) => (
           <Link key={e.href} href={`/${locale}/${e.href}/`} className="block rounded border border-line bg-surface p-4 text-ink no-underline hover:border-accent">

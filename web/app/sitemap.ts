@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getActorIds, getCofogCodes, getMeta, getProposalsData } from "@/lib/data";
 import { LOCALES } from "@/lib/format";
-import { reviewMode } from "@/lib/review";
+import { actorPagesPublished, proposalVisible, reviewMode } from "@/lib/review";
 import { absoluteUrl, languageAlternates, localeUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   add("methodology/", generated, 0.5);
   for (const code of getCofogCodes()) add(`budget/${code}/`, generated, 0.7);
   for (const code of ["TOTAL", ...getCofogCodes()]) add(`budget/${code}/history/`, generated, 0.5);
-  for (const p of pd.proposals) add(`proposals/${p.id}/`, safe(p.last_reviewed ?? p.date), 0.6);
-  for (const id of getActorIds()) add(`actors/${id}/`, generated, 0.5);
+  for (const p of pd.proposals.filter(proposalVisible)) add(`proposals/${p.id}/`, safe(p.last_reviewed ?? p.date), 0.6);
+  if (actorPagesPublished()) for (const id of getActorIds()) add(`actors/${id}/`, generated, 0.5);
   return entries;
 }

@@ -8,6 +8,7 @@ import { getCofogCodes, getExpenditure, getLabels, getMeta, getProposalsData, ge
 import { formatPct, isLocale, LOCALES } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { linkedToCofog, toProposalItem } from "@/lib/proposals";
+import { proposalVisible } from "@/lib/review";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, datasetJsonLd } from "@/lib/jsonld";
 import { localeUrl, pageMetadata, truncate, MAX_TITLE } from "@/lib/seo";
@@ -76,7 +77,7 @@ export default async function DomainPage({ params }: { params: Promise<{ locale:
 
   const pd = getProposalsData();
   const actors = new Map(pd.actors.map((a) => [a.id, a]));
-  const linked = pd.proposals.filter((p) => linkedToCofog(p, code)).map((p) => toProposalItem(p, actors, locale));
+  const linked = pd.proposals.filter((p) => proposalVisible(p) && linkedToCofog(p, code)).map((p) => toProposalItem(p, actors, locale));
   const parent = node.parent && node.parent !== "TOTAL" ? node.parent : null;
 
   const domainLabel = label(labels.cofog, code, locale);

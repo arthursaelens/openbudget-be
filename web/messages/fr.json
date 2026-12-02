@@ -31,14 +31,16 @@
     "unverified_title": "Propositions en cours de vérification manuelle",
     "unverified_desc": "Propositions dont les sources ou chiffres sont encore vérifiés manuellement, avec la raison pour chacune et ce que la vérification automatique contrôle ou non.",
     "history_title": "{domain} : évolution des dépenses depuis 2005",
-    "history_desc": "{domain} : l'évolution des dépenses publiques belges depuis 2005, par année en euros et en % du PIB, avec l'écart en pourcentage par rapport à une année au choix. Source : Eurostat."
+    "history_desc": "{domain} : l'évolution des dépenses publiques belges depuis 2005, par année en euros et en % du PIB, avec l'écart en pourcentage par rapport à une année au choix. Source : Eurostat.",
+    "gov_title": "Proposition du gouvernement : mesures de l'accord De Wever",
+    "gov_desc": "Combien coûtent les mesures de l'accord du gouvernement De Wever ? Chaque montant avec sa source : Cour des comptes, gouvernement et presse."
   },
   "nav": {
     "label": "Navigation principale",
     "language": "Langue",
     "home": "Accueil",
     "budget": "Budget",
-    "proposals": "Propositions",
+    "proposals": "Proposition du gouvernement",
     "methodology": "Méthodologie"
   },
   "theme": {
@@ -91,7 +93,8 @@
     "entry_points": "Rubriques",
     "entry_budget": "Explorez recettes, dépenses et solde, du total aux domaines fonctionnels (COFOG), face aux autres pays.",
     "entry_proposals": "Propositions politiques à impact budgétaire : leur contenu, leurs auteurs, leur statut et les estimations de coût par source.",
-    "entry_methodology": "Sources de données, définitions, réserves sur la consolidation et règles de sélection des propositions."
+    "entry_methodology": "Sources de données, définitions, réserves sur la consolidation et règles de sélection des propositions.",
+    "entry_proposals_gov": "Mesures de l'accord du gouvernement De Wever, avec estimations de coût et sources."
   },
   "budget": {
     "title": "Explorateur du budget",
@@ -138,7 +141,13 @@
     "intro": "Propositions politiques à impact budgétaire, sélectionnées selon les règles publiées dans la méthodologie. Chaque estimation de coût indique qui l'a réalisée et si cette source est indépendante.",
     "count": "{n} propositions sur {total}",
     "empty": "Aucune proposition ne correspond à ces filtres.",
-    "none_yet": "Aucune proposition n'a encore été publiée."
+    "pending": "Nous travaillons actuellement à recenser les propositions de la manière la plus complète et la plus exacte possible. Chaque proposition est d'abord vérifiée avant d'apparaître ici.",
+    "none_yet": "Aucune proposition n'a encore été publiée.",
+    "gov_title": "Proposition du gouvernement : mesures de l'accord de gouvernement De Wever",
+    "gov_intro": "Mesures de l'accord de gouvernement fédéral De Wever (« Arizona »), conclu le {date}. Chaque mesure indique la source des chiffres.",
+    "gov_coalition": "Partis de la coalition",
+    "gov_sources": "Les sources sont indiquées sur la page de chaque mesure.",
+    "parties_pending": "Les propositions des partis suivront dès qu'elles auront été vérifiées."
   },
   "filters": {
     "label": "Filtrer les propositions",
@@ -326,7 +335,8 @@
     "title": "Cette proposition est encore en cours de vérification manuelle. Cliquez pour en savoir plus.",
     "count_one": "{n} proposition est encore en cours de vérification manuelle",
     "count": "{n} propositions sont encore en cours de vérification manuelle",
-    "see": "Voir lesquelles et pourquoi"
+    "see": "Voir lesquelles et pourquoi",
+    "under_review": "En cours de vérification"
   },
   "unverified": {
     "title": "Propositions en cours de vérification manuelle",
