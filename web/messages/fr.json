@@ -44,7 +44,7 @@
     "language": "Langue",
     "home": "Accueil",
     "budget": "Finances publiques",
-    "proposals": "Propositions",
+    "proposals": "Proposition du gouvernement",
     "methodology": "Méthodologie",
     "federal": "Budget fédéral"
   },
@@ -150,7 +150,7 @@
     "no_data": "Aucune donnée disponible pour cette sélection."
   },
   "proposals": {
-    "title": "Propositions",
+    "title": "Proposition du gouvernement",
     "intro": "Propositions politiques à impact budgétaire, sélectionnées selon les règles publiées dans la méthodologie. Chaque estimation de coût indique qui l'a réalisée et si cette source est indépendante.",
     "count": "{n} propositions sur {total}",
     "empty": "Aucune proposition ne correspond à ces filtres.",

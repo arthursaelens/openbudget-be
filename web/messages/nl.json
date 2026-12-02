@@ -44,7 +44,7 @@
     "language": "Taal",
     "home": "Home",
     "budget": "Overheidsfinanciën",
-    "proposals": "Voorstellen",
+    "proposals": "Regeringsvoorstel",
     "methodology": "Methodologie",
     "federal": "Federale begroting"
   },
@@ -150,7 +150,7 @@
     "no_data": "Geen gegevens beschikbaar voor deze selectie."
   },
   "proposals": {
-    "title": "Voorstellen",
+    "title": "Regeringsvoorstel",
     "intro": "Politieke voorstellen met budgettaire impact, geselecteerd volgens de gepubliceerde regels in de methodologie. Elke kostenraming vermeldt wie ze maakte en of die bron onafhankelijk is.",
     "count": "{n} van {total} voorstellen",
     "empty": "Geen voorstellen voldoen aan deze filters.",
