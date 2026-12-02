@@ -78,8 +78,10 @@ export function buildExplorerData(): ExplorerData {
   const full = { exp: explorerFull("exp"), rev: explorerFull("rev"), fiscal: explorerFull("fiscal") };
   const years = [...new Set([...yearsOf(full.exp.BE?.values), ...yearsOf(full.rev.BE?.values), ...yearsOf(full.fiscal.BE?.values)])].sort();
   const defaultYear = years.includes(meta.latest_year) ? meta.latest_year : (years[years.length - 1] ?? meta.latest_year);
+  const yearsByView = { expenditure: yearsOf(full.exp.BE?.values), revenue: yearsOf(full.rev.BE?.values), balance: yearsOf(full.fiscal.BE?.values) };
   return {
     years,
+    yearsByView,
     defaultYear,
     labels: { cofog: labels.cofog, revenue: labels.revenue, na_item: labels.na_item, geo: labels.geo },
     geos: meta.geos,

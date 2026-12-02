@@ -77,6 +77,8 @@ export interface ExplorerNode {
 export type ExplorerSeries = Record<string, { nodes?: ExplorerNode[]; values: CellTree; flags?: FlagTree } | null>;
 export interface ExplorerData {
   years: string[];
+  /** Years with data per view (expenditure = COFOG, which ends earlier than revenue/fiscal). */
+  yearsByView: { expenditure: string[]; revenue: string[]; balance: string[] };
   defaultYear: string;
   labels: { cofog: LabelGroup; revenue: LabelGroup; na_item: LabelGroup; geo: LabelGroup };
   geos: string[];
