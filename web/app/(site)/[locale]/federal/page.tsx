@@ -63,7 +63,7 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
       <header>
         <h1 className="text-2xl font-semibold">{t("federal.title", vars)}</h1>
         <p className="mt-2 max-w-3xl text-muted">{t("federal.intro")}</p>
-        <p className="mt-2 max-w-3xl text-sm text-muted">
+        <div className="mt-2 max-w-3xl text-sm text-muted">
           {t("federal.scope_line")}
           <InfoToggle label={t("federal.info_label", { name: t("federal.scope_line") })}>
             <p>{t("federal.scope_1")}</p>
@@ -71,7 +71,7 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
             <p>{t("federal.scope_3")}</p>
             <p>{t("federal.scope_4")}</p>
           </InfoToggle>
-        </p>
+        </div>
       </header>
       <FederalView years={years} governments={govsFor(years, locale)} revenue={years.map((y) => getFederalRevenue(y.year)).filter((r) => r !== null).map(toRevenueView)} balances={years.map((y) => getFederalBalance(y.year)).filter((b) => b !== null)} yardstick={{ population: getPopulation().values, gdp: getGdp() }} />
       <FederalEarlier locale={locale} />
