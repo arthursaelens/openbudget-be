@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "openbudget-be",
-    "tagline": "De begroting bepaalt waar ons geld naartoe gaat, maar weinigen kunnen ze volgen. openbudget-be maakt ze begrijpelijk en controleerbaar: bij elk cijfer staat de bron, en alle partijen worden volgens dezelfde regels behandeld.",
+    "tagline": "De begroting bepaalt waar ons geld naartoe gaat, maar weinigen kunnen ze volgen. openbudget-be maakt ze begrijpelijk en controleerbaar: bij elk cijfer staat de bron.",
     "lang_name": "Nederlands"
   },
   "seo": {
