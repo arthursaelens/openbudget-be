@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-function notesFor(code: string, locale: Locale, years: number[]): { notes: string[]; info: string[]; sourceNote: string } {
+function notesFor(code: string, locale: Locale, years: number[]): { notes: string[]; info: string[]; sourceNote: { key: string; vars: Record<string, number> } } {
   const t = serverT(locale);
   const hist = getFederalHistory();
   const lineYears = new Set(getFederalYears());
@@ -80,8 +80,8 @@ function notesFor(code: string, locale: Locale, years: number[]): { notes: strin
   const note = hist?.sections.find((s) => s.code === code)?.note;
   if (note) notes.push(note[locale]);
   const sourceNote = sectionYears.length
-    ? t("federal.history_sources_note", { first: Math.min(...sectionYears), last: Math.max(...sectionYears) })
-    : t("federal.source_note");
+    ? { key: "federal.history_sources_note", vars: { first: Math.min(...sectionYears), last: Math.max(...sectionYears) } }
+    : { key: "federal.history_source_note_bosa", vars: {} as Record<string, number> };
   return { notes, info, sourceNote };
 }
 

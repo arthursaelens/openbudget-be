@@ -512,7 +512,7 @@
     "gap_no_file": "{year} : pas de fichier budgétaire {kind} utilisable du SPF BOSA.",
     "history_section_level": "{first}–{last} : dépenses réalisées par département selon le compte général approuvé par la Chambre ; pas de détail par ligne budgétaire pour ces années.",
     "history_debt_note": "Pour 2017–2022, le montant réalisé provient du compte général. Chiffre bas : section 51 moins les remboursements (ligne 891) moins le code économique 881700 (« autres produits financiers », qui contient les achats de titres et d'autres postes). Chiffre haut : section 51 moins les remboursements.",
-    "history_sources_note": "crédits de liquidation (caisse), millions d'euros ; réalisé {first}–{last} : compte général (Chambre, tableau D) ; années suivantes : colonnes « Real T-2 » du fichier budgétaire deux ans plus tard",
+    "history_sources_note": "crédits de liquidation (caisse), {unit} ; réalisé {first}–{last} : compte général (Chambre, tableau D) ; années suivantes : colonnes « Real T-2 » du fichier budgétaire deux ans plus tard",
     "earlier_title": "Budgets antérieurs ({range})",
     "earlier_intro": "Versions du budget par gouvernement. Pour ces années, le budget est connu par ligne budgétaire, les dépenses réalisées uniquement par département (compte général).",
     "version_intro_old": "Dépenses par département selon cette version du budget {year} (base caisse, État fédéral uniquement), à côté de ce qui a réellement été dépensé par département (compte général).",
@@ -522,6 +522,12 @@
     "merged_from": "y compris les sections {codes}",
     "total_info_debt": "Non comptés : remboursements de la dette publique ({repayment}) et achats de titres ({securities}). Il s'agit de refinancement, pas de dépenses au sens courant (définition officielle : dette publique hors refinancement). Les intérêts et les autres charges de la dette sont comptés.",
     "actual_debt_unknown": "Le compte général ne mentionne pas séparément les achats de titres ; le total réalisé pour {year} n'est donc pas indiqué. Dépenses réalisées hors section 51 : {excl}. Intérêts et autres charges de la dette : entre {low} et {high}.",
-    "debt_bounds": "{year} : le compte général ne mentionne pas séparément les achats de titres ; le montant réalisé se situe entre {low} et {high}."
+    "debt_bounds": "{year} : le compte général ne mentionne pas séparément les achats de titres ; le montant réalisé se situe entre {low} et {high}.",
+    "history_source_note_bosa": "crédits de liquidation (caisse), {unit} ; réalisé = colonnes « Real T-2 » du fichier budgétaire deux ans plus tard",
+    "unit_text_inhabitant": "euros par habitant",
+    "unit_text_gdp": "% du PIB",
+    "unit_text_mio": "millions d'euros",
+    "unit_source_inhabitant": "population au 1er janvier : Eurostat (demo_pjan)",
+    "unit_source_gdp": "PIB (nominal, SEC) : Eurostat (gov_10a_main, B1GQ)"
   }
 }

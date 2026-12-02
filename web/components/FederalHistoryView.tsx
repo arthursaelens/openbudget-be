@@ -18,8 +18,8 @@ export interface FedHistoryData {
   notes: string[];
   /** localised explanation shown in an "i" next to the trend heading (e.g. the debt ranges) */
   info?: string[];
-  /** localised source line for the table */
-  sourceNote: string;
+  /** source line for the table: message key + variables; {unit} is filled in here from the selected unit */
+  sourceNote: { key: string; vars: Record<string, string | number> };
   /** population and GDP per year, for the unit switch (same as the federal tab) */
   yardstick: Yardstick;
 }
@@ -42,6 +42,10 @@ export function FederalHistoryView({ data }: { data: FedHistoryData }) {
   };
   const fmt = (v: number | null) => (v === null ? "–" : formatUnit(v, unit, locale));
   const money = (v: number | null, year: number) => fmt(conv(v, year));
+  const sourceNote = [
+    t(data.sourceNote.key, { ...data.sourceNote.vars, unit: t(`federal.unit_text_${unit}`) }),
+    ...(unit === "mio" ? [] : [t(`federal.unit_source_${unit}`)]),
+  ].join("; ");
   const missing = data.points.filter((p) => unitFactor(unit, p.year, data.yardstick) === null).map((p) => p.year);
   const pct = (v: number | null) => {
     if (v === null) return "–";
@@ -163,7 +167,7 @@ export function FederalHistoryView({ data }: { data: FedHistoryData }) {
             return r;
           })}
         />
-        <SourceNote sources={data.sources} year={range} note={data.sourceNote} />
+        <SourceNote sources={data.sources} year={range} note={sourceNote} />
       </section>
     </div>
   );

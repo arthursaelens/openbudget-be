@@ -137,7 +137,7 @@ export function FederalOldVersion({
             </li>
           )}
         </ul>
-        <p className="text-xs text-muted">{t("federal.history_sources_note", { first: year, last: year })}</p>
+        <p className="text-xs text-muted">{t("federal.history_sources_note", { first: year, last: year, unit: t("federal.unit_text_mio") })}</p>
         <p className="text-xs">
           <Link href={`/${locale}/federal/`}>{t("federal.back_to_federal")}</Link>
         </p>

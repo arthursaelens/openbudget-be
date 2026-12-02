@@ -512,7 +512,7 @@
     "gap_no_file": "{year}: geen bruikbaar {kind} begrotingsbestand van BOSA.",
     "history_section_level": "{first}–{last}: werkelijke uitgaven per departement uit de algemene rekening die de Kamer goedkeurt; voor die jaren geen detail per begrotingslijn.",
     "history_debt_note": "Voor 2017–2022 komt het werkelijke bedrag uit de algemene rekening. Laagste cijfer: sectie 51 min aflossingen (lijn 891) min economische code 881700 ('andere financiële producten', waarin de aankopen van effecten en andere posten zitten). Hoogste cijfer: sectie 51 min aflossingen.",
-    "history_sources_note": "vereffeningskredieten (kas), miljoen euro; werkelijk {first}–{last}: algemene rekening (Kamer, tabel D); latere jaren: kolommen 'Real T-2' van het begrotingsbestand twee jaar later",
+    "history_sources_note": "vereffeningskredieten (kas), {unit}; werkelijk {first}–{last}: algemene rekening (Kamer, tabel D); latere jaren: kolommen 'Real T-2' van het begrotingsbestand twee jaar later",
     "earlier_title": "Eerdere begrotingen ({range})",
     "earlier_intro": "Begrotingsversies per regering. Voor deze jaren is de begroting bekend per begrotingslijn, de werkelijke uitgaven alleen per departement (algemene rekening).",
     "version_intro_old": "Uitgaven per departement volgens deze begrotingsversie {year} (kasbasis, alleen federale staat), naast wat per departement werkelijk werd uitgegeven (algemene rekening).",
@@ -522,6 +522,12 @@
     "merged_from": "incl. secties {codes}",
     "total_info_debt": "Niet meegeteld: aflossingen van de overheidsschuld ({repayment}) en aankopen van effecten ({securities}). Dat is herfinanciering, geen uitgaven in de gewone zin (officiële definitie: rijksschuld zonder herfinanciering). Intresten en de andere kosten van de schuld zijn wel meegeteld.",
     "actual_debt_unknown": "De algemene rekening vermeldt aankopen van effecten niet apart, daarom staat het werkelijke totaal voor {year} er niet. Werkelijke uitgaven zonder sectie 51: {excl}. Intresten en andere schuldkosten: tussen {low} en {high}.",
-    "debt_bounds": "{year}: de algemene rekening vermeldt aankopen van effecten niet apart; het werkelijke bedrag ligt tussen {low} en {high}."
+    "debt_bounds": "{year}: de algemene rekening vermeldt aankopen van effecten niet apart; het werkelijke bedrag ligt tussen {low} en {high}.",
+    "history_source_note_bosa": "vereffeningskredieten (kas), {unit}; werkelijk = kolommen 'Real T-2' van het begrotingsbestand twee jaar later",
+    "unit_text_inhabitant": "euro per inwoner",
+    "unit_text_gdp": "% van het bbp",
+    "unit_text_mio": "miljoen euro",
+    "unit_source_inhabitant": "bevolking op 1 januari: Eurostat (demo_pjan)",
+    "unit_source_gdp": "bbp (nominaal, ESR): Eurostat (gov_10a_main, B1GQ)"
   }
 }
