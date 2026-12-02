@@ -278,6 +278,8 @@ export interface FedGovVersion {
   /** provisional-twelfths laws that carried the year before this budget was tabled */
   context: FedLawRef[];
   note?: string;
+  /** has revenue data but no expenditure data: offered on the Revenue and Balance tabs only */
+  revenueOnly?: boolean;
   status?: string;
   since?: string;
 }

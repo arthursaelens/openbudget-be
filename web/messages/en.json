@@ -310,6 +310,62 @@
         "body": [
           "A proposal can have zero or several estimates. Each is labelled with its author and with whether that source is independent (for example public budget institutions and independent academics). When there is no independent estimate, this is stated explicitly. Static estimates ignore behavioural effects; dynamic estimates include them."
         ]
+      },
+      {
+        "title": "Federal budget",
+        "body": [
+          "Scope. Federal state only (not social security, communities, regions or local government), on a cash basis (payments). Not comparable with the Eurostat figures under Public finances; the two are never shown in one chart.",
+          "Sources. BOSA budget files, documents of the Chamber of Representatives (budget laws, Algemene toelichting, general accounts) and FPS Finance open data. Eurostat population and GDP are used only as yardsticks.",
+          "Public debt. Following the official definition 'Rijksschuld zonder herfinanciering', repayments of maturing debt and purchases of securities are excluded; interest and other debt costs are included.",
+          "Attribution. A budget version belongs to the government that tabled the bill in the Chamber, not the one in office at the vote."
+        ],
+        "bullets_title": "Known limitations",
+        "bullets": [
+          "Actual spending 2017–2022 is known per department only; the debt row and the total are ranges.",
+          "No voted budget for 2019 and 2020 (provisional twelfths only); no 2018 initial budget file; Wilmès I and II share one file.",
+          "Revenue figures exist only for some years; government dates and composition come from Wikipedia.",
+          "A gap between budget and actual is not a verdict: it also reflects one-off items, provisions and accounting choices."
+        ],
+        "details": [
+          {
+            "title": "Approved versus actual",
+            "body": [
+              "'Approved' shows a budget version: the initial budget (the original plan) or the adjusted budget (the revision during the year). 'Actual' shows what was paid.",
+              "Actual view: actual spending against the initial budget. Approved view: the adjusted budget against the initial budget of the same year, and the initial budget against the initial budget of the previous year.",
+              "Where no budget was voted, the state runs on provisional twelfths (at most one twelfth of the last approved budget per month). Governments are labelled caretaker from the date in the source. Budget files do not say which adjustment they hold; where a year had several, all are listed."
+            ]
+          },
+          {
+            "title": "Actual figures 2017–2022",
+            "body": [
+              "These come from the general account approved by the Chamber and are known per department only. The general account does not report purchases of securities separately, so the debt row and the total are ranges, with no estimate or midpoint.",
+              "Lower bound: section 51 minus repayments minus economic code 881700 ('other financial products', which contains the purchases of securities and other items). Upper bound: section 51 minus repayments. From 2023, actual spending is exact per budget line ('Real T-2' columns of the BOSA file two years later)."
+            ]
+          },
+          {
+            "title": "Revenue",
+            "body": [
+              "Tax revenue is shown gross (collected), passed on to others (EU, regions, communities, social security, other) and net (stays federal), from the Algemene toelichting and FPS Finance data. Non-tax revenue is shown as current and capital.",
+              "Personal and corporate income tax are approximations, because the sources give no split by taxpayer type: personal income tax is wage withholding plus individuals' assessment rolls; corporate income tax is advance payments plus companies' assessment rolls (advance payments also include some individuals).",
+              "Where the documents hold no realised figure (2023), the estimate then called 'probable' is used and labelled. Where no full revenue re-estimate exists for an adjusted budget, no adjusted revenue is shown."
+            ]
+          },
+          {
+            "title": "Budget balance",
+            "body": [
+              "Balance = net tax revenue + non-tax revenue − expenditure as counted on the tab (excluding repayments and purchases of securities).",
+              "It is checked against the official balance in the Algemene toelichting (receipts − expenditure, before treasury operations and the passage to cash; not the 'net financing balance'). The page states the difference; what remains after aligning the definitions is not explained.",
+              "Where the documents hold no official realised balance, none is shown."
+            ]
+          },
+          {
+            "title": "Units and fallbacks",
+            "body": [
+              "Default: euro per inhabitant (Eurostat population on 1 January). Other units: percent of GDP (nominal GDP, ESA, Eurostat; a yardstick only, the federal amounts stay on a cash basis) and million euro.",
+              "If a year has no population or GDP yet, the latest earlier year is used and the page says which; nothing is extrapolated."
+            ]
+          }
+        ]
       }
     ]
   },
@@ -481,7 +537,7 @@
     "rev_total_info": "Passed on to others: EU {eu}, regions {regions}, communities {communities}, social security {social}, other {misc}. Stays federal (net): {net}. Passed-on taxes do not go through the federal budget; the grants to communities in expenditure (section 01) are a separate amount.",
     "rev_approx_pit": "Approximation: wage withholding tax plus the assessment rolls of individuals. The source gives no exact split by taxpayer type.",
     "rev_approx_cit": "Approximation: advance payments plus the assessment rolls of companies. Advance payments also include instalments from individuals (e.g. self-employed).",
-    "rev_adjusted_missing": "We found no full revenue re-estimate for this year's adjusted budget (only a targeted adjustment): there are no adjusted revenue figures.",
+    "rev_adjusted_missing": "We found no full revenue re-estimate for this year's adjusted budget: there are no adjusted revenue figures.",
     "rev_none": "No revenue figures for {year}.",
     "vs_initial_budget": "{pct} vs initial budget",
     "rev_source_note": "cash basis, million euro; actual gross: FPS Finance (open data, CC0) and the toelichting; budget and the passed-on/net split: Algemene toelichting / Exposé général (Chamber)",
@@ -492,7 +548,7 @@
     "versions_hidden_quote": "What the document says it adjusts: “{quote}” We found no re-estimate of total tax revenue in it.",
     "rev_non_tax_current": "Non-tax revenue, current",
     "rev_non_tax_capital": "Non-tax revenue, capital",
-    "rev_non_tax_probable": "For 2023 the documents have no realised figure: this is the autumn 2023 estimate (“probable”).",
+    "rev_non_tax_probable": "For {year} the documents have no realised figure: this is the latest estimate printed in the budget documents (“probable”).",
     "balance_name": "Budget balance {year}",
     "balance_heading_actual": "Budget balance, actual {year}",
     "balance_heading_approved": "Budget balance, approved budget {year}",
@@ -500,7 +556,7 @@
     "balance_official": "Official budget balance ({doc}): {official} (receipts {receipts} − expenditure {exp}). Difference with here: {gap}.",
     "balance_derived": "The official figure is derived from the receipts and expenditure tables of the document (no separately published balance for the realised year).",
     "balance_gap": "The official budget balance uses the same definition of debt costs (debt excluding refinancing). Remaining difference, not explained: {gap}.",
-    "balance_probable": "For 2023 the documents have no realised figure for non-tax revenue: the autumn 2023 estimate is used ({nontax}). The official estimate of the balance then was {official}; no official realised balance is in these documents.",
+    "balance_probable": "For {year} the documents have no realised figure for non-tax revenue: the latest estimate is used ({nontax}). The official estimate of the balance in that document is {official}.",
     "balance_scope": "Cash basis, federal state, before treasury operations and the passage to cash (the “net financing balance” is a different figure).",
     "balance_source_note": "cash basis, million euro; receipts and official balance: Algemene toelichting / Exposé général (Chamber); expenditure: BOSA liquidation credits as in the expenditure view",
     "note_51": "Made up of (excluding repayments and securities purchases):",
@@ -577,6 +633,16 @@
     "range_info_total": "This total is the sum of the other rows plus the debt row, which is only known between two bounds: the actual total is between {low} and {high}. Shares of the total are computed against that range, not against a midpoint.",
     "legend_actual_low": "Actual (lower bound)",
     "legend_actual_high": "Actual (upper bound)",
-    "range_pct": "{low} to {high}"
+    "range_pct": "{low} to {high}",
+    "rev_no_actual": "No actual figures for {year} yet.",
+    "rev_non_tax_none": "No non-tax revenue figure for {year}: the budget document that would carry it was never tabled (no budget was voted).",
+    "rev_tax_probable": "The {year} amounts (gross per type, passed on and net) are the latest estimate in the budget documents (“probable”): no document with realised {year} figures exists. FPS Finance reports a realised gross total of {fps} (difference with the document: {diff}).",
+    "norev_no_adjustment": "No adjusted revenue estimate exists for this version: no Middelen adjustment or adjustment memorandum was tabled in the Chamber (the first adjustment concerns the expenditure budget only). Chamber dossier:",
+    "balance_na": "Balance not available for {year}.",
+    "balance_na_gap": "The balance computed here ({computed}) differs from the official budget balance ({official}) by {gap} (receipts {gaprec}, expenditure {gapexp}). The expenditure file may contain amendments adopted after the document was tabled, or a different scope; we could not explain the difference, so no balance is shown.",
+    "balance_na_no_expenditure": "No expenditure figure at the level counted in the expenditure view exists for this version (realised spending of older years cannot separate the debt row), so no comparable balance can be computed.",
+    "balance_na_no_non_tax": "No non-tax revenue figure exists for {year} (the budget document that would carry it was never tabled), so no balance can be computed.",
+    "balance_na_no_revenue": "No actual revenue figures for {year} yet.",
+    "balance_na_no_budget": "No revenue budget exists for this version, so no balance can be computed."
   }
 }

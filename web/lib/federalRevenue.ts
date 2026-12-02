@@ -18,17 +18,19 @@ export interface RevenueRaw {
     approx: boolean;
     initial: Split | null;
     adjusted: Split | null;
-    actual: Split & { gross_fps?: number };
+    actual: (Split & { gross_fps?: number }) | null;
   }[];
-  totals: { initial: Split | null; adjusted: Split | null; actual: Split };
+  totals: { initial: Split | null; adjusted: Split | null; actual: Split | null };
+  actual_tax_basis?: "realised" | "probable" | null;
+  fps_finance?: { total_before_corrections: number; total_diff: number } | null;
   recipients: Record<string, Record<string, number>>;
   non_tax: {
     initial: NonTax | null;
     adjusted: NonTax | null;
     actual: NonTax | null;
-    actual_basis: "realised" | "probable";
+    actual_basis: "realised" | "probable" | "none";
   };
-  notes: { adjusted?: string; adjusted_doc?: { doc: string; title: string; url: string; quote: string } };
+  notes: { adjusted?: string; actual?: string; no_budget?: string; adjusted_doc?: { doc: string; title: string; url: string; quote: string } };
 }
 export interface NonTax {
   current: number;
@@ -45,7 +47,7 @@ export interface RevenueRow {
   approx: boolean;
   initial: Split | null;
   adjusted: Split | null;
-  actual: Split;
+  actual: Split | null;
 }
 export interface RevenueYear {
   year: number;
@@ -56,6 +58,8 @@ export interface RevenueYear {
   adjustedMissing: boolean;
   adjustedDoc: { doc: string; title: string; url: string; quote: string } | null;
   nonTax: RevenueRaw["non_tax"];
+  actualTaxBasis: "realised" | "probable" | null;
+  fps: RevenueRaw["fps_finance"] | null;
 }
 
 /** A non-tax line as a Split: nothing is passed on, so gross = net. */
@@ -71,6 +75,8 @@ export function toRevenueView(raw: RevenueRaw): RevenueYear {
     adjustedMissing: raw.totals.adjusted === null,
     adjustedDoc: raw.notes.adjusted_doc ?? null,
     nonTax: raw.non_tax,
+    actualTaxBasis: raw.actual_tax_basis ?? (raw.totals.actual ? "realised" : null),
+    fps: raw.fps_finance ?? null,
   };
 }
 
@@ -78,6 +84,6 @@ export function toRevenueView(raw: RevenueRaw): RevenueYear {
 export const amountOf = (s: Split | null | undefined, m: RevenueMeasure): number | null => (s ? s[m] : null);
 
 /** Actual vs a budget version, in %. Null when there is no budget figure or it is not positive. */
-export function actualVs(actual: Split, budget: Split | null, m: RevenueMeasure): number | null {
-  return budget && budget[m] > 0 ? pctChange(actual[m], budget[m]) : null;
+export function actualVs(actual: Split | null, budget: Split | null, m: RevenueMeasure): number | null {
+  return actual && budget && budget[m] > 0 ? pctChange(actual[m], budget[m]) : null;
 }

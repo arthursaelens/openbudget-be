@@ -104,11 +104,62 @@ def test_balance_reconciliation():
            "non_tax": {"initial": None, "adjusted": None, "actual": {"current": 5215.0, "capital": 1888.0, "total": 7103.0},
                        "actual_basis": "realised", "note": None},
            "official": {"initial": None, "adjusted": None, "actual": off}, "sources": {}}
-    b = B.build_balance(rev, exp)["kinds"]
-    assert b["initial"] is None
-    a = b["actual"]
-    assert a["balance"] == -25010.0 and a["official"]["gap"] == 1374.0
-    assert a["official"]["gap_expenditure"] == 1374.0 and a["official"]["debt_costs_counted"] == 11218.0
+    # small gap (0.05 % of the official expenditure): shipped with the reconciliation
+    exp["totals_included"]["realised_cl"] = 97_137_000
+    out = B.build_balance(rev, exp)
+    assert out["kinds"]["initial"] is None and out["unavailable"]["initial"]["code"] == "no_budget"
+    a = out["kinds"]["actual"]
+    assert a["official"]["gap"] == 49.0 or abs(a["official"]["gap"] - 49.0) < 1e-6
+    assert a["official"]["debt_costs_counted"] == 11218.0
+    # the original 1.4 bn gap (1.4 %) is withheld, with the figures kept for the "i"
+    exp["totals_included"]["realised_cl"] = 95_812_000
+    out = B.build_balance(rev, exp)
+    assert out["kinds"]["actual"] is None
+    u = out["unavailable"]["actual"]
+    assert u["code"] == "gap" and u["gap"] == 1374.0 and u["balance"] == -26384.0
+    # no counted expenditure for the kind (older years, realised): not available, not an error
+    exp["totals_included"].pop("realised_cl")
+    assert B.build_balance(rev, exp)["unavailable"]["actual"]["code"] == "no_expenditure"
+
+
+OLD_LAYOUT = """
+   TABEL 8                                                  TABLEAU 8
+   Totale fiscale ontvangsten op kasbasis                   Recettes fiscales totales en base caisse
+                          2017       2018       Verschil   Jaarlijkse     2019     Verschil   Jaarlijkse
+   Roerende voorheffing        4 246,6      4 328,8       82,2       1,9 %       4 520,3      191,4       4,4 % Précompte mobilier
+    w .o. : RV dividenden      2 426,6      2 630,6      204,0       8,4 %       2 808,9      178,3       6,8 %     soit : Pr.M. dividendes
+           : Kohieren          - 84,6       - 88,8       - 4,2       5,0 %       - 93,3       - 4,4       5,0 % : Rôles
+   Voorafbetalingen           13 190,6     15 357,5     2 167,0     16,4 %      16 850,8    1 493,3       9,7 % Versements anticipés
+   Kohieren                    2 489,8      1 423,4    -1 066,4    -42,8 %       108,0     -1 315,4    -92,4 % Rôles
+    w .o. : Kohieren vennootschappen    6 865,3  5 522,4  -1 343,0  -19,6 %  4 572,8  - 949,6  -17,2 % soit : Rôles sociétés
+           : Kohieren natuurlijke personen   -4 629,5   -4 413,7   215,8   -4,7 %   -4 746,4   - 332,7   7,5 % : Rôles personnes physiques
+   Btw                         32 800,4     34 325,0     1 524,6      4,6 %      35 439,9    1 115,0       3,2 % TVA
+    w .o. : zuivere btw        30 022,4     31 102,9     1 080,5      3,6 %      32 124,6    1 021,7       3,3 % soit : TVA pure
+   Fiscale regularisatie ter     107,9        300,0       192,1    178,0 %        300,0          0,0       0,0 % Régularisation fiscale
+   w aaronder : Kohieren           1,0          2,0         1,0   2324,3 %          3,0          1,0       5,0 %
+"""
+
+
+def test_old_layout_prefixes_split_words_and_four_digit_percentages():
+    assert R.split_line("   w .o. : RV dividenden   2 426,6   2 630,6   204,0   8,4 %   2 808,9   178,3   6,8 %")[:2] == ("RV dividenden", True)
+    assert R.split_line("   w aaronder : Kohieren   1,0   2,0   1,0   2324,3 %   3,0   1,0   5,0 %")[2] == [1.0, 2.0, 1.0, 3.0, 1.0]
+    assert R.split_line("   Gew estelijke registratierechten   1 843,3   1 922,2   78,8   4,3 %   1 963,3   41,1   2,1 %")[0] == "Gewestelijke registratierechten"
+    rows = R.parse_rows(R.tables(OLD_LAYOUT)["gross"], AT_ROWS, 5)
+    assert rows["movable"][0] == 4246.6 and rows["movable_rolls"][0] == -84.6
+    assert rows["assess_cit"][3] == 4572.8 and rows["assess_pit"][1] == -4413.7
+    assert rows["vat_pure"][0] == 30022.4 and rows["regularisation"][3] == 300.0
+
+
+def test_year_configuration():
+    assert sorted(R.YEARS) == list(range(2017, 2027))
+    for y, cfg in R.YEARS.items():
+        for d in (cfg["initial"], cfg["adjusted"], (cfg["actual"] or (None,))[0], (cfg["non_tax"] or (None,))[0]):
+            assert d is None or d in R.DOCS
+    # 2019 / 2020 ran on provisional twelfths: no revenue budget; 2026 has no actuals; 2018 tax actual is only an estimate
+    assert R.YEARS[2019]["initial"] is None and R.YEARS[2020]["adjusted"] is None
+    assert R.YEARS[2026]["actual"] is None
+    assert R.YEARS[2018]["actual"][2] == "probable" and R.YEARS[2017]["actual"][2] == "realised"
+    assert 2019 in R.NO_BUDGET and 2020 in R.NO_BUDGET and 2025 in R.NO_ADJUSTED
 
 
 def test_population_keeps_committed_file_when_offline(tmp_path, monkeypatch):

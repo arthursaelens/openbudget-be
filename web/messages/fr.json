@@ -310,6 +310,62 @@
         "body": [
           "Une proposition peut avoir zéro ou plusieurs estimations. Chacune indique son auteur et si cette source est indépendante (par exemple les institutions budgétaires publiques et les universitaires indépendants). En l'absence d'estimation indépendante, cela est indiqué explicitement. Les estimations statiques ignorent les effets de comportement ; les estimations dynamiques les incluent."
         ]
+      },
+      {
+        "title": "Budget fédéral",
+        "body": [
+          "Périmètre. État fédéral uniquement (pas la sécurité sociale, les communautés, les régions ni les pouvoirs locaux), en base caisse (paiements). Non comparable aux chiffres d'Eurostat des pages Finances publiques ; les deux ne sont jamais présentés dans un même graphique.",
+          "Sources. Fichiers budgétaires du SPF BOSA, documents de la Chambre des représentants (lois budgétaires, Exposé général, comptes généraux) et données ouvertes du SPF Finances. La population et le PIB d'Eurostat ne servent que d'étalons.",
+          "Dette publique. Selon la définition officielle « dette de l'État hors refinancement », les remboursements de dette échue et les achats de titres sont exclus ; les intérêts et les autres coûts de la dette sont inclus.",
+          "Attribution. Une version du budget appartient au gouvernement qui a déposé le projet à la Chambre, et non à celui en fonction lors du vote."
+        ],
+        "bullets_title": "Limites connues",
+        "bullets": [
+          "Les dépenses réelles 2017–2022 ne sont connues que par département ; la ligne de la dette et le total sont des fourchettes.",
+          "Pas de budget voté pour 2019 et 2020 (douzièmes provisoires seulement) ; pas de fichier du budget initial 2018 ; Wilmès I et II partagent un fichier.",
+          "Les chiffres de recettes n'existent que pour certaines années ; les dates et la composition des gouvernements viennent de Wikipédia.",
+          "Un écart entre budget et réel n'est pas un jugement : il reflète aussi des éléments ponctuels, des provisions et des choix comptables."
+        ],
+        "details": [
+          {
+            "title": "Approuvé et réel",
+            "body": [
+              "« Approuvé » montre une version du budget : le budget initial (le plan d'origine) ou le budget ajusté (la révision en cours d'année). « Réel » montre ce qui a été payé.",
+              "Vue réel : dépenses réelles comparées au budget initial. Vue approuvé : le budget ajusté comparé au budget initial de la même année, et le budget initial comparé au budget initial de l'année précédente.",
+              "Sans budget voté, l'État fonctionne en douzièmes provisoires (au maximum un douzième du dernier budget approuvé par mois). Un gouvernement est indiqué en affaires courantes à partir de la date de la source. Les fichiers budgétaires n'indiquent pas quel ajustement ils contiennent ; si une année en a connu plusieurs, tous sont listés."
+            ]
+          },
+          {
+            "title": "Chiffres réels 2017–2022",
+            "body": [
+              "Ils proviennent du compte général approuvé par la Chambre et ne sont connus que par département. Le compte général ne mentionne pas séparément les achats de titres : la ligne de la dette et le total sont donc des fourchettes, sans estimation ni valeur médiane.",
+              "Borne basse : section 51 moins les remboursements moins le code économique 881700 (« autres produits financiers », qui contient entre autres les achats de titres). Borne haute : section 51 moins les remboursements. À partir de 2023, les dépenses réelles sont exactes par ligne budgétaire (colonnes « Real T-2 » du fichier BOSA deux ans plus tard)."
+            ]
+          },
+          {
+            "title": "Recettes",
+            "body": [
+              "Les recettes fiscales sont présentées en brut (perçues), reversées à d'autres (UE, régions, communautés, sécurité sociale, autres) et en net (reste fédéral), d'après l'Exposé général et les données du SPF Finances. Les recettes non fiscales sont présentées en courantes et en capital.",
+              "L'impôt des personnes physiques et l'impôt des sociétés sont des approximations, car les sources ne ventilent pas par type de contribuable : l'impôt des personnes physiques est le précompte professionnel plus les rôles des personnes physiques ; l'impôt des sociétés est les versements anticipés plus les rôles des sociétés (les versements anticipés comprennent aussi une part de personnes physiques).",
+              "Lorsque les documents ne contiennent pas de chiffre réalisé (2023), l'estimation alors qualifiée de « probable » est utilisée et signalée. Lorsqu'il n'existe pas de réestimation complète des recettes pour un budget ajusté, aucune recette ajustée n'est présentée."
+            ]
+          },
+          {
+            "title": "Solde budgétaire",
+            "body": [
+              "Solde = recettes fiscales nettes + recettes non fiscales − dépenses telles que comptées dans l'onglet (hors remboursements et achats de titres).",
+              "Il est confronté au solde officiel de l'Exposé général (recettes − dépenses, avant les opérations de trésorerie et le passage à la caisse ; pas le « solde net à financer »). La page indique l'écart ; ce qui subsiste après alignement des définitions n'est pas expliqué.",
+              "Si les documents ne contiennent pas de solde officiel réalisé, aucun n'est présenté."
+            ]
+          },
+          {
+            "title": "Unités et repli",
+            "body": [
+              "Par défaut : euro par habitant (population d'Eurostat au 1er janvier). Autres unités : pourcentage du PIB (PIB nominal, SEC, Eurostat ; simple étalon, les montants fédéraux restent en base caisse) et million d'euros.",
+              "Si une année n'a pas encore de chiffre de population ou de PIB, la dernière année antérieure disponible est utilisée et la page l'indique ; rien n'est extrapolé."
+            ]
+          }
+        ]
       }
     ]
   },
@@ -481,7 +537,7 @@
     "rev_total_info": "Reversé à des tiers : UE {eu}, régions {regions}, communautés {communities}, sécurité sociale {social}, autres {misc}. Reste fédéral (net) : {net}. Les impôts reversés ne passent pas par le budget fédéral ; les dotations aux communautés dans les dépenses (section 01) sont un montant distinct.",
     "rev_approx_pit": "Approximation : précompte professionnel (retenue sur salaires) plus les rôles des personnes physiques. La source ne donne pas de ventilation exacte par contribuable.",
     "rev_approx_cit": "Approximation : versements anticipés plus les rôles des sociétés. Les versements anticipés comprennent aussi des acomptes de personnes physiques (p. ex. indépendants).",
-    "rev_adjusted_missing": "Nous n'avons pas trouvé de réestimation complète des recettes pour le budget ajusté de cette année (seulement un ajustement ciblé) : pas de chiffres de recettes ajustés.",
+    "rev_adjusted_missing": "Nous n'avons pas trouvé de réestimation complète des recettes pour le budget ajusté de cette année : il n'y a pas de chiffres de recettes ajustés.",
     "rev_none": "Pas de chiffres de recettes pour {year}.",
     "vs_initial_budget": "{pct} vs budget initial",
     "rev_source_note": "base caisse, millions d'euros ; réalisé brut : SPF Finances (open data, CC0) et exposé général ; budget et ventilation reversé/net : Exposé général (Chambre)",
@@ -492,7 +548,7 @@
     "versions_hidden_quote": "Le document dit ce qu'il ajuste : « {quote} » Nous n'y avons pas trouvé de réestimation des recettes fiscales totales.",
     "rev_non_tax_current": "Recettes non fiscales, courantes",
     "rev_non_tax_capital": "Recettes non fiscales, capital",
-    "rev_non_tax_probable": "Pour 2023, les documents ne contiennent pas de chiffre réalisé : c'est l'estimation de l'automne 2023 (« probable »).",
+    "rev_non_tax_probable": "Pour {year}, les documents ne contiennent pas de chiffre réalisé : il s'agit de la dernière estimation des documents budgétaires (« probable »).",
     "balance_name": "Solde budgétaire {year}",
     "balance_heading_actual": "Solde budgétaire, réalisé {year}",
     "balance_heading_approved": "Solde budgétaire, budget approuvé {year}",
@@ -500,7 +556,7 @@
     "balance_official": "Solde budgétaire officiel ({doc}) : {official} (recettes {receipts} − dépenses {exp}). Écart avec ici : {gap}.",
     "balance_derived": "Le chiffre officiel est déduit des tableaux de recettes et de dépenses du document (pas de solde publié séparément pour l'année réalisée).",
     "balance_gap": "Le solde budgétaire officiel utilise la même définition des charges de la dette (dette hors refinancement). Reste de l'écart, non expliqué : {gap}.",
-    "balance_probable": "Pour 2023, les documents ne contiennent pas de chiffre réalisé pour les recettes non fiscales : l'estimation de l'automne 2023 est utilisée ({nontax}). L'estimation officielle du solde était alors de {official} ; aucun solde réalisé officiel ne figure dans ces documents.",
+    "balance_probable": "Pour {year}, les documents ne contiennent pas de chiffre réalisé pour les recettes non fiscales : la dernière estimation est utilisée ({nontax}). L'estimation officielle du solde dans ce document est {official}.",
     "balance_scope": "Base caisse, État fédéral, avant les opérations de trésorerie et le passage à la caisse (le « solde net à financer » est un autre chiffre).",
     "balance_source_note": "base caisse, millions d'euros ; recettes et solde officiel : Exposé général (Chambre) ; dépenses : crédits de liquidation BOSA comme dans la vue des dépenses",
     "note_51": "Composition (hors remboursements et achats de titres) :",
@@ -577,6 +633,16 @@
     "range_info_total": "Ce total est la somme des autres lignes et de la ligne de la dette, connue seulement entre deux bornes : le total réalisé se situe entre {low} et {high}. Les parts du total sont calculées sur cette fourchette, pas sur un point médian.",
     "legend_actual_low": "Réalisé (borne basse)",
     "legend_actual_high": "Réalisé (borne haute)",
-    "range_pct": "{low} à {high}"
+    "range_pct": "{low} à {high}",
+    "rev_no_actual": "Pas encore de chiffres réalisés pour {year}.",
+    "rev_non_tax_none": "Pas de recettes non fiscales pour {year} : le document budgétaire qui les contiendrait n'a jamais été déposé (aucun budget n'a été voté).",
+    "rev_tax_probable": "Les montants {year} (brut par type, transférés et nets) sont la dernière estimation des documents budgétaires (« probable ») : aucun document ne contient de chiffres réalisés pour {year}. Le SPF Finances indique un total brut réalisé de {fps} (écart avec le document : {diff}).",
+    "norev_no_adjustment": "Il n'existe pas d'estimation ajustée des recettes pour cette version : aucun ajustement du budget des Voies et Moyens ni exposé général d'ajustement n'a été déposé à la Chambre (le premier ajustement ne concerne que le budget des dépenses). Dossier de la Chambre :",
+    "balance_na": "Solde non disponible pour {year}.",
+    "balance_na_gap": "Le solde calculé ici ({computed}) s'écarte de {gap} du solde budgétaire officiel ({official}) (recettes {gaprec}, dépenses {gapexp}). Le fichier des dépenses peut contenir des amendements adoptés après le dépôt du document, ou un périmètre différent ; nous n'avons pas pu expliquer l'écart, donc aucun solde n'est affiché.",
+    "balance_na_no_expenditure": "Il n'existe pas de chiffre de dépenses au niveau compté dans la vue des dépenses pour cette version (les dépenses réalisées des années plus anciennes ne permettent pas d'isoler la ligne de la dette), donc aucun solde comparable ne peut être calculé.",
+    "balance_na_no_non_tax": "Il n'existe pas de chiffre de recettes non fiscales pour {year} (le document budgétaire qui le contiendrait n'a jamais été déposé), donc aucun solde ne peut être calculé.",
+    "balance_na_no_revenue": "Pas encore de chiffres de recettes réalisés pour {year}.",
+    "balance_na_no_budget": "Il n'existe pas de budget des recettes pour cette version, donc aucun solde ne peut être calculé."
   }
 }
