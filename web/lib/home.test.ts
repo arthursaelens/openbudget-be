@@ -33,3 +33,13 @@ describe("budgetPhase", () => {
     expect(budgetPhase(2027, "2027-03-20", new Date("2027-04-01T10:00:00Z"))).toEqual({ phase: "approved", date: "2027-03-20" });
   });
 });
+
+describe("interestRate", () => {
+  it("divides yearly interest by the days in the year", async () => {
+    const { interestRate } = await import("./home");
+    const r = interestRate("2025", 14511.8);
+    expect(r.days).toBe(365);
+    expect(Math.round(r.perDayMio)).toBe(40);
+    expect(r.surplus).toBe(false);
+  });
+});

@@ -91,7 +91,7 @@
   "home": {
     "key_numbers": "Key figures",
     "key_numbers_hint": "Belgium, general government, latest available year, as a share of GDP.",
-    "deficit": "Government balance (net lending / borrowing)",
+    "deficit": "Budget balance",
     "debt": "Gross government debt",
     "vs_peers": "Compared with peers",
     "hero": {
@@ -101,11 +101,11 @@
       "context": "The federal budget must be approved by the Chamber before the budget year starts (1 January); the {commission} expects the draft budgetary plan as early as 15 October. Without a budget on 1 January, the government runs on provisional twelfths: each month, one twelfth of the previous year's budget.",
       "cap_commission": "European Commission",
       "cap_status_src": "source",
-      "deficit_title": "Deficit per day",
-      "deficit_sub": "All government levels combined",
+      "deficit_title": "Interest per day",
+      "deficit_sub": "What all government levels together pay each day in interest on the existing debt ({year} a year)",
       "cap_src": "Eurostat, {year}",
       "info": "More about these figures",
-      "note": "The deficit covers all levels of government (federal, regions, communities, social security, local) and exists regardless of the budget negotiations. The amount per day is the annual deficit divided by the number of days in that year."
+      "note": "Interest on the public debt of all government levels together (federal, regions, communities, social security, local), according to Eurostat (D41, interest paid). The amount per day is the yearly amount divided by the number of days in that year. The budget deficit is larger: it includes this interest plus the gap between other spending and revenue."
     },
     "purpose_title": "Our goal"
   },

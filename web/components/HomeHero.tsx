@@ -91,7 +91,7 @@ export function HomeHero({ rate, provisional, sources, counter }: Props) {
           </p>
           <div className="flex flex-wrap items-baseline gap-x-1 text-sm text-muted">
             <span>
-              {t("home.hero.deficit_sub")} · {eurostat ? <a href={eurostat.url} rel="noreferrer">{t("home.hero.cap_src", { year: rate.year })}</a> : t("home.hero.cap_src", { year: rate.year })}
+              {t("home.hero.deficit_sub", { year: formatEurMio(Math.round(rate.perDayMio * rate.days), locale) })} · {eurostat ? <a href={eurostat.url} rel="noreferrer">{t("home.hero.cap_src", { year: rate.year })}</a> : t("home.hero.cap_src", { year: rate.year })}
             </span>
             <details className="inline">
               <summary className="info-toggle" aria-label={t("home.hero.info")} title={t("home.hero.info")}>i</summary>
