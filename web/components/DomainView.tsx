@@ -31,11 +31,11 @@ const NATURE = ["D1", "D62", "D632", "D41PAY", "P51G"];
 export function DomainView({ data }: { data: DomainData }) {
   const { t, locale } = useI18n();
   const [year, setYear] = useState(data.defaultYear);
-  const [unit, setUnit] = useState<Unit>("pc_gdp");
+  const [unit, setUnit] = useState<Unit>("pc_tot");
   const geoLabel = (g: string) => label(data.labels.geo, g, locale);
   const fmt = (u: Unit) => (v: number | null) => (u === "mio_eur" ? formatEurBn(v, locale) : formatPct(v, locale));
   const f = fmt(unit);
-  const peerUnit: Unit = unit === "mio_eur" ? "pc_gdp" : unit;
+  const peerUnit: Unit = unit === "mio_eur" ? "pc_tot" : unit;
   const fp = fmt(peerUnit);
   const provisional = data.flags[year]?.includes("p");
 
@@ -64,9 +64,9 @@ export function DomainView({ data }: { data: DomainData }) {
           value={unit}
           onChange={setUnit}
           options={[
+            { value: "pc_tot", label: t("unit.pc_tot") },
             { value: "pc_gdp", label: t("unit.pc_gdp") },
             { value: "mio_eur", label: t("unit.eur_bn") },
-            { value: "pc_tot", label: t("unit.pc_tot") },
           ]}
         />
       </div>

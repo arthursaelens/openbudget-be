@@ -27,7 +27,7 @@ export interface HistoryData {
 export function HistoryView({ data }: { data: HistoryData }) {
   const { t, locale } = useI18n();
   const isTotal = data.code === "TOTAL";
-  const [unit, setUnit] = useState<Unit>("mio_eur");
+  const [unit, setUnit] = useState<Unit>(isTotal ? "mio_eur" : "pc_tot");
   const [base, setBase] = useState(previousYear(data.years, data.latestYear) ?? data.years[0] ?? data.latestYear);
   const latest = data.latestYear;
   const kind = changeKind(unit);
@@ -56,8 +56,9 @@ export function HistoryView({ data }: { data: HistoryData }) {
   const notes = [kind === "pp" ? t("history.pp_note") : t("history.nominal_note")].join(" ");
   const range = `${data.years[0]}–${data.years[data.years.length - 1]}`;
 
-  // Country comparison: euro amounts depend on country size, so use % of GDP (or % of total in that mode).
-  const cUnit: Unit = unit === "pc_tot" ? "pc_tot" : "pc_gdp";
+  // Country comparison: euro amounts depend on country size, so use a relative base. % of total expenditure is
+  // the base for domains; for the TOTAL page it is always 100%, so % of GDP is used there (and when chosen explicitly).
+  const cUnit: Unit = isTotal || unit === "pc_gdp" ? "pc_gdp" : "pc_tot";
   const cLabel = cUnit === "pc_gdp" ? t("unit.pc_gdp") : t("unit.pc_tot");
   const pct = (v: number | null) => formatPct(v, locale);
   const pp = (v: number | null) => {
@@ -119,7 +120,7 @@ export function HistoryView({ data }: { data: HistoryData }) {
 
       <section aria-labelledby="h-peers">
         <h2 id="h-peers" className="mb-1 text-lg font-semibold">{t("history.peers_title")}</h2>
-        <p className="mb-3 text-sm text-muted">{unit === "mio_eur" ? t("history.peers_hint_eur") : t("history.peers_hint", { unit: cLabel })}</p>
+        <p className="mb-3 text-sm text-muted">{unit === "mio_eur" ? t(isTotal ? "history.peers_hint_eur" : "history.peers_hint_eur_tot") : t("history.peers_hint", { unit: cLabel })}</p>
         <TrendChart
           title={`${data.label} – ${t("history.peers_title")}`}
           yLabel={cLabel}
