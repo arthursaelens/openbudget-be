@@ -1,7 +1,7 @@
 /**
  * Units of the federal tab: euro per inhabitant (default), % of GDP, million euro.
  * Population (Eurostat demo_pjan, 1 January) and nominal GDP (Eurostat B1GQ, ESA) are only yardsticks for the
- * federal cash amounts. A year without a yardstick value gives null (shown as "–"), never an extrapolation.
+ * federal cash amounts. A year without a yardstick value uses the nearest earlier year, flagged in the UI; bars are scaled on euro amounts.
  */
 import type { Locale } from "./data";
 import { formatEurMio, formatNumber, formatPct, formatSignedAmount } from "./format";
@@ -14,15 +14,46 @@ export interface Yardstick {
   gdp: Record<string, number>;
 }
 
-/** Multiplier from million euro to the unit, or null when the year has no yardstick value. */
+export interface YardstickUse {
+  /** multiplier from million euro to the unit; null only when the yardstick has no value at all */
+  factor: number | null;
+  /** year whose yardstick value was used */
+  usedYear: number | null;
+  /** true when usedYear differs from the requested year (yardstick not published for that year) */
+  fallback: boolean;
+}
+
+/** Yardstick value for a year; a missing year falls back to the nearest earlier year (else the earliest), flagged. */
+export function yardstickUse(unit: FedUnit, year: number, y: Yardstick): YardstickUse {
+  if (unit === "mio") return { factor: 1, usedYear: year, fallback: false };
+  const series = unit === "inhabitant" ? y.population : y.gdp;
+  const years = Object.keys(series).map(Number).filter((n) => (series[String(n)] ?? 0) > 0).sort((a, b) => a - b);
+  const first = years[0];
+  if (first === undefined) return { factor: null, usedYear: null, fallback: false };
+  const used = (series[String(year)] ?? 0) > 0 ? year : ([...years].reverse().find((n) => n <= year) ?? first);
+  const v = series[String(used)] as number;
+  return { factor: unit === "inhabitant" ? 1_000_000 / v : 100 / v, usedYear: used, fallback: used !== year };
+}
+
+/** Multiplier from million euro to the unit (with fallback to the nearest available yardstick year). */
 export function unitFactor(unit: FedUnit, year: number, y: Yardstick): number | null {
-  if (unit === "mio") return 1;
-  if (unit === "inhabitant") {
-    const p = y.population[String(year)];
-    return p ? 1_000_000 / p : null;
-  }
-  const g = y.gdp[String(year)];
-  return g ? 100 / g : null;
+  return yardstickUse(unit, year, y).factor;
+}
+
+/** Years (requested) whose yardstick value is a fallback, with the year actually used: [[2026, 2025], ...] */
+export function yardstickFallbacks(unit: FedUnit, years: number[], y: Yardstick): [number, number][] {
+  return years.flatMap((yr) => {
+    const u = yardstickUse(unit, yr, y);
+    return u.fallback && u.usedYear !== null ? [[yr, u.usedYear] as [number, number]] : [];
+  });
+}
+
+/**
+ * Bar position: bars are scaled on the euro amounts (proportions are identical in every unit),
+ * so they never depend on whether a unit's yardstick exists.
+ */
+export function barValue(v: number | null): number | null {
+  return v;
 }
 
 const PER: Record<Locale, (n: string) => string> = {

@@ -9,6 +9,7 @@ import type { HomeCounter } from "./home";
 import type { FederalRaw } from "./federal";
 import type { RevenueRaw } from "./federalRevenue";
 import type { BalanceRaw } from "./federalBalance";
+import type { FederalBudgetRaw, FederalHistoryRaw } from "./federalHistory";
 
 export type Locale = "nl" | "fr" | "en";
 export type L10n = Partial<Record<Locale, string>>;
@@ -231,31 +232,61 @@ export function getFederalYears(): number[] {
     .map(Number)
     .sort((a, b) => a - b);
 }
+/** Federal history per department 2017+ (federal/history.json), or null when not committed. */
+export function getFederalHistory(): FederalHistoryRaw | null {
+  return readJson<FederalHistoryRaw>("federal/history.json", true);
+}
+/** Older federal budget per basic allocation (federal/budget-<year>.json, 2017-2022), or null. */
+export function getFederalBudget(year: number): FederalBudgetRaw | null {
+  return readJson<FederalBudgetRaw>(`federal/budget-${year}.json`, true);
+}
 export interface Government {
   id: string;
   name: L10n;
   start: string;
-  end: string;
+  /** absent for the government in office */
+  end?: string;
   resignation?: string;
+  /** from this date the government was in caretaker mode */
+  caretaker_from?: string;
   prime_minister: string;
   prime_minister_party?: string;
   parties: string[];
   source: { title: string; url: string; accessed?: string };
 }
-export interface BudgetLaw {
-  year: number;
-  kind: "initial" | "adjusted";
-  title: string;
+export interface BudgetLawDoc {
   dossier: string;
-  submitted?: string;
+  title: string;
+  submitted: string;
   chamber_vote?: string;
   law_date?: string;
-  published?: string;
   url: string;
+  /** government in office on the submission date */
+  government_id: string;
+  /** that government was in caretaker mode (lopende zaken) on the submission date */
+  caretaker: boolean;
+}
+/** One budget version: the bills that make it up and the government(s) that tabled them. */
+export interface BudgetLaw {
+  year: number;
+  kind: "initial" | "adjusted" | "provisional";
+  note?: string;
+  laws: BudgetLawDoc[];
+  /** provisional-twelfths laws that carried the year before this budget was tabled (information only) */
+  context_laws?: BudgetLawDoc[];
+  government_ids: string[];
+}
+/** A year without an approved budget (status drives the message on the federal page). */
+export interface NoBudgetYear {
+  year: number;
+  status: "provisional_twelfths";
+  since: string;
+  laws: BudgetLawDoc[];
+  government_ids: string[];
 }
 /** Federal governments and budget laws (content/governments.yaml, content/budget-laws.yaml). */
-export function getGovernments(): { governments: Government[]; budget_laws: BudgetLaw[] } {
-  return readJson<{ governments: Government[]; budget_laws: BudgetLaw[] }>("governments.json", true) ?? { governments: [], budget_laws: [] };
+export function getGovernments(): { governments: Government[]; budget_laws: BudgetLaw[]; no_budget_years: NoBudgetYear[] } {
+  return readJson<{ governments: Government[]; budget_laws: BudgetLaw[]; no_budget_years: NoBudgetYear[] }>("governments.json", true) ?? { governments: [], budget_laws: [], no_budget_years: [] };
 }
 /** Federal tax revenue (toelichting + FPS Finance) for a year, or null. */
 export function getFederalRevenue(year: number): RevenueRaw | null {

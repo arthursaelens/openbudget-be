@@ -3,46 +3,75 @@ import { notFound } from "next/navigation";
 import { FederalView } from "@/components/FederalView";
 import { InfoToggle } from "@/components/InfoToggle";
 import { JsonLd } from "@/components/JsonLd";
-import { getFederal, getFederalBalance, getGdp, getPopulation, getFederalRevenue, getFederalYears, getGovernments, getProposalsData } from "@/lib/data";
+import { getFederal, getFederalBalance, getFederalBudget, getFederalHistory, getGdp, getPopulation, getFederalRevenue, getFederalYears, getGovernments, getProposalsData, type BudgetLawDoc } from "@/lib/data";
+import { budgetYearView } from "@/lib/federalHistory";
 import { toRevenueView } from "@/lib/federalRevenue";
-import { toView, type FedGov, type FedYear } from "@/lib/federal";
+import { toView, type FedGov, type FedGovVersion, type FedLawRef, type FedYear } from "@/lib/federal";
 import { isLocale, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { localeUrl, pageMetadata } from "@/lib/seo";
 
+/** Every year with federal data: full BOSA years (per line) plus older and budget-only years (history files). */
 function allYears(): FedYear[] {
-  return getFederalYears()
+  const full = getFederalYears()
     .map((y) => getFederal(y))
     .filter((r) => r !== null)
-    .map(toView);
+    .map((r) => ({ ...toView(r), realisedLevel: "line" as const }));
+  const hist = getFederalHistory();
+  const fullYears = new Set(full.map((y) => y.year));
+  const older = (hist?.years ?? [])
+    .filter((y) => !fullYears.has(y.year))
+    .map((y) => getFederalBudget(y.year))
+    .filter((b) => b !== null)
+    .map((b) => budgetYearView(b, hist));
+  return [...full, ...older].sort((a, b) => a.year - b.year);
 }
 function govsFor(years: FedYear[], locale: "nl" | "fr" | "en"): FedGov[] {
   const actors = getProposalsData().actors;
-  return getGovernments()
-    .governments.map((g) => ({
-      id: g.id,
-      name: pick(g.name, locale),
-      start: g.start,
-      end: g.end,
-      parties: g.parties.map((id) => {
-        const a = actors.find((x) => x.id === id);
-        return { id, label: pick(a?.short ?? a?.name ?? id, locale), color: a?.color };
-      }),
-      versions: years
-        .filter((y) => g.start <= `${y.year}-07-01` && `${y.year}-07-01` <= g.end)
-        .flatMap((y) => (["initial", "adjusted"] as const).filter((k) => y.sources[k]).map((kind) => ({ year: y.year, kind }))),
-    }))
+  const { governments, budget_laws, no_budget_years } = getGovernments();
+  const name = (id: string) => pick(governments.find((x) => x.id === id)?.name ?? id, locale);
+  const ref = (l: BudgetLawDoc): FedLawRef => ({
+    dossier: l.dossier, title: l.title, url: l.url, submitted: l.submitted, vote: l.chamber_vote, govName: name(l.government_id), caretaker: l.caretaker,
+  });
+  return governments
+    .map((g) => {
+      // a version belongs to the government that tabled the bill(s) in the Chamber, not the one in office on 1 July
+      const versions: FedGovVersion[] = budget_laws
+        .filter((l) => l.government_ids.includes(g.id) && years.find((y) => y.year === l.year)?.sources[l.kind])
+        .map((l) => ({
+          year: l.year,
+          kind: l.kind,
+          // a version tabled by several governments shows each one's own bills under it
+          laws: l.laws.map(ref),
+          context: (l.context_laws ?? []).map(ref),
+          note: l.note,
+        }));
+      for (const n of no_budget_years.filter((x) => x.government_ids.includes(g.id))) {
+        versions.push({ year: n.year, kind: "nobudget", laws: n.laws.map(ref), context: [], status: n.status, since: n.since });
+      }
+      versions.sort((a, b) => a.year - b.year || (a.kind === "initial" ? -1 : 1));
+      return {
+        id: g.id,
+        name: pick(g.name, locale),
+        start: g.start,
+        end: g.end,
+        caretakerFrom: g.caretaker_from,
+        parties: g.parties.map((id) => {
+          const a = actors.find((x) => x.id === id);
+          return { id, label: pick(a?.short ?? a?.name ?? id, locale), color: a?.color };
+        }),
+        versions,
+      };
+    })
     .filter((g) => g.versions.length > 0);
 }
-const rangeOf = (ys: FedYear[]) => (ys.length > 1 ? `${ys[0]?.year}–${ys[ys.length - 1]?.year}` : String(ys[0]?.year ?? ""));
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = serverT(locale);
-  const vars = { range: rangeOf(allYears()) };
-  return pageMetadata({ locale, path: "federal/", title: t("seo.federal_title", vars), description: t("seo.federal_desc", vars) });
+  return pageMetadata({ locale, path: "federal/", title: t("seo.federal_title"), description: t("seo.federal_desc") });
 }
 
 export default async function FederalPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -51,7 +80,6 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
   const years = allYears();
   if (!years.length) notFound();
   const t = serverT(locale);
-  const vars = { range: rangeOf(years) };
   const crumbs = [
     { name: t("nav.home"), url: localeUrl(locale) },
     { name: t("nav.federal"), url: localeUrl(locale, "federal/") },
@@ -60,7 +88,7 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
     <div className="space-y-6">
       <JsonLd data={[breadcrumbJsonLd(crumbs)]} />
       <header>
-        <h1 className="text-2xl font-semibold">{t("federal.title", vars)}</h1>
+        <h1 className="text-2xl font-semibold">{t("federal.title")}</h1>
         <p className="mt-2 max-w-3xl text-muted">{t("federal.intro")}</p>
         <div className="mt-2 max-w-3xl text-sm text-muted">
           {t("federal.scope_line")}
