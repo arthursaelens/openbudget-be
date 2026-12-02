@@ -1,4 +1,4 @@
-/** Pure helpers for the home hero (deficit per day, days-since counter). */
+/** Pure helpers for the home hero (deficit per day, budget-deadline counter). */
 import type { Locale } from "./data";
 
 export interface DeficitRate {
@@ -30,10 +30,33 @@ export function daysSince(startIso: string, now: Date): number {
   return Math.floor((b - a) / 86400000);
 }
 
+interface CounterSource {
+  publisher: string;
+  name: string;
+  url: string;
+}
+
 export interface HomeCounter {
-  start_date: string;
-  label: Partial<Record<Locale, string>>;
-  source_publisher: string;
-  source_name: string;
-  source_url: string;
+  /** Year whose federal budget the counter tracks (deadline = 1 January of that year). */
+  budget_year: number;
+  /** ISO date of the Chamber's plenary approval, or null while not approved. */
+  approved: string | null;
+  sources: { deadline: CounterSource; status?: CounterSource };
+  /** One sentence on the current state, per locale (optional). */
+  status: Partial<Record<Locale, string>>;
+}
+
+export type BudgetPhase =
+  | { phase: "before"; days: number }
+  | { phase: "after"; days: number }
+  | { phase: "approved"; date: string };
+
+/**
+ * Where the federal budget for `year` stands on `now` (Brussels calendar):
+ * days left until 1 January, days past it without an approved budget, or approved.
+ */
+export function budgetPhase(year: number, approved: string | null, now: Date): BudgetPhase {
+  if (approved) return { phase: "approved", date: approved };
+  const d = daysSince(`${year}-01-01`, now);
+  return d < 0 ? { phase: "before", days: -d } : { phase: "after", days: d };
 }

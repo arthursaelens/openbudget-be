@@ -94,10 +94,14 @@
     "debt": "Dette publique brute",
     "vs_peers": "Comparé aux autres pays",
     "hero": {
-      "intro_days": "{n} jours se sont écoulés depuis les {elections} fédérales du 9 juin 2024.",
+      "intro_before": "Plus que {n} jours avant le 1er janvier {year}, début de l'année budgétaire.",
+      "intro_after": "Depuis {n} jours, l'État fédéral fonctionne sans budget {year} approuvé par la Chambre.",
+      "intro_approved": "La Chambre a approuvé le budget fédéral {year} le {date}.",
+      "context": "Le budget fédéral doit être approuvé par la Chambre avant le début de l'année budgétaire (1er janvier) ; la {commission} attend le projet de plan budgétaire dès le 15 octobre. Sans budget au 1er janvier, le gouvernement fonctionne en douzièmes provisoires : chaque mois, un douzième du budget de l'année précédente.",
+      "cap_commission": "Commission européenne",
+      "cap_status_src": "source",
       "deficit_title": "Déficit par jour",
       "deficit_sub": "Ensemble des administrations publiques",
-      "cap_elections": "élections",
       "cap_src": "Eurostat, {year}",
       "info": "Plus d'explications sur ces chiffres",
       "note": "Le déficit couvre tous les niveaux de pouvoir (fédéral, régions, communautés, sécurité sociale, local) et existe indépendamment des négociations budgétaires. Le montant par jour est le déficit annuel divisé par le nombre de jours de cette année."

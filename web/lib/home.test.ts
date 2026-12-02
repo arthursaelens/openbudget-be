@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { daysInYear, daysSince, deficitRate } from "./home";
+import { budgetPhase, daysInYear, daysSince, deficitRate } from "./home";
 
 describe("deficitRate", () => {
   it("divides by days in the year and by 12", () => {
@@ -22,5 +22,14 @@ describe("daysSince", () => {
     expect(daysSince("2026-10-15", new Date("2026-10-15T12:00:00Z"))).toBe(0);
     // 23:30 UTC on 14 Oct is already 15 Oct in Brussels (CEST)
     expect(daysSince("2026-10-15", new Date("2026-10-14T22:30:00Z"))).toBe(0);
+  });
+});
+
+describe("budgetPhase", () => {
+  it("counts down to 1 January, then up, and stops when approved", () => {
+    expect(budgetPhase(2027, null, new Date("2026-12-02T10:00:00Z"))).toEqual({ phase: "before", days: 30 });
+    expect(budgetPhase(2027, null, new Date("2027-01-01T10:00:00Z"))).toEqual({ phase: "after", days: 0 });
+    expect(budgetPhase(2027, null, new Date("2027-02-15T10:00:00Z"))).toEqual({ phase: "after", days: 45 });
+    expect(budgetPhase(2027, "2027-03-20", new Date("2027-04-01T10:00:00Z"))).toEqual({ phase: "approved", date: "2027-03-20" });
   });
 });

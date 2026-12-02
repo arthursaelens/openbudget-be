@@ -94,10 +94,14 @@
     "debt": "Gross government debt",
     "vs_peers": "Compared with peers",
     "hero": {
-      "intro_days": "{n} days have passed since the federal {elections} of 9 June 2024.",
+      "intro_before": "{n} days left until 1 January {year}, the start of the budget year.",
+      "intro_after": "For {n} days the federal government has been working without a {year} budget approved by the Chamber.",
+      "intro_approved": "The Chamber approved the federal budget for {year} on {date}.",
+      "context": "The federal budget must be approved by the Chamber before the budget year starts (1 January); the {commission} expects the draft budgetary plan as early as 15 October. Without a budget on 1 January, the government runs on provisional twelfths: each month, one twelfth of the previous year's budget.",
+      "cap_commission": "European Commission",
+      "cap_status_src": "source",
       "deficit_title": "Deficit per day",
       "deficit_sub": "All government levels combined",
-      "cap_elections": "elections",
       "cap_src": "Eurostat, {year}",
       "info": "More about these figures",
       "note": "The deficit covers all levels of government (federal, regions, communities, social security, local) and exists regardless of the budget negotiations. The amount per day is the annual deficit divided by the number of days in that year."

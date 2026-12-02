@@ -94,10 +94,14 @@
     "debt": "Bruto overheidsschuld",
     "vs_peers": "Vergeleken met andere landen",
     "hero": {
-      "intro_days": "Sinds de federale {elections} van 9 juni 2024 zijn {n} dagen verstreken.",
+      "intro_before": "Nog {n} dagen tot 1 januari {year}, het begin van het begrotingsjaar.",
+      "intro_after": "Al {n} dagen werkt de federale overheid zonder door de Kamer goedgekeurde begroting voor {year}.",
+      "intro_approved": "De Kamer keurde de federale begroting voor {year} goed op {date}.",
+      "context": "De federale begroting moet vóór het begin van het begrotingsjaar (1 januari) door de Kamer zijn goedgekeurd; de {commission} verwacht het ontwerpbegrotingsplan al tegen 15 oktober. Is er op 1 januari geen begroting, dan werkt de regering met voorlopige twaalfden: per maand een twaalfde van de begroting van het vorige jaar.",
+      "cap_commission": "Europese Commissie",
+      "cap_status_src": "bron",
       "deficit_title": "Tekort per dag",
       "deficit_sub": "Alle overheden samen",
-      "cap_elections": "verkiezingen",
       "cap_src": "Eurostat, {year}",
       "info": "Meer uitleg over deze cijfers",
       "note": "Het tekort omvat alle overheidsniveaus (federaal, gewesten, gemeenschappen, sociale zekerheid, lokaal) en bestaat los van de begrotingsonderhandelingen. Het bedrag per dag is het jaartekort gedeeld door het aantal dagen van dat jaar."

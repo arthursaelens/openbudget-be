@@ -356,11 +356,11 @@ export function getSources(joined: string): SourceInfo[] {
 export function getHomeCounter(): HomeCounter | null {
   const file = path.resolve(process.cwd(), "..", "content", "home.yaml");
   if (!fs.existsSync(file)) return null;
-  const doc = yaml.load(fs.readFileSync(file, "utf8")) as { counter?: Omit<Partial<HomeCounter>, "start_date"> & { start_date?: unknown } } | undefined;
+  const doc = yaml.load(fs.readFileSync(file, "utf8")) as { counter?: Partial<Omit<HomeCounter, "approved">> & { approved?: unknown } } | undefined;
   const c = doc?.counter;
-  if (!c?.start_date || !c.label || !c.source_url) return null;
-  const start = c.start_date instanceof Date ? c.start_date.toISOString().slice(0, 10) : String(c.start_date);
-  return { start_date: start, label: c.label, source_publisher: c.source_publisher ?? "", source_name: c.source_name ?? "", source_url: c.source_url };
+  if (!c || typeof c.budget_year !== "number" || !c.sources?.deadline?.url) return null;
+  const approved = c.approved instanceof Date ? c.approved.toISOString().slice(0, 10) : c.approved ? String(c.approved) : null;
+  return { budget_year: c.budget_year, approved, sources: c.sources, status: c.status ?? {} };
 }
 
 export function clearDataCache(): void {
