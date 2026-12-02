@@ -19,6 +19,8 @@ CONTENT = Path(__file__).resolve().parents[2] / "content"
     (2021, 20, 9922205276152, 732676406978, 1734077068770),
     # 2023: whole euros (rounded cells) and section 01's code printed on a line of its own
     (2023, 20, 11278987241400, 855604721274, 2340257371543),
+    # 2025: table printed Dutch-left (economic lines 821/881700/891 labelled in Dutch first), whole euros
+    (2025, 20, 12572288784100, 1094259541300, 2340525238200),
 ])
 def test_general_account_excerpts(year, sections, liq_cents, interest, repayment):
     d = ga.parse_text((FIX / f"ga-{year}-excerpt.txt").read_text(encoding="utf-8"), year)
@@ -29,6 +31,17 @@ def test_general_account_excerpts(year, sections, liq_cents, interest, repayment
     assert d["economic"]["repayment_891"] == repayment
     assert "01" in d["sections"] and "51" in d["sections"]
     assert d["control"]["rows_sum_to_total"]
+
+
+def test_general_account_2025_totals():
+    d = ga.parse_text((FIX / "ga-2025-excerpt.txt").read_text(encoding="utf-8"), 2025)
+    # printed totals (DOC 56 1736/001, Tabel D): credits 132 585 042 042, imputed 125 722 887 841, difference 6 862 154 201
+    assert d["total"]["cl_credits"] == 13258504204200
+    assert d["total"]["cl_difference"] == 686215420100
+    assert d["economic"]["other_financial_881700"] == 396914510300
+    assert d["economic"]["class8_total"] == 12448631630700
+    assert d["sections"]["16"]["cl_imputed"] == 1048579685700
+    assert d["control"]["printed_in"] == "euro" and d["control"]["max_rounding_deviation_eur"] <= 20
 
 
 def test_general_account_2017_sections():

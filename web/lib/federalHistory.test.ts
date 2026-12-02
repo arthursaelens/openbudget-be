@@ -3,10 +3,12 @@ import type { FedYear } from "./federal";
 import {
   budgetVersionSections,
   historyVersions,
+  lineDetailPending,
   mainBudget,
   mergedPoints,
   parseHistVersionSlug,
   vsBudget,
+  yearList,
   type FederalBudgetRaw,
   type FederalHistoryRaw,
 } from "./federalHistory";
@@ -133,12 +135,33 @@ describe.skipIf(!read("history.json"))("budget years on the federal tab (generat
     expect(years.every((y) => y !== null)).toBe(true);
     // the page builds budgetYearView only for years without expenditure-<year>.json
     const ranged = h!.years.filter((y) => y.actual && ![2023, 2024].includes(y.year)).map((y) => y.year);
-    expect(ranged).toEqual([2017, 2018, 2019, 2020, 2021, 2022]);
+    expect(ranged).toEqual([2017, 2018, 2019, 2020, 2021, 2022, 2025]);
   });
   it("2026: budget only, no actuals", () => {
     const v = budgetYearView(read<FederalBudgetRaw>("budget-2026.json")!, h);
     expect(v.realisedLevel).toBe("none");
     expect(v.sources.realised).toBeNull();
     expect(sumSections(v.sections).adjusted).toBeGreaterThan(100000);
+  });
+  it("2025: general-account actual per department, debt and total as ranges (DOC 56 1736/001)", () => {
+    const v = budgetYearView(read<FederalBudgetRaw>("budget-2025.json")!, h);
+    expect(v.realisedLevel).toBe("section");
+    expect(v.sources.realised?.url).toContain("56K1736001");
+    const debt = v.sections.find((s) => s.code === "51")!;
+    expect(debt.realisedHigh!).toBeGreaterThan(debt.realised);
+    expect(v.sections.find((s) => s.code === "16")?.realised).toBeGreaterThan(10000);
+    const tot = sumSections(v.sections);
+    expect(tot.realisedHigh!).toBeGreaterThan(tot.realised);
+  });
+});
+
+describe("yearList / lineDetailPending", () => {
+  it("collapses runs", () => {
+    expect(yearList([2025, 2017, 2018, 2019, 2022, 2021, 2020])).toBe("2017–2022, 2025");
+    expect(yearList([2022])).toBe("2022");
+  });
+  it("line detail is pending only for years after the last line-level year", () => {
+    expect(lineDetailPending(2025, [2023, 2024])).toBe(true);
+    expect(lineDetailPending(2022, [2023, 2024])).toBe(false);
   });
 });

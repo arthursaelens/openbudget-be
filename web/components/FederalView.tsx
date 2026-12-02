@@ -7,6 +7,7 @@ import { barValue, formatSignedUnit, formatUnit, yardstickUse, type FedUnit, typ
 import { pctChange } from "@/lib/history";
 import { formatRange, isRange, pctRange, shareRange } from "@/lib/fedRange";
 import type { BalanceRaw } from "@/lib/federalBalance";
+import { lineDetailPending } from "@/lib/federalHistory";
 import type { RevenueYear } from "@/lib/federalRevenue";
 import { budgetOf, dominantIncrease, excludedAmounts, fedLabel, notableDeviation, realisedVs, sortRows, sumSections, topContributors, versionSlug, type FedGov, type FedGovVersion, type FedLawRef, type FedProgramme, type FedSection, type FedYear, type Fig, type Version } from "@/lib/federal";
 import { InfoToggle } from "./InfoToggle";
@@ -34,6 +35,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   const { t, locale } = useI18n();
   // Actual mode only offers years with actual spending; Approved mode offers every budget version
   const actualYears = years.filter((y) => (y.realisedLevel ?? "line") !== "none");
+  const lineYears = years.filter((y) => (y.realisedLevel ?? "line") === "line").map((y) => y.year);
   const latest = (actualYears[actualYears.length - 1] ?? years[years.length - 1]) as FedYear;
   const [year, setYear] = useState(latest.year);
   const [tab, setTab] = useState<"expenditure" | "revenue" | "balance">("expenditure");
@@ -301,6 +303,14 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   );
   const versionLink = (v: Version) => `/${locale}/federal/versions/${versionSlug(view.year, v)}/`;
   const vLabel = (v: Version) => t("federal.version_name", { year: view.year, kind: t(`federal.kind_${v}`) });
+  // rows with an actual known only as a range (debt row, total): general-account years
+  const hasRangeRows = level !== "none" && (actualHighOf(total, 0) !== null || sections.some((x) => actualHighOf(x, 1) !== null));
+  const HATCH = "repeating-linear-gradient(45deg, transparent 0 3px, var(--color-surface2, #fff) 3px 5px)";
+  const rangeLegend = (swatch: ReactNode) => (
+    <span className="inline-flex items-center gap-1 text-muted" title={t("federal.legend_range_title")}>
+      {swatch} {t("federal.legend_range")}
+    </span>
+  );
   const legendLink = (v: Version, swatch: ReactNode) => (
     <Link href={versionLink(v)} className="inline-flex items-center gap-1 text-muted no-underline hover:text-ink hover:underline" title={t("federal.version_open")}>
       {swatch} {vLabel(v)}
@@ -419,6 +429,9 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
                 <>
                   <span className="inline-flex items-center gap-1 text-muted"><span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-accent" /> {t("federal.legend_bar_actual", { year: view.year })}</span>
                   {legendLink("initial", <span aria-hidden="true" className="inline-block h-3 w-1 bg-ink" />)}
+                  {hasRangeRows && rangeLegend(
+                    <span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-accent/45" style={{ backgroundImage: HATCH }} />,
+                  )}
                 </>
               ) : (
                 <>
@@ -426,6 +439,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
                   {level !== "none" && (
                     <span className="inline-flex items-center gap-1 text-muted"><span aria-hidden="true" className="inline-block h-3 w-1 bg-ink" /> {t("federal.legend_actual_short")}</span>
                   )}
+                  {hasRangeRows && rangeLegend(<span aria-hidden="true" className="inline-block h-3 w-1 bg-muted/60" />)}
                 </>
               )}
             </p>
@@ -480,27 +494,27 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
                           {r.name}
                           {r.depth > 0 && <span className="ml-1 text-xs text-muted">{r.code}</span>}
                           {r.sub && r.sub !== r.name ? <span className="block text-xs text-muted">{r.sub}</span> : null}
-                          {isRoot && (
+                          {isRoot ? (
                             <InfoToggle label={t("federal.info_label", { name: r.name })}>
-                              <p>
-                                {t("federal.total_info", {
-                                  repayment: money(mode === "actual" ? actualOf(ex.repayment, 0) : budgetOf(ex.repayment, version)),
-                                  securities: money(mode === "actual" ? actualOf(ex.securities, 0) : budgetOf(ex.securities, version)),
-                                })}
-                              </p>
+                              <div className="space-y-2">
+                                <p>
+                                  {t("federal.total_info", {
+                                    repayment: money(mode === "actual" ? actualOf(ex.repayment, 0) : budgetOf(ex.repayment, version)),
+                                    securities: money(mode === "actual" ? actualOf(ex.securities, 0) : budgetOf(ex.securities, version)),
+                                  })}
+                                </p>
+                                {mode === "actual" && barHigh !== null && bar !== null && <p>{t("federal.range_info_total", { low: money(bar), high: money(barHigh) })}</p>}
+                                {mode === "actual" && level === "section" && (
+                                  <>
+                                    <p>{t("federal.section_level_info", { year: view.year })}</p>
+                                    {lineDetailPending(view.year, lineYears) && <p>{t("federal.section_level_pending", { year: view.year, next: view.year + 2 })}</p>}
+                                    {r.realisedUnknown && <p>{t("federal.total_unknown_info")}</p>}
+                                  </>
+                                )}
+                              </div>
                             </InfoToggle>
-                          )}
-                          {n.length > 0 && <InfoToggle label={t("federal.info_label", { name: r.name })}>{n}</InfoToggle>}
-                          {isRoot && mode === "actual" && level === "section" && (
-                            <InfoToggle label={t("federal.info_label", { name: t("federal.detail_section") })}>
-                              <p>{t("federal.section_level_info", { year: view.year })}</p>
-                              {r.realisedUnknown && <p>{t("federal.total_unknown_info")}</p>}
-                            </InfoToggle>
-                          )}
-                          {isRoot && mode === "actual" && barHigh !== null && bar !== null && (
-                            <InfoToggle label={t("federal.info_label", { name: r.name })}>
-                              <p>{t("federal.range_info_total", { low: money(bar), high: money(barHigh) })}</p>
-                            </InfoToggle>
+                          ) : (
+                            n.length > 0 && <InfoToggle label={t("federal.info_label", { name: r.name })}>{n}</InfoToggle>
                           )}
                         </span>
                       </div>

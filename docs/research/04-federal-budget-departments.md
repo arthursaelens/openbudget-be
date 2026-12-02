@@ -75,6 +75,9 @@ Real T-2 _CL 127,770   CB T-1_CL 122,681   2026 CE/VK 120,882   (k€)
    commitments and liquidations **per section** (2024: liquidation credits €162.3 bn, liquidations
    €150.4 bn; e.g. Defence 6,189.5 m credits vs 6,054.7 m executed). Per-programme detail is
    referenced but not in this document; per-BA detail is in the Rekenhof's 182e Boek, deel I [U].
+   The same table is read for 2025 from DOC 56 1736/001 (tabled 16 Sept 2026,
+   https://www.dekamer.be/FLWB/PDF/56/1736/56K1736001.pdf; Dutch-left layout; liquidation credits €132.6 bn,
+   liquidations €125.7 bn); line detail for 2025 only follows with the 2027 BOSA budget file.
 3. **budget.infocenter.belgium.be** (BOSA "interactieve uitgavenbegroting"): open JSON API, no
    bot wall, e.g. `/api/chart?view=fps&lang=nl&budget=elaboration&inout=expenses&visibleby=organisation`
    returns commitment/liquidation per section for the current cycle (2026 adjusted);
