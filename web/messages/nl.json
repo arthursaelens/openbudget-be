@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "openbudget-be",
-    "tagline": "De Belgische overheidsbegroting van boven naar onder, vergeleken met buurlanden en vergelijkbare landen, en een neutraal overzicht van politieke voorstellen met budgettaire impact en wat ze kosten volgens wie.",
+    "tagline": "De begroting bepaalt waar ons geld naartoe gaat, maar weinigen kunnen ze volgen. openbudget-be maakt ze begrijpelijk en controleerbaar: bij elk cijfer staat de bron, en alle partijen worden volgens dezelfde regels behandeld.",
     "lang_name": "Nederlands"
   },
   "seo": {
@@ -81,17 +81,21 @@
     "alt_hint": "Onder de grafiek staat een tabel met dezelfde waarden."
   },
   "home": {
-    "scope": "Afbakening: algemene overheid (ESR-sector S13), geconsolideerd, zoals gerapporteerd aan Eurostat. Vergelijkingslanden: NL, DK, AT, DE, SE en het EU-27-gemiddelde.",
     "key_numbers": "Kerncijfers",
     "key_numbers_hint": "België, algemene overheid, laatst beschikbare jaar, als aandeel van het bbp.",
     "deficit": "Overheidssaldo (netto-lenen / -uitlenen)",
     "debt": "Bruto overheidsschuld",
-    "spending": "Totale overheidsuitgaven",
     "vs_peers": "Vergeleken met andere landen",
-    "entry_points": "Onderdelen",
-    "entry_budget": "Verken ontvangsten, uitgaven en saldo, van het totaal tot functionele domeinen (COFOG), naast andere landen.",
-    "entry_proposals": "Politieke voorstellen met budgettaire impact: wat ze zijn, wie ze deed, status en kostenramingen per bron.",
-    "entry_methodology": "Databronnen, definities, consolidatievoorbehouden en de regels voor de selectie van voorstellen."
+    "hero": {
+      "intro_days": "Sinds de federale {elections} van 9 juni 2024 zijn {n} dagen verstreken.",
+      "deficit_title": "Tekort per dag",
+      "deficit_sub": "Alle overheden samen",
+      "cap_elections": "verkiezingen",
+      "cap_src": "Eurostat, {year}",
+      "info": "Meer uitleg over deze cijfers",
+      "note": "Het tekort omvat alle overheidsniveaus (federaal, gewesten, gemeenschappen, sociale zekerheid, lokaal) en bestaat los van de begrotingsonderhandelingen. Het bedrag per dag is het jaartekort gedeeld door het aantal dagen van dat jaar."
+    },
+    "purpose_title": "Ons doel"
   },
   "budget": {
     "title": "Begrotingsverkenner",

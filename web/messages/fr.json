@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "openbudget-be",
-    "tagline": "Le budget public belge, de haut en bas, comparé à celui de pays voisins et comparables, et un registre neutre des propositions politiques à impact budgétaire et de leur coût selon les différentes sources.",
+    "tagline": "Le budget décide de l'usage de notre argent, mais peu de gens peuvent le suivre. openbudget-be le rend compréhensible et vérifiable : chaque chiffre renvoie à sa source, et tous les partis sont traités selon les mêmes règles.",
     "lang_name": "Français"
   },
   "seo": {
@@ -81,17 +81,21 @@
     "alt_hint": "Un tableau reprenant les mêmes valeurs suit le graphique."
   },
   "home": {
-    "scope": "Périmètre : administrations publiques (secteur SEC S13), consolidées, telles que déclarées à Eurostat. Pays de comparaison : NL, DK, AT, DE, SE et la moyenne UE-27.",
     "key_numbers": "Chiffres clés",
     "key_numbers_hint": "Belgique, administrations publiques, dernière année disponible, en part du PIB.",
     "deficit": "Solde des administrations publiques (capacité/besoin de financement)",
     "debt": "Dette publique brute",
-    "spending": "Dépenses publiques totales",
     "vs_peers": "Comparé aux autres pays",
-    "entry_points": "Rubriques",
-    "entry_budget": "Explorez recettes, dépenses et solde, du total aux domaines fonctionnels (COFOG), face aux autres pays.",
-    "entry_proposals": "Propositions politiques à impact budgétaire : leur contenu, leurs auteurs, leur statut et les estimations de coût par source.",
-    "entry_methodology": "Sources de données, définitions, réserves sur la consolidation et règles de sélection des propositions."
+    "hero": {
+      "intro_days": "{n} jours se sont écoulés depuis les {elections} fédérales du 9 juin 2024.",
+      "deficit_title": "Déficit par jour",
+      "deficit_sub": "Ensemble des administrations publiques",
+      "cap_elections": "élections",
+      "cap_src": "Eurostat, {year}",
+      "info": "Plus d'explications sur ces chiffres",
+      "note": "Le déficit couvre tous les niveaux de pouvoir (fédéral, régions, communautés, sécurité sociale, local) et existe indépendamment des négociations budgétaires. Le montant par jour est le déficit annuel divisé par le nombre de jours de cette année."
+    },
+    "purpose_title": "Notre objectif"
   },
   "budget": {
     "title": "Explorateur du budget",

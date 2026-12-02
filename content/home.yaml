@@ -1,0 +1,14 @@
+# Home page: the "days since" counter next to the deficit-per-day figure.
+# Counts from the federal elections of 9 June 2024 (results announced that night):
+# since then the parties have been negotiating, first on a government, then on budgets.
+# The label states only the verifiable fact (days since the elections), not a claim
+# that negotiations have been continuous.
+counter:
+  start_date: 2024-06-09
+  label:
+    nl: dagen sinds de federale verkiezingen van 9 juni 2024
+    fr: jours depuis les élections fédérales du 9 juin 2024
+    en: days since the federal elections of 9 June 2024
+  source_publisher: Belgian Chamber of Representatives
+  source_name: Results of the federal elections of 9 June 2024 (fiche 09.02)
+  source_url: https://www.dekamer.be/kvvcr/pdf_sections/pri/fiche/en_09_02.pdf
