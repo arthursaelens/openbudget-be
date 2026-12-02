@@ -11,7 +11,6 @@ const NAV = [
   { href: "/budget", key: "nav.budget" },
   { href: "/federal", key: "nav.federal" },
   { href: "/proposals", key: "nav.proposals" },
-  { href: "/methodology", key: "nav.methodology" },
 ];
 
 /** Dark mode toggle; review mode only (production is always light). */

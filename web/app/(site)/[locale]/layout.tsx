@@ -73,6 +73,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                     <Link href={`/${locale}/unverified/`}>{t("footer.unverified")}</Link> ·{" "}
                   </>
                 )}
+                <Link href={`/${locale}/methodology/`}>{t("nav.methodology")}</Link> ·{" "}
                 <Link href={`/${locale}/privacy/`}>{t("footer.privacy")}</Link>
               </p>
             </div>
