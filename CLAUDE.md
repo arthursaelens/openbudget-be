@@ -16,6 +16,8 @@ Repo: git@github.com:arthursaelens/openbudget-be.git (branch `main`).
 ## Decisions (made 2026-11-28)
 
 - UI in **NL + FR + EN** (both communities; NL-only would look Flemish-biased).
+  **German (DE) will be added as a fourth language** (decided 2026-12-02, issue #67), so all three
+  language communities are served; start after the open PRs are merged. DE texts need native review.
 - **Next.js static site + Python data pipeline** that writes JSON; no database, no runtime API calls.
 - **Proposals are curated YAML files** in `content/`, added and corrected via pull requests.
 - **Licence: MIT**.
