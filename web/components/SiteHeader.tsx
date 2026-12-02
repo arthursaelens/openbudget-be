@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useI18n } from "./I18nProvider";
 import { LOCALES } from "@/lib/format";
 
@@ -15,7 +15,14 @@ const NAV = [
 function ThemeToggle() {
   const { t } = useI18n();
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  useEffect(() => {
+  // Layout effect (before paint): a client-side locale switch re-renders the root layout and React
+  // resets the <html> attributes it manages, dropping the data-theme set by the inline no-flash
+  // script (which only runs on full page loads). Same in dev on the Strict Mode remount.
+  useLayoutEffect(() => {
+    try {
+      const saved = localStorage.getItem("ob-theme");
+      if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+    } catch {}
     const cur = document.documentElement.dataset.theme;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(cur === "dark" || (!cur && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light");
