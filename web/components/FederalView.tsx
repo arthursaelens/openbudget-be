@@ -51,7 +51,8 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   });
   // Revenue and balance only exist for the budget versions that have a revenue estimate
   const revenueHas = (v: FedGovVersion) => v.kind === "nobudget" || (v.kind !== "provisional" && revenue.find((r) => r.year === v.year)?.totals[v.kind] != null);
-  const versionList = gov ? gov.versions : [];
+  // a version with revenue data but no expenditure data (e.g. 2018 initial) is offered on the Revenue and Balance tabs only
+  const versionList = gov ? gov.versions.filter((v) => tab !== "expenditure" || !v.revenueOnly) : [];
   const chosenV = versionList.find((v) => versionKey(v) === chosen) ?? versionList.filter((v) => v.kind === "adjusted").pop() ?? versionList[versionList.length - 1];
   const isNoBudget = mode === "approved" && chosenV?.kind === "nobudget";
   const version: Version = chosenV && chosenV.kind !== "nobudget" ? chosenV.kind : "adjusted";
@@ -248,6 +249,14 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
       );
     }
     const law = chosenV.laws[0];
+    if (chosenV.kind === "adjusted" && ry?.adjustedMissing) {
+      return (
+        <p className="text-sm">
+          {t("federal.norev_no_adjustment")}
+          {law && <> <a href={law.url} rel="noreferrer">{law.dossier}</a></>}
+        </p>
+      );
+    }
     return (
       <p className="text-sm">
         {t("federal.norev_pending")}

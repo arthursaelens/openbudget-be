@@ -15,9 +15,10 @@ from pathlib import Path
 
 from .revenue_map import AT_ROWS, COMPONENTS, FPS_COLUMNS, RECIPIENTS, ROWS
 
-NUM = re.compile(r"(?<![\w,.])-?\s?\d{1,3}(?:[ .]\d{3})*(?:,\d+)?(?:\s?%)?")
+NUM = re.compile(r"(?<![\w,.])-?\s?(?:\d{1,3}(?:[ .]\d{3})+|\d+)(?:,\d+)?(?:\s?%)?")
 HEAD = re.compile(r"^\s*(TABLEAU|TABEL)\s+(\d+)\s*([AB])?\b")
-PREFIX = re.compile(r"^(?:soit|dont|waaronder|:|-)\s*:?\s*", re.I)
+PREFIX = re.compile(r"^(?:soit|dont|waaronder|w\s?aaronder|w\s?\.\s?o\s?\.|:|-)\s*:?\s*", re.I)
+WSPACE = re.compile(r"(?<=[A-Za-z])w (?=[a-z])")  # pdftotext splits some words after a w ("Gew estelijke")
 
 
 class RevenueError(ValueError):
@@ -51,7 +52,7 @@ def split_line(line: str) -> tuple[str, bool, list[float]] | None:
     toks = [t for t in NUM.findall(rest) if "%" not in t]
     if not toks:
         return None
-    raw = m.group("label").strip()
+    raw = WSPACE.sub("w", m.group("label").strip())
     nested = bool(PREFIX.match(raw)) and not raw.lower().startswith(("diversen", "divers"))
     label = PREFIX.sub("", raw) if nested else raw
     return label.strip(), nested, [parse_number(t) for t in toks]
@@ -129,11 +130,52 @@ def parse_rows(tbl: dict, mapping: list[tuple[str, str | None, str]], ncols: int
 
 # ----------------------------------------------------------------------------------------------- assembly
 
-DOCS = {  # document -> what it provides: (budget year, kind) and which columns are realised
+DOCS = {  # document -> title, budget year it is the general explanatory memorandum of, kind (cash tables + overview)
+    "54K2107001": {"title": "Algemene toelichting 2017 (initial budget)", "year": 2017, "kind": "initial"},
+    "54K2409001": {"title": "Algemene toelichting, 2017 budget adjustment", "year": 2017, "kind": "adjusted"},
+    "54K2688001": {"title": "Algemene toelichting 2018 (initial budget)", "year": 2018, "kind": "initial"},
+    "54K3035001": {"title": "Algemene toelichting, 2018 budget adjustment", "year": 2018, "kind": "adjusted"},
+    # tabled for 2019 but never voted (2019 ran on provisional twelfths): used only for its realised 2017 and probable 2018 columns
+    "54K3292001": {"title": "Algemene toelichting 2019 (tabled, not voted; source of realised 2017 and probable 2018)", "year": 2019, "kind": "tabled"},
+    "55K1576001": {"title": "Algemene toelichting 2021 (initial budget)", "year": 2021, "kind": "initial"},
+    "55K1919001": {"title": "Algemene toelichting, 2021 budget adjustment", "year": 2021, "kind": "adjusted"},
+    "55K2290001": {"title": "Algemene toelichting 2022 (initial budget)", "year": 2022, "kind": "initial"},
+    "55K2641001": {"title": "Algemene toelichting, 2022 budget adjustment", "year": 2022, "kind": "adjusted"},
     "55K2930001": {"title": "Algemene toelichting 2023 (initial budget)", "year": 2023, "kind": "initial"},
     "55K3271001": {"title": "Algemene toelichting, 2023 budget adjustment", "year": 2023, "kind": "adjusted"},
     "55K3645001": {"title": "Algemene toelichting 2024 (initial budget)", "year": 2024, "kind": "initial"},
-    "56K0852001": {"title": "Algemene toelichting 2025 (realised 2023 and 2024)", "year": 2025, "kind": "actuals"},
+    "56K0852001": {"title": "Algemene toelichting 2025 (initial budget; realised 2023 and 2024)", "year": 2025, "kind": "initial"},
+    "56K1278001": {"title": "Algemene toelichting 2026 (initial budget; probable 2025)", "year": 2026, "kind": "initial"},
+    "56K1468001": {"title": "Algemene toelichting, 2026 budget adjustment (probable 2025)", "year": 2026, "kind": "adjusted"},
+}
+# Per year: which document gives which version / actual. The toelichting of year N+2 prints the realised figures of year N
+# (columns: realised N, estimate N+1, budget N+2). "actual": (document, column y1|y2, basis). "non_tax": (document, basis):
+# the first column of the Middelen overview of the toelichting of year N+1 (estimate of the autumn of year N, "probable"),
+# or realised when the document is the one that prints realised receipts (2024).
+# 2019 and 2020: no revenue budget voted (provisional twelfths): no budget versions. 2018: no toelichting with realised
+# 2018 exists (none was tabled for 2020), so the 2018 tax split is the autumn-2018 estimate of the 2019 toelichting.
+YEARS: dict[int, dict] = {
+    2017: {"initial": "54K2107001", "adjusted": "54K2409001", "actual": ("54K3292001", "y1", "realised"), "non_tax": ("54K2688001", "probable")},
+    2018: {"initial": "54K2688001", "adjusted": "54K3035001", "actual": ("54K3292001", "y2", "probable"), "non_tax": ("54K3292001", "probable")},
+    2019: {"initial": None, "adjusted": None, "actual": ("55K1576001", "y1", "realised"), "non_tax": None},
+    2020: {"initial": None, "adjusted": None, "actual": ("55K2290001", "y1", "realised"), "non_tax": ("55K1576001", "probable")},
+    2021: {"initial": "55K1576001", "adjusted": "55K1919001", "actual": ("55K2930001", "y1", "realised"), "non_tax": ("55K2290001", "probable")},
+    2022: {"initial": "55K2290001", "adjusted": "55K2641001", "actual": ("55K3645001", "y1", "realised"), "non_tax": ("55K2930001", "probable")},
+    2023: {"initial": "55K2930001", "adjusted": "55K3271001", "actual": ("56K0852001", "y1", "realised"), "non_tax": ("55K3645001", "probable")},
+    2024: {"initial": "55K3645001", "adjusted": None, "actual": ("56K0852001", "y2", "realised"), "non_tax": ("56K0852001", "realised")},
+    # 2025: no revenue adjustment toelichting exists (the first 2025 adjustment, DOC 56 1117, is the expenditure budget only);
+    # no toelichting with realised 2025 exists yet, so tax = April-2026 estimate, non-tax = January-2026 estimate (both "probable")
+    2025: {"initial": "56K0852001", "adjusted": None, "actual": ("56K1468001", "y2", "probable"), "non_tax": ("56K1278001", "probable")},
+    2026: {"initial": "56K1278001", "adjusted": "56K1468001", "actual": None, "non_tax": None},
+}
+NO_ADJUSTED = {
+    2025: "No adjusted revenue estimate exists for 2025: no Middelen adjustment or adjustment toelichting was tabled in the Chamber "
+          "(the first 2025 adjustment, DOC 56 1117, concerns the general expenditure budget only).",
+}
+NO_BUDGET = {
+    2019: "No 2019 budget was voted: the year ran on provisional twelfths, so there is no voted revenue estimate. "
+          "(A 2019 budget was tabled in October 2018, DOC 54 3292, but never voted; it is used here only for its realised 2017 and probable 2018 columns.)",
+    2020: "No 2020 budget was voted: the year ran on provisional twelfths, so there is no voted revenue estimate.",
 }
 # Budget adjustments that touch revenue only in part. What the document says is quoted, not interpreted.
 ADJUSTMENT_DOCS = {
@@ -244,19 +286,23 @@ def _split(v: dict) -> dict[str, dict[str, float]]:
 
 def build_year(year: int, texts: dict[str, str], fps_path: Path | None) -> dict | None:
     """revenue-<year>.json content. texts: document id -> pdftotext output."""
-    ini_doc = next((d for d, m in DOCS.items() if m["year"] == year and m["kind"] == "initial"), None)
-    adj_doc = next((d for d, m in DOCS.items() if m["year"] == year and m["kind"] == "adjusted"), None)
-    act_doc = next((d for d, m in DOCS.items() if m["kind"] == "actuals" and m["year"] - 2 <= year <= m["year"] - 1), None)
-    if not act_doc or act_doc not in texts:
+    cfg = YEARS.get(year)
+    if not cfg:
         return None
-    col = "y1" if year == DOCS[act_doc]["year"] - 2 else "y2"
-    act = at_year_values(texts[act_doc], col)
-    yrs = act["years"]
-    if str(year) != yrs[0 if col == "y1" else 1]:
-        raise RevenueError(f"{act_doc}: expected year {year} in column {col}, header says {yrs}")
+    ini_doc, adj_doc = cfg["initial"], cfg["adjusted"]
+    act_doc, col, tax_basis = cfg["actual"] or (None, None, None)
+    needed = [d for d in (ini_doc, adj_doc, act_doc, (cfg["non_tax"] or (None,))[0]) if d]
+    if any(d not in texts for d in needed):
+        return None
+    act = None
+    if act_doc:
+        act = at_year_values(texts[act_doc], col)
+        yrs = act["years"]
+        if str(year) != yrs[{"y1": 0, "y2": 1}[col]]:
+            raise RevenueError(f"{act_doc}: expected year {year} in column {col}, header says {yrs}")
     versions: dict[str, dict | None] = {}
-    recipients: dict[str, dict] = {"actual": act["recipients"]}
-    docs_used = {"actual": act_doc}
+    recipients: dict[str, dict] = {"actual": act["recipients"]} if act else {}
+    docs_used = {"actual": act_doc} if act else {}
     for kind, doc in (("initial", ini_doc), ("adjusted", adj_doc)):
         if doc and doc in texts:
             v = at_year_values(texts[doc], "y3")
@@ -267,7 +313,7 @@ def build_year(year: int, texts: dict[str, str], fps_path: Path | None) -> dict 
             docs_used[kind] = doc
         else:
             versions[kind] = None
-    actual_at = _split(act)
+    actual_at = _split(act) if act else None
 
     control: dict = {"checks": [], "ok": True}
 
@@ -276,7 +322,7 @@ def build_year(year: int, texts: dict[str, str], fps_path: Path | None) -> dict 
         control["checks"].append({"name": name, "a": round(a, 1), "b": round(b, 1), "ok": ok})
         control["ok"] &= ok
 
-    for kind, split in (("actual", actual_at), *((k, v) for k, v in versions.items() if v)):
+    for kind, split in (*((("actual", actual_at),) if act else ()), *((k, v) for k, v in versions.items() if v)):
         tot = {"gross": 0.0, "passed_on": 0.0, "net": 0.0}
         for rid, x in split.items():
             check(f"{kind} {rid}: gross = passed on + net", x["gross"], x["passed_on"] + x["net"])
@@ -291,30 +337,32 @@ def build_year(year: int, texts: dict[str, str], fps_path: Path | None) -> dict 
             check(f"{kind}: recipients add up to passed-on total", sum(rec.get(k, 0) for k in ("eu", "regions", "communities", "social_security", "misc")), src["third"]["total"], 0.5)
 
     fps = None
-    if fps_path and fps_path.exists():
+    if act and fps_path and fps_path.exists():
         f = fps_year(fps_path, year)
         fr = fps_rows(f, act["gross"]["movable_rolls"])
         diffs = {rid: round(fr[rid] - actual_at[rid]["gross"], 1) for rid in fr}
         total_fps = f["total_before_corrections"]
         fps = {"rows": fr, "total_before_corrections": round(total_fps, 1), "diff_vs_toelichting": diffs,
                "total_diff": round(total_fps - act["gross"]["total"], 1), "max_abs_diff": max(abs(d) for d in diffs.values())}
-        control["checks"].append({"name": "FPS Finance yearly total vs toelichting gross actual", "a": round(total_fps, 1),
-                                  "b": round(act["gross"]["total"], 1), "ok": abs(total_fps - act["gross"]["total"]) <= 0.5})
-        control["ok"] &= abs(total_fps - act["gross"]["total"]) <= 0.5
+        # the yearly total of FPS Finance can differ slightly from the toelichting (late corrections): tolerated up to 0.03 %
+        ok_fps = abs(total_fps - act["gross"]["total"]) <= max(0.5, 0.0003 * act["gross"]["total"])
+        chk = {"name": "FPS Finance yearly total vs toelichting gross actual", "a": round(total_fps, 1),
+               "b": round(act["gross"]["total"], 1), "ok": ok_fps or tax_basis != "realised"}
+        if tax_basis != "realised":  # the toelichting only has an estimate for this year: the difference is informational
+            chk["informational"] = f"toelichting figure is the {tax_basis} figure, not realised; difference {total_fps - act['gross']['total']:+.1f}"
+        control["checks"].append(chk)
+        control["ok"] &= chk["ok"]
     # non-tax revenue and the official budget balance (receipts - expenditure) from the Middelen / liquidation-credit tables
     official: dict[str, dict | None] = {"initial": None, "adjusted": None, "actual": None}
     for kind, doc in (("initial", ini_doc), ("adjusted", adj_doc)):
         if doc and doc in texts:
-            official[kind] = official_block(overview(texts[doc]), 2, 2)
-    actual_basis = "realised"
-    if year == DOCS[act_doc]["year"] - 1:  # realised year of the latest toelichting (2024)
-        official["actual"] = official_block(overview(texts[act_doc]), 0, 0)
-        official["actual"]["published_balance"] = None  # the front page of that document is the 2025 budget
-    elif "55K3645001" in texts:  # 2023: no realised receipts in the documents, only the autumn-2023 estimate ("probable")
-        official["actual"] = official_block(overview(texts["55K3645001"]), 0, 0)
-        actual_basis = "probable"
-        official["actual"]["published_balance"] = None
-        official["actual"]["estimate"] = True
+            official[kind] = official_block(overview(texts[doc]), -1, -1)  # last column = the budget (older documents have no 'difference' column)
+    nt_doc, actual_basis = cfg["non_tax"] if cfg["non_tax"] else (None, "none")
+    if nt_doc:
+        official["actual"] = official_block(overview(texts[nt_doc]), 0, 0)
+        official["actual"]["published_balance"] = None  # the front page of that document is another year's budget
+        if actual_basis == "probable":  # no realised receipts in the documents, only the estimate of the autumn after the year
+            official["actual"]["estimate"] = True
     non_tax = {k: ({"current": v["non_tax_current"], "capital": v["non_tax_capital"], "total": v["non_tax"]} if v else None)
                for k, v in official.items()}
     for k, v in official.items():
@@ -322,14 +370,14 @@ def build_year(year: int, texts: dict[str, str], fps_path: Path | None) -> dict 
             control["checks"].append({"name": f"{k}: receipts - expenditure = published balance", "a": v["balance"], "b": v["published_balance"], "ok": False})
             control["ok"] = False
         if v and not (k == "actual" and actual_basis == "probable"):
-            ours = act["net"]["total"] if k == "actual" else sum(x["net"] for x in (versions[k] or {}).values())
+            ours = act["net"]["total"] if k == "actual" and act else sum(x["net"] for x in (versions[k] or {}).values())
             ok = abs(v["tax_net"] - ours) <= 1.0
             control["checks"].append({"name": f"{k}: net tax in the Middelen overview = net total of the tax tables", "a": v["tax_net"], "b": round(ours, 1), "ok": ok})
             control["ok"] &= ok
     rows = []
     for r in ROWS:
         rid = r["id"]
-        actual = {**actual_at[rid]}
+        actual = {**actual_at[rid]} if act else None
         if fps:
             actual["gross_fps"] = fps["rows"][rid]
         rows.append({"id": rid, "label": r["label"], "approx": r["approx"], "components": r["components"],
@@ -341,14 +389,20 @@ def build_year(year: int, texts: dict[str, str], fps_path: Path | None) -> dict 
         return None if split is None else {m: round(sum(x[m] for x in split.values()), 1) for m in ("gross", "passed_on", "net")}
 
     notes: dict = {}
-    if versions["adjusted"] is None:
+    if versions["adjusted"] is None and year in NO_ADJUSTED:
+        notes["adjusted"] = NO_ADJUSTED[year]
+    elif versions["adjusted"] is None and year not in NO_BUDGET:
         notes["adjusted"] = ("No full revenue re-estimate was found for the adjusted budget of this year "
                              "(only a targeted adjustment): no adjusted revenue figures are shown.")
         adj = ADJUSTMENT_DOCS.get(year)
         if adj:
             notes["adjusted_doc"] = {**adj, "url": doc_url(adj["doc"])}
-    if actual_basis == "probable":
-        docs_used["actual_non_tax"] = "55K3645001"
+    if nt_doc and nt_doc != act_doc:
+        docs_used["actual_non_tax"] = nt_doc
+    if not act:
+        notes["actual"] = f"No actual figures for {year} yet."
+    if year in NO_BUDGET:
+        notes["no_budget"] = NO_BUDGET[year]
     sources = {k: {"doc": d, "title": DOCS[d]["title"], "url": doc_url(d)} for k, d in docs_used.items()}
     return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -358,11 +412,13 @@ def build_year(year: int, texts: dict[str, str], fps_path: Path | None) -> dict 
                         "net": "Fiscal 'Middelen' (Voies et Moyens): what stays in the federal Middelenbegroting"},
         "sources": {**sources, "fps_finance": {"title": "FPS Finance open data: federally collected tax revenues (CC0)", "url": FPS_URL, "file": FPS_FILE}},
         "rows": rows,
-        "totals": {"initial": tot_of(versions["initial"]), "adjusted": tot_of(versions["adjusted"]), "actual": tot_of(actual_at)},
+        "totals": {"initial": tot_of(versions["initial"]), "adjusted": tot_of(versions["adjusted"]), "actual": tot_of(actual_at) if act else None},
         "recipients": recipients,
+        "actual_tax_basis": tax_basis,
         "non_tax": {**non_tax, "actual_basis": actual_basis,
-                    "note": ("No realised 2023 receipts in the documents: the 2023 figure is the autumn-2023 estimate (probable)."
-                             if actual_basis == "probable" else None)},
+                    "note": (f"No realised {year} receipts in the documents: the {year} figure is the autumn-{year} estimate (probable)."
+                             if actual_basis == "probable" else
+                             (f"No {year} non-tax figure: the toelichting that would carry it was never tabled." if actual_basis == "none" else None))},
         "official": official,
         "fps_finance": fps,
         "notes": notes,
@@ -435,7 +491,7 @@ def overview(text: str) -> dict:
 
 
 def _pick(rows: dict[str, list[float]], idx: int) -> dict[str, float]:
-    return {k: v[idx] for k, v in rows.items() if len(v) > idx}
+    return {k: v[idx] for k, v in rows.items() if len(v) > (idx if idx >= 0 else -idx - 1)}
 
 
 def official_block(ov: dict, idx_r: int, idx_e: int) -> dict:

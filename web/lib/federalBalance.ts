@@ -20,7 +20,9 @@ export interface BalanceItem {
 }
 export interface BalanceRaw {
   year: number;
-  actual_non_tax_basis: "realised" | "probable";
+  actual_non_tax_basis: "realised" | "probable" | "none";
+  /** why a kind has no balance: no budget / no revenue / no non-tax / no counted expenditure / gap with the official balance too large */
+  unavailable?: Partial<Record<"initial" | "adjusted" | "actual", { code: "no_budget" | "no_revenue" | "no_non_tax" | "no_expenditure" | "gap"; computed?: number; balance?: number; gap?: number; gap_receipts?: number; gap_expenditure?: number }>>;
   kinds: { initial: BalanceItem | null; adjusted: BalanceItem | null; actual: BalanceItem | null };
   sources: Record<string, { doc?: string; title: string; url: string }>;
 }

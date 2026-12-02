@@ -81,13 +81,19 @@ export function BalanceSection({ balances, year, mode, version, vLabel, legendLi
         </>
       )}
       {k === "actual" && bal.actual_non_tax_basis === "probable" && (
-        <p>{t("federal.balance_probable", { nontax: money(b.non_tax), official: b.official_estimate ? money(b.official_estimate.balance) : "–" })}</p>
+        <p>{t("federal.balance_probable", { year, nontax: money(b.non_tax), official: b.official_estimate ? money(b.official_estimate.balance) : "–" })}</p>
       )}
       <p>{t("federal.note_versions", { initial: bal.kinds.initial ? money(bal.kinds.initial.balance) : "–", adjusted: bal.kinds.adjusted ? money(bal.kinds.adjusted.balance) : "–", actual: bal.kinds.actual ? money(bal.kinds.actual.balance) : "–" })}</p>
       <p>{t("federal.balance_scope")}</p>
     </>
   );
 
+  const unavailableText = (u: NonNullable<BalanceRaw["unavailable"]>[BalanceKind] | undefined) => {
+    if (!u) return <p>{t("federal.balance_na_no_budget")}</p>;
+    if (u.code === "gap")
+      return <p>{t("federal.balance_na_gap", { computed: signed(u.computed ?? 0), official: signed(u.balance ?? 0), gap: signed(u.gap ?? 0), gapexp: signed(u.gap_expenditure ?? 0), gaprec: signed(u.gap_receipts ?? 0) })}</p>;
+    return <p>{t(`federal.balance_na_${u.code}`, { year })}</p>;
+  };
   const name = t("federal.balance_name", { year });
   const sources = Object.entries(bal.sources).map(([k, s]) => ({ id: k, name: s.doc ? `${s.title} (${s.doc})` : s.title, url: s.url }));
   return (
@@ -109,7 +115,12 @@ export function BalanceSection({ balances, year, mode, version, vLabel, legendLi
         )}
       </p>
       {!item ? (
-        <p className="rounded border border-line bg-surface p-4 text-sm text-muted">{t("federal.rev_adjusted_missing")}</p>
+        <p className="rounded border border-line bg-surface p-4 text-sm text-muted">
+          {t("federal.balance_na", { year })}
+          <InfoToggle label={t("federal.info_label", { name: t("federal.balance_name", { year }) })}>
+            {unavailableText(bal.unavailable?.[kind])}
+          </InfoToggle>
+        </p>
       ) : (
         <ul className="divide-y divide-line rounded border border-line bg-surface">
           <li className="px-3 py-2">
