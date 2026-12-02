@@ -238,7 +238,7 @@ def build_budget_year(year: int, files: list[dict], lookup: dict, smap: dict) ->
                      "cl": "Liquidation credits (payments)", "ce": "Commitment credits"},
         "sources": {kk: _src(by_kind[kk]) for kk in kinds},
         "cofog": {"share_of_" + main_kind + "_cl_by_basis": cov,
-                  "note": "'source' = COFOG code in the same file (2019, 2020 provisional credits); 'borrowed' = taken from "
+                  "note": "'source' = COFOG code in the same file (2019, 2020 provisional credits; rich files from 2025); 'borrowed' = taken from "
                           "another year's BOSA file on the same basic-allocation code (nearest year); none = no match."},
         "control": control,
         "totals": totals, "totals_included": included,
@@ -410,7 +410,7 @@ def build_history(ga_years: dict[int, dict], budgets: dict[int, dict], current: 
     for g in governments or []:
         for info in year_info:
             mid = f"{info['year']}-07-01"
-            if str(g["start"]) <= mid <= str(g["end"]):
+            if str(g["start"]) <= mid <= str(g.get("end") or "9999-12-31"):
                 gov_by_year[info["year"]] = g["id"]
     for info in year_info:
         info["government_mid_year"] = gov_by_year.get(info["year"])
@@ -433,6 +433,24 @@ def build_history(ga_years: dict[int, dict], budgets: dict[int, dict], current: 
 
 
 # ------------------------------------------------------------------------------ orchestration
+
+_BOSA_DOCS = "https://bosa.belgium.be/sites/default/files/content/documents/"
+
+
+def _adapt_recent(f: dict, kind: str) -> dict:
+    """A workbook parsed by bosa.py (budget years 2025+) -> the file shape used by build_budget_year."""
+    from urllib.parse import quote
+
+    lines = {k: {"key": k, "section": x["section"], "division": x["division"], "programme": x["programme"],
+                 "label": x["label"], "cofog": x["cofog"], "budget_cl": x["budget_cl"], "budget_ce": x["budget_ce"]}
+             for k, x in f["lines"].items()}
+    return {"year": f["year"], "kind": kind, "file": f["file"], "lines": lines, "labels": f["labels"],
+            "sums": {"cl": f["sums"]["budget_cl"], "ce": f["sums"]["budget_ce"]},
+            "report_totals_checked": f["report_totals_checked"], "has_names": f["layout"] == "legacy",
+            "has_cofog": f["layout"] == "rich", "url": _BOSA_DOCS + quote(f["file"]),
+            "page": bosa_history.INITIAL_PAGE if kind == "initial" else bosa_history.ADJUSTED_PAGE, "note": None,
+            "retrieved": f.get("retrieved")}
+
 
 
 def run(raw: Path, content_dir: Path, generated: Path, governments: list[dict] | None = None) -> tuple[dict, dict[int, dict]] | None:
@@ -461,8 +479,7 @@ def run(raw: Path, content_dir: Path, generated: Path, governments: list[dict] |
     for p in sorted((generated / "federal").glob("expenditure-*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         current[d["year"]] = d
-    # recent years with a BOSA budget file but no realised amounts yet (no expenditure-<year>.json)
-    budget_only: dict[int, dict] = {}
+    # recent years with a BOSA budget file but no realised amounts yet (no expenditure-<year>.json): budget per line
     recent = []
     for p in bosa.find_workbooks(raw):
         try:
@@ -470,17 +487,13 @@ def run(raw: Path, content_dir: Path, generated: Path, governments: list[dict] |
         except BosaError:
             continue
     for y in sorted({f["year"] for f in recent} - set(current) - set(budgets)):
-        groups: dict[str, dict[str, int]] = {}
-        srcs = {}
+        adapted = []
         for kk, cyc in (("initial", 0), ("adjusted", 1)):
             f = bosa._pick(recent, y, cyc)
-            if not f:
-                continue
-            srcs[kk] = bosa._src(f)
-            for k, x in f["lines"].items():
-                d = groups.setdefault(group_of(x["section"], k, x["label"]), {"initial_cl_keur": 0, "adjusted_cl_keur": 0})
-                d[f"{kk}_cl_keur"] += x["budget_cl"]
-        if srcs:
-            budget_only[y] = {"groups": groups, "sources": srcs}
+            if f:
+                adapted.append(_adapt_recent(f, kk))
+        if adapted:
+            budgets[y] = build_budget_year(y, adapted, lookup, smap)
+    budget_only: dict[int, dict] = {}
     hist = build_history(ga_years, budgets, current, smap, governments, budget_only)
     return hist, budgets

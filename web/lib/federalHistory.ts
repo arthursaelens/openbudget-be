@@ -175,3 +175,64 @@ export function budgetVersionSections(
     })
     .sort((a, c) => c.amount - a.amount || a.code.localeCompare(c.code));
 }
+
+type KeurRow = Record<string, unknown>;
+const k2m = (r: KeurRow, key: string) => ((r[key] as number | undefined) ?? 0) / 1000;
+
+/**
+ * An older (2017-2022) or budget-only (2025+) year as a FedYear for the federal tab: budgets per department and
+ * programme from federal/budget-<year>.json; actual per department from the general account (history.json), or none.
+ */
+export function budgetYearView(b: FederalBudgetRaw, hist: FederalHistoryRaw | null): FedYear {
+  const info = hist?.years.find((y) => y.year === b.year);
+  const level: "section" | "none" = info?.actual ? "section" : "none";
+  const actualOf = (code: string): { realised: number; realisedUnknown?: boolean } => {
+    const v = hist?.sections.find((s) => s.code === code)?.years[String(b.year)]?.actual_cl_keur;
+    if (level === "none") return { realised: 0 };
+    return v === null || v === undefined ? { realised: 0, realisedUnknown: v === null } : { realised: v / 1000 };
+  };
+  const src = (k: HistKind) => {
+    const s = b.sources[k];
+    return s ? { publisher: s.publisher, url: s.url, page: s.page, file: s.file } : null;
+  };
+  return {
+    year: b.year,
+    generatedAt: "",
+    realisedLevel: level,
+    sources: {
+      initial: src("initial"),
+      adjusted: src("adjusted"),
+      provisional: src("provisional"),
+      realised: info?.actual ? { publisher: info.actual.publisher, url: info.actual.url, file: info.actual.document, reference_date: info.actual.date } : null,
+    },
+    match: {},
+    unmatchedLines: [],
+    sections: b.sections.map((s) => {
+      const r = s as unknown as KeurRow & { programmes: (KeurRow & { code: string; label: { nl: string; fr: string }; division_label: { nl: string; fr: string } | null; allocations?: { label: { nl: string; fr: string } }[] })[] };
+      return {
+        code: s.code,
+        label: s.label,
+        excluded: s.excluded === "financial" ? null : s.excluded,
+        initial: k2m(r, "initial_cl_keur"),
+        adjusted: k2m(r, "adjusted_cl_keur"),
+        provisional: k2m(r, "provisional_cl_keur"),
+        ...actualOf(s.code),
+        budgetOnly: 0,
+        realisedOnly: 0,
+        programmes: r.programmes.map((p) => ({
+          code: p.code,
+          label: p.label,
+          division: p.division_label,
+          main: p.allocations?.[0]?.label ?? null,
+          initial: k2m(p, "initial_cl_keur"),
+          adjusted: k2m(p, "adjusted_cl_keur"),
+          provisional: k2m(p, "provisional_cl_keur"),
+          realised: 0,
+          realisedUnknown: true,
+          budgetOnly: 0,
+          realisedOnly: 0,
+        })),
+      };
+    }),
+  };
+}

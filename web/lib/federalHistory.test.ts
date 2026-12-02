@@ -81,3 +81,31 @@ describe("federal history", () => {
     ]);
   });
 });
+
+import fs from "node:fs";
+import path from "node:path";
+import { sumSections } from "./federal";
+import { budgetYearView } from "./federalHistory";
+
+const gen = path.resolve(process.cwd(), "..", "data", "generated", "federal");
+const read = <T,>(f: string): T | null => (fs.existsSync(path.join(gen, f)) ? (JSON.parse(fs.readFileSync(path.join(gen, f), "utf8")) as T) : null);
+
+describe.skipIf(!read("history.json"))("budget years on the federal tab (generated data)", () => {
+  const h = read<FederalHistoryRaw>("history.json");
+  it("2019: provisional credits, actual per department, debt row and total unknown", () => {
+    const v = budgetYearView(read<FederalBudgetRaw>("budget-2019.json")!, h);
+    expect(v.realisedLevel).toBe("section");
+    expect(v.sources.provisional).toBeTruthy();
+    expect(v.sources.initial).toBeNull();
+    expect(v.sections.find((s) => s.code === "51")?.realisedUnknown).toBe(true);
+    expect(v.sections.find((s) => s.code === "12")?.realised).toBeGreaterThan(1000);
+    expect(sumSections(v.sections).realisedUnknown).toBe(true);
+    expect(sumSections(v.sections).provisional).toBeGreaterThan(60000);
+  });
+  it("2026: budget only, no actuals", () => {
+    const v = budgetYearView(read<FederalBudgetRaw>("budget-2026.json")!, h);
+    expect(v.realisedLevel).toBe("none");
+    expect(v.sources.realised).toBeNull();
+    expect(sumSections(v.sections).adjusted).toBeGreaterThan(100000);
+  });
+});

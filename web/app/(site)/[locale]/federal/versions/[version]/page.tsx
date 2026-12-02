@@ -8,7 +8,7 @@ import { FederalOldVersion } from "@/components/FederalOldVersion";
 import { ActorBadge } from "@/components/ui";
 import { getFederal, getFederalBudget, getFederalHistory, getFederalYears, getGovernments, getProposalsData } from "@/lib/data";
 import { historyVersions, histVersionSlug, parseHistVersionSlug } from "@/lib/federalHistory";
-import { excludedAmounts, fedLabel, parseVersionSlug, sortRows, sumSections, toView, versionSlug, type Version } from "@/lib/federal";
+import { excludedAmounts, fedLabel, parseVersionSlug, sortRows, sumSections, toView, versionSlug } from "@/lib/federal";
 import { extent } from "@/lib/budget";
 import { formatDate, formatEurMio, formatPct, isLocale, LOCALES, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
@@ -17,7 +17,7 @@ import { localeUrl, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
-const VERSIONS: Version[] = ["initial", "adjusted"];
+const VERSIONS: ("initial" | "adjusted")[] = ["initial", "adjusted"];
 
 function available() {
   return getFederalYears().flatMap((y) => {
@@ -54,7 +54,7 @@ export default async function VersionPage({ params }: { params: Promise<{ locale
   const oldBudget = old && !getFederal(old.year) ? getFederalBudget(old.year) : null;
   if (old && oldBudget && oldBudget.kinds.includes(old.version)) {
     const { governments, budget_laws } = getGovernments();
-    const mid = `${old.year}-07-01`;
+    const lawOld = budget_laws.find((l) => l.year === old.year && (l.kind as string) === old.version);
     const tt = serverT(locale);
     const name = tt("federal.version_name", { year: old.year, kind: tt(`federal.kind_${old.version}`) });
     const crumbs = [
@@ -73,9 +73,10 @@ export default async function VersionPage({ params }: { params: Promise<{ locale
           budget={oldBudget}
           kind={old.version}
           hist={getFederalHistory()}
-          gov={governments.find((g) => g.start <= mid && mid <= g.end)}
+          govs={(lawOld?.government_ids ?? []).flatMap((id) => governments.find((g) => g.id === id) ?? [])}
           actors={getProposalsData().actors}
-          law={budget_laws.find((l) => l.year === old.year && (l.kind as string) === old.version)}
+          law={lawOld}
+          governments={governments}
         />
       </div>
     );
@@ -98,10 +99,10 @@ export default async function VersionPage({ params }: { params: Promise<{ locale
   const dom2 = extent(sections.map((s) => s[p.version]));
 
   const { governments, budget_laws } = getGovernments();
-  const mid = `${p.year}-07-01`;
-  const gov = governments.find((g) => g.start <= mid && mid <= g.end);
   const actors = getProposalsData().actors;
   const law = budget_laws.find((l) => l.year === p.year && l.kind === p.version);
+  const laws = law?.laws ?? [];
+  const govs = (law?.government_ids ?? []).flatMap((id) => governments.find((g) => g.id === id) ?? []);
   const crumbs = [
     { name: t("nav.home"), url: localeUrl(locale) },
     { name: t("nav.federal"), url: localeUrl(locale, "federal/") },
@@ -118,11 +119,11 @@ export default async function VersionPage({ params }: { params: Promise<{ locale
         <p className="mt-2 max-w-3xl text-muted">{t("federal.version_intro", { year: p.year })}</p>
       </header>
 
-      {gov && (
-        <section aria-labelledby="gov-h" className="rounded border border-line bg-surface p-4 text-sm">
-          <h2 id="gov-h" className="font-semibold">{t("federal.government")}: {pick(gov.name, locale)}</h2>
+      {govs.map((gov) => (
+        <section key={gov.id} aria-labelledby={`gov-h-${gov.id}`} className="rounded border border-line bg-surface p-4 text-sm">
+          <h2 id={`gov-h-${gov.id}`} className="font-semibold">{t("federal.government")}: {pick(gov.name, locale)}{gov.caretaker_from ? ` (${t("federal.caretaker_from", { date: formatDate(gov.caretaker_from, locale) })})` : ""}</h2>
           <p className="mt-1 text-muted">
-            {formatDate(gov.start, locale)} – {formatDate(gov.end, locale)}
+            {formatDate(gov.start, locale)} – {gov.end ? formatDate(gov.end, locale) : t("federal.in_office")}
             {gov.resignation ? ` · ${t("federal.resigned", { date: formatDate(gov.resignation, locale) })}` : ""} · {t("federal.pm")}: {gov.prime_minister}
           </p>
           <p className="mt-2 flex flex-wrap gap-2">
@@ -136,7 +137,7 @@ export default async function VersionPage({ params }: { params: Promise<{ locale
             {t("source.label")}: <a href={gov.source.url} rel="noreferrer">{gov.source.title}</a>
           </p>
         </section>
-      )}
+      ))}
 
       <section aria-labelledby="v-h">
         <h2 id="v-h" className="text-lg font-semibold">{t("federal.heading_version", { name })}</h2>
@@ -173,12 +174,13 @@ export default async function VersionPage({ params }: { params: Promise<{ locale
             <a href={src.url} rel="noreferrer">{src.publisher}</a>: <code>{src.file}</code>
             {src.reference_date ? ` (${t("source.updated")} ${formatDate(src.reference_date, locale)})` : ""}
           </li>
-          {law && (
-            <li>
+          {laws.map((law) => (
+            <li key={law.dossier}>
               <a href={law.url} rel="noreferrer">{law.title}</a> ({law.dossier}
-              {law.law_date ? `, ${t("federal.law_date")} ${formatDate(law.law_date, locale)}` : ""})
+              {`, ${t("federal.law_tabled", { date: formatDate(law.submitted, locale), gov: pick(governments.find((g) => g.id === law.government_id)?.name ?? law.government_id, locale) + (law.caretaker ? ` (${t("federal.caretaker")})` : "") })}`}
+              {law.law_date ? ` ${t("federal.law_date")} ${formatDate(law.law_date, locale)}.` : ""})
             </li>
-          )}
+          ))}
         </ul>
         <p className="text-xs text-muted">{t("federal.source_note")}</p>
         <p className="text-xs">

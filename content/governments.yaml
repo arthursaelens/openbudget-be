@@ -1,6 +1,21 @@
 # Federal governments, factual. All coalition parties are listed with equal treatment.
 # `parties` use actor ids from content/actors/. Every entry needs a source page that was actually opened.
 governments:
+  - id: de-wever-i
+    name:
+      nl: Regering-De Wever
+      fr: Gouvernement De Wever
+      en: De Wever Government
+    start: 2025-02-03
+    # In office: no end date.
+    prime_minister: Bart De Wever
+    prime_minister_party: n-va
+    # The source's infobox names Vooruit by its English translation ("Forward").
+    parties: [n-va, mr, les-engages, vooruit, cd-v]
+    source:
+      title: De Wever Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/De_Wever_Government
+      accessed: 2026-12-02
   - id: michel-i
     name:
       nl: Regering-Michel I
@@ -25,6 +40,8 @@ governments:
     end: 2019-10-27
     # The source gives 18 December 2018 as the resignation (accepted 21 December); a caretaker government afterwards.
     resignation: 2018-12-18
+    # Caretaker (in lopende zaken / en affaires courantes): resignation offered 18 December 2018, accepted 21 December 2018 (per the source).
+    caretaker_from: 2018-12-21
     prime_minister: Charles Michel
     prime_minister_party: mr
     parties: [mr, cd-v, open-vld]
@@ -40,6 +57,8 @@ governments:
     start: 2019-10-27
     end: 2020-03-17
     # Caretaker minority government, continuation of Michel II (per the source).
+    # Caretaker (in lopende zaken / en affaires courantes): caretaker minority government from the start (per the source).
+    caretaker_from: 2019-10-27
     prime_minister: Sophie Wilmès
     prime_minister_party: mr
     parties: [mr, cd-v, open-vld]
@@ -56,6 +75,8 @@ governments:
     end: 2020-10-01
     # Minority government with emergency plenary powers granted by opposition parties (per the source); only the
     # coalition parties are listed here.
+    # Caretaker (in lopende zaken / en affaires courantes): infobox status "caretaker minority coalition (with emergency plenary powers)" (per the source).
+    caretaker_from: 2020-03-17
     prime_minister: Sophie Wilmès
     prime_minister_party: mr
     parties: [mr, cd-v, open-vld]
@@ -72,6 +93,8 @@ governments:
     end: 2025-02-03
     # The source gives 10 June 2024 as the date of the Prime Minister's resignation; the government then stayed on until 3 February 2025.
     resignation: 2024-06-10
+    # Caretaker (in lopende zaken / en affaires courantes): functioned in a caretaker capacity from the resignation on 10 June 2024 (per the source).
+    caretaker_from: 2024-06-10
     prime_minister: Alexander De Croo
     prime_minister_party: open-vld
     parties: [open-vld, mr, vooruit, ps, cd-v, ecolo, groen]

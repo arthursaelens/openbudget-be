@@ -15,18 +15,21 @@ export function FederalOldVersion({
   budget,
   kind,
   hist,
-  gov,
+  govs,
   actors,
   law,
+  governments,
 }: {
   locale: Locale;
   budget: FederalBudgetRaw;
   kind: HistKind;
   hist: FederalHistoryRaw | null;
-  gov: Government | undefined;
+  govs: Government[];
   actors: Actor[];
   law: BudgetLaw | undefined;
+  governments: Government[];
 }) {
+  const laws = law?.laws ?? [];
   const t = serverT(locale);
   const year = budget.year;
   const name = t("federal.version_name", { year, kind: t(`federal.kind_${kind}`) });
@@ -46,11 +49,11 @@ export function FederalOldVersion({
         {kind === "provisional" && <p className="mt-2 max-w-3xl text-sm">{t("federal.version_provisional_note", { year })}</p>}
       </header>
 
-      {gov && (
-        <section aria-labelledby="gov-h" className="rounded border border-line bg-surface p-4 text-sm">
-          <h2 id="gov-h" className="font-semibold">{t("federal.government")}: {pick(gov.name, locale)}</h2>
+      {govs.map((gov) => (
+        <section key={gov.id} aria-labelledby={`gov-h-${gov.id}`} className="rounded border border-line bg-surface p-4 text-sm">
+          <h2 id={`gov-h-${gov.id}`} className="font-semibold">{t("federal.government")}: {pick(gov.name, locale)}{gov.caretaker_from ? ` (${t("federal.caretaker_from", { date: formatDate(gov.caretaker_from, locale) })})` : ""}</h2>
           <p className="mt-1 text-muted">
-            {formatDate(gov.start, locale)} – {formatDate(gov.end, locale)}
+            {formatDate(gov.start, locale)} – {gov.end ? formatDate(gov.end, locale) : t("federal.in_office")}
             {gov.resignation ? ` · ${t("federal.resigned", { date: formatDate(gov.resignation, locale) })}` : ""} · {t("federal.pm")}: {gov.prime_minister}
           </p>
           <p className="mt-2 flex flex-wrap gap-2">
@@ -63,7 +66,7 @@ export function FederalOldVersion({
             {t("source.label")}: <a href={gov.source.url} rel="noreferrer">{gov.source.title}</a>
           </p>
         </section>
-      )}
+      ))}
 
       <section aria-labelledby="v-h">
         <h2 id="v-h" className="text-lg font-semibold">{t("federal.heading_version", { name })}</h2>
@@ -130,12 +133,13 @@ export function FederalOldVersion({
               <a href={info.actual.url} rel="noreferrer">{info.actual.publisher}</a>: {info.actual.document} ({formatDate(info.actual.date, locale)}), {info.actual.table}
             </li>
           )}
-          {law && (
-            <li>
+          {laws.map((law) => (
+            <li key={law.dossier}>
               <a href={law.url} rel="noreferrer">{law.title}</a> ({law.dossier}
-              {law.law_date ? `, ${t("federal.law_date")} ${formatDate(law.law_date, locale)}` : ""})
+              {`, ${t("federal.law_tabled", { date: formatDate(law.submitted, locale), gov: pick(governments.find((g) => g.id === law.government_id)?.name ?? law.government_id, locale) + (law.caretaker ? ` (${t("federal.caretaker")})` : "") })}`}
+              {law.law_date ? ` ${t("federal.law_date")} ${formatDate(law.law_date, locale)}.` : ""})
             </li>
-          )}
+          ))}
         </ul>
         <p className="text-xs text-muted">{t("federal.history_sources_note", { first: year, last: year, unit: t("federal.unit_text_mio") })}</p>
         <p className="text-xs">

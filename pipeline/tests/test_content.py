@@ -28,3 +28,22 @@ def test_bad_content_reports_errors():
     _, errors, _ = compile_content(FIX / "content_bad", known_cofog={"GF07"})
     text = "\n".join(errors)
     assert "wrong-id" in text and "nobody" in text and "src-missing" in text and "GF99" in text
+
+
+def test_budget_versions_attributed_to_the_government_that_tabled_them():
+    from openbudget.content import compile_governments
+
+    root = Path(__file__).resolve().parents[2] / "content"
+    ids = {p.stem for p in (root / "actors").glob("*.yaml")}
+    out, errors = compile_governments(root, ids)
+    assert not errors
+    by = {(x["year"], x["kind"]): x for x in out["budget_laws"]}
+    # 2025: twelfths tabled under the caretaker De Croo government, the budget itself by De Wever I
+    b25 = by[(2025, "initial")]
+    assert b25["government_ids"] == ["de-wever-i"]
+    assert [(l["government_id"], l["caretaker"]) for l in b25["context_laws"]][0] == ("de-croo-i", True)
+    # 2020: whole-year provisional credits, bills tabled by two governments
+    assert by[(2020, "provisional")]["government_ids"] == ["wilmes-i", "wilmes-ii"]
+    assert by[(2019, "provisional")]["government_ids"] == ["michel-ii"]
+    assert by[(2021, "initial")]["government_ids"] == ["de-croo-i"]  # tabled 2020-11-13, not the 1 July government
+    assert out["no_budget_years"][0]["year"] == 2027 and out["no_budget_years"][0]["status"] == "provisional_twelfths"

@@ -19,6 +19,8 @@ interface SourceRef {
   publisher: string;
   url: string;
   file: string;
+  /** page that lists the file (when url is the file itself) */
+  page?: string;
   retrieved?: string | null;
   reference_date?: string | null;
 }
@@ -58,6 +60,10 @@ export interface Fig {
   initial: number;
   adjusted: number;
   realised: number;
+  /** provisional credits for the whole year (2019, 2020: no budget voted); 0 otherwise */
+  provisional?: number;
+  /** true when the source does not give this actual (e.g. debt row in general-account years): show "–" */
+  realisedUnknown?: boolean;
   /** million euro on lines without a partner in the other file (kept in the figures above) */
   budgetOnly: number;
   realisedOnly: number;
@@ -88,7 +94,9 @@ export interface FedUnmatchedLine {
 export interface FedYear {
   year: number;
   generatedAt: string;
-  sources: FederalRaw["sources"];
+  /** "line": actual per basic allocation (BOSA); "section": actual per department only (general account); "none": no actual yet */
+  realisedLevel?: "line" | "section" | "none";
+  sources: FederalRaw["sources"] & { provisional?: SourceRef | null };
   match: FederalRaw["match"];
   sections: FedSection[];
   unmatchedLines: FedUnmatchedLine[];
@@ -171,8 +179,13 @@ export function sortRows<T extends Cmp & { code: string }>(rows: T[], key: SortK
 /** Totals of the counted sections (section 51 repayments and purchases of securities are left out). */
 export function sumSections(sections: FedSection[]): Fig {
   const used = sections.filter((s) => !s.excluded);
-  const add = (k: keyof Fig) => used.reduce((a, s) => a + s[k], 0);
-  return { initial: add("initial"), adjusted: add("adjusted"), realised: add("realised"), budgetOnly: add("budgetOnly"), realisedOnly: add("realisedOnly") };
+  const add = (k: "initial" | "adjusted" | "realised" | "provisional" | "budgetOnly" | "realisedOnly") => used.reduce((a, s) => a + (s[k] ?? 0), 0);
+  return {
+    initial: add("initial"), adjusted: add("adjusted"), realised: add("realised"), provisional: add("provisional"),
+    budgetOnly: add("budgetOnly"), realisedOnly: add("realisedOnly"),
+    // the total is unknown as soon as one counted row is
+    realisedUnknown: used.some((s) => s.realisedUnknown) || undefined,
+  };
 }
 
 /** Deviation of actual spending from the adjusted budget that earns an explanation ("i"): above this share and amount. */
@@ -196,21 +209,24 @@ export function topContributors(programmes: FedProgramme[], n = 3): { programme:
 
 /** Amounts of the sections that are left out of the totals, per kind. */
 export function excludedAmounts(sections: FedSection[]): Record<"repayment" | "securities", Fig> {
-  const zero = (): Fig => ({ initial: 0, adjusted: 0, realised: 0, budgetOnly: 0, realisedOnly: 0 });
+  const zero = (): Fig => ({ initial: 0, adjusted: 0, realised: 0, provisional: 0, budgetOnly: 0, realisedOnly: 0 });
   const out = { repayment: zero(), securities: zero() };
   for (const s of sections) {
     if (!s.excluded) continue;
-    for (const k of ["initial", "adjusted", "realised"] as const) out[s.excluded][k] += s[k];
+    for (const k of ["initial", "adjusted", "realised", "provisional"] as const) out[s.excluded][k] = (out[s.excluded][k] ?? 0) + (s[k] ?? 0);
+    if (s.realisedUnknown) out[s.excluded].realisedUnknown = true;
   }
   return out;
 }
 
-export type Version = "initial" | "adjusted";
+export type Version = "initial" | "adjusted" | "provisional";
 export const versionSlug = (year: number, v: Version) => `${year}-${v}`;
-export function parseVersionSlug(slug: string): { year: number; version: Version } | null {
+export function parseVersionSlug(slug: string): { year: number; version: "initial" | "adjusted" } | null {
   const m = /^(\d{4})-(initial|adjusted)$/.exec(slug);
-  return m ? { year: Number(m[1]), version: m[2] as Version } : null;
+  return m ? { year: Number(m[1]), version: m[2] as "initial" | "adjusted" } : null;
 }
+/** Amount of a budget version on a row (provisional credits are 0 when absent). */
+export const budgetOf = (f: Fig, v: Version): number => (v === "provisional" ? (f.provisional ?? 0) : f[v]);
 
 export interface SectionPoint extends Fig {
   year: number;
@@ -233,9 +249,32 @@ export interface FedGov {
   id: string;
   name: string;
   start: string;
-  end: string;
+  end?: string;
   parties: { id: string; label: string; color?: string }[];
-  versions: { year: number; kind: Version }[];
+  /** caretaker (lopende zaken) from this date */
+  caretakerFrom?: string;
+  versions: FedGovVersion[];
+}
+/** A bill behind a budget version, with the government that tabled it (localised). */
+export interface FedLawRef {
+  dossier: string;
+  title: string;
+  url: string;
+  submitted: string;
+  vote?: string;
+  govName: string;
+  caretaker: boolean;
+}
+/** A budget version under a government; kind "nobudget" is a year without an approved budget (status + source only). */
+export interface FedGovVersion {
+  year: number;
+  kind: Version | "nobudget";
+  laws: FedLawRef[];
+  /** provisional-twelfths laws that carried the year before this budget was tabled */
+  context: FedLawRef[];
+  note?: string;
+  status?: string;
+  since?: string;
 }
 
 /** The programme whose own year-on-year change is most of a department's increase in actual spending, if there is one.
