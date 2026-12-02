@@ -2,7 +2,6 @@ import type { Cell, CellTree, FlagTree, L10n, LabelGroup, Locale, SourceInfo, Un
 import { pick } from "./format";
 
 export const PEERS = ["NL", "DK", "AT", "DE", "SE", "EU27_2020"] as const;
-export const SECTORS = ["S13", "S1311", "S1312", "S1313", "S1314"] as const;
 
 export type CellMap = Record<string, Record<string, Cell>>; // code -> year -> cell
 
@@ -78,11 +77,12 @@ export interface ExplorerNode {
 export type ExplorerSeries = Record<string, { nodes?: ExplorerNode[]; values: CellTree; flags?: FlagTree } | null>;
 export interface ExplorerData {
   years: string[];
+  /** Years with data per view (expenditure = COFOG, which ends earlier than revenue/fiscal). */
+  yearsByView: { expenditure: string[]; revenue: string[]; balance: string[] };
   defaultYear: string;
-  labels: { cofog: LabelGroup; sector: LabelGroup; revenue: LabelGroup; na_item: LabelGroup; geo: LabelGroup };
+  labels: { cofog: LabelGroup; revenue: LabelGroup; na_item: LabelGroup; geo: LabelGroup };
   geos: string[];
   /** Sectors available for Belgium per dataset (the embedded slice only holds S13). */
-  sectors: Record<ExplorerKind, string[]>;
   exp: ExplorerSeries;
   rev: ExplorerSeries;
   fiscal: ExplorerSeries;

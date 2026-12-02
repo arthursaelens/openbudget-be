@@ -3,10 +3,12 @@ title:
   nl: Beperking langdurige werkloosheidsuitkering
   fr: Limitation des allocations de chômage de longue durée (CD&V)
   en: '"Limiting long-term unemployment benefit" (CD&V)'
+  de: "„Das langfristige Arbeitslosengeld begrenzen“ (CD&V)"
 summary:
   nl: Beperking van de werkloosheidsuitkering in de tijd na 36 maanden, of 48 maanden indien 20 jaar gewerkt.
   fr: Limitation des allocations de chômage dans le temps après 36 mois, ou 48 mois en cas de 20 ans de travail.
   en: Unemployment benefit limited in time after 36 months, or 48 months for those with 20 years of work.
+  de: "Das Arbeitslosengeld wird nach 36 Monaten zeitlich begrenzt, bei 20 Arbeitsjahren nach 48 Monaten."
 proposers:
 - actor: cd-v
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde. De pers (VRT) meldt 1,5 miljard euro voor deze maatregel.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé. La presse (VRT) rapporte 1,5 milliard d'euros pour cette mesure.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated. Press (VRT) reports EUR 1.5 billion for this measure.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert. Die Presse (VRT) nennt für diese Maßnahme 1,5 Mrd. EUR."
   quote: Budgettaire impuls (mio €) 1596 1596 1596 1596 1596
   source_location: Measure fiche 201, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 1596 mio €

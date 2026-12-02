@@ -3,10 +3,12 @@ title:
   nl: Defensie-uitgaven naar 2% van het bbp
   fr: Dépenses de Défense portées à 2% du PIB
   en: Defence spending to 2% of GDP (federal government agreement)
+  de: "Verteidigungsausgaben auf 2 % des BIP (Regierungsabkommen der Föderalregierung)"
 summary:
   nl: De militaire uitgaven stijgen tot 2% van het bbp (NAVO-norm), volgens de ministerraden van 28 maart en 11 april 2025 al vanaf 2025 en gehandhaafd tot 2029; het regeerakkoord voorziet 2,5% tegen 2034.
   fr: Les dépenses militaires montent à 2% du PIB (norme OTAN), selon les conseils des ministres des 28 mars et 11 avril 2025 dès 2025 et maintenues jusqu'en 2029; l'accord de gouvernement prévoit 2,5% d'ici 2034.
   en: Military spending rises to 2% of GDP (NATO norm), already from 2025 and maintained to 2029 per the Council of Ministers of 28 March and 11 April 2025; the agreement foresees 2.5% by 2034.
+  de: "Die Militärausgaben steigen auf 2 % des BIP (NATO-Norm), laut den Ministerräten vom 28. März und 11. April 2025 bereits ab 2025 und bis 2029 beibehalten; das Abkommen sieht 2,5 % bis 2034 vor."
 proposers:
 - actor: federal-government
   role: government
@@ -40,6 +42,7 @@ estimates:
     nl: Bruto bijkomende uitgaven in 2029; volgens de regering beperkt het effect op het vorderingensaldo zich tot 27 miljoen euro in 2029 na financiering (o.a. tegoeden Rusland, normering van 750 miljoen euro, nog te bepalen structurele maatregelen van 1 miljard euro). Het Rekenhof ontving geen informatie over de aard van de normering.
     fr: Dépenses supplémentaires brutes en 2029; selon le gouvernement, l'effet sur le solde de financement se limite à 27 millions d'euros en 2029 après financement (avoirs russes gelés, normage de 750 millions d'euros, mesures structurelles à déterminer de 1 milliard d'euros). La Cour des comptes n'a pas reçu d'information sur la nature du normage.
     en: Gross additional spending in 2029; per the government the effect on net lending is limited to EUR 27 million in 2029 after financing (frozen Russian assets, EUR 750 million 'normering', EUR 1 billion structural measures yet to be determined). The Rekenhof received no information on the nature of the 'normering'.
+    de: "Brutto-Mehrausgaben im Jahr 2029; laut Regierung beschränkt sich die Wirkung auf den Finanzierungssaldo 2029 nach Gegenfinanzierung auf 27 Mio. EUR (eingefrorene russische Vermögenswerte, „Normierung“ von 750 Mio. EUR, noch festzulegende strukturelle Maßnahmen von 1 Mrd. EUR). Der Rechnungshof erhielt keine Informationen zur Art der „Normierung“."
   quote: Totaal 4.636 4.285 4.020 3.999 4.070
   source_location: Tabel "Nieuwe militaire uitgaven 2025-2029 en financiering (in miljoen euro)", printed p. 25-26
   amount_in_source: 4.070 (miljoen euro)
@@ -65,8 +68,10 @@ review_notes:
       nl: "Het getoonde bedrag (4.070 miljoen euro in 2029) is de bruto extra uitgave volgens de regering. Volgens de regering is het effect op het vorderingensaldo in 2029 na financiering beperkt tot 27 miljoen euro (bevroren Russische tegoeden, 750 miljoen euro 'normering', 1 miljard euro nog te bepalen structurele maatregelen). Het Rekenhof kreeg geen informatie over de aard van de 'normering'."
       fr: "Le montant affiché (4 070 millions d'euros en 2029) est la dépense supplémentaire brute selon le gouvernement. Selon le gouvernement, l'effet sur le solde de financement en 2029 est limité à 27 millions d'euros après financement (avoirs russes gelés, « normering » de 750 millions d'euros, 1 milliard d'euros de mesures structurelles encore à déterminer). La Cour des comptes n'a reçu aucune information sur la nature de la « normering »."
       en: "The amount shown (EUR 4,070 million in 2029) is the gross additional spending according to the government. According to the government, the effect on net lending in 2029 is limited to EUR 27 million after financing (frozen Russian assets, EUR 750 million 'normering', EUR 1 billion of structural measures yet to be determined). The Court of Audit received no information on the nature of the 'normering'."
+      de: "Der angegebene Betrag (4.070 Mio. EUR im Jahr 2029) sind die Brutto-Mehrausgaben laut Regierung. Laut Regierung beschränkt sich die Wirkung auf den Finanzierungssaldo 2029 nach Gegenfinanzierung auf 27 Mio. EUR (eingefrorene russische Vermögenswerte, „Normierung“ von 750 Mio. EUR, noch festzulegende strukturelle Maßnahmen von 1 Mrd. EUR). Der Rechnungshof erhielt keine Informationen zur Art der „Normierung“."
   - check: magnitude
     text:
       nl: "Het bedrag komt overeen met 51% van de Belgische defensie-uitgaven in 2024 (Eurostat, COFOG GF02). Dat is hoog, maar consistent met de stap naar 2% van het bbp."
       fr: "Le montant correspond à 51 % des dépenses de défense belges en 2024 (Eurostat, COFOG GF02). C'est élevé, mais cohérent avec le passage à 2 % du PIB."
       en: "The amount equals 51% of Belgian defence spending in 2024 (Eurostat, COFOG GF02). That is high, but consistent with the step to 2% of GDP."
+      de: "Der Betrag entspricht 51 % der belgischen Verteidigungsausgaben im Jahr 2024 (Eurostat, COFOG GF02). Das ist hoch, aber vereinbar mit dem Schritt auf 2 % des BIP."

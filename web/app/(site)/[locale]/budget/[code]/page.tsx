@@ -59,8 +59,6 @@ export default async function DomainPage({ params }: { params: Promise<{ locale:
     const s = e?.values.S13?.[code];
     if (s) series[g] = s;
   }
-  const levels: DomainData["levels"] = {};
-  for (const [s, byCode] of Object.entries(be.values)) if (byCode[code]) levels[s] = byCode[code];
   const years = yearsOf(be.values);
   const flags = be.flags?.S13?.[code] ?? {};
   const data: DomainData = {
@@ -68,10 +66,9 @@ export default async function DomainPage({ params }: { params: Promise<{ locale:
     years,
     defaultYear: years.includes(meta.latest_year) ? meta.latest_year : (years[years.length - 1] ?? meta.latest_year),
     geos: meta.geos,
-    labels: { cofog: labels.cofog, sector: labels.sector, na_item: labels.na_item, geo: labels.geo },
+    labels: { cofog: labels.cofog, na_item: labels.na_item, geo: labels.geo },
     childCodes: be.nodes.filter((n) => n.parent === code).map((n) => n.code),
     series,
-    levels,
     nature: be.by_nature?.S13?.[code] ?? {},
     flags,
     sources: { exp: getSource(be.source) },
@@ -116,6 +113,12 @@ export default async function DomainPage({ params }: { params: Promise<{ locale:
           {label(labels.cofog, code, locale)} <span className="text-base font-normal text-muted">COFOG {code}</span>
         </h1>
         <p className="mt-2 max-w-3xl text-muted">{t("domain.intro")}</p>
+        <Link
+          href={`/${locale}/budget/${code}/history/`}
+          className="mt-3 inline-block rounded border border-line px-3 py-1.5 text-sm no-underline hover:bg-surface2"
+        >
+          {t("history.button")} →
+        </Link>
       </header>
       <DomainView data={data} />
       <section aria-labelledby="d-props">

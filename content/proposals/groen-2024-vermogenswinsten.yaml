@@ -3,10 +3,12 @@ title:
   nl: Een meer rechtvaardige bijdrage op vermogenswinsten
   fr: Une contribution plus juste sur les gains patrimoniaux (Groen)
   en: '"A fairer contribution on capital gains" (Groen)'
+  de: "„Ein fairerer Beitrag auf Kapitalgewinne“ (Groen)"
 summary:
   nl: Globalisering van dividenden en interesten, belasting op reële netto huurinkomsten, 30% op meerwaarden op aandelen en financiële producten, 25% op inkoop van eigen aandelen.
   fr: Globalisation des dividendes et intérêts, impôt sur les revenus locatifs nets réels, 30% sur les plus-values sur actions et produits financiers, 25% sur le rachat d'actions propres.
   en: Globalisation of dividends and interest, tax on actual net rental income, 30% on capital gains on shares and financial products, 25% on share buy-backs.
+  de: "Globalisierung von Dividenden und Zinsen, Besteuerung der tatsächlichen Netto-Mieteinnahmen, 30 % auf Kapitalgewinne aus Aktien und Finanzprodukten, 25 % auf Aktienrückkäufe."
 proposers:
 - actor: groen
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) 11265 11265 11265 11265 11265
   source_location: Measure fiche 106, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 11265 mio €

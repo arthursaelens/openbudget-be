@@ -3,10 +3,12 @@ title:
   nl: We maken onze gezondheidszorg financieel houdbaar op lange termijn door de groeinorm te verlagen naar 1,5% (boven op de index)
   fr: Rendre notre soins de santé financièrement soutenables en abaissant la norme de croissance à 1,5% (hors index) (Open Vld)
   en: '"Making healthcare financially sustainable by lowering the growth norm to 1.5% (on top of indexation)" (Open Vld)'
+  de: "„Das Gesundheitswesen finanziell tragfähig machen durch Senkung der Wachstumsnorm auf 1,5 % (zusätzlich zur Indexierung)“ (Open Vld)"
 summary:
   nl: De reële groeinorm voor de RIZIV-uitgaven wordt verlaagd naar 1,5% boven op de index; het FPB meet tegen zijn eigen projectie van 3,3% reële groei.
   fr: La norme de croissance réelle des dépenses INAMI serait abaissée à 1,5% hors index; le BFP mesure par rapport à sa projection de 3,3% de croissance réelle.
   en: The real growth norm for RIZIV/INAMI spending is lowered to 1.5% on top of indexation; the FPB measures against its own projection of 3.3% real growth.
+  de: "Die reale Wachstumsnorm für die Ausgaben des LIKIV/INAMI wird auf 1,5 % zusätzlich zur Indexierung gesenkt; das Planbüro misst gegen seine eigene Projektion von 3,3 % realem Wachstum."
 proposers:
 - actor: open-vld
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) 304 1018 1782 2529 3253
   source_location: Measure fiche 402, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 3253 mio €

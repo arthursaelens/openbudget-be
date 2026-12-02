@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { formatDate, isLocale } from "@/lib/format";
 import { createT, getMessages } from "@/lib/i18n";
+import { reviewMode } from "@/lib/review";
 import { cfBeaconToken, SITE_CONFIG } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -15,7 +16,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const p = getMessages(locale).privacy;
   const t = createT(getMessages(locale));
   const vars = {
-    name: SITE_CONFIG.CONTROLLER_NAME,
+    name: new Intl.ListFormat(locale, { type: "conjunction" }).format(SITE_CONFIG.CONTROLLER_NAMES),
     email: SITE_CONFIG.CONTACT_EMAIL,
     region: SITE_CONFIG.HOSTING_REGION,
   };
@@ -43,10 +44,19 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           <h3 className="font-semibold">{p.analytics_h}</h3>
           <p>{analyticsOn ? p.analytics_p : p.analytics_off}</p>
         </div>
-        <div className="space-y-1">
-          <h3 className="font-semibold">{p.theme_h}</h3>
-          <p>{p.theme_p}</p>
-        </div>
+        {SITE_CONFIG.FEEDBACK_FORM_URL && (
+          <div className="space-y-1">
+            <h3 className="font-semibold">{p.feedback_h}</h3>
+            <p>{p.feedback_p}</p>
+          </div>
+        )}
+        {/* Theme toggle (and its localStorage key) exists only in review mode; production is always light. */}
+        {reviewMode() && (
+          <div className="space-y-1">
+            <h3 className="font-semibold">{p.theme_h}</h3>
+            <p>{p.theme_p}</p>
+          </div>
+        )}
       </section>
 
       <section className="space-y-2">

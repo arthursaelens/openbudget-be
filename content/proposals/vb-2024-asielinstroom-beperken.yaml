@@ -3,10 +3,12 @@ title:
   nl: Migratiekosten beperken door de afbouw van de asielinstroom en de verhoging van de asieluitstroom
   fr: Limiter les coûts de la migration par la réduction de l'afflux de demandeurs d'asile et l'augmentation des sorties (Vlaams Belang)
   en: '"Limiting migration costs by reducing asylum inflow and increasing asylum outflow" (Vlaams Belang)'
+  de: "„Migrationskosten begrenzen durch weniger Asylzuzug und mehr Asylabgang“ (Vlaams Belang)"
 summary:
   nl: Asielbeleid naar Deens model met 12 maatregelen (o.a. kortere procedures, strikte opvolging van terugkeerbeslissingen, afschaffing van leefloon voor asielzoekers) gericht op maximaal 40 asielzoekers per 100.000 inwoners.
   fr: Politique d'asile inspirée du modèle danois avec 12 mesures (procédures raccourcies, suivi strict des retours, suppression du revenu d'intégration pour demandeurs d'asile) visant 40 demandeurs d'asile maximum par 100.000 habitants.
   en: Asylum policy modelled on Denmark with 12 measures (shorter procedures, strict follow-up of return decisions, no living wage for asylum seekers) aiming at at most 40 asylum seekers per 100,000 inhabitants.
+  de: "Asylpolitik nach dänischem Vorbild mit 12 Maßnahmen (kürzere Verfahren, strikte Nachverfolgung von Rückkehrentscheidungen, kein Existenzminimum für Asylbewerber) mit dem Ziel von höchstens 40 Asylbewerbern pro 100.000 Einwohner."
 proposers:
 - actor: vlaams-belang
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) 716 716 716 716 716
   source_location: Measure fiche 401, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 716 mio €

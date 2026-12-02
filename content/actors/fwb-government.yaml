@@ -1,7 +1,15 @@
 id: fwb-government
 type: government
-name: Government of the French Community (Fédération Wallonie-Bruxelles, 2024-)
-short: FWB gov.
+name:
+  nl: "Regering van de Franse Gemeenschap (Federatie Wallonië-Brussel, 2024-)"
+  fr: "Gouvernement de la Communauté française (Fédération Wallonie-Bruxelles, 2024-)"
+  de: "Regierung der Französischen Gemeinschaft (Föderation Wallonie-Brüssel, 2024-)"
+  en: "Government of the French Community (Fédération Wallonie-Bruxelles, 2024-)"
+short:
+  nl: "FWB-reg."
+  fr: "Gouv. FWB"
+  de: "FWB-Reg."
+  en: "FWB gov."
 language_community: fr
 color: '#A08C6A'
 website: https://www.federation-wallonie-bruxelles.be

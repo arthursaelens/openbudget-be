@@ -3,10 +3,12 @@ title:
   nl: 'Globalisering personenbelasting: inkomsten uit financieel vermogen'
   fr: 'Globalisation de l''impôt des personnes physiques: revenus du patrimoine financier'
   en: '"Globalisation of personal income tax: income from financial wealth" (Vooruit)'
+  de: "„Globalisierung der Einkommensteuer: Einkommen aus Finanzvermögen“ (Vooruit)"
 summary:
   nl: Alle inkomsten uit financieel vermogen komen in de grondslag van de personenbelasting; de roerende voorheffing wordt niet langer bevrijdend; pensioenfondsen en -verzekeringen uitgesloten. Vanaf 2025.
   fr: Tous les revenus du patrimoine financier sont intégrés dans l'impôt des personnes physiques; le précompte mobilier n'est plus libératoire; fonds et assurances pension exclus. Dès 2025.
   en: All income from financial wealth enters the personal income tax base; withholding tax is no longer final; pension funds and insurance excluded. From 2025.
+  de: "Alle Einkünfte aus Finanzvermögen fließen in die Bemessungsgrundlage der Einkommensteuer ein; der Steuerabzug an der Quelle ist nicht mehr abgeltend; Pensionsfonds und Versicherungen ausgenommen. Ab 2025."
 proposers:
 - actor: vooruit
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) 9695 9695 9695 9695 9695
   source_location: Measure fiche 103, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 9695 mio €

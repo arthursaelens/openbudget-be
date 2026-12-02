@@ -3,10 +3,12 @@ title:
   nl: Belasting op meerwaarden bij verkoop van aandelen
   fr: Imposition des plus-values sur revente d'actions
   en: '"Taxation of capital gains on resale of shares" (Ecolo)'
+  de: "„Besteuerung von Kapitalgewinnen beim Weiterverkauf von Aktien“ (Ecolo)"
 summary:
   nl: Meerwaarden gerealiseerd op aandelen van vennootschappen worden belast tegen een proportioneel tarief van 30%, rekening houdend met minwaarden; vanaf 2025.
   fr: Les plus-values réalisées sur les actions de sociétés seraient imposées à un taux proportionnel de 30%, en tenant compte des moins-values; dès 2025.
   en: Capital gains realised on company shares would be taxed at a flat 30%, taking losses into account; from 2025.
+  de: "Realisierte Kapitalgewinne aus Unternehmensanteilen würden pauschal mit 30 % besteuert, unter Berücksichtigung von Verlusten; ab 2025."
 proposers:
 - actor: ecolo
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Impulsion budgétaire (mio €) 1754 1754 1754 1754 1754
   source_location: Measure fiche 104, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: 1754 mio €

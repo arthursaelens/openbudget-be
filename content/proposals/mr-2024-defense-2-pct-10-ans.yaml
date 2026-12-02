@@ -3,10 +3,12 @@ title:
   nl: Defensie-uitgaven verhogen om binnen 10 jaar 2% van het bbp te bereiken
   fr: Accroissement des dépenses de Défense afin d'atteindre 2% du PIB dans un horizon de 10 ans
   en: '"Raising Defence spending to reach 2% of GDP within 10 years" (MR)'
+  de: "„Die Verteidigungsausgaben anheben, um innerhalb von 10 Jahren 2 % des BIP zu erreichen“ (MR)"
 summary:
   nl: De defensie-uitgaven stijgen jaarlijks vanaf 2025 om in 2034 2% van het bbp te bereiken; het FPB nam de door de partij voorgestelde enveloppe over.
   fr: Les dépenses de Défense augmentent chaque année dès 2025 pour atteindre 2% du PIB en 2034; le BFP a repris l'enveloppe proposée par le parti.
   en: Defence spending rises each year from 2025 to reach 2% of GDP in 2034; the FPB adopted the envelope proposed by the party.
+  de: "Die Verteidigungsausgaben steigen ab 2025 jedes Jahr, um 2034 2 % des BIP zu erreichen; das Planbüro hat den von der Partei vorgeschlagenen Rahmen übernommen."
 proposers:
 - actor: mr
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Impulsion budgétaire (mio €) -277 -554 -831 -1108 -1385
   source_location: Measure fiche 702, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -1385 mio €
@@ -49,3 +52,10 @@ sources:
   accessed: '2026-11-28'
 last_reviewed: '2026-11-28'
 review_status: draft
+review_notes:
+  - check: source-support
+    text:
+      nl: "De tweede bron (algemeen programma van MR) bevestigt de maatregel (defensie-uitgaven naar 2% van het bbp, conform de NAVO-verbintenissen), maar spreekt van 'zo snel mogelijk' en vermeldt de termijn van 10 jaar niet. Die termijn in titel en samenvatting is dus niet door deze bron gestaafd."
+      fr: "La deuxième source (programme général du MR) confirme la mesure (dépenses de Défense à 2 % du PIB, conformément aux engagements envers l'OTAN), mais parle de « le plus rapidement possible » et ne mentionne pas l'horizon de 10 ans. Cet horizon figurant dans le titre et le résumé n'est donc pas étayé par cette source."
+      en: "The second source (the MR general programme) confirms the measure (Defence spending at 2% of GDP, in line with NATO commitments) but says 'as quickly as possible' and does not mention the 10-year horizon. That horizon in the title and summary is therefore not supported by this source."
+      de: "Die zweite Quelle (das allgemeine Programm der MR) bestätigt die Maßnahme (Verteidigungsausgaben von 2 % des BIP im Einklang mit den NATO-Verpflichtungen), spricht aber von „so schnell wie möglich“ und erwähnt den 10-Jahres-Horizont nicht. Dieser Horizont in Titel und Zusammenfassung wird von dieser Quelle daher nicht gestützt."

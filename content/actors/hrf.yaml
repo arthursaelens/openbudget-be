@@ -1,7 +1,15 @@
 id: hrf
 type: institution
-name: Hoge Raad van Financiën / Conseil supérieur des Finances
-short: HRF
+name:
+  nl: "Hoge Raad van Financiën"
+  fr: "Conseil supérieur des Finances"
+  de: "Hoher Finanzrat"
+  en: "High Council of Finance"
+short:
+  nl: "HRF"
+  fr: "CSF"
+  de: "HFR"
+  en: "HCF"
 language_community: national
 color: '#5B6770'
 website: https://www.hrfcsf.be

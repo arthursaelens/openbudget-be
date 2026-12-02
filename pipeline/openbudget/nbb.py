@@ -63,7 +63,8 @@ def fetch_codelists(refresh=False, offline=False) -> dict[str, dict[str, dict[st
     for cl in data["codelists"]:
         key = {"CL_NACC_GOVTYPE_DISS": "GOVTYPE", "CL_NACC_ITEM_DISS": "ITEM"}.get(cl["id"])
         if key:
-            out[key] = {c["id"]: {k: c["names"].get(k) for k in ("nl", "fr", "en")} for c in cl["codes"]}
+            out[key] = {c["id"]: {**{k: c["names"].get(k) for k in ("nl", "fr", "en")},
+                                  "de": c["names"].get("de") or c["names"].get("fr")} for c in cl["codes"]}
     return out
 
 
@@ -94,13 +95,13 @@ def build_subsectors(refresh=False, offline=False) -> dict:
             lab = cl["GOVTYPE"][ent]
             entities.append({"id": ent, "sector": ENTITY_SECTOR[ent],
                              "kind": "sector" if ent.startswith("S13") else "entity",
-                             "label": {k: lab[k] for k in ("nl", "fr", "en")}})
+                             "label": {k: lab[k] for k in ("nl", "fr", "en", "de")}})
     return {
         "source": "nbb_nfgov_net_diss",
         "note": "ESA 2010, millions of EUR. Sector totals (kind=sector) and entities are NOT consolidated against "
                 "each other: never sum them to obtain the general-government (S13) total.",
         "entities": entities,
-        "items": {i: {k: cl["ITEM"][i][k] for k in ("nl", "fr", "en")} for i in config.NBB_ITEMS},
+        "items": {i: {k: cl["ITEM"][i][k] for k in ("nl", "fr", "en", "de")} for i in config.NBB_ITEMS},
         "values": values,
         "flags": status,
     }

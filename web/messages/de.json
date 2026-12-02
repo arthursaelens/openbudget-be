@@ -1,0 +1,657 @@
+{
+  "site": {
+    "name": "openbudget-be",
+    "tagline": "Der Haushalt entscheidet, wohin unser Geld fließt, und doch können nur wenige ihm folgen. openbudget-be macht ihn verständlich und überprüfbar: jede Zahl mit Quelle, alle Parteien nach denselben Regeln.",
+    "lang_name": "Deutsch"
+  },
+  "seo": {
+    "home_title": "Belgischer Staatshaushalt und öffentliche Finanzen in Zahlen",
+    "home_desc": "Wohin fließt das Geld des belgischen Staates? Ausgaben nach Funktion, Defizit und Staatsschuld im Vergleich mit anderen Ländern, dazu Vorschläge der Parteien und ihre Kosten.",
+    "budget_title": "Belgische öffentliche Finanzen und Haushalt",
+    "budget_desc": "Belgische Staatsausgaben nach Funktion (COFOG) in % des BIP, im Vergleich mit NL, DE, DK, AT, SE und der EU-27, dazu Haushaltsdefizit und Staatsschuld.",
+    "domain_title": "{domain}: Belgische Staatsausgaben im Vergleich zur EU",
+    "domain_title_short": "{domain}: Belgische Ausgaben (% des BIP)",
+    "domain_desc": "{domain} (COFOG {code}): Der belgische Staat gab dafür {year} {be} des BIP aus, in der EU-27 waren es {eu}. Entwicklung, Ländervergleich und zugehörige Parteivorschläge.",
+    "domain_desc_nodata": "{domain} (COFOG {code}): Belgische Staatsausgaben in % des BIP, Entwicklung seit 2005, Vergleich mit anderen Ländern und der EU sowie zugehörige Parteivorschläge.",
+    "proposals_title": "Kosten belgischer Parteivorschläge und offizielle Schätzungen",
+    "proposals_desc": "Was kosten die Vorschläge der belgischen Parteien? Alle Schätzungen pro Vorschlag mit Quelle: Föderales Planbüro, Rechnungshof, Parteien und Regierungen.",
+    "proposal_title": "{title} ({party}): Haushaltsauswirkung",
+    "proposal_title_short": "{title} ({party})",
+    "proposal_tail": "Wer hat es vorgeschlagen, und was kostet es laut wem? Siehe Schätzungen und Quellen.",
+    "actor_title": "{party}: Vorschläge und ihre Kosten",
+    "actor_desc": "Vorschläge von {party} mit Haushaltsauswirkung und Kosten laut Planbüro, der Partei selbst und anderen Quellen. Anzahl der Vorschläge: {n}.",
+    "methodology_title": "Methodik und Quellen der Haushaltszahlen",
+    "methodology_desc": "Wie openbudget-be belgische Haushaltszahlen und Kostenschätzungen von Vorschlägen darstellt: Quellen (Eurostat, Planbüro, Rechnungshof), Vorzeichenkonvention und Grenzen.",
+    "dataset_budget": "Belgische Staatsausgaben nach Funktion (COFOG), Einnahmen, Defizit und Schuld, im Vergleich mit NL, DK, AT, DE, SE und der EU-27. Quelle: Eurostat, aufbereitet von openbudget-be.",
+    "not_found_title": "Seite nicht gefunden",
+    "not_found_text": "Diese Seite existiert nicht (mehr). Zur Startseite:",
+    "root_tagline": "Belgische öffentliche Finanzen in Zahlen: der Haushalt nach Funktion, im Vergleich mit anderen Ländern, und ein neutrales Verzeichnis der Parteivorschläge und ihrer Kosten.",
+    "root_title": "Belgische begroting · Budget belge · Belgischer Haushalt · Belgian budget",
+    "root_desc": "Belgische overheidsfinanciën in cijfers · Finances publiques belges en chiffres · Belgische öffentliche Finanzen in Zahlen · Belgian public finances in numbers. Kies je taal · Choisissez · Sprache wählen · Choose.",
+    "unverified_title": "Vorschläge in manueller Prüfung",
+    "unverified_desc": "Vorschläge, deren Quellen oder Zahlen noch von Hand geprüft werden, mit dem jeweiligen Grund und dem, was die automatische Überprüfung leistet und nicht leistet.",
+    "history_title": "{domain}: Ausgabenentwicklung seit 2005",
+    "history_desc": "{domain}: Entwicklung der belgischen Staatsausgaben seit 2005, pro Jahr in Euro und in % des BIP, mit der prozentualen Veränderung gegenüber einem Jahr Ihrer Wahl. Quelle: Eurostat.",
+    "federal_title": "Föderaler Haushalt und tatsächliche Ausgaben nach Ministerium",
+    "federal_desc": "Belgischer föderaler Ausgabenhaushalt (ursprünglich und angepasst) neben den tatsächlichen Ausgaben nach Ministerium und Programm (Kassenbasis, nur Föderalstaat). Quelle: FÖD BOSA.",
+    "federal_history_title": "{name}: föderaler Haushalt und tatsächliche Ausgaben",
+    "federal_history_desc": "Veranschlagt (ursprünglich und angepasst) und tatsächlich ausgegeben für {name}, nach Jahr (Kassenbasis, nur Föderalstaat). Quelle: FÖD BOSA.",
+    "federal_version_title": "{name}: föderaler Haushalt nach Ministerium",
+    "federal_version_desc": "{name}: föderale Ausgaben nach Ministerium, mit Regierung, Quellen und Gesetz (Kassenbasis, nur Föderalstaat)."
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "language": "Sprache",
+    "home": "Startseite",
+    "budget": "Öffentliche Finanzen",
+    "proposals": "Regierungsvorschlag",
+    "methodology": "Methodik",
+    "federal": "Föderaler Haushalt"
+  },
+  "theme": {
+    "dark": "Dunkler Modus",
+    "light": "Heller Modus"
+  },
+  "a11y": {
+    "skip": "Zum Hauptinhalt springen"
+  },
+  "fixture": {
+    "banner": "Beispieldaten: Der echte Datensatz war beim Erstellen nicht verfügbar. Die angezeigten Zahlen sind Platzhalter."
+  },
+  "footer": {
+    "neutral": "Überparteiliches Open-Source-Projekt. Jede Zahl verweist auf ihre Quelle; alle Parteien werden nach denselben veröffentlichten Regeln behandelt.",
+    "generated": "Daten erstellt am {date}",
+    "data_updated": "Daten erstellt am {date}.",
+    "opensource": "Open Source",
+    "report_error": "Fehler entdeckt? Melden Sie ihn",
+    "privacy": "Datenschutz & Impressum",
+    "unverified": "Manuelle Prüfung"
+  },
+  "source": {
+    "label": "Quelle",
+    "year": "Datenjahr",
+    "updated": "aktualisiert",
+    "provisional": "Vorläufiger Wert",
+    "provisional_note": "p = vorläufiger Wert, kann revidiert werden"
+  },
+  "unit": {
+    "pc_gdp": "% des BIP",
+    "eur_bn": "Mrd. €",
+    "pc_tot": "% der Gesamtausgaben",
+    "pc_tot_rev": "% der Gesamteinnahmen"
+  },
+  "table": {
+    "year": "Jahr",
+    "item": "Posten"
+  },
+  "chart": {
+    "table": "Daten als Tabelle anzeigen",
+    "alt_hint": "Eine Datentabelle mit denselben Werten folgt auf das Diagramm."
+  },
+  "home": {
+    "key_numbers": "Kennzahlen",
+    "key_numbers_hint": "Belgien, Gesamtstaat, jüngstes verfügbares Jahr, als Anteil am BIP.",
+    "deficit": "Haushaltssaldo",
+    "debt": "Brutto-Staatsschuld",
+    "vs_peers": "Im Vergleich mit anderen Ländern",
+    "hero": {
+      "intro_before": "Noch {n} Tage bis zum 1. Januar {year}, dem Beginn des Haushaltsjahres.",
+      "intro_after": "Seit {n} Tagen arbeitet die Föderalregierung ohne einen von der Kammer genehmigten Haushalt {year}.",
+      "intro_approved": "Die Kammer hat den föderalen Haushalt {year} am {date} genehmigt.",
+      "context": "Der föderale Haushalt muss von der Kammer vor Beginn des Haushaltsjahres (1. Januar) genehmigt werden; die {commission} erwartet den Entwurf des Haushaltsplans bereits am 15. Oktober. Ohne Haushalt am 1. Januar arbeitet die Regierung mit vorläufigen Zwölfteln: pro Monat ein Zwölftel des Haushalts des Vorjahres.",
+      "cap_commission": "Europäische Kommission",
+      "cap_status_src": "Quelle",
+      "deficit_title": "Zinsen pro Tag",
+      "deficit_sub": "Was alle staatlichen Ebenen zusammen jeden Tag an Zinsen auf die bestehende Schuld zahlen ({year} pro Jahr)",
+      "cap_src": "Eurostat, {year}",
+      "info": "Mehr zu diesen Zahlen",
+      "note": "Zinsen auf die Staatsschuld aller staatlichen Ebenen zusammen (Föderalstaat, Regionen, Gemeinschaften, Sozialversicherung, lokale Ebene) laut Eurostat (D41, gezahlte Zinsen). Der Betrag pro Tag ist der Jahresbetrag geteilt durch die Anzahl der Tage des Jahres. Das Haushaltsdefizit ist größer: Es umfasst diese Zinsen plus die Lücke zwischen den übrigen Ausgaben und den Einnahmen."
+    },
+    "purpose_title": "Unser Ziel"
+  },
+  "budget": {
+    "title": "Belgische öffentliche Finanzen und Haushalt",
+    "intro": "Alle staatlichen Ebenen zusammen, nach dem europäischen Standard (ESVG), im Vergleich mit der EU und anderen Ländern."
+  },
+  "explorer": {
+    "loading": "Daten werden geladen…",
+    "load_error": "Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu.",
+    "views": "Haushaltsansicht",
+    "view_expenditure": "Ausgaben",
+    "view_revenue": "Einnahmen",
+    "view_balance": "Haushaltssaldo",
+    "hint_expenditure": "Gesamtausgaben und die zehn COFOG-Funktionen. Mit + zeigen Sie Unterfunktionen (Ebene 2) an.",
+    "hint_revenue": "Gesamteinnahmen nach Art. Mit + zeigen Sie Unterposten an.",
+    "hint_balance": "Finanzierungssaldo, Bruttoschuld und Zinsausgaben des Gesamtstaats.",
+    "year": "Jahr",
+    "unit": "Einheit",
+    "total_exp": "Gesamtausgaben",
+    "be_short": "BE",
+    "expand": "Unterposten anzeigen",
+    "collapse": "Unterposten ausblenden",
+    "trend": "Entwicklung im Zeitverlauf",
+    "peers_relative_only": "Vergleichsländer werden nur in relativen Einheiten angezeigt (% des BIP oder % des Gesamtwerts), da absolute Beträge zwischen Ländern nicht vergleichbar sind.",
+    "balance_no_pctot": "Die Saldoansicht hat kein % des Gesamtwerts; stattdessen wird % des BIP angezeigt."
+  },
+  "domain": {
+    "intro": "Funktionale Gliederung der Staatsausgaben (COFOG), Gesamtstaat, auf Basis des ESVG 2010.",
+    "trend": "Entwicklung",
+    "be_vs_peers": "Belgien im Vergleich mit anderen Ländern",
+    "peers": "Belgien gegenüber Vergleichsländern",
+    "peers_hint_pc_gdp": "Anteil am BIP; derselbe Bereich für jedes Land.",
+    "peers_hint_pc_tot": "Anteil an den gesamten Staatsausgaben des jeweiligen Landes.",
+    "peers_unit_note": "Absolute Beträge sind zwischen Ländern nicht vergleichbar; angezeigt in % der Gesamtausgaben.",
+    "nature": "Nach wirtschaftlicher Art",
+    "nature_hint": "Ausgewählte Kategorien der konsolidierten Ausgaben für diesen Bereich. Es gibt weitere Kategorien, daher ergeben die Zeilen nicht die Summe des Bereichs.",
+    "nature_share": "Anteil am Bereich",
+    "subdomains": "Unterbereiche",
+    "proposals": "Verknüpfte Vorschläge",
+    "no_proposals": "Mit diesem Bereich sind noch keine Vorschläge verknüpft.",
+    "no_data": "Für diese Auswahl liegen keine Daten vor."
+  },
+  "proposals": {
+    "title": "Regierungsvorschlag",
+    "intro": "Politische Vorschläge mit Haushaltsauswirkung, ausgewählt nach den in der Methodik veröffentlichten Regeln. Jede Kostenschätzung ist gekennzeichnet nach Urheber und danach, ob diese Quelle unabhängig ist.",
+    "count": "{n} von {total} Vorschlägen",
+    "empty": "Keine Vorschläge entsprechen diesen Filtern.",
+    "none_yet": "Es wurden noch keine Vorschläge veröffentlicht.",
+    "soon_label": "Demnächst",
+    "soon_body": "Wir tragen derzeit alle relevanten Zahlen und Quellen zu politischen Vorschlägen zusammen.",
+    "soon_next": "Bald listet diese Seite die aktuellen Zahlen und Vorschläge auf, jeweils mit konkreten Beträgen und der Quelle jeder Schätzung.",
+    "soon_link": "Siehe in der Zwischenzeit den im vergangenen Jahr (2026) vereinbarten föderalen Haushalt →"
+  },
+  "filters": {
+    "label": "Vorschläge filtern",
+    "all": "Alle",
+    "actor": "Vorgeschlagen von",
+    "domain": "Bereich",
+    "level": "Staatliche Ebene",
+    "status": "Status",
+    "independent": "Unabhängige Schätzung",
+    "independent_yes": "Mit unabhängiger Schätzung",
+    "independent_no": "Ohne unabhängige Schätzung",
+    "reset": "Filter zurücksetzen"
+  },
+  "proposal": {
+    "what": "Was vorgeschlagen wird",
+    "who": "Wer es vorgeschlagen hat",
+    "date": "Datum",
+    "domains": "Betroffene Haushaltsbereiche",
+    "revenue": "Betroffene Einnahmenkategorien",
+    "reviewed": "Zuletzt geprüft",
+    "review_notes": "Prüfhinweise",
+    "review_notes_intro": "Bei der Prüfung dieses Vorschlags sind folgende Punkte aufgefallen:",
+    "estimates": "Kostenschätzungen",
+    "claims": "Öffentliche Aussagen",
+    "sources": "Quellen",
+    "accessed": "abgerufen"
+  },
+  "estimate": {
+    "has_independent": "Unabhängige Schätzung vorhanden",
+    "none_independent": "Keine unabhängige Schätzung",
+    "none_independent_text": "Für diesen Vorschlag gibt es nur Schätzungen aus nicht unabhängigen Quellen. Sie sind unten mit ihren Urhebern aufgeführt.",
+    "none_at_all": "Für diesen Vorschlag wurde aus keiner Quelle eine Kostenschätzung erfasst.",
+    "independent": "Unabhängig",
+    "not_independent": "Nicht unabhängig",
+    "by": "Schätzung von",
+    "amount": "Jährliche Haushaltsauswirkung",
+    "per_year": " / Jahr",
+    "horizon": "Zieljahr",
+    "basis": "Methode",
+    "confidence": "Verlässlichkeit",
+    "source": "Quelle",
+    "no_source": "Keine Quelle erfasst",
+    "sign_note": "Vorzeichenkonvention: Ein positiver Betrag verbessert den Haushaltssaldo des Staates, ein negativer Betrag verschlechtert ihn.",
+    "not_additive": "Schätzungen verschiedener Quellen beruhen auf unterschiedlichen Annahmen und werden nicht addiert."
+  },
+  "status": {
+    "proposed": "Vorgeschlagen",
+    "in-government-agreement": "Im Regierungsabkommen",
+    "tabled": "Eingebracht",
+    "adopted": "Angenommen",
+    "implemented": "Umgesetzt",
+    "rejected": "Abgelehnt",
+    "withdrawn": "Zurückgezogen"
+  },
+  "level": {
+    "federal": "Föderal",
+    "flemish": "Flämisch",
+    "walloon": "Wallonisch",
+    "brussels": "Brüssel",
+    "french-community": "Französische Gemeinschaft",
+    "german-community": "Deutschsprachige Gemeinschaft",
+    "local": "Lokal",
+    "eu": "Europäische Union"
+  },
+  "type": {
+    "election-programme": "Wahlprogramm",
+    "government-agreement": "Regierungsabkommen",
+    "bill": "Gesetzentwurf",
+    "budget-measure": "Haushaltsmaßnahme",
+    "statement": "Aussage"
+  },
+  "direction": {
+    "revenue-increase": "Einnahmenerhöhung",
+    "revenue-decrease": "Einnahmenrückgang",
+    "spending-increase": "Ausgabenerhöhung",
+    "spending-decrease": "Ausgabensenkung",
+    "mixed": "Gemischt"
+  },
+  "role": {
+    "author": "Autor",
+    "co-author": "Mitautor",
+    "supporter": "Unterstützer",
+    "government": "Regierung"
+  },
+  "basis": {
+    "static": "Statisch",
+    "dynamic": "Dynamisch",
+    "unknown": "Nicht angegeben"
+  },
+  "confidence": {
+    "high": "Hoch",
+    "medium": "Mittel",
+    "low": "Niedrig"
+  },
+  "actor_type": {
+    "party": "Partei",
+    "government": "Regierung",
+    "institution": "Institution",
+    "politician": "Politiker",
+    "unknown": "Sonstige"
+  },
+  "actor": {
+    "website": "Website",
+    "proposals": "Vorschläge",
+    "no_proposals": "Für diesen Akteur sind keine Vorschläge erfasst.",
+    "estimates": "Von diesem Akteur erstellte Kostenschätzungen"
+  },
+  "methodology": {
+    "title": "Methodik",
+    "sources": "Datenquellen",
+    "licence": "Lizenz",
+    "sources_intro": "Alle Quellen, auf die sich die Zahlen und Texte dieser Website stützen. Jede Zahl verweist zusätzlich auf ihre genaue Quelle.",
+    "sources_datasets": "Statistiken (Eurostat, Nationalbank)",
+    "sources_federal": "Föderaler Haushalt (Kassenbasis)",
+    "sources_governments": "Regierungen und Haushaltsgesetze",
+    "sources_home": "Startseite (Haushaltszähler)",
+    "sources_proposals": "Vorschläge und Kostenschätzungen",
+    "documents": "{n} Dokumente",
+    "intro": "Diese Seite erklärt, woher die Zahlen stammen, wie sie definiert sind und wie Vorschläge ausgewählt werden.",
+    "sections": [
+      {
+        "title": "Quellen und Quellenangaben",
+        "body": [
+          "Jede auf dieser Website angezeigte Zahl verweist auf ihre Quelle und nennt ihr Datenjahr. Mit p gekennzeichnete Werte sind vorläufig und können von der Statistikbehörde revidiert werden."
+        ]
+      },
+      {
+        "title": "Definitionen",
+        "body": [
+          "Die Haushaltszahlen folgen dem Europäischen System Volkswirtschaftlicher Gesamtrechnungen (ESVG 2010), wie es von Eurostat veröffentlicht wird. Die Ausgaben sind nach Funktion (COFOG) gegliedert, Ebene 1 (zehn Bereiche) und Ebene 2 (Gruppen). Beträge sind in Millionen Euro, nominal; Anteile beziehen sich auf das BIP oder auf die Gesamtausgaben.",
+          "Fehlende Werte werden als Strich angezeigt und nie als null behandelt."
+        ]
+      },
+      {
+        "title": "Konsolidierung und staatliche Ebenen",
+        "body": [
+          "Der belgische Gesamtstaat (S13) besteht aus der Föderalregierung (S1311), den Gemeinschaften und Regionen (S1312), den lokalen Behörden (S1313) und der Sozialversicherung (S1314). Transfers zwischen diesen Ebenen werden in den Zahlen jeder Ebene mitgezählt, im konsolidierten Gesamtwert jedoch herausgerechnet. Die Ebenen dürfen daher nicht addiert werden.",
+          "Wir haben geprüft, die Ausgaben pro staatliche Ebene darzustellen. Wir tun es nicht, weil die verfügbaren Daten für eine verlässliche Aufteilung nicht ausreichen: Die Zahlen pro Ebene sind nicht konsolidiert, enthalten also Transfers zwischen den Ebenen und ergeben nicht die Gesamtsumme, und die Aufteilung der Nationalbank nach staatlicher Einheit enthält keine Gliederung nach Funktion. Alle Haushaltszahlen auf dieser Website beziehen sich daher auf den Gesamtstaat (S13, konsolidiert).",
+          "Eurostat-Zahlen (ESVG) und nationale Kassenhaushaltszahlen werden nie in einem Diagramm vermischt."
+        ]
+      },
+      {
+        "title": "Ländervergleich",
+        "body": [
+          "Vergleichsländer sind die Niederlande, Dänemark, Österreich, Deutschland, Schweden sowie der Durchschnitt der EU-27. Die Vergleiche verwenden relative Einheiten, da absolute Beträge von der Größe des Landes abhängen."
+        ]
+      },
+      {
+        "title": "Auswahl der Vorschläge",
+        "body": [
+          "Vorschläge werden für jede Partei nach denselben veröffentlichten Regeln ausgewählt und beschrieben. Eine Zusammenfassung ist neutral und sachlich."
+        ]
+      },
+      {
+        "title": "Kostenschätzungen",
+        "body": [
+          "Ein Vorschlag kann keine oder mehrere Schätzungen haben. Jede ist nach ihrem Urheber gekennzeichnet und danach, ob diese Quelle unabhängig ist (zum Beispiel öffentliche Haushaltsinstitutionen und unabhängige Wissenschaftler). Gibt es keine unabhängige Schätzung, wird dies ausdrücklich vermerkt. Statische Schätzungen lassen Verhaltenseffekte außer Acht; dynamische Schätzungen beziehen sie ein."
+        ]
+      },
+      {
+        "title": "Föderaler Haushalt",
+        "body": [
+          "Geltungsbereich. Nur Föderalstaat (nicht Sozialversicherung, Gemeinschaften, Regionen oder lokale Ebene), auf Kassenbasis (Zahlungen). Nicht vergleichbar mit den Eurostat-Zahlen unter Öffentliche Finanzen; beide werden nie in einem Diagramm gezeigt.",
+          "Quellen. Haushaltsdateien des FÖD BOSA, Dokumente der Abgeordnetenkammer (Haushaltsgesetze, Algemene toelichting, Gesamtrechnungen) und offene Daten des FÖD Finanzen. Bevölkerung und BIP von Eurostat dienen nur als Vergleichsgrößen.",
+          "Staatsschuld. Gemäß der offiziellen Definition „Rijksschuld zonder herfinanciering“ (Staatsschuld ohne Refinanzierung) werden Tilgungen fälliger Schulden und Käufe von Wertpapieren ausgeschlossen; Zinsen und sonstige Schuldenkosten sind eingeschlossen.",
+          "Zuordnung. Eine Haushaltsversion gehört zu der Regierung, die den Gesetzentwurf in der Kammer eingebracht hat, nicht zu der, die bei der Abstimmung im Amt war."
+        ],
+        "bullets_title": "Bekannte Einschränkungen",
+        "bullets": [
+          "Die tatsächlichen Ausgaben 2017–2022 sind nur pro Ministerium bekannt; die Zeile Staatsschuld und die Gesamtsumme sind Spannen.",
+          "Kein verabschiedeter Haushalt für 2019 und 2020 (nur vorläufige Zwölftel); keine ursprüngliche Haushaltsdatei für 2018; Wilmès I und II teilen sich eine Datei.",
+          "Einnahmenzahlen gibt es nur für einige Jahre; Daten und Zusammensetzung der Regierungen stammen aus Wikipedia.",
+          "Eine Lücke zwischen Haushalt und Ist ist kein Urteil: Sie spiegelt auch Einmalposten, Rückstellungen und buchhalterische Entscheidungen wider."
+        ],
+        "details": [
+          {
+            "title": "Genehmigt und tatsächlich",
+            "body": [
+              "„Genehmigt“ zeigt eine Haushaltsversion: den ursprünglichen Haushalt (den ersten Plan) oder den angepassten Haushalt (die Überarbeitung im Laufe des Jahres). „Tatsächlich“ zeigt, was gezahlt wurde.",
+              "Ansicht „Tatsächlich“: tatsächliche Ausgaben im Vergleich zum ursprünglichen Haushalt. Ansicht „Genehmigt“: der angepasste Haushalt im Vergleich zum ursprünglichen Haushalt desselben Jahres, und der ursprüngliche Haushalt im Vergleich zum ursprünglichen Haushalt des Vorjahres.",
+              "Wo kein Haushalt verabschiedet wurde, arbeitet der Staat mit vorläufigen Zwölfteln (höchstens ein Zwölftel des letzten genehmigten Haushalts pro Monat). Regierungen gelten ab dem Datum in der Quelle als geschäftsführend. Haushaltsdateien geben nicht an, welche Anpassung sie enthalten; gab es in einem Jahr mehrere, werden alle aufgeführt."
+            ]
+          },
+          {
+            "title": "Tatsächliche Zahlen 2017–2022",
+            "body": [
+              "Diese stammen aus der von der Kammer genehmigten Gesamtrechnung und sind nur pro Ministerium bekannt. Die Gesamtrechnung weist Käufe von Wertpapieren nicht gesondert aus, daher sind die Zeile Staatsschuld und die Gesamtsumme Spannen, ohne Schätzwert oder Mittelwert.",
+              "Untergrenze: Abschnitt 51 minus Tilgungen minus Wirtschaftscode 881700 („sonstige Finanzprodukte“, der die Käufe von Wertpapieren und andere Posten enthält). Obergrenze: Abschnitt 51 minus Tilgungen. Ab 2023 sind die tatsächlichen Ausgaben pro Haushaltslinie genau bekannt (Spalten „Real T-2“ der BOSA-Datei zwei Jahre später)."
+            ]
+          },
+          {
+            "title": "Einnahmen",
+            "body": [
+              "Steuereinnahmen werden brutto (eingezogen), an andere weitergeleitet (EU, Regionen, Gemeinschaften, Sozialversicherung, Sonstige) und netto (verbleiben beim Föderalstaat) angezeigt, aus der Algemene toelichting und den Daten des FÖD Finanzen. Nichtsteuerliche Einnahmen werden als laufend und Kapital angezeigt.",
+              "Einkommensteuer der Privatpersonen und Körperschaftsteuer sind Näherungen, da die Quellen keine Aufteilung nach Steuerzahlertyp liefern: Die Einkommensteuer der Privatpersonen ist Lohnsteuervorabzug plus Steuerrollen der Privatpersonen; die Körperschaftsteuer sind Vorauszahlungen plus Steuerrollen der Unternehmen (Vorauszahlungen umfassen auch einige Privatpersonen).",
+              "Wo die Dokumente keine realisierte Zahl enthalten (2023), wird die damals als „wahrscheinlich“ bezeichnete Schätzung verwendet und gekennzeichnet. Wo für einen angepassten Haushalt keine vollständige Neuschätzung der Einnahmen vorliegt, werden keine angepassten Einnahmen angezeigt."
+            ]
+          },
+          {
+            "title": "Haushaltssaldo",
+            "body": [
+              "Saldo = Nettosteuereinnahmen + nichtsteuerliche Einnahmen − Ausgaben, wie auf dem Reiter gezählt (ohne Tilgungen und Käufe von Wertpapieren).",
+              "Er wird mit dem offiziellen Saldo in der Algemene toelichting abgeglichen (Einnahmen − Ausgaben, vor Schatzamtsoperationen und dem Übergang zur Kassenbasis; nicht der „Nettofinanzierungssaldo“). Die Seite nennt die Differenz; was nach Angleichung der Definitionen übrig bleibt, wird nicht erklärt.",
+              "Wo die Dokumente keinen offiziellen realisierten Saldo enthalten, wird keiner angezeigt."
+            ]
+          },
+          {
+            "title": "Einheiten und Ersatzwerte",
+            "body": [
+              "Standard: Euro pro Einwohner (Bevölkerung laut Eurostat am 1. Januar). Weitere Einheiten: Prozent des BIP (nominales BIP, ESVG, Eurostat; nur eine Vergleichsgröße, die föderalen Beträge bleiben auf Kassenbasis) und Millionen Euro.",
+              "Liegt für ein Jahr noch keine Bevölkerungs- oder BIP-Zahl vor, wird das jüngste frühere Jahr verwendet und die Seite nennt, welches; nichts wird hochgerechnet."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Datenschutz & Impressum",
+    "updated": "Zuletzt aktualisiert: {date}",
+    "intro": "Diese Website erhebt so wenige Daten wie möglich. Sie setzt keine Cookies, zeigt keine Werbung, verfolgt Sie nicht über Websites hinweg und erstellt keine Besucherprofile.",
+    "controller_h": "Wer ist verantwortlich?",
+    "controller_p": "Gemeinsam Verantwortliche im Sinne der DSGVO sind {name}. Kontakt bei Datenschutzfragen: {email}.",
+    "processed_h": "Was wird verarbeitet, warum und auf welcher Grundlage",
+    "hosting_h": "1. Hosting-Protokolle",
+    "hosting_p": "Die Website wird bei AWS Amplify Hosting (Amazon Web Services EMEA SARL) gehostet, das das CloudFront-Netzwerk nutzt. Beim Laden einer Seite protokolliert der Server automatisch Ihre IP-Adresse, den User-Agent Ihres Browsers, die angeforderte URL und die Uhrzeit. Dies ist erforderlich, um die Website auszuliefern, sie zu sichern und Missbrauch zu erkennen. Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO). AWS handelt in unserem Auftrag als Auftragsverarbeiter. Die vom Betreiber konfigurierte Hosting-Region ist: {region}. Die Protokolle werden für den kürzeren Zeitraum aus der AWS-Konfiguration und dem für Sicherheitszwecke Erforderlichen aufbewahrt; sie werden nicht zur Identifizierung einzelner Besucher verwendet.",
+    "analytics_h": "2. Reichweitenstatistik (ohne Cookies)",
+    "analytics_p": "Die Website nutzt Cloudflare Web Analytics (Cloudflare, Inc., USA, als Auftragsverarbeiter), um Seitenaufrufe zu zählen. Es werden keine Cookies und kein lokaler Speicher verwendet, und es wird weder ein Profil erstellt noch werden Sie von einem Besuch zum nächsten wiedererkannt. Cloudflare verarbeitet Ihre IP-Adresse und Browserdaten nur, um die Anfrage zu bearbeiten, und speichert nur aggregierte Zahlen (Seiten, Referrer, Land, Browsertyp, Ladezeit). Übermittlungen in die USA erfolgen auf Grundlage des EU-U.S. Data Privacy Framework. Da nichts auf Ihrem Gerät gespeichert oder von dort gelesen wird, ist keine Einwilligung erforderlich. Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO), um zu verstehen, welche Inhalte nützlich sind und ob die Website schnell genug ist. Sie können jederzeit widersprechen (siehe unten), und die meisten Browser erlauben es, das Skript zu blockieren, was die Funktion der Website nicht beeinträchtigt.",
+    "analytics_off": "Reichweitenstatistik ist auf dieser Website nicht aktiviert: Es wird kein Analyse-Skript geladen.",
+    "feedback_h": "3. Fehlermeldungen (Google Forms)",
+    "feedback_p": "Um einen Fehler zu melden, verwenden Sie ein Google-Forms-Formular (Google Ireland Ltd., als Auftragsverarbeiter). Eine Anmeldung ist nicht nötig. Wir erhalten nur, was Sie eingeben: die Seite, Ihren Kommentar und, falls gewünscht, Ihre E-Mail-Adresse für eine Antwort. Wir verwenden diese Daten nur, um den Fehler zu prüfen und zu korrigieren, und löschen sie, sobald die Meldung bearbeitet ist. Google verarbeitet außerdem technische Daten wie Ihre IP-Adresse nach seiner eigenen Datenschutzerklärung; Übermittlungen in die USA erfolgen auf Grundlage des EU-U.S. Data Privacy Framework. Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO), um die Zahlen auf der Website korrekt zu halten.",
+    "theme_h": "4. Darstellungspräferenz (lokaler Speicher)",
+    "theme_p": "Wenn Sie den hellen oder dunklen Modus wählen, wird Ihre Wahl im lokalen Speicher Ihres Browsers unter dem Schlüssel „ob-theme“ abgelegt. Sie verlässt Ihren Browser nie und wird weder an uns noch an Dritte gesendet. Sie ist unbedingt erforderlich, um die von Ihnen gewünschte Funktion bereitzustellen; daher ist nach Art. 5 Abs. 3 der ePrivacy-Richtlinie (Art. 129 des belgischen Gesetzes über die elektronische Kommunikation) keine Einwilligung erforderlich. Sie können sie jederzeit über die Einstellungen Ihres Browsers löschen.",
+    "none_h": "Was wir nicht tun",
+    "none_p": "Keine Cookies, keine Werbung, keine Social-Media-Widgets, keine externen Schriftarten oder Anfragen an Dritte, kein Profiling und kein Verkauf oder Weitergabe von Daten. Links zu externen Quellen (wie Eurostat oder GitHub) führen von dieser Website weg und unterliegen der Datenschutzerklärung der jeweiligen Seiten.",
+    "rights_h": "Ihre Rechte",
+    "rights_p": "Nach der DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und das Recht auf Widerspruch. Zur Ausübung schreiben Sie an {email}. Wir antworten innerhalb eines Monats. Beachten Sie, dass wir Protokolldaten in der Regel keiner Person zuordnen können, was die Auskunft einschränken kann.",
+    "complaint_h": "Beschwerde",
+    "complaint_p": "Wenn Sie der Ansicht sind, dass Ihre Daten unrechtmäßig verarbeitet werden, können Sie bei der belgischen Datenschutzbehörde (Gegevensbeschermingsautoriteit / Autorité de protection des données), Drukpersstraat 35, 1000 Brüssel, Beschwerde einlegen:",
+    "colophon_h": "Impressum / rechtliche Hinweise / Über uns & Kontakt",
+    "colophon_runby": "Diese Website wird von {name} betrieben, als nichtkommerzielles, überparteiliches Bürgerprojekt zu den belgischen öffentlichen Finanzen. Sie hat keine kommerzielle oder parteipolitische Finanzierung.",
+    "colophon_contact": "Kontakt",
+    "colophon_licence": "Der Quellcode und die kuratierten Inhalte werden unter der MIT-Lizenz veröffentlicht.",
+    "colophon_source": "Quellcode und Issue-Tracker",
+    "colophon_data": "Datenlizenzen",
+    "colophon_data_p": "Die Haushaltsdaten stammen von Eurostat (Weiterverwendung nach der Open-Data-Politik der Kommission, Beschluss 2011/833/EU, mit Quellenangabe) und der Nationalbank von Belgien (NBB.Stat). Jede Zahl auf der Website verweist auf ihre Originalquelle; Einzelheiten siehe Methodik-Seite."
+  },
+  "review": {
+    "badge": "In manueller Prüfung",
+    "title": "Dieser Vorschlag ist noch in manueller Prüfung. Klicken Sie für Einzelheiten.",
+    "count_one": "{n} Vorschlag ist noch in manueller Prüfung",
+    "count": "{n} Vorschläge sind noch in manueller Prüfung",
+    "see": "Welche und warum ansehen"
+  },
+  "unverified": {
+    "title": "Vorschläge in manueller Prüfung",
+    "intro_1": "Für jeden Vorschlag prüft ein Skript automatisch, ob das Vorzeichen des Betrags zur Richtung (Einsparung oder Ausgabe) passt, ob die Einheit korrekt erkannt wurde, ob der Betrag im Verhältnis zum betreffenden Haushaltsposten plausibel ist, ob das Zitat tatsächlich in der Quelle steht und den Betrag enthält, ob mindestens zwei Quellen verschiedener Herausgeber vorliegen und ob das Prüfdatum nicht zu alt ist.",
+    "intro_2": "Was diese Prüfung nicht klärt: ob die gewählte Zahl die repräsentativste ist (brutto oder netto, welches Jahr, statisch oder dynamisch), ob eine Quelle den Vorschlag tatsächlich beschreibt und ob der Schätzer unabhängig ist. Das erfordert weiterhin eine Prüfung durch Menschen.",
+    "intro_3": "Die untenstehenden Vorschläge bleiben auf der Website sichtbar, sind aber gekennzeichnet, entweder weil eine automatische Prüfung um einen manuellen Blick bittet oder weil eine Prüfung einen Vorbehalt ergeben hat. Alle Parteien werden gleich behandelt.",
+    "reasons": "Warum",
+    "notes": "Prüfhinweise",
+    "machine": "Automatische Meldung",
+    "none": "Derzeit sind keine Vorschläge in manueller Prüfung.",
+    "help": "Fehler entdeckt oder Lust mitzuprüfen? Eröffnen Sie ein Issue oder einen Pull Request auf {link}.",
+    "help_link": "GitHub",
+    "status_manual": "manuelle Prüfung nötig",
+    "status_fail": "fehlgeschlagen",
+    "check": {
+      "sign": "Vorzeichen des Betrags",
+      "units": "Einheit des Betrags",
+      "magnitude": "Größenordnung",
+      "quote": "Zitat in der Quelle",
+      "quote-number": "Betrag im Zitat",
+      "two-sources": "Zwei unabhängige Quellen",
+      "staleness": "Aktualität",
+      "other": "Prüfung"
+    },
+    "note_check": {
+      "magnitude": "Größenordnung",
+      "figure-choice": "Wahl der Zahl",
+      "classification": "Einordnung",
+      "independence": "Unabhängigkeit",
+      "source-support": "Beleg in der Quelle",
+      "other": "Überprüfung"
+    }
+  },
+  "history": {
+    "button": "Verlauf",
+    "button_aria": "Verlauf von {domain}",
+    "title": "Verlauf: {domain}",
+    "intro": "Wie sich dieser Posten der belgischen Staatsausgaben von {first} bis {latest} entwickelt hat, und der Unterschied zwischen {latest} und einem Jahr Ihrer Wahl.",
+    "compare_year": "Vergleichen mit",
+    "summary": "Vergleich",
+    "more": "mehr als {year}",
+    "less": "weniger als {year}",
+    "higher": "höher als {year}",
+    "lower": "niedriger als {year}",
+    "same": "etwa gleich wie {year}",
+    "pp": "Prozentpunkte",
+    "pp_note": "Bei Anteilen (% des BIP, % der Gesamtausgaben) wird der Unterschied in Prozentpunkten angegeben.",
+    "nominal_note": "Euro-Beträge sind nominal: nicht inflationsbereinigt.",
+    "trend": "Entwicklung",
+    "belgium": "Belgien",
+    "per_year": "Nach Jahr",
+    "year": "Jahr",
+    "change_prev_pct": "Veränderung ggü. Vorjahr (%)",
+    "change_prev_pp": "Veränderung ggü. Vorjahr (Prozentpunkte)",
+    "peers_title": "Vergleich mit anderen Ländern",
+    "peers_hint": "In {unit}, für Belgien, Nachbarländer und den Durchschnitt der EU-27.",
+    "peers_hint_eur": "Euro-Beträge sind zwischen Ländern unterschiedlicher Größe nicht vergleichbar, daher wird dies in % des BIP angezeigt.",
+    "peers_hint_eur_tot": "Euro-Beträge sind zwischen Ländern unterschiedlicher Größe nicht vergleichbar, daher wird dies in % der Gesamtausgaben angezeigt.",
+    "country": "Land",
+    "difference": "Unterschied"
+  },
+  "federal": {
+    "title": "Föderaler Haushalt und tatsächliche Ausgaben nach Ministerium",
+    "intro": "Was der Föderalstaat pro Ministerium veranschlagt und was er im selben Jahr tatsächlich ausgegeben hat.",
+    "scope_line": "Nur Föderalstaat, Kassenbasis: nicht vergleichbar mit den Eurostat-Zahlen an anderer Stelle der Website.",
+    "scope_1": "Nur Föderalstaat: nicht Sozialversicherung, Gemeinschaften, Regionen oder lokale Ebene. Transfers an diese Stellen zählen als föderale Ausgaben (z. B. die Dotationen in Abschnitt 01).",
+    "scope_2": "Kassenbasis: Auszahlungsermächtigungen (Zahlungen) in den föderalen Haushaltsrechnungen, nicht die von Eurostat verwendete ESVG-Methode. Beide Reihen werden bewusst nie im selben Diagramm gezeigt.",
+    "scope_3": "Veranschlagt und tatsächlich beziehen sich auf dasselbe Jahr. Der ursprüngliche Haushalt ist der erste Plan; der angepasste Haushalt ist die Überarbeitung im Laufe des Jahres (der fairere Vergleich mit den tatsächlichen Ausgaben).",
+    "scope_4": "Die Lücke zwischen veranschlagt und tatsächlich ist für sich genommen weder ein Fehler noch ein Verdienst: Sie spiegelt auch Einmalposten, Rückstellungen, buchhalterische Entscheidungen und Änderungen nach der Anpassung wider.",
+    "info_label": "Weitere Informationen: {name}",
+    "heading": "Ausgaben nach Ministerium, {year}",
+    "legend_actual": "Tatsächlich {year} (Anteil am Gesamtwert)",
+    "legend_range": "Unsicherheitsspanne",
+    "legend_range_title": "der tatsächliche Betrag liegt zwischen dem Ende des vollen Balkens und dem Ende des schraffierten Balkens",
+    "legend_actual_short": "Tatsächlich",
+    "legend_adjusted": "Haushalt, angepasst",
+    "legend_initial": "Haushalt, ursprünglich",
+    "vs_adjusted_short": "ggü. dem angepassten Haushalt",
+    "unit_label": "Millionen Euro",
+    "note_06": "Ministerienübergreifende Rückstellungen werden hier veranschlagt und im Laufe des Jahres auf andere Ministerien verteilt; daher liegt „tatsächlich“ hier weit unter dem Haushalt und anderswo darüber.",
+    "note_below": "Tatsächlich liegt {pct} unter dem angepassten Haushalt ({actual} gegenüber {budget}).",
+    "note_above": "Tatsächlich liegt {pct} über dem angepassten Haushalt ({actual} gegenüber {budget}).",
+    "note_contrib": "Größte Abweichungen nach Programm:",
+    "history_intro": "Veranschlagt (ursprünglich und angepasst) und tatsächlich ausgegeben, nach Jahr.",
+    "earlier_years": "Frühere Jahre folgen (GitHub-Issue",
+    "year": "Jahr",
+    "col_adjusted": "Haushalt {year}, angepasst",
+    "col_realised": "Tatsächlich {year}",
+    "col_vs_adjusted": "Tatsächlich ggü. angepasst",
+    "col_vs_initial": "Tatsächlich ggü. ursprünglich",
+    "label_fallback": "Die Quelle hat keine deutsche Bezeichnung: Die französische (oder niederländische) Bezeichnung wird angezeigt.",
+    "not_matched": "Nicht zugeordnet",
+    "not_matched_hint": "Diese Beträge sind in den Zahlen enthalten.",
+    "unmatched_budget": "veranschlagt ohne tatsächliche Linie {amount}",
+    "unmatched_realised": "tatsächlich ohne Haushaltslinie {amount}",
+    "match_text": "Haushaltslinien und tatsächliche Linien werden über den Code der Basisallokation zugeordnet. Für {year} findet {budget} des angepassten Haushaltsbetrags eine tatsächliche Linie und {realised} des tatsächlichen Betrags eine Haushaltslinie (ursprünglich: {ibudget} und {irealised}). Linien ohne Gegenstück bleiben in den Summen.",
+    "unmatched_list": "Größte Linien ohne Gegenstück ({count})",
+    "line": "Linie",
+    "kind": "Art",
+    "kind_budget_only": "nur veranschlagt",
+    "kind_realised_only": "nur tatsächlich",
+    "source_years": "Haushalt und tatsächlich {year}",
+    "source_note": "Auszahlungsermächtigungen (Kasse), Millionen Euro; tatsächlich = die Spalten „Real T-2“ der Haushaltsdatei zwei Jahre später",
+    "mode": "Ansicht",
+    "mode_approved": "Genehmigt",
+    "mode_actual": "Tatsächlich",
+    "version": "Haushaltsversion",
+    "kind_initial": "ursprünglich",
+    "kind_adjusted": "angepasst",
+    "version_name": "{year} – {kind}",
+    "version_open": "Diese Haushaltsversion mit Quellen ansehen",
+    "version_intro": "Ausgaben nach Ministerium gemäß dieser Haushaltsversion {year} (Kassenbasis, nur Föderalstaat).",
+    "heading_actual": "Tatsächliche Ausgaben, {year}",
+    "heading_approved": "Genehmigter Haushalt, {year}",
+    "heading_version": "{name}: Ausgaben nach Ministerium",
+    "total": "Gesamt (ohne Schuldentilgung)",
+    "total_info": "Nicht mitgezählt: Tilgungen der Staatsschuld ({repayment}) und Käufe von Wertpapieren ({securities}). Dabei handelt es sich um die Refinanzierung fälliger Schulden und um Wertpapierkäufe, nicht um Ausgaben im alltäglichen Sinn. Zinsen und sonstige Kosten der Staatsschuld sind mitgezählt.",
+    "note_01": "Ein großer Teil der föderalen Steuereinnahmen geht direkt an andere Behörden: Diese Zeile enthält diese Transfers an Gemeinschaften und Regionen sowie Dotationen an das Königshaus, Parlamente und andere.",
+    "government": "Regierung",
+    "resigned": "Premierminister trat am {date} zurück",
+    "pm": "Premierminister",
+    "law_date": "Gesetz vom",
+    "back_to_federal": "Zurück zum föderalen Haushalt",
+    "measure": "Betrag",
+    "measure_gross": "Brutto (eingezogen)",
+    "measure_net": "Netto (verbleibt beim Föderalstaat)",
+    "legend_net": "Verbleibt beim Föderalstaat",
+    "legend_passed": "An andere weitergeleitet",
+    "rev_heading_actual": "Steuereinnahmen, tatsächlich {year}",
+    "rev_heading_approved": "Steuereinnahmen, genehmigter Haushalt {year}",
+    "rev_total": "Steuereinnahmen gesamt",
+    "rev_total_info": "An andere weitergeleitet: EU {eu}, Regionen {regions}, Gemeinschaften {communities}, Sozialversicherung {social}, Sonstige {misc}. Verbleibt beim Föderalstaat (netto): {net}. Weitergeleitete Steuern laufen nicht über den föderalen Haushalt; die Zuweisungen an die Gemeinschaften in den Ausgaben (Abschnitt 01) sind ein gesonderter Betrag.",
+    "rev_approx_pit": "Näherung: Lohnsteuervorabzug plus Steuerrollen der Privatpersonen. Die Quelle liefert keine genaue Aufteilung nach Steuerzahlertyp.",
+    "rev_approx_cit": "Näherung: Vorauszahlungen plus Steuerrollen der Unternehmen. Vorauszahlungen umfassen auch Raten von Privatpersonen (z. B. Selbstständigen).",
+    "rev_adjusted_missing": "Für den angepassten Haushalt dieses Jahres haben wir keine vollständige Neuschätzung der Einnahmen gefunden: Es gibt keine angepassten Einnahmenzahlen.",
+    "rev_none": "Keine Einnahmenzahlen für {year}.",
+    "vs_initial_budget": "{pct} ggü. ursprünglichem Haushalt",
+    "rev_source_note": "Kassenbasis, Millionen Euro; tatsächlich brutto: FÖD Finanzen (offene Daten, CC0) und die Toelichting; Haushalt und Aufteilung weitergeleitet/netto: Algemene toelichting / Exposé général (Kammer)",
+    "note_dominant": "Programm {code} ({name}) stieg von {progPrev} im Jahr {prevYear} auf {actual} (veranschlagt mit {budget}, angepasst). Das Ministerium stieg von {prev} auf {cur}; dieses Programm macht {share} dieses Anstiegs aus.",
+    "norev_provisional": "Für {year} wurde kein Haushalt genehmigt (vorläufige Zwölftel), daher gibt es für dieses Jahr keinen genehmigten Einnahmenhaushalt.",
+    "norev_targeted": "Die Anpassung {year} änderte nur die Transfers an die Gemeinschaften und Regionen; es gibt keine vollständige Neuschätzung der Einnahmen. Es wurden keine Zahlen ergänzt oder geschätzt.",
+    "norev_pending": "Die Einnahmen dieses Haushalts sind noch nicht in unsere Daten übernommen. Die Zahlen sind öffentlich (Allgemeine Erläuterung zum Haushalt, Kammer), wurden von uns aber noch nicht importiert und geprüft. Dies ist geplant. Kammerdossier:",
+    "versions_hidden_quote": "Was das Dokument nach eigener Aussage anpasst: „{quote}“ Eine Neuschätzung der gesamten Steuereinnahmen haben wir darin nicht gefunden.",
+    "rev_non_tax_current": "Nichtsteuerliche Einnahmen, laufend",
+    "rev_non_tax_capital": "Nichtsteuerliche Einnahmen, Kapital",
+    "rev_non_tax_probable": "Für {year} enthalten die Dokumente keine realisierte Zahl: Dies ist die jüngste in den Haushaltsdokumenten gedruckte Schätzung („wahrscheinlich“).",
+    "balance_name": "Haushaltssaldo {year}",
+    "balance_heading_actual": "Haushaltssaldo, tatsächlich {year}",
+    "balance_heading_approved": "Haushaltssaldo, genehmigter Haushalt {year}",
+    "balance_composition": "Nettosteuereinnahmen {tax} + nichtsteuerliche Einnahmen {nontax} − Ausgaben, wie auf dieser Seite gezählt {exp} = {balance}.",
+    "balance_official": "Offizieller Haushaltssaldo ({doc}): {official} (Einnahmen {receipts} − Ausgaben {exp}). Differenz zu hier: {gap}.",
+    "balance_derived": "Die offizielle Zahl wird aus den Einnahmen- und Ausgabentabellen des Dokuments abgeleitet (kein gesondert veröffentlichter Saldo für das realisierte Jahr).",
+    "balance_gap": "Der offizielle Haushaltssaldo verwendet dieselbe Definition der Schuldenkosten (Schuld ohne Refinanzierung). Verbleibende, nicht erklärte Differenz: {gap}.",
+    "balance_probable": "Für {year} enthalten die Dokumente keine realisierte Zahl für die nichtsteuerlichen Einnahmen: Es wird die jüngste Schätzung verwendet ({nontax}). Die offizielle Saldoschätzung in diesem Dokument beträgt {official}.",
+    "balance_scope": "Kassenbasis, Föderalstaat, vor Schatzamtsoperationen und dem Übergang zur Kassenbasis (der „Nettofinanzierungssaldo“ ist eine andere Zahl).",
+    "balance_source_note": "Kassenbasis, Millionen Euro; Einnahmen und offizieller Saldo: Algemene toelichting / Exposé général (Kammer); Ausgaben: BOSA-Auszahlungsermächtigungen wie in der Ausgabenansicht",
+    "note_51": "Zusammengesetzt aus (ohne Tilgungen und Wertpapierkäufe):",
+    "unit": "Einheit",
+    "unit_inhabitant": "€ pro Einwohner",
+    "unit_gdp": "% des BIP",
+    "unit_mio": "Mio. €",
+    "unit_info": "Das BIP ist eine ESVG-Zahl (Eurostat), die hier nur als Vergleichsgröße für diese föderalen Kassenbeträge dient; die Bevölkerung (1. Januar) stammt ebenfalls von Eurostat. Die föderalen Beträge selbst bleiben auf Kassenbasis und werden nie mit Eurostat-Ausgaben kombiniert.",
+    "unit_missing": "Für {year} liegt keine Bevölkerungs- oder BIP-Zahl vor: Es wird nichts hochgerechnet.",
+    "unit_fallback_population": "Bevölkerung am 1. Januar {used} verwendet ({year} von Eurostat noch nicht veröffentlicht).",
+    "unit_fallback_gdp": "BIP von {used} verwendet ({year} von Eurostat noch nicht veröffentlicht).",
+    "vs_initial_year": "{pct} ggü. ursprünglich {year}",
+    "legend_bar_actual": "Tatsächlich {year}",
+    "note_versions": "Ursprünglich: {initial}; angepasst: {adjusted}; tatsächlich: {actual}.",
+    "balance_vs_initial": "{delta} ggü. ursprünglichem Haushalt",
+    "balance_vs_initial_year": "{delta} ggü. ursprünglich {year}",
+    "vs_budget": "{pct} ggü. Haushalt",
+    "actual_vs": "Tatsächlich {pct} ggü. Haushalt",
+    "balance_vs_budget": "{delta} ggü. Haushalt",
+    "balance_actual_vs": "Tatsächlich {delta} ggü. diesem Haushalt",
+    "note_18_2024": "Im Jahr 2024 hatte die Linie „Reconstitution Fonds de garantie“ (6,68 Mrd. €) keine Haushaltslinie.",
+    "kind_provisional": "vorläufige Kredite",
+    "legend_provisional": "Vorläufige Kredite (Zwölftel)",
+    "col_detail": "Detail",
+    "detail_line": "pro Haushaltslinie",
+    "detail_section": "nur pro Ministerium",
+    "gap_no_budget_voted": "{year}: Es wurde kein Haushalt verabschiedet; der Staat arbeitete das ganze Jahr mit vorläufigen Krediten (Zwölfteln).",
+    "gap_no_file": "{year}: keine verwendbare Haushaltsdatei ({kind}) von BOSA.",
+    "history_section_level": "{years}: tatsächliche Ausgaben pro Ministerium aus der von der Kammer genehmigten Gesamtrechnung; für diese Jahre kein Detail pro Haushaltslinie.",
+    "history_debt_note": "Für {years} stammen die tatsächlichen Zahlen aus der Gesamtrechnung. Niedrigerer Wert: Abschnitt 51 minus Tilgungen (Linie 891) minus Wirtschaftscode 881700 („sonstige Finanzprodukte“, der die Käufe von Wertpapieren sowie andere Posten enthält). Höherer Wert: Abschnitt 51 minus Tilgungen.",
+    "history_sources_note": "Auszahlungsermächtigungen (Kasse), {unit}; tatsächlich {years}: Gesamtrechnung (Kammer, Tabelle D); spätere Jahre: die Spalten „Real T-2“ der Haushaltsdatei zwei Jahre später",
+    "version_intro_old": "Ausgaben nach Ministerium gemäß dieser Haushaltsversion {year} (Kassenbasis, nur Föderalstaat), neben dem, was pro Ministerium tatsächlich ausgegeben wurde (Gesamtrechnung).",
+    "version_provisional_note": "Für {year} wurde kein Haushalt verabschiedet: Dies sind die vorläufigen Kredite (Zwölftel) für das ganze Jahr.",
+    "col_budget_version": "Diese Haushaltsversion",
+    "actual_ga": "Tatsächlich (Gesamtrechnung)",
+    "merged_from": "einschl. Abschnitte {codes}",
+    "total_info_debt": "Nicht mitgezählt: Tilgungen der Staatsschuld ({repayment}) und Käufe von Wertpapieren ({securities}). Das ist Refinanzierung, keine Ausgabe im alltäglichen Sinn (offizielle Definition: Staatsschuld ohne Refinanzierung). Zinsen und die übrigen Kosten der Schuld sind mitgezählt.",
+    "actual_debt_unknown": "Die Gesamtrechnung weist Käufe von Wertpapieren nicht gesondert aus, daher wird die tatsächliche Gesamtsumme für {year} nicht angegeben. Tatsächliche Ausgaben ohne Abschnitt 51: {excl}. Zinsen und sonstige Schuldenkosten: zwischen {low} und {high}.",
+    "debt_bounds": "{year}: Die Gesamtrechnung weist Käufe von Wertpapieren nicht gesondert aus; der tatsächliche Wert liegt zwischen {low} und {high}.",
+    "history_source_note_bosa": "Auszahlungsermächtigungen (Kasse), {unit}; tatsächlich = die Spalten „Real T-2“ der Haushaltsdatei zwei Jahre später",
+    "unit_text_inhabitant": "Euro pro Einwohner",
+    "unit_text_gdp": "% des BIP",
+    "unit_text_mio": "Millionen Euro",
+    "unit_source_inhabitant": "Bevölkerung am 1. Januar: Eurostat (demo_pjan)",
+    "unit_source_gdp": "BIP (nominal, ESVG): Eurostat (gov_10a_main, B1GQ)",
+    "caretaker": "geschäftsführend",
+    "caretaker_from": "geschäftsführend ab {date}",
+    "version_nobudget": "{year} – kein Haushalt",
+    "status_provisional_twelfths": "Kein genehmigter Haushalt. Ab {date}: vorläufige Zwölftel (höchstens 1/12 des letzten genehmigten Haushalts pro Monat).",
+    "status_source": "Quelle (Kammerdossier mit den vorläufigen Krediten)",
+    "law_tabled": "Eingebracht am {date} von {gov}.",
+    "law_voted": "Abgestimmt am {date}.",
+    "version_file": "Haushaltsdatei",
+    "version_page": "BOSA-Seite",
+    "version_chamber": "Kammerdossier(s) dieser Version",
+    "version_context": "Das Jahr begann mit vorläufigen Zwölfteln, bevor dieser Haushalt eingebracht wurde:",
+    "version_provisional_info": "Für {year} wurde kein Haushalt verabschiedet: Dies sind die vorläufigen Kredite (Zwölftel) für das ganze Jahr, aufgebaut aus den untenstehenden Gesetzen.",
+    "version_adjusted_many": "Die Haushaltsdatei gibt nicht an, welche Anpassung sie enthält; alle Anpassungen dieses Jahres sind unten aufgeführt.",
+    "version_multi_gov": "Die Gesetze dieser Version wurden von mehreren Regierungen eingebracht; die Datei ist die Gesamtsumme des Jahres und erscheint daher bei jeder von ihnen.",
+    "in_office": "im Amt",
+    "not_available_yet": "Für {year} noch nicht verfügbar.",
+    "section_level_pending": "Das Liniendetail für {year} kommt erst mit der BOSA-Haushaltsdatei {next} (sie enthält die realisierten Beträge von zwei Jahren zuvor), die noch nicht veröffentlicht ist.",
+    "section_level_info": "Für {year} sind die tatsächlichen Ausgaben nur pro Ministerium bekannt (Gesamtrechnung); Detail pro Programm und Haushaltslinie gibt es ab 2023.",
+    "total_unknown_info": "Die Gesamtsumme wird nicht angegeben: Die Gesamtrechnung weist Käufe von Wertpapieren nicht gesondert aus, daher ist die Zeile für Zinsen und sonstige Schuldenkosten nicht bekannt.",
+    "source_note_section": "Auszahlungsermächtigungen (Kasse); Haushalt pro Haushaltslinie (BOSA), tatsächlich pro Ministerium (Gesamtrechnung, Kammer, Tabelle D)",
+    "source_note_budget": "Auszahlungsermächtigungen (Kasse); Haushalt pro Haushaltslinie (BOSA); noch keine tatsächlichen Ausgaben",
+    "balance_deficit_smaller_vs_initial": "Defizit {pct} kleiner als im ursprünglichen Haushalt",
+    "balance_deficit_larger_vs_initial": "Defizit {pct} größer als im ursprünglichen Haushalt",
+    "balance_deficit_smaller_vs_initial_year": "Defizit {pct} kleiner als ursprünglich {year}",
+    "balance_deficit_larger_vs_initial_year": "Defizit {pct} größer als ursprünglich {year}",
+    "vs_initial_budget_range": "{low} bis {high} ggü. ursprünglichem Haushalt",
+    "range_aria": "zwischen {low} und {high}",
+    "range_info_debt": "Die Gesamtrechnung weist Käufe von Wertpapieren nicht gesondert aus; der tatsächliche Wert liegt zwischen {low} und {high}. Der hellere Teil des Balkens reicht von der unteren zur oberen Grenze.",
+    "range_info_total": "Diese Gesamtsumme ist die Summe der übrigen Zeilen plus der Zeile Staatsschuld, die nur zwischen zwei Grenzen bekannt ist: Die tatsächliche Gesamtsumme liegt zwischen {low} und {high}. Anteile an der Gesamtsumme werden gegen diese Spanne berechnet, nicht gegen einen Mittelwert.",
+    "legend_actual_low": "Tatsächlich (Untergrenze)",
+    "legend_actual_high": "Tatsächlich (Obergrenze)",
+    "range_pct": "{low} bis {high}",
+    "rev_no_actual": "Noch keine tatsächlichen Zahlen für {year}.",
+    "rev_non_tax_none": "Keine Zahl für nichtsteuerliche Einnahmen {year}: Das Haushaltsdokument, das sie enthalten würde, wurde nie eingebracht (es wurde kein Haushalt verabschiedet).",
+    "rev_tax_probable": "Die Beträge {year} (brutto pro Art, weitergeleitet und netto) sind die jüngste Schätzung in den Haushaltsdokumenten („wahrscheinlich“): Es gibt kein Dokument mit realisierten Zahlen {year}. Der FÖD Finanzen meldet eine realisierte Bruttosumme von {fps} (Differenz zum Dokument: {diff}).",
+    "norev_no_adjustment": "Für diese Version gibt es keine angepasste Einnahmenschätzung: In der Kammer wurde weder eine Anpassung der Mittel (Middelen) noch eine Anpassungsdenkschrift eingebracht (die erste Anpassung betrifft nur den Ausgabenhaushalt). Kammerdossier:",
+    "balance_na": "Saldo für {year} nicht verfügbar.",
+    "balance_na_gap": "Der hier berechnete Saldo ({computed}) weicht um {gap} vom offiziellen Haushaltssaldo ({official}) ab (Einnahmen {gaprec}, Ausgaben {gapexp}). Die Ausgabendatei kann nach Einbringung des Dokuments angenommene Änderungsanträge oder einen anderen Umfang enthalten; wir konnten die Differenz nicht erklären, daher wird kein Saldo angezeigt.",
+    "balance_na_no_expenditure": "Für diese Version gibt es keine Ausgabenzahl auf der in der Ausgabenansicht gezählten Ebene (die realisierten Ausgaben älterer Jahre lassen die Zeile Staatsschuld nicht trennen), daher kann kein vergleichbarer Saldo berechnet werden.",
+    "balance_na_no_non_tax": "Für {year} gibt es keine Zahl für nichtsteuerliche Einnahmen (das Haushaltsdokument, das sie enthalten würde, wurde nie eingebracht), daher kann kein Saldo berechnet werden.",
+    "balance_na_no_revenue": "Noch keine tatsächlichen Einnahmenzahlen für {year}.",
+    "balance_na_no_budget": "Für diese Version gibt es keinen Einnahmenhaushalt, daher kann kein Saldo berechnet werden."
+  }
+}

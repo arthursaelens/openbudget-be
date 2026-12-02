@@ -1,8 +1,8 @@
 "use client";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import type { Series } from "./TrendChart";
+import { emphasisOf, type Series } from "./TrendChart";
 
-const DASH: Record<string, string | undefined> = { EU27_2020: "6 3" };
+const DASH: Record<string, string | undefined> = { EU27_2020: "6 3", ADJ: "6 3", INI: "2 3" };
 
 /** The Recharts part of TrendChart. Loaded lazily (see TrendChart) so Recharts stays out of the initial bundle. */
 export default function TrendPlot({ series, years, format }: { series: Series[]; years: string[]; format: (v: number | null) => string }) {
@@ -23,14 +23,14 @@ export default function TrendPlot({ series, years, format }: { series: Series[];
           itemStyle={{ color: "var(--text)" }}
         />
         {series
-          .filter((s) => s.id !== "BE")
+          .filter((s) => emphasisOf(s) !== "primary")
           .map((s) => (
-            <Line key={s.id} type="monotone" dataKey={s.id} name={s.label} className="line-peer" strokeWidth={1.5} strokeDasharray={DASH[s.id]} dot={false} connectNulls={false} isAnimationActive={false} />
+            <Line key={s.id} type="monotone" dataKey={s.id} name={s.label} className="line-peer" strokeWidth={emphasisOf(s) === "thin" ? 1 : 1.5} strokeDasharray={DASH[s.id]} dot={false} connectNulls={false} isAnimationActive={false} />
           ))}
         {series
-          .filter((s) => s.id === "BE")
+          .filter((s) => emphasisOf(s) === "primary")
           .map((s) => (
-            <Line key={s.id} type="monotone" dataKey={s.id} name={s.label} className="line-be" strokeWidth={3.5} dot={{ r: 2.5 }} connectNulls={false} isAnimationActive={false} />
+            <Line key={s.id} type="monotone" dataKey={s.id} name={s.label} className="line-be" strokeWidth={s.id === "BE" ? 3.5 : 3} strokeDasharray={s.id === "BE" ? undefined : DASH[s.id]} dot={{ r: 2.5 }} connectNulls={false} isAnimationActive={false} />
           ))}
       </LineChart>
     </ResponsiveContainer>

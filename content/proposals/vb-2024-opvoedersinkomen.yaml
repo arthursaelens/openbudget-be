@@ -3,10 +3,12 @@ title:
   nl: Gezinnen steunen door de invoering van een deeltijds opvoedersinkomen
   fr: Soutenir les familles par l'introduction d'un revenu d'éducateur à temps partiel (Vlaams Belang)
   en: '"Supporting families through a part-time caregiver''s income" (Vlaams Belang)'
+  de: "„Familien unterstützen durch ein Teilzeit-Erziehereinkommen“ (Vlaams Belang)"
 summary:
   nl: Een deeltijds opvoedersinkomen ter grootte van een halftijds leefloon voor de ouder die deeltijds werkt en deeltijds voor de kinderen zorgt, uitgekeerd tot het kind 6 jaar is.
   fr: Un revenu d'éducateur à temps partiel équivalent à un demi-revenu d'intégration pour le parent qui travaille à temps partiel et s'occupe à temps partiel des enfants, jusqu'aux 6 ans de l'enfant.
   en: A part-time caregiver's income equal to half a living wage (leefloon) for a parent who works part-time and cares for children part-time, paid until the child turns 6.
+  de: "Ein Teilzeit-Erziehereinkommen in Höhe eines halben Existenzminimums (Leefloon) für einen Elternteil, der Teilzeit arbeitet und Teilzeit Kinder betreut, gezahlt bis das Kind 6 Jahre alt wird."
 proposers:
 - actor: vlaams-belang
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) -492 -492 -492 -492 -492
   source_location: Measure fiche 203, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -492 mio €

@@ -3,5 +3,6 @@ import path from "node:path";
 
 export default defineConfig({
   resolve: { alias: { "@": path.resolve(__dirname, ".") } },
-  test: { environment: "node", include: ["lib/**/*.test.ts"] },
+  esbuild: { jsx: "automatic" },
+  test: { environment: "node", include: ["lib/**/*.test.ts", "components/**/*.test.tsx"] },
 });

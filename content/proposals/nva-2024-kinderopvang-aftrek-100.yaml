@@ -3,10 +3,12 @@ title:
   nl: De aftrek voor kinderopvang gaat naar 100%
   fr: La déduction pour frais de garde d'enfants passe à 100% (N-VA)
   en: '"The childcare deduction goes to 100%" (N-VA)'
+  de: "„Der Abzug für Kinderbetreuung steigt auf 100 %“ (N-VA)"
 summary:
   nl: De fiscale aftrekbaarheid van kosten voor kinderopvang wordt opgetrokken van 45% naar 100%, gefaseerd 2025-2027.
   fr: La déductibilité fiscale des frais de garde d'enfants passerait de 45% à 100%, progressivement sur 2025-2027.
   en: The tax deductibility of childcare costs would rise from 45% to 100%, phased over 2025-2027.
+  de: "Die steuerliche Abzugsfähigkeit der Kinderbetreuungskosten würde von 45 % auf 100 % steigen, schrittweise über 2025-2027."
 proposers:
 - actor: n-va
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) -22 -131 -241 -241 -241
   source_location: Measure fiche 102, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -241 mio €

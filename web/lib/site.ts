@@ -2,15 +2,18 @@
  * Operator details, filled in ONE place. Used by the privacy page, colophon and footer.
  */
 export const SITE_CONFIG = {
-  /** Legal name of the data controller (person or organisation). */
-  CONTROLLER_NAME: "Arthur Saelens",
+  /** Legal names of the (joint) data controllers. */
+  CONTROLLER_NAMES: ["Arthur Saelens", "Robbert Slaus"],
   /** Privacy / general contact address. Also used in public/.well-known/security.txt (keep in sync by hand). */
   CONTACT_EMAIL: "arthurlsaelens@gmail.com",
   /** AWS region configured for the Amplify app, e.g. "eu-west-1 (Ireland)". */
   HOSTING_REGION: "eu-north-1 (Stockholm)",
   /** Date of the last substantive change to the privacy text (ISO). */
-  PRIVACY_UPDATED: "2026-11-28",
+  PRIVACY_UPDATED: "2026-12-02",
   REPO_URL: "https://github.com/arthursaelens/openbudget-be",
+  /** Public Google Form for reporting errors on the site. Empty string hides the footer link. */
+  FEEDBACK_FORM_URL:
+    "https://docs.google.com/forms/d/e/1FAIpQLSehqorh-y1YCx_X7Nt1cety0g8ME-Q9gcSoM---2ykoCRVAuQ/viewform",
 } as const;
 
 /**

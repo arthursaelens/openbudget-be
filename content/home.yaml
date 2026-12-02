@@ -1,0 +1,26 @@
+# Home page: the budget-deadline counter next to the deficit-per-day figure.
+# The federal budget for a year should be approved by the Chamber before that year starts
+# (1 January); the European Commission expects the draft budgetary plan by 15 October.
+# Without an approved budget the government spends in provisional twelfths.
+#
+# Roll over every year: set budget_year to the next year and approved to null.
+# When the Chamber approves the budget, set approved to the date of the plenary vote
+# (the counter then stops and the home page says when it was approved).
+counter:
+  budget_year: 2027
+  approved: null
+  sources:
+    deadline:
+      publisher: European Commission
+      name: Fiscal surveillance in Belgium (draft budgetary plan by 15 October)
+      url: https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/belgium/fiscal-surveillance-belgium_en
+    status:
+      publisher: Business AM
+      name: Kamercommissie keurt voorlopige twaalfden goed voor begin 2027 (2 December 2026)
+      url: https://businessam.be/commissie-van-het-huis-keurt-voorlopige-begroting-voor-2027-goed
+  # Current state, one sentence per language; update or empty when it changes.
+  status:
+    nl: Op 1 december 2026 keurde de Kamercommissie Financiën voorlopige twaalfden goed voor het eerste kwartaal van 2027, omdat er nog geen begrotingsakkoord is.
+    fr: Le 1er décembre 2026, la commission des Finances de la Chambre a approuvé des douzièmes provisoires pour le premier trimestre 2027, faute d'accord budgétaire.
+    en: On 1 December 2026 the Chamber's finance committee approved provisional twelfths for the first quarter of 2027, as there is no budget agreement yet.
+    de: "Am 1. Dezember 2026 billigte der Finanzausschuss der Kammer vorläufige Zwölftel für das erste Quartal 2027, da es noch keine Haushaltsvereinbarung gibt."

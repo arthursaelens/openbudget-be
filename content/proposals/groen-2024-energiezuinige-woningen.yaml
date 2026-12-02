@@ -3,10 +3,12 @@ title:
   nl: Grootschalig sociaal investeringsprogramma voor energiezuinige woningen
   fr: Programme social d'investissement à grande échelle pour des logements économes en énergie (Groen)
   en: '"Large-scale social investment programme for energy-efficient homes" (Groen)'
+  de: "„Groß angelegtes soziales Investitionsprogramm für energieeffiziente Wohnungen“ (Groen)"
 summary:
   nl: 1,4 miljard euro extra per jaar (Vlaanderen en Brussel) om de renovatiesnelheid minstens te verdrievoudigen, met voorrang voor de slechtst geïsoleerde woningen.
   fr: 1,4 milliard d'euros supplémentaires par an (Flandre et Bruxelles) pour au moins tripler le rythme de rénovation, en priorité les logements les moins bien isolés.
   en: EUR 1.4 billion extra per year (Flanders and Brussels) to at least triple the renovation rate, prioritising the worst-insulated homes.
+  de: "1,4 Mrd. EUR zusätzlich pro Jahr (Flandern und Brüssel), um die Renovierungsrate mindestens zu verdreifachen, vorrangig bei den am schlechtesten gedämmten Wohnungen."
 proposers:
 - actor: groen
   role: author
@@ -30,6 +32,7 @@ estimates:
     nl: FPB-gevalideerde directe budgettaire impuls in 2029 (voor macro-economische terugkoppeling); de partij ramde, het FPB valideerde.
     fr: Impulsion budgétaire directe validée par le BFP en 2029 (avant effets macroéconomiques); le parti a estimé, le BFP a validé.
     en: Direct budgetary impulse in 2029 as validated by the FPB (before macroeconomic feedback); the party estimated, the FPB validated.
+    de: "Direkter Haushaltsimpuls im Jahr 2029, wie vom Föderalen Planbüro validiert (vor makroökonomischen Rückwirkungen); die Partei hat geschätzt, das Planbüro hat validiert."
   quote: Budgettaire impuls (mio €) -1400 -1400 -1400 -1400 -1400
   source_location: Measure fiche 701, table "Impulsion budgétaire / Budgettaire impuls (mio €)" 2025-2029
   amount_in_source: -1400 mio €
@@ -55,8 +58,10 @@ review_notes:
       nl: "Het bedrag (1.400 miljoen euro per jaar) komt overeen met 58% van de Belgische uitgaven voor huisvesting en gemeenschapsvoorzieningen in 2024 (Eurostat, COFOG GF06). Dat is hoog, maar consistent met een verdrievoudiging van de renovatiegraad."
       fr: "Le montant (1 400 millions d'euros par an) correspond à 58 % des dépenses belges de logement et d'équipements collectifs en 2024 (Eurostat, COFOG GF06). C'est élevé, mais cohérent avec un triplement du taux de rénovation."
       en: "The amount (EUR 1,400 million per year) equals 58% of Belgian spending on housing and community amenities in 2024 (Eurostat, COFOG GF06). That is high, but consistent with tripling the renovation rate."
+      de: "Der Betrag (1.400 Mio. EUR pro Jahr) entspricht 58 % der belgischen Ausgaben für Wohnungswesen und kommunale Einrichtungen im Jahr 2024 (Eurostat, COFOG GF06). Das ist hoch, aber vereinbar mit einer Verdreifachung der Renovierungsrate."
   - check: independence
     text:
       nl: "Het bedrag is een raming van de partij zelf, die het Federaal Planbureau gevalideerd heeft. Het Planbureau heeft de maatregel niet zelf doorgerekend."
       fr: "Le montant est une estimation du parti lui-même, validée par le Bureau fédéral du Plan. Le Bureau du Plan n'a pas lui-même chiffré la mesure."
       en: "The amount is the party's own estimate, validated by the Federal Planning Bureau. The Planning Bureau did not cost the measure itself."
+      de: "Der Betrag ist die eigene Schätzung der Partei, vom Föderalen Planbüro validiert. Das Planbüro hat die Maßnahme nicht selbst berechnet."

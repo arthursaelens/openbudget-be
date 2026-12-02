@@ -7,7 +7,7 @@ import { formatEurBn, formatPct } from "@/lib/format";
 import { useI18n } from "./I18nProvider";
 import { Track } from "./Track";
 import { TrendChart } from "./TrendChart";
-import { Callout, DataTable, Segmented, SelectField } from "./ui";
+import { DataTable, Segmented, SelectField } from "./ui";
 import { Provisional, SourceNote } from "./uiClient";
 
 export interface DomainData {
@@ -15,12 +15,10 @@ export interface DomainData {
   years: string[];
   defaultYear: string;
   geos: string[];
-  labels: { cofog: LabelGroup; sector: LabelGroup; na_item: LabelGroup; geo: LabelGroup };
+  labels: { cofog: LabelGroup; na_item: LabelGroup; geo: LabelGroup };
   childCodes: string[];
   /** geo -> year -> cell (S13) */
   series: Record<string, Record<string, Cell>>;
-  /** Belgium: sector -> year -> cell */
-  levels: Record<string, Record<string, Cell>>;
   /** Belgium S13: year -> nature item -> mio_eur */
   nature: Record<string, Record<string, number | null>>;
   /** Belgium S13: year -> flag */
@@ -28,17 +26,16 @@ export interface DomainData {
   sources: { exp?: SourceInfo };
 }
 
-const LEVELS = ["S1311", "S1312", "S1313", "S1314"];
 const NATURE = ["D1", "D62", "D632", "D41PAY", "P51G"];
 
 export function DomainView({ data }: { data: DomainData }) {
   const { t, locale } = useI18n();
   const [year, setYear] = useState(data.defaultYear);
-  const [unit, setUnit] = useState<Unit>("pc_gdp");
+  const [unit, setUnit] = useState<Unit>("pc_tot");
   const geoLabel = (g: string) => label(data.labels.geo, g, locale);
   const fmt = (u: Unit) => (v: number | null) => (u === "mio_eur" ? formatEurBn(v, locale) : formatPct(v, locale));
   const f = fmt(unit);
-  const peerUnit: Unit = unit === "mio_eur" ? "pc_gdp" : unit;
+  const peerUnit: Unit = unit === "mio_eur" ? "pc_tot" : unit;
   const fp = fmt(peerUnit);
   const provisional = data.flags[year]?.includes("p");
 
@@ -55,8 +52,6 @@ export function DomainView({ data }: { data: DomainData }) {
     .sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity));
   const peerDomain = extent(peerRows.map((r) => r.v));
 
-  const levelRows = LEVELS.filter((s) => data.levels[s]);
-  const levelDomain = extent(levelRows.map((s) => metric(data.levels[s]?.[year], unit)));
   const natureYear = data.nature[year];
   const natureTotal = data.series.BE?.[year]?.mio_eur ?? null;
 
@@ -69,9 +64,9 @@ export function DomainView({ data }: { data: DomainData }) {
           value={unit}
           onChange={setUnit}
           options={[
+            { value: "pc_tot", label: t("unit.pc_tot") },
             { value: "pc_gdp", label: t("unit.pc_gdp") },
             { value: "mio_eur", label: t("unit.eur_bn") },
-            { value: "pc_tot", label: t("unit.pc_tot") },
           ]}
         />
       </div>
@@ -107,32 +102,6 @@ export function DomainView({ data }: { data: DomainData }) {
         <SourceNote sources={[data.sources.exp]} year={year} provisional={!!provisional} />
       </section>
 
-      <section aria-labelledby="d-levels">
-        <h2 id="d-levels" className="mb-3 text-lg font-semibold">{t("domain.levels")} – {year}</h2>
-        <Callout title={t("explorer.not_additive_title")}>{t("explorer.not_additive")}</Callout>
-        {levelRows.length === 0 ? (
-          <p className="mt-3 text-sm text-muted">{t("domain.no_data")}</p>
-        ) : (
-          <ul className="mt-3 space-y-1 rounded border border-line bg-surface p-3">
-            <li className="grid grid-cols-[8rem_minmax(0,1fr)_5rem] items-center gap-3 text-sm sm:grid-cols-[14rem_minmax(0,1fr)_5.5rem]">
-              <span className="font-semibold">{label(data.labels.sector, "S13", locale)}</span>
-              <span aria-hidden="true" />
-              <span className="tnum text-right font-semibold">{f(metric(data.levels.S13?.[year] ?? data.series.BE?.[year], unit))}</span>
-            </li>
-            {levelRows.map((s) => {
-              const v = metric(data.levels[s]?.[year], unit);
-              return (
-                <li key={s} className="grid grid-cols-[8rem_minmax(0,1fr)_5rem] items-center gap-3 text-sm sm:grid-cols-[14rem_minmax(0,1fr)_5.5rem]">
-                  <span>{label(data.labels.sector, s, locale)} <span className="text-xs text-muted">{s}</span></span>
-                  <Track value={v} peers={[]} domain={levelDomain} highlight={false} />
-                  <span className="tnum text-right">{f(v)}</span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        <SourceNote sources={[data.sources.exp]} year={year} />
-      </section>
 
       <section aria-labelledby="d-nature">
         <h2 id="d-nature" className="mb-1 text-lg font-semibold">{t("domain.nature")} – {year}</h2>

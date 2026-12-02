@@ -10,7 +10,7 @@ import { serverT } from "./i18n";
 export const GITHUB_URL = "https://github.com/arthursaelens/openbudget-be";
 export const GITHUB_RAW_DATA = "https://raw.githubusercontent.com/arthursaelens/openbudget-be/main/data/generated";
 
-export const OG_LOCALE: Record<Locale, string> = { nl: "nl_BE", fr: "fr_BE", en: "en_GB" };
+export const OG_LOCALE: Record<Locale, string> = { nl: "nl_BE", fr: "fr_BE", de: "de_BE", en: "en_GB" };
 export const MAX_TITLE = 60;
 export const MAX_DESCRIPTION = 160;
 

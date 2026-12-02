@@ -23,7 +23,8 @@ def build_labels(refresh=False, offline=False) -> dict:
     for code, en in eu["en"].items():
         if code not in COFOG_NL:
             raise KeyError(f"missing NL label for COFOG {code}")
-        cofog[code] = {"nl": COFOG_NL[code], "fr": eu["fr"].get(code, en), "en": en}
+        cofog[code] = {"nl": COFOG_NL[code], "fr": eu["fr"].get(code, en), "en": en,
+                       "de": eu["de"].get(code, en)}
     nbb_cl = nbb.fetch_codelists(refresh, offline)
     return {
         "cofog": cofog,

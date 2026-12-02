@@ -16,6 +16,8 @@ Repo: git@github.com:arthursaelens/openbudget-be.git (branch `main`).
 ## Decisions (made 2026-11-28)
 
 - UI in **NL + FR + EN** (both communities; NL-only would look Flemish-biased).
+  **German (DE) will be added as a fourth language** (decided 2026-12-02, issue #67), so all three
+  language communities are served; start after the open PRs are merged. DE texts need native review.
 - **Next.js static site + Python data pipeline** that writes JSON; no database, no runtime API calls.
 - **Proposals are curated YAML files** in `content/`, added and corrected via pull requests.
 - **Licence: MIT**.
@@ -34,7 +36,9 @@ pipeline/   Python package `openbudget` (uv): Eurostat + NBB fetchers, JSON-stat
             transform, content compiler, verifier (verify.py, units.py, sources.py)
 data/raw/          cached API responses and fetched sources (gitignored)
 data/generated/    JSON consumed by the website (committed): meta, labels, expenditure/,
-                   revenue/, fiscal/, subsectors/BE.json, proposals.json, verification.json
+                   revenue/, fiscal/, subsectors/BE.json, federal/expenditure-<year>.json (BOSA
+                   budget vs realised per department, cash basis, NOT comparable with ESA),
+                   proposals.json, verification.json
 content/    proposals/*.yaml (40), actors/*.yaml (22), schema/*.json, validate.py
 web/        Next.js 16, React 19, Tailwind 4, Recharts 3, TS strict, static export → web/out
 docs/       ARCHITECTURE.md (binding spec + data contracts), METHODOLOGY.md, CONTRIBUTING.md,
@@ -166,19 +170,43 @@ Examples found in this session:
 - [ ] Native-speaker review of the NL COFOG labels (written by an agent) and FR/NL wording parity.
 - [ ] Dates: FPB proposals use 2024-05-07 (FPB publication date); Arizona agreement date
       2025-01-31 came from a search snippet; MR/Les Engagés programme dates guessed from upload paths.
-- [ ] Web: /budget page is ≈ 1.3 MB HTML per locale (data embedded); subsectors/BE.json unused;
-      proposal filters not in URL; no 404 page or favicon; dark mode and keyboard navigation untested.
-- [ ] **Proposals only in dev, not in prod** (until human-reviewed): build flag (e.g.
-      `NEXT_PUBLIC_SHOW_PROPOSALS`, off in Amplify) that drops /proposals, /proposals/[id],
-      /actors/[id], nav links, proposal blocks on domain pages, sitemap entries and proposal
-      JSON-LD/SEO keys from the prod build. Later: per-proposal gate on `review_status`
-      (only *-verified in prod). Must land before Google indexes proposal URLs.
-- [ ] **Google Search Console**: after the proposals flag is live, submit
+- [ ] Web: subsectors/BE.json unused; proposal filters not in URL; dark mode and keyboard
+      navigation untested. (Done 2026-11-28: /budget 1.3 MB → ~170 KB, 404 page, favicon.)
+- [x] Short actor names were English on NL/FR pages: governments and institutions now have
+      per-language `name`/`short` maps (party names stay plain strings), #67.
+- [ ] German (#67): agent-written DE texts (web/messages/de.json, content `de:` fields, pipeline
+      labels) need native-speaker review. Federal BOSA labels have no DE: they fall back to FR,
+      with the same fallback note as EN.
+- [ ] Root `/` is a JS language redirect; Googlebot may follow it to /en/ instead of indexing
+      the root (x-default). Consider a server-side default or leaving the chooser without redirect.
+- [ ] CSP needs 'unsafe-inline' for scripts (Next RSC inline payload); revisit if Next supports
+      nonces/hashes for static export.
+- [x] Proposals needing a manual check (verify status needs-manual-check/fail, or review_notes;
+      helper web/lib/review.ts) get an "under manual review" badge and are listed on
+      /[locale]/unverified/. 6 flagged; the 3 source-support cases now have review_notes.
+      **Review mode only** (dev + Amplify `dev` branch with NEXT_PUBLIC_REVIEW_MODE=1); never in
+      prod, incl. review_notes callouts. See README "Review mode".
+- [x] Amplify: branch `dev` connected (https://dev.d2eb1uxyvednn0.amplifyapp.com),
+      NEXT_PUBLIC_REVIEW_MODE = 0 for all branches + override 1 for `dev`; review mode verified
+      on dev, absent on prod (2026-11-29).
+- [ ] Amplify: **Access control** (password) on `dev` — dev URL is still public.
+- [ ] Merge `dev` → `main` after checking the dev site (review mode, build log line, 404 docs fix).
+- [ ] Review the 3 new review_notes (le-2024-creches-places, ecolo-2024-allocations-110-pct-seuil-pauvrete,
+      mr-2024-defense-2-pct-10-ans), NL/FR/EN; Ecolo source may be only part of the programme.
+- [ ] Decide: review_notes callouts are now dev-only, so prod no longer shows e.g. that the
+      defence figure is gross, not net. Keep dev-only, or show reviewed notes in prod?
+- [ ] DNS: some ISP resolvers (e.g. 88.84.38.70) cached the old `ns.zxcs.*` nameservers →
+      HTTPS warning; expires ≈ 2026-11-29 evening. Re-check on Monday from a normal connection
+      (not 1.1.1.1) before Tuesday's press outreach.
+- [ ] **Google Search Console**: submit
       `https://openbudget.be/sitemap.xml` (property via DNS TXT at Cloudflare = domain property),
       request indexing for /nl/, /fr/, /en/ and /nl/budget/; check Coverage + hreflang errors
       after ~1 week; re-rank keyword priorities on real query data after ~4 weeks.
-- [ ] **Amplify console**: paste web/customHttp.yml (security headers not live yet) and add the
-      404 rewrite from docs/DEPLOYMENT.md.
+- [ ] **Amplify console**: paste web/customHttp.yml under Custom headers and cache (security
+      headers not live yet), then verify with the curl check in docs/DEPLOYMENT.md (CSP, HSTS,
+      immutable cache on /_next/static).
+- [ ] **Amplify 404 rule**: second rule must be status `404-200`, not `404` (now 302 → /404.html
+      → 200 = soft 404). www → apex 301 is live and verified.
 - [ ] **Overview page with real text** (SEO: "belgische begroting overzicht", "budget belge"):
       server-rendered explanation answering the query itself, incl. the split across levels of
       government (federal, social security, communities/regions, local; NBB subsectors/BE.json,
@@ -187,12 +215,11 @@ Examples found in this session:
 - [ ] Federal budget lines below COFOG L2: only from PDFs, manual mapping (not started).
 - [ ] Decide positioning vs De Begroting (compete on proposals, or collaborate); update
       docs/research/01-existing-platforms.md with it.
-- [ ] SEO (goal: rank above De Begroting): own .be domain; sitemap.xml + robots.txt;
-      hreflang alternates for nl/fr/en; unique title + meta description per page in each
-      language; JSON-LD structured data (Dataset for budget data, Article/ClaimReview-style for
-      proposals); server-rendered text on every page (not only charts); fast pages (fix the
-      1.3 MB /budget HTML); one indexable page per proposal and per party; backlinks from press,
-      civic-tech and universities; Google Search Console.
+- [ ] SEO (goal: rank above De Begroting). Done 2026-11-28: openbudget.be, sitemap, robots,
+      hreflang, unique titles/descriptions (NL/FR/EN), JSON-LD (WebSite, Dataset, BreadcrumbList;
+      no ClaimReview: it implies a verdict), fast /budget, page per proposal and party.
+      Open: backlinks (press outreach Tuesday; also civic-tech, universities), Search Console
+      (see above), overview page (see above).
 - [ ] Brand/site name: "openbudget" is common in civic tech (OpenBudgets.eu, OpenBudgets.brussels).
 
 ## Working conventions
@@ -204,6 +231,14 @@ Examples found in this session:
 - Agents must only cite pages they actually opened; never invent figures or URLs. If an amount
   can't be verified, use `estimates: []` (UI shows "no independent estimate").
 - Neutral colours in budget charts; party colours only on party badges.
-- Don't commit or push without explicit approval.
+- Don't commit or push without explicit approval, except for the issue flow below.
+- **Git workflow (issue → branch → PR into `dev`):**
+  - Before starting any work, make sure you have the latest `dev`:
+    `git checkout dev && git pull --ff-only`.
+  - Each GitHub issue gets its own branch from `dev`: `feat/<nr>-<slug>`, `fix/<nr>-<slug>`
+    or `docs/<slug>`.
+  - When the feature is done and lint/test/typecheck/build pass, push the branch and open a PR
+    into `dev`: `gh pr create --base dev`, with `Closes #<nr>` in the body.
+  - Never merge a PR yourself; merging needs the user's approval. `dev` → `main` is a separate step.
 - Note: the site renders fine at narrow widths; a "cut-off" page seen earlier was the
   Playwright-controlled browser (fixed viewport), not a layout bug.

@@ -32,5 +32,16 @@ describe("number formatting", () => {
     expect(pick({ en: "a" }, "nl")).toBe("a");
     expect(pick({ nl: "b", en: "a" }, "nl")).toBe("b");
     expect(pick(undefined, "fr")).toBe("");
+    expect(pick({ nl: "n", fr: "f", de: "d", en: "e" }, "de")).toBe("d");
+    // German falls back to French before English
+    expect(pick({ nl: "n", fr: "f", en: "e" }, "de")).toBe("f");
+  });
+});
+
+describe("German formatting", () => {
+  it("uses German units and separators", () => {
+    expect(formatEurBn(12345, "de")).toBe("12,3 Mrd. €");
+    expect(formatEurMio(1234, "de")).toBe("1.234 Mio. €");
+    expect(formatPct(8, "de")).toBe(formatPct(8, "fr").replace(".", ","));
   });
 });

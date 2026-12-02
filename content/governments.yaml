@@ -1,0 +1,110 @@
+# Federal governments, factual. All coalition parties are listed with equal treatment.
+# `parties` use actor ids from content/actors/. Every entry needs a source page that was actually opened.
+governments:
+  - id: de-wever-i
+    name:
+      nl: Regering-De Wever
+      fr: Gouvernement De Wever
+      en: De Wever Government
+      de: "Regierung De Wever"
+    start: 2025-02-03
+    # In office: no end date.
+    prime_minister: Bart De Wever
+    prime_minister_party: n-va
+    # The source's infobox names Vooruit by its English translation ("Forward").
+    parties: [n-va, mr, les-engages, vooruit, cd-v]
+    source:
+      title: De Wever Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/De_Wever_Government
+      accessed: 2026-12-02
+  - id: michel-i
+    name:
+      nl: Regering-Michel I
+      fr: Gouvernement Michel I
+      en: Michel I Government
+      de: "Regierung Michel I"
+    start: 2014-10-11
+    # The source gives 9 December 2018 as the de facto end (N-VA left the government) and 21 December 2018 de jure.
+    end: 2018-12-09
+    prime_minister: Charles Michel
+    prime_minister_party: mr
+    parties: [n-va, mr, cd-v, open-vld]
+    source:
+      title: Michel I Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/Michel_I_Government
+      accessed: 2026-12-02
+  - id: michel-ii
+    name:
+      nl: Regering-Michel II
+      fr: Gouvernement Michel II
+      en: Michel II Government
+      de: "Regierung Michel II"
+    start: 2018-12-09
+    end: 2019-10-27
+    # The source gives 18 December 2018 as the resignation (accepted 21 December); a caretaker government afterwards.
+    resignation: 2018-12-18
+    # Caretaker (in lopende zaken / en affaires courantes): resignation offered 18 December 2018, accepted 21 December 2018 (per the source).
+    caretaker_from: 2018-12-21
+    prime_minister: Charles Michel
+    prime_minister_party: mr
+    parties: [mr, cd-v, open-vld]
+    source:
+      title: Michel II Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/Michel_II_Government
+      accessed: 2026-12-02
+  - id: wilmes-i
+    name:
+      nl: Regering-Wilmès I
+      fr: Gouvernement Wilmès I
+      en: Wilmès I Government
+      de: "Regierung Wilmès I"
+    start: 2019-10-27
+    end: 2020-03-17
+    # Caretaker minority government, continuation of Michel II (per the source).
+    # Caretaker (in lopende zaken / en affaires courantes): caretaker minority government from the start (per the source).
+    caretaker_from: 2019-10-27
+    prime_minister: Sophie Wilmès
+    prime_minister_party: mr
+    parties: [mr, cd-v, open-vld]
+    source:
+      title: Wilmès I Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/Wilm%C3%A8s_I_Government
+      accessed: 2026-12-02
+  - id: wilmes-ii
+    name:
+      nl: Regering-Wilmès II
+      fr: Gouvernement Wilmès II
+      en: Wilmès II Government
+      de: "Regierung Wilmès II"
+    start: 2020-03-17
+    end: 2020-10-01
+    # Minority government with emergency plenary powers granted by opposition parties (per the source); only the
+    # coalition parties are listed here.
+    # Caretaker (in lopende zaken / en affaires courantes): infobox status "caretaker minority coalition (with emergency plenary powers)" (per the source).
+    caretaker_from: 2020-03-17
+    prime_minister: Sophie Wilmès
+    prime_minister_party: mr
+    parties: [mr, cd-v, open-vld]
+    source:
+      title: Wilmès II Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/Wilm%C3%A8s_II_Government
+      accessed: 2026-12-02
+  - id: de-croo-i
+    name:
+      nl: Regering-De Croo
+      fr: Gouvernement De Croo
+      en: De Croo Government ("Vivaldi" coalition)
+      de: "Regierung De Croo („Vivaldi“-Koalition)"
+    start: 2020-10-01
+    end: 2025-02-03
+    # The source gives 10 June 2024 as the date of the Prime Minister's resignation; the government then stayed on until 3 February 2025.
+    resignation: 2024-06-10
+    # Caretaker (in lopende zaken / en affaires courantes): functioned in a caretaker capacity from the resignation on 10 June 2024 (per the source).
+    caretaker_from: 2024-06-10
+    prime_minister: Alexander De Croo
+    prime_minister_party: open-vld
+    parties: [open-vld, mr, vooruit, ps, cd-v, ecolo, groen]
+    source:
+      title: De Croo Government (Wikipedia)
+      url: https://en.wikipedia.org/wiki/De_Croo_Government
+      accessed: 2026-12-01

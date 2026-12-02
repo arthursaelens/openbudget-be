@@ -32,7 +32,7 @@ function loadKind(kind: ExplorerKind, geo: string): Loaded | null {
   return f && { values: f.values, flags: f.flags };
 }
 
-/** Everything the explorer can show for one dataset: Belgium by sector, peers S13 only. */
+/** Everything the explorer can show for one dataset: consolidated general government (S13) only. */
 export function explorerFull(kind: ExplorerKind): ExplorerSeries {
   const out: ExplorerSeries = {};
   for (const g of getMeta().geos) {
@@ -41,8 +41,9 @@ export function explorerFull(kind: ExplorerKind): ExplorerSeries {
       out[g] = null;
       continue;
     }
-    const values: CellTree = g === "BE" && kind !== "fiscal" ? l.values : { S13: l.values.S13 ?? {} };
-    out[g] = { nodes: g === "BE" ? l.nodes : undefined, values, flags: l.flags };
+    const values: CellTree = { S13: l.values.S13 ?? {} };
+    const flags: FlagTree = { S13: l.flags?.S13 ?? {} };
+    out[g] = { nodes: g === "BE" ? l.nodes : undefined, values, flags };
   }
   return out;
 }
@@ -77,13 +78,13 @@ export function buildExplorerData(): ExplorerData {
   const full = { exp: explorerFull("exp"), rev: explorerFull("rev"), fiscal: explorerFull("fiscal") };
   const years = [...new Set([...yearsOf(full.exp.BE?.values), ...yearsOf(full.rev.BE?.values), ...yearsOf(full.fiscal.BE?.values)])].sort();
   const defaultYear = years.includes(meta.latest_year) ? meta.latest_year : (years[years.length - 1] ?? meta.latest_year);
-  const sectors = (k: ExplorerKind) => Object.keys(full[k].BE?.values ?? {});
+  const yearsByView = { expenditure: yearsOf(full.exp.BE?.values), revenue: yearsOf(full.rev.BE?.values), balance: yearsOf(full.fiscal.BE?.values) };
   return {
     years,
+    yearsByView,
     defaultYear,
-    labels: { cofog: labels.cofog, sector: labels.sector, revenue: labels.revenue, na_item: labels.na_item, geo: labels.geo },
+    labels: { cofog: labels.cofog, revenue: labels.revenue, na_item: labels.na_item, geo: labels.geo },
     geos: meta.geos,
-    sectors: { exp: sectors("exp"), rev: sectors("rev"), fiscal: sectors("fiscal") },
     exp: sliceOf(full.exp, defaultYear),
     rev: sliceOf(full.rev, defaultYear),
     fiscal: sliceOf(full.fiscal, defaultYear),

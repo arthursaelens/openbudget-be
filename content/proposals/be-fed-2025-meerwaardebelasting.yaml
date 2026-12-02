@@ -3,10 +3,12 @@ title:
   nl: Solidariteitsbijdrage op meerwaarden op financiële activa (meerwaardebelasting)
   fr: Contribution de solidarité sur les plus-values d'actifs financiers (taxe sur les plus-values)
   en: Solidarity contribution on capital gains on financial assets (capital gains tax) (federal government agreement)
+  de: "Solidaritätsbeitrag auf Kapitalgewinne aus Finanzvermögen (Kapitalgewinnsteuer) (Regierungsabkommen der Föderalregierung)"
 summary:
   nl: Belasting van 10% (solidariteitsbijdrage) op gerealiseerde meerwaarden op financiële activa, crypto inbegrepen, met vrijstellingen (o.a. 10.000 euro voor kleine beleggers, 1 miljoen euro bij aanmerkelijk belang).
   fr: Taxe de 10% (contribution de solidarité) sur les plus-values réalisées sur actifs financiers, crypto inclus, avec des exonérations (p. ex. 10.000 euros pour les petits investisseurs, 1 million d'euros en cas de participation substantielle).
   en: 10% tax (solidarity contribution) on realised capital gains on financial assets, including crypto, with exemptions (e.g. EUR 10,000 for small investors, EUR 1 million for substantial holdings).
+  de: "Steuer von 10 % (Solidaritätsbeitrag) auf realisierte Kapitalgewinne aus Finanzvermögen, einschließlich Kryptowerten, mit Freibeträgen (z. B. 10.000 EUR für Kleinanleger, 1 Mio. EUR bei wesentlichen Beteiligungen)."
 proposers:
 - actor: federal-government
   role: government
@@ -40,6 +42,7 @@ estimates:
     nl: Raming van de regering; het Rekenhof had nog geen diepgaande analyse gemaakt omdat het wettelijk of budgettair kader nog niet gekend was.
     fr: Estimation du gouvernement; la Cour des comptes n'avait pas encore réalisé d'analyse approfondie, le cadre légal ou budgétaire n'étant pas connu.
     en: Government estimate; the Rekenhof had not yet performed an in-depth analysis because the legal or budgetary framework was not yet known.
+    de: "Schätzung der Regierung; der Rechnungshof hatte noch keine eingehende Analyse durchgeführt, da der rechtliche oder budgetäre Rahmen noch nicht bekannt war."
   quote: de opbrengst van de meerwaardebelasting (500 miljoen euro)
   source_location: Section 1.2, schema "sterkste schouders", printed p. 19 (DOC 56 0853/004)
   amount_in_source: 500 miljoen euro

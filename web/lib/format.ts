@@ -1,8 +1,8 @@
 import type { Locale } from "./data";
 
-export const LOCALES: Locale[] = ["nl", "fr", "en"];
+export const LOCALES: Locale[] = ["nl", "fr", "de", "en"];
 export const DEFAULT_LOCALE: Locale = "nl";
-export const INTL_LOCALE: Record<Locale, string> = { nl: "nl-BE", fr: "fr-BE", en: "en-GB" };
+export const INTL_LOCALE: Record<Locale, string> = { nl: "nl-BE", fr: "fr-BE", de: "de-BE", en: "en-GB" };
 
 export function isLocale(x: string): x is Locale {
   return (LOCALES as string[]).includes(x);
@@ -26,11 +26,13 @@ export function formatPct(v: number | null | undefined, locale: Locale, digits =
 const BN: Record<Locale, (n: string) => string> = {
   nl: (n) => `${n} mld. €`,
   fr: (n) => `${n} Md €`,
+  de: (n) => `${n} Mrd. €`,
   en: (n) => `€${n} bn`,
 };
 const MIO: Record<Locale, (n: string) => string> = {
   nl: (n) => `${n} mln. €`,
   fr: (n) => `${n} M €`,
+  de: (n) => `${n} Mio. €`,
   en: (n) => `€${n} m`,
 };
 
@@ -62,5 +64,7 @@ export function formatDate(iso: string | undefined | null, locale: Locale): stri
 export function pick(text: string | Partial<Record<Locale, string>> | null | undefined, locale: Locale): string {
   if (!text) return "";
   if (typeof text === "string") return text;
+  // German falls back to French first (the German-speaking community lies within Wallonia).
+  if (locale === "de") return text.de ?? text.fr ?? text.en ?? text.nl ?? "";
   return text[locale] ?? text.en ?? text.nl ?? text.fr ?? "";
 }
