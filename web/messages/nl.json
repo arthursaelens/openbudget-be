@@ -63,6 +63,7 @@
     "generated": "Data samengesteld op {date}",
     "data_updated": "Data samengesteld op {date}.",
     "opensource": "Open source",
+    "report_error": "Fout gezien? Meld het",
     "privacy": "Privacy & colofon",
     "unverified": "Manueel nazicht"
   },
@@ -324,7 +325,9 @@
     "analytics_h": "2. Bezoekersstatistieken (zonder cookies)",
     "analytics_p": "De site gebruikt Cloudflare Web Analytics (Cloudflare, Inc., VS, als verwerker) om paginaweergaven te tellen. Er worden geen cookies en geen lokale opslag gebruikt en er wordt geen profiel opgebouwd; je wordt van het ene bezoek naar het andere niet herkend. Cloudflare verwerkt je IP-adres en browsergegevens enkel om het verzoek af te handelen en houdt alleen geaggregeerde cijfers bij (pagina's, verwijzende site, land, browsertype, laadtijd). Doorgifte naar de VS gebeurt onder het EU-VS Data Privacy Framework. Omdat er niets op je toestel wordt opgeslagen of uitgelezen, is geen toestemming nodig. Rechtsgrond: gerechtvaardigd belang (art. 6, lid 1, f AVG), om te begrijpen welke inhoud nuttig is en of de site snel genoeg is. Je kunt altijd bezwaar maken (zie hieronder) en de meeste browsers laten toe het script te blokkeren, zonder gevolgen voor de werking van de site.",
     "analytics_off": "Bezoekersstatistieken zijn op deze site niet ingeschakeld: er wordt geen analysescript geladen.",
-    "theme_h": "3. Themavoorkeur (lokale opslag)",
+    "feedback_h": "3. Foutmeldingen (Google Forms)",
+    "feedback_p": "Wil je een fout melden, dan gebruik je een formulier van Google Forms (Google Ireland Ltd., als verwerker). Je hoeft niet in te loggen. We ontvangen alleen wat je zelf invult: de pagina, je opmerking en, als je dat wilt, je e-mailadres voor een antwoord. We gebruiken die gegevens enkel om de fout na te kijken en te verbeteren, en verwijderen ze wanneer de melding is afgehandeld. Google verwerkt daarnaast technische gegevens zoals je IP-adres volgens zijn eigen privacybeleid; doorgifte naar de VS gebeurt onder het EU-U.S. Data Privacy Framework. Rechtsgrond: gerechtvaardigd belang (art. 6, lid 1, f AVG), om de cijfers op de site correct te houden.",
+    "theme_h": "4. Themavoorkeur (lokale opslag)",
     "theme_p": "Kies je de lichte of donkere modus, dan wordt die keuze in de lokale opslag van je browser bewaard onder de sleutel \"ob-theme\". Ze verlaat je browser nooit en wordt niet naar ons of naar anderen verstuurd. Ze is strikt noodzakelijk om de gevraagde functie te leveren, dus is geen toestemming vereist op grond van art. 5, lid 3 van de ePrivacyrichtlijn (art. 129 van de Belgische wet betreffende de elektronische communicatie). Je kunt ze op elk moment wissen via de instellingen van je browser.",
     "none_h": "Wat we niet doen",
     "none_p": "Geen cookies, geen advertenties, geen widgets van sociale media, geen externe lettertypes of verzoeken aan derden, geen profilering en geen verkoop of doorgifte van gegevens. Links naar externe bronnen (zoals Eurostat of GitHub) verlaten deze site; daarvoor geldt het privacybeleid van die sites.",

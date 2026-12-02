@@ -9,6 +9,7 @@ import { Analytics } from "@/components/Analytics";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getMeta } from "@/lib/data";
 import { reviewMode } from "@/lib/review";
+import { SITE_CONFIG } from "@/lib/site";
 import { formatDate, isLocale, LOCALES } from "@/lib/format";
 import { getMessages, serverT } from "@/lib/i18n";
 import { siteOrigin } from "@/lib/seo";
@@ -75,6 +76,13 @@ export default async function LocaleLayout({ children, params }: { children: Rea
                 )}
                 <Link href={`/${locale}/privacy/`}>{t("footer.privacy")}</Link>
               </p>
+              {SITE_CONFIG.FEEDBACK_FORM_URL && (
+                <p>
+                  <a href={SITE_CONFIG.FEEDBACK_FORM_URL} target="_blank" rel="noreferrer">
+                    {t("footer.report_error")}
+                  </a>
+                </p>
+              )}
             </div>
           </footer>
         </I18nProvider>
