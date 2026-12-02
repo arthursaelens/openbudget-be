@@ -98,6 +98,8 @@ export interface Estimate {
   confidence?: "high" | "medium" | "low" | null;
   source?: string | null;
   note?: L10n | null;
+  quote?: string | null;
+  source_location?: string | null;
 }
 export interface ProposalSource {
   id: string;
@@ -209,6 +211,17 @@ export function getFiscal(geo: string): Fiscal | null {
 /** Verification results keyed by proposal id ({} when the file is absent). */
 export function getVerification(): Verification {
   return readJson<Verification>("verification.json", true) ?? {};
+}
+/** Belgian population on 1 January per year (Eurostat demo_pjan), {} when the file is absent. */
+export function getPopulation(): { values: Record<string, number>; source?: SourceInfo } {
+  return readJson<{ values: Record<string, number>; source?: SourceInfo }>("population/BE.json", true) ?? { values: {} };
+}
+/** Belgian nominal GDP (ESA B1GQ), million euro per year; only a yardstick for the federal cash amounts. */
+export function getGdp(): Record<string, number> {
+  const f = getFiscal("BE");
+  const out: Record<string, number> = {};
+  for (const [y, c] of Object.entries(f?.values.S13?.B1GQ ?? {})) if (c?.mio_eur != null) out[y] = c.mio_eur;
+  return out;
 }
 export function getSubsectors(): Subsectors | null {
   return readJson<Subsectors>("subsectors/BE.json", true);

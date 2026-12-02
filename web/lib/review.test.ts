@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { flaggedProposals, needsManualCheck, nonPassChecks, reviewMode } from "./review";
+import { actorPagesPublished, flaggedProposals, isGovernmentMeasure, needsManualCheck, nonPassChecks, proposalVisible, proposalsPublished, reviewMode } from "./review";
 
 const note = [{ check: "magnitude", text: { en: "x" } }];
 const v = {
@@ -47,5 +47,29 @@ describe("reviewMode", () => {
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("NEXT_PUBLIC_REVIEW_MODE", "");
     expect(reviewMode()).toBe(true);
+  });
+});
+
+
+
+describe("proposal visibility", () => {
+  const gov = { type: "government-agreement", proposers: [{ actor: "federal-government", role: "government" }] } as never;
+  const party = { type: "party-programme", proposers: [{ actor: "ps", role: "proposer" }] } as never;
+  afterEach(() => vi.unstubAllEnvs());
+  it("identifies government measures", () => {
+    expect(isGovernmentMeasure(gov)).toBe(true);
+    expect(isGovernmentMeasure(party)).toBe(false);
+  });
+  it("production shows only government measures", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_REVIEW_MODE", "0");
+    expect(proposalsPublished()).toBe(false);
+    expect(actorPagesPublished()).toBe(false);
+    expect(proposalVisible(gov)).toBe(true);
+    expect(proposalVisible(party)).toBe(false);
+  });
+  it("review mode shows everything", () => {
+    vi.stubEnv("NEXT_PUBLIC_REVIEW_MODE", "1");
+    expect(proposalVisible(party)).toBe(true);
   });
 });

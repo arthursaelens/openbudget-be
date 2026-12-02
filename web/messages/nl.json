@@ -31,14 +31,16 @@
     "unverified_title": "Voorstellen die nog manueel worden nagekeken",
     "unverified_desc": "Voorstellen waarvan bronnen of cijfers nog manueel worden gecontroleerd, met de reden per voorstel en wat de automatische verificatie wel en niet nagaat.",
     "history_title": "{domain}: evolutie van de uitgaven sinds 2005",
-    "history_desc": "{domain}: hoe de Belgische overheidsuitgaven evolueerden sinds 2005, per jaar in euro en in % van het bbp, met het procentuele verschil tegenover een jaar naar keuze. Bron: Eurostat."
+    "history_desc": "{domain}: hoe de Belgische overheidsuitgaven evolueerden sinds 2005, per jaar in euro en in % van het bbp, met het procentuele verschil tegenover een jaar naar keuze. Bron: Eurostat.",
+    "gov_title": "Regeringsvoorstel: maatregelen uit het regeerakkoord De Wever",
+    "gov_desc": "Wat kosten de maatregelen uit het regeerakkoord van de regering-De Wever? Elk bedrag met bron: Rekenhof, regering en pers."
   },
   "nav": {
     "label": "Hoofdnavigatie",
     "language": "Taal",
     "home": "Home",
     "budget": "Begroting",
-    "proposals": "Voorstellen",
+    "proposals": "Regeringsvoorstel",
     "methodology": "Methodologie"
   },
   "theme": {
@@ -91,7 +93,8 @@
     "entry_points": "Onderdelen",
     "entry_budget": "Verken ontvangsten, uitgaven en saldo, van het totaal tot functionele domeinen (COFOG), naast andere landen.",
     "entry_proposals": "Politieke voorstellen met budgettaire impact: wat ze zijn, wie ze deed, status en kostenramingen per bron.",
-    "entry_methodology": "Databronnen, definities, consolidatievoorbehouden en de regels voor de selectie van voorstellen."
+    "entry_methodology": "Databronnen, definities, consolidatievoorbehouden en de regels voor de selectie van voorstellen.",
+    "entry_proposals_gov": "Maatregelen uit het regeerakkoord van de regering-De Wever, met kostenramingen en bronnen."
   },
   "budget": {
     "title": "Begrotingsverkenner",
@@ -138,7 +141,46 @@
     "intro": "Politieke voorstellen met budgettaire impact, geselecteerd volgens de gepubliceerde regels in de methodologie. Elke kostenraming vermeldt wie ze maakte en of die bron onafhankelijk is.",
     "count": "{n} van {total} voorstellen",
     "empty": "Geen voorstellen voldoen aan deze filters.",
-    "none_yet": "Er zijn nog geen voorstellen gepubliceerd."
+    "pending": "We werken er op dit moment aan om de voorstellen zo volledig en correct mogelijk in kaart te brengen. Elk voorstel wordt eerst nagekeken voor het hier verschijnt.",
+    "none_yet": "Er zijn nog geen voorstellen gepubliceerd.",
+    "gov_title": "Regeringsvoorstel: maatregelen uit het regeerakkoord van de regering-De Wever",
+    "gov_intro": "Maatregelen uit het regeerakkoord van de federale regering-De Wever (\"Arizona\"), gesloten op {date}. Bij elke maatregel staat de bron van de cijfers.",
+    "gov_coalition": "Coalitiepartijen",
+    "gov_sources": "Bronnen per maatregel staan op de pagina van elke maatregel.",
+    "parties_pending": "Voorstellen van partijen volgen zodra ze zijn nagekeken.",
+    "gov_missing_title": "Wat ontbreekt",
+    "gov_missing_intro": "Deze pagina is een eerlijke, voorlopige reconstructie uit de gegevens waarover we nu beschikken. Ze is niet volledig:",
+    "gov_missing_1": "Slechts 6 maatregelen van het regeerakkoord staan in onze gegevens.",
+    "gov_missing_2": "Er is nog geen volledige officiële begrotingstabel van het akkoord gevonden (wordt onderzocht).",
+    "gov_missing_3": "Voor {n} van de {total} maatregelen is er geen onafhankelijke raming.",
+    "gov_missing_4": "Horizon en methode verschillen (statisch of dynamisch, bruto of netto), dus de bedragen kunnen niet zomaar worden opgeteld. Daarom tonen we geen totaal.",
+    "gov_missing_5": "Het eigen totaal van de regering is nog niet gebruikt omdat we het nog niet met een bron hebben vastgesteld.",
+    "gov_missing_cta": "Heeft u als beleidsmaker of administratie de volledige tabel of bronnen? Laat het ons weten via GitHub.",
+    "gov_missing_link": "Nieuw issue openen",
+    "gov_group_plus": "Opbrengsten en besparingen",
+    "gov_group_minus": "Kosten",
+    "gov_group_plus_desc": "Raming van de regering: positief effect op het begrotingssaldo.",
+    "gov_group_minus_desc": "Raming van de regering: negatief effect op het begrotingssaldo (extra uitgaven of lagere ontvangsten).",
+    "gov_unit": "Eenheid",
+    "gov_unit_inhabitant": "€ per inwoner",
+    "gov_unit_gdp": "% van het bbp",
+    "gov_unit_mio": "€ miljoen",
+    "gov_unit_info": "Bedragen volgens de raming van de regering, omgerekend met de bevolking (Eurostat demo_pjan, 1 januari) of het bbp (Eurostat B1GQ) van het horizonjaar van de raming. Zijn die cijfers voor dat jaar er nog niet, dan gebruiken we het nieuwste beschikbare jaar ({year}); dat is dan aangegeven.",
+    "gov_unit_fallback": "Omgerekend met de bevolking/het bbp van {year} (nieuwste beschikbare jaar); de horizon van de ramingen is {horizon}.",
+    "gov_bar_legend": "Balk: raming van de regering. Stip: onafhankelijke raming.",
+    "gov_info_label": "Meer informatie over {name}",
+    "gov_info_horizon": "Horizon: {year}.",
+    "gov_info_horizon_none": "Horizon: niet vermeld in onze gegevens; omgerekend met het nieuwste beschikbare jaar ({year}).",
+    "gov_info_basis": "Methode: {basis}.",
+    "gov_info_grossnet": "Bruto of netto: niet apart vermeld in onze gegevens; zie de toelichting hieronder.",
+    "gov_info_estimator": "Raming door: {name}.",
+    "gov_info_source": "Bron",
+    "gov_info_quote": "Citaat",
+    "gov_info_review": "Opmerkingen van nazicht",
+    "gov_indep": "onafhankelijke raming: {list}",
+    "gov_no_indep": "geen onafhankelijke raming",
+    "gov_indep_marker": "{name}: {text}",
+    "gov_group_empty": "Geen maatregelen in deze groep."
   },
   "filters": {
     "label": "Voorstellen filteren",
@@ -326,7 +368,8 @@
     "title": "Dit voorstel wordt nog manueel nagekeken. Klik voor uitleg.",
     "count_one": "{n} voorstel wordt nog manueel nagekeken",
     "count": "{n} voorstellen worden nog manueel nagekeken",
-    "see": "Bekijk welke en waarom"
+    "see": "Bekijk welke en waarom",
+    "under_review": "Wordt nog nagekeken"
   },
   "unverified": {
     "title": "Voorstellen die nog manueel worden nagekeken",

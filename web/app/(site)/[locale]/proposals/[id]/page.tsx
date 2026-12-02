@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActorBadge, Badge, Callout } from "@/components/ui";
-import { getLabels, getProposalIds, getProposalsData, getVerification, type Estimate, type Proposal } from "@/lib/data";
+import { getLabels, getProposalsData, getVerification, type Estimate, type Proposal } from "@/lib/data";
 import { label } from "@/lib/budget";
 import { formatDate, formatSignedAmount, isLocale, LOCALES, pick } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 import { actorName } from "@/lib/proposals";
-import { needsManualCheck, reviewMode } from "@/lib/review";
+import { actorPagesPublished, needsManualCheck, proposalVisible, reviewMode, showReviewNotes } from "@/lib/review";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { localeUrl, pageMetadata, truncate, MAX_TITLE, MAX_DESCRIPTION } from "@/lib/seo";
@@ -15,7 +15,7 @@ import { localeUrl, pageMetadata, truncate, MAX_TITLE, MAX_DESCRIPTION } from "@
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const ids = getProposalIds();
+  const ids = getProposalsData().proposals.filter(proposalVisible).map((p) => p.id);
   if (ids.length === 0) ids.push("_none");
   return LOCALES.flatMap((locale) => ids.map((id) => ({ locale, id })));
 }
@@ -65,7 +65,7 @@ function EstimateCard({ e, p, locale }: { e: Estimate; p: Proposal; locale: "nl"
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-base font-semibold">
           {t("estimate.by")}{" "}
-          <Link href={`/${locale}/actors/${e.estimator}/`}>{actorName(a, e.estimator, locale)}</Link>
+          {actorPagesPublished() ? <Link href={`/${locale}/actors/${e.estimator}/`}>{actorName(a, e.estimator, locale)}</Link> : actorName(a, e.estimator, locale)}
         </h3>
         {e.independent ? <Badge tone="ok">{t("estimate.independent")}</Badge> : <Badge tone="warn">{t("estimate.not_independent")}</Badge>}
       </div>
@@ -89,7 +89,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ local
   if (id === "_none") return <p className="text-muted">{t("proposals.none_yet")}</p>;
   const pd = getProposalsData();
   const p = pd.proposals.find((x) => x.id === id);
-  if (!p) notFound();
+  if (!p || !proposalVisible(p)) notFound();
   const actors = new Map(pd.actors.map((a) => [a.id, a]));
   const labels = getLabels();
   const hasIndependent = p.estimates.some((e) => e.independent);
@@ -113,11 +113,14 @@ export default async function ProposalPage({ params }: { params: Promise<{ local
           <Badge>{t(`level.${p.government_level}`)}</Badge>
           <Badge>{t(`type.${p.type}`)}</Badge>
           {p.direction && <Badge>{t(`direction.${p.direction}`)}</Badge>}
-          {reviewMode() && needsManualCheck(p, getVerification()) && (
-            <Link href={`/${locale}/unverified/`} className="no-underline">
-              <Badge tone="warn" title={t("review.title")}>{t("review.badge")}</Badge>
-            </Link>
-          )}
+          {needsManualCheck(p, getVerification()) &&
+            (reviewMode() ? (
+              <Link href={`/${locale}/unverified/`} className="no-underline">
+                <Badge tone="warn" title={t("review.title")}>{t("review.badge")}</Badge>
+              </Link>
+            ) : (
+              <Badge tone="warn">{t("review.under_review")}</Badge>
+            ))}
         </div>
       </header>
 
@@ -147,7 +150,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ local
         </dl>
       </section>
 
-      {reviewMode() && p.review_notes && p.review_notes.length > 0 && (
+      {showReviewNotes(p) && p.review_notes && p.review_notes.length > 0 && (
         <section aria-label={t("proposal.review_notes")}>
           <Callout title={t("proposal.review_notes")}>
             <p className="mb-1">{t("proposal.review_notes_intro")}</p>
@@ -167,7 +170,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ local
             const a = actors.get(x.actor);
             return (
               <li key={x.actor} className="flex flex-wrap items-center gap-2 text-sm">
-                <ActorBadge name={actorName(a, x.actor, locale)} color={a?.color} href={`/${locale}/actors/${x.actor}/`} />
+                <ActorBadge name={actorName(a, x.actor, locale)} color={a?.color} href={actorPagesPublished() ? `/${locale}/actors/${x.actor}/` : undefined} />
                 <span className="text-muted">{t(`role.${x.role}`)}</span>
               </li>
             );
