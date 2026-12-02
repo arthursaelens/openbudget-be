@@ -259,7 +259,7 @@ export function FederalView({ years, governments, revenue, balances, yardstick }
               />
             </div>
             {hiddenVersions.length > 0 && (
-              <p className="text-xs text-muted">
+              <div className="text-xs text-muted">
                 {t("federal.versions_hidden", { versions: hiddenVersions.map((v) => t("federal.version_name", { year: v.year, kind: t(`federal.kind_${v.kind}`) })).join(", ") })}
                 <InfoToggle label={t("federal.info_label", { name: t("federal.version") })}>
                   <p>{t("federal.versions_hidden_info")}</p>
@@ -272,7 +272,7 @@ export function FederalView({ years, governments, revenue, balances, yardstick }
                     </>
                   )}
                 </InfoToggle>
-              </p>
+              </div>
             )}
             <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
               {gov.parties.map((p) => (
