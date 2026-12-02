@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProposalList } from "@/components/ProposalList";
-import { ProposalCard } from "@/components/ProposalCard";
-import { ActorBadge } from "@/components/ui";
+import { GovMeasuresView, type GovRow } from "@/components/GovMeasuresView";
+import { ActorBadge, Callout } from "@/components/ui";
 import Link from "next/link";
-import { getExpenditure, getLabels, getProposalsData, getVerification } from "@/lib/data";
-import { formatDate, isLocale } from "@/lib/format";
+import { getExpenditure, getGdp, getLabels, getPopulation, getProposalsData, getVerification } from "@/lib/data";
+import { formatDate, isLocale, pick } from "@/lib/format";
 import type { Locale } from "@/lib/data";
 import { serverT } from "@/lib/i18n";
 import { actorName, toProposalItem } from "@/lib/proposals";
@@ -25,10 +25,32 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 function GovernmentMeasures({ locale }: { locale: Locale }) {
   const t = serverT(locale);
   const pd = getProposalsData();
-  const verification = getVerification();
   const actorMap = new Map(pd.actors.map((a) => [a.id, a]));
   const measures = pd.proposals.filter(isGovernmentMeasure);
-  const items = measures.map((p) => toProposalItem(p, actorMap, locale, needsManualCheck(p, verification)));
+  const rows: GovRow[] = measures.flatMap((p) => {
+    const govEst = p.estimates.find((e) => !e.independent && e.amount_mio_eur != null);
+    if (!govEst || govEst.amount_mio_eur == null) return [];
+    const src = p.sources.find((x) => x.id === govEst.source);
+    return [
+      {
+        id: p.id,
+        title: pick(p.title, locale),
+        amount: govEst.amount_mio_eur,
+        horizon: govEst.horizon_year ?? null,
+        basisLabel: govEst.basis && govEst.basis !== "unknown" ? t(`basis.${govEst.basis}`) : null,
+        estimator: actorName(actorMap.get(govEst.estimator), govEst.estimator, locale),
+        note: govEst.note ? pick(govEst.note, locale) : null,
+        quote: govEst.quote ?? null,
+        location: govEst.source_location ?? null,
+        source: src ? { title: src.title, url: src.url } : null,
+        independent: p.estimates
+          .filter((e) => e.independent && e.amount_mio_eur != null)
+          .map((e) => ({ name: actorName(actorMap.get(e.estimator), e.estimator, locale, true), amount: e.amount_mio_eur as number })),
+        reviewNotes: (p.review_notes ?? []).map((n) => pick(n.text, locale)),
+      },
+    ];
+  });
+  const nNoIndep = rows.filter((r) => r.independent.length === 0).length;
   const gov = actorMap.get("federal-government");
   const coalition = (gov?.members_of ?? []).map((id) => actorMap.get(id)).filter((a): a is NonNullable<typeof a> => !!a);
   const date = measures.map((p) => p.date).filter(Boolean).sort()[0];
@@ -47,13 +69,21 @@ function GovernmentMeasures({ locale }: { locale: Locale }) {
         )}
         <p className="mt-2 text-sm text-muted">{t("proposals.gov_sources")}</p>
       </header>
-      <ul className="grid gap-3">
-        {items.map((p) => (
-          <li key={p.id}>
-            <ProposalCard p={p} heading="h2" />
-          </li>
-        ))}
-      </ul>
+      <Callout tone="info" title={t("proposals.gov_missing_title")}>
+        <p>{t("proposals.gov_missing_intro")}</p>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>{t("proposals.gov_missing_1")}</li>
+          <li>{t("proposals.gov_missing_2")}</li>
+          <li>{t("proposals.gov_missing_3", { n: nNoIndep, total: rows.length })}</li>
+          <li>{t("proposals.gov_missing_4")}</li>
+          <li>{t("proposals.gov_missing_5")}</li>
+        </ul>
+        <p className="mt-3 font-medium">
+          {t("proposals.gov_missing_cta")}{" "}
+          <a href="https://github.com/arthursaelens/openbudget-be/issues/new" rel="noopener noreferrer">{t("proposals.gov_missing_link")}</a>
+        </p>
+      </Callout>
+      <GovMeasuresView rows={rows} yardstick={{ population: getPopulation().values, gdp: getGdp() }} />
       <p className="text-sm text-muted">{t("proposals.parties_pending")}</p>
     </div>
   );
