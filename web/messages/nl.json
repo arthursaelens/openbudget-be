@@ -477,6 +477,8 @@
     "info_label": "Meer informatie: {name}",
     "heading": "Uitgaven per departement, {year}",
     "legend_actual": "Werkelijk {year} (aandeel van het totaal)",
+    "legend_range": "onzekerheidsmarge",
+    "legend_range_title": "het werkelijke bedrag ligt tussen het einde van de volle balk en het einde van de gearceerde balk",
     "legend_actual_short": "Werkelijk",
     "legend_adjusted": "Begroting, aangepast",
     "legend_initial": "Begroting, initieel",

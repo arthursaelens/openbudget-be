@@ -477,6 +477,8 @@
     "info_label": "More information: {name}",
     "heading": "Spending by department, {year}",
     "legend_actual": "Actual {year} (share of total)",
+    "legend_range": "uncertainty margin",
+    "legend_range_title": "the actual amount lies between the end of the solid bar and the end of the hatched bar",
     "legend_actual_short": "Actual",
     "legend_adjusted": "Budget, adjusted",
     "legend_initial": "Budget, initial",

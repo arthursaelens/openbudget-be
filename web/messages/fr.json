@@ -477,6 +477,8 @@
     "info_label": "Plus d'informations : {name}",
     "heading": "Dépenses par département, {year}",
     "legend_actual": "Réalisé {year} (part du total)",
+    "legend_range": "marge d'incertitude",
+    "legend_range_title": "le montant réalisé se situe entre la fin de la barre pleine et la fin de la barre hachurée",
     "legend_actual_short": "Réalisé",
     "legend_adjusted": "Budget ajusté",
     "legend_initial": "Budget initial",
