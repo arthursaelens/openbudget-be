@@ -7,7 +7,7 @@ import { isProvisional, label, metric } from "@/lib/budget";
 import { serverT } from "@/lib/i18n";
 import { SourceNote } from "@/components/uiClient";
 import { HomeHero } from "@/components/HomeHero";
-import { daysSince, deficitRate } from "@/lib/home";
+import { budgetPhase, deficitRate } from "@/lib/home";
 import { JsonLd } from "@/components/JsonLd";
 import { homeJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
@@ -46,9 +46,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const home = getHomeCounter();
   const counter = home
     ? {
-        startDate: home.start_date,
-        sourceUrl: home.source_url,
-        buildDays: daysSince(home.start_date, new Date()),
+        budgetYear: home.budget_year,
+        approved: home.approved,
+        deadlineUrl: home.sources.deadline.url,
+        status: home.status[locale] ?? null,
+        statusUrl: home.sources.status?.url ?? null,
+        build: budgetPhase(home.budget_year, home.approved, new Date()),
       }
     : null;
 
