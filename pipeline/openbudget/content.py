@@ -133,7 +133,8 @@ def compile_governments(cdir: Path, actor_ids: set[str]) -> tuple[dict | None, l
     g = _plain(yaml.safe_load(gp.read_text(encoding="utf-8")) or {})
     b = _plain(yaml.safe_load(bp.read_text(encoding="utf-8")) or {}) if bp.exists() else {}
     for x in g.get("governments", []):
-        for k in ("id", "name", "start", "end", "prime_minister", "parties", "source"):
+        # "end" may be left out for the government in office
+        for k in ("id", "name", "start", "prime_minister", "parties", "source"):
             if not x.get(k):
                 errors.append(f"governments.yaml: {x.get('id')}: missing '{k}'")
         for pid in x.get("parties", []) + [x.get("prime_minister_party")]:
@@ -143,8 +144,38 @@ def compile_governments(cdir: Path, actor_ids: set[str]) -> tuple[dict | None, l
             errors.append(f"governments.yaml: {x.get('id')}: start after end")
         if not str((x.get("source") or {}).get("url", "")).startswith("https://"):
             errors.append(f"governments.yaml: {x.get('id')}: source url missing")
+    govs = g.get("governments", [])
+
+    def tabled_by(law: dict, where: str) -> None:
+        """Attribute a bill to the government in office on its submission date (start <= date < end)."""
+        sub = str(law.get("submitted") or "")
+        hit = [x for x in govs if str(x["start"]) <= sub < str(x.get("end") or "9999-12-31")]
+        if not hit:
+            errors.append(f"budget-laws.yaml: {where}: no government in office on submission date '{sub}'")
+            return
+        gov = hit[-1]
+        law["government_id"] = gov["id"]
+        cf = gov.get("caretaker_from")
+        law["caretaker"] = bool(cf and sub >= str(cf))
+
     for x in b.get("budget_laws", []):
-        for k in ("year", "kind", "dossier", "url"):
-            if not x.get(k):
-                errors.append(f"budget-laws.yaml: {x.get('year')}: missing '{k}'")
-    return {"governments": g.get("governments", []), "budget_laws": b.get("budget_laws", [])}, errors
+        where = f"{x.get('year')} {x.get('kind')}"
+        if not x.get("laws"):
+            errors.append(f"budget-laws.yaml: {where}: no laws")
+        for k in ("laws", "context_laws"):
+            for law in x.get(k, []) or []:
+                for f in ("dossier", "title", "submitted", "url"):
+                    if not law.get(f):
+                        errors.append(f"budget-laws.yaml: {where}: law missing '{f}'")
+                tabled_by(law, where)
+        # shown under every government that tabled one of the bills, in order of submission
+        x["government_ids"] = list(dict.fromkeys(
+            l["government_id"] for l in sorted(x.get("laws", []), key=lambda l: str(l.get("submitted"))) if l.get("government_id")))
+    for x in b.get("no_budget_years", []):
+        if not x.get("year") or not x.get("status") or not x.get("since"):
+            errors.append("budget-laws.yaml: no_budget_years: entry needs year, status, since")
+        for law in x.get("laws", []) or []:
+            tabled_by(law, f"{x.get('year')} no budget")
+        x["government_ids"] = list(dict.fromkeys(l["government_id"] for l in x.get("laws", []) if l.get("government_id")))
+    return {"governments": g.get("governments", []), "budget_laws": b.get("budget_laws", []),
+            "no_budget_years": b.get("no_budget_years", [])}, errors

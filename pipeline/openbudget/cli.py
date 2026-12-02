@@ -15,6 +15,7 @@ def main(argv=None) -> int:
         p.add_argument("--refresh", action="store_true", help="ignore the cache in data/raw/ and re-download")
         p.add_argument("--offline", action="store_true", help="use only cached data/raw/ (fail if missing)")
     sub.add_parser("bosa", help="parse BOSA federal budget workbooks (data/raw/bosa/*.xlsx) into data/generated/federal/")
+    sub.add_parser("history", help="parse older BOSA workbooks + general accounts into data/generated/federal/ (history)")
     sub.add_parser("revenue", help="parse federal tax revenue (data/raw/dekamer PDFs + data/raw/finance XLSX) into data/generated/federal/")
     pp = sub.add_parser("population", help="fetch the Belgian population on 1 January (Eurostat demo_pjan) into data/generated/population/")
     pp.add_argument("--refresh", action="store_true")
@@ -36,6 +37,8 @@ def main(argv=None) -> int:
         print("built; latest year per geo:", meta["latest_year_by_geo"])
     elif a.cmd == "bosa":
         build.do_bosa()
+    elif a.cmd == "history":
+        build.do_history()
     elif a.cmd == "revenue":
         build.do_revenue()
     elif a.cmd == "population":

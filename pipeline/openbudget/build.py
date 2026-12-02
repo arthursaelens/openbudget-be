@@ -5,7 +5,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from . import balance, bosa, config, revenue, content, eurostat, nbb
+from . import balance, bosa, config, content, eurostat, history, nbb, revenue
 from .labels import build_labels
 from .transform import (add_interest_to_nature, build_expenditure, build_fiscal, build_revenue, latest_year)
 
@@ -147,6 +147,27 @@ def do_bosa(raw: Path = config.RAW, out: Path = config.GENERATED) -> list[dict]:
     return results
 
 
+def do_history(raw: Path = config.RAW, out: Path = config.GENERATED, cdir: Path = config.CONTENT) -> dict | None:
+    """Older federal budgets (data/raw/bosa-history/) + general accounts (data/raw/dekamer/) ->
+    federal/budget-<year>.json and federal/history.json. Skips quietly when the raw files are absent."""
+    govs = (json.loads((out / "governments.json").read_text(encoding="utf-8")).get("governments", [])
+            if (out / "governments.json").exists() else [])
+    res = history.run(raw, cdir, out, govs)
+    if res is None:
+        print(f"history: no workbook in {raw / 'bosa-history'}, keeping committed federal/ JSON")
+        return None
+    hist, budgets = res
+    for y, d in budgets.items():
+        dump_stable(out / "federal" / f"budget-{y}.json", d)
+    dump_stable(out / "federal" / "history.json", hist)
+    for y in hist["years"]:
+        a = y["actual"]
+        b = ", ".join(f"{k} {v['total_cl_keur'] / 1e6:.2f}" for k, v in y["budget"].items())
+        print(f"history {y['year']}: budget bn {b or '-'}; actual bn {a['total_cl_keur'] / 1e6:.2f} ({a['document']}, control ok)"
+              if a else f"history {y['year']}: budget bn {b or '-'}; no general account")
+    return hist
+
+
 def do_population(refresh=False, offline=False, out: Path = config.GENERATED) -> dict | None:
     """Belgian population on 1 January -> population/BE.json (yardstick for per-inhabitant amounts).
     Keeps the committed file when Eurostat is unreachable or the cache is missing offline."""
@@ -211,6 +232,7 @@ def do_build(refresh=False, offline=False):
     meta = do_transform(fetched, labels, sub)
     do_compile_content()
     do_bosa()
+    do_history()
     do_revenue()
     do_population(refresh, offline)
     return meta

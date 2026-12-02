@@ -9,8 +9,11 @@ export const SITE_CONFIG = {
   /** AWS region configured for the Amplify app, e.g. "eu-west-1 (Ireland)". */
   HOSTING_REGION: "eu-north-1 (Stockholm)",
   /** Date of the last substantive change to the privacy text (ISO). */
-  PRIVACY_UPDATED: "2026-11-29",
+  PRIVACY_UPDATED: "2026-12-02",
   REPO_URL: "https://github.com/arthursaelens/openbudget-be",
+  /** Public Google Form for reporting errors on the site. Empty string hides the footer link. */
+  FEEDBACK_FORM_URL:
+    "https://docs.google.com/forms/d/e/1FAIpQLSehqorh-y1YCx_X7Nt1cety0g8ME-Q9gcSoM---2ykoCRVAuQ/viewform",
 } as const;
 
 /**

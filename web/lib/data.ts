@@ -9,6 +9,7 @@ import type { HomeCounter } from "./home";
 import type { FederalRaw } from "./federal";
 import type { RevenueRaw } from "./federalRevenue";
 import type { BalanceRaw } from "./federalBalance";
+import type { FederalBudgetRaw, FederalHistoryRaw } from "./federalHistory";
 
 export type Locale = "nl" | "fr" | "en";
 export type L10n = Partial<Record<Locale, string>>;
@@ -231,31 +232,61 @@ export function getFederalYears(): number[] {
     .map(Number)
     .sort((a, b) => a - b);
 }
+/** Federal history per department 2017+ (federal/history.json), or null when not committed. */
+export function getFederalHistory(): FederalHistoryRaw | null {
+  return readJson<FederalHistoryRaw>("federal/history.json", true);
+}
+/** Older federal budget per basic allocation (federal/budget-<year>.json, 2017-2022), or null. */
+export function getFederalBudget(year: number): FederalBudgetRaw | null {
+  return readJson<FederalBudgetRaw>(`federal/budget-${year}.json`, true);
+}
 export interface Government {
   id: string;
   name: L10n;
   start: string;
-  end: string;
+  /** absent for the government in office */
+  end?: string;
   resignation?: string;
+  /** from this date the government was in caretaker mode */
+  caretaker_from?: string;
   prime_minister: string;
   prime_minister_party?: string;
   parties: string[];
   source: { title: string; url: string; accessed?: string };
 }
-export interface BudgetLaw {
-  year: number;
-  kind: "initial" | "adjusted";
-  title: string;
+export interface BudgetLawDoc {
   dossier: string;
-  submitted?: string;
+  title: string;
+  submitted: string;
   chamber_vote?: string;
   law_date?: string;
-  published?: string;
   url: string;
+  /** government in office on the submission date */
+  government_id: string;
+  /** that government was in caretaker mode (lopende zaken) on the submission date */
+  caretaker: boolean;
+}
+/** One budget version: the bills that make it up and the government(s) that tabled them. */
+export interface BudgetLaw {
+  year: number;
+  kind: "initial" | "adjusted" | "provisional";
+  note?: string;
+  laws: BudgetLawDoc[];
+  /** provisional-twelfths laws that carried the year before this budget was tabled (information only) */
+  context_laws?: BudgetLawDoc[];
+  government_ids: string[];
+}
+/** A year without an approved budget (status drives the message on the federal page). */
+export interface NoBudgetYear {
+  year: number;
+  status: "provisional_twelfths";
+  since: string;
+  laws: BudgetLawDoc[];
+  government_ids: string[];
 }
 /** Federal governments and budget laws (content/governments.yaml, content/budget-laws.yaml). */
-export function getGovernments(): { governments: Government[]; budget_laws: BudgetLaw[] } {
-  return readJson<{ governments: Government[]; budget_laws: BudgetLaw[] }>("governments.json", true) ?? { governments: [], budget_laws: [] };
+export function getGovernments(): { governments: Government[]; budget_laws: BudgetLaw[]; no_budget_years: NoBudgetYear[] } {
+  return readJson<{ governments: Government[]; budget_laws: BudgetLaw[]; no_budget_years: NoBudgetYear[] }>("governments.json", true) ?? { governments: [], budget_laws: [], no_budget_years: [] };
 }
 /** Federal tax revenue (toelichting + FPS Finance) for a year, or null. */
 export function getFederalRevenue(year: number): RevenueRaw | null {
@@ -356,11 +387,11 @@ export function getSources(joined: string): SourceInfo[] {
 export function getHomeCounter(): HomeCounter | null {
   const file = path.resolve(process.cwd(), "..", "content", "home.yaml");
   if (!fs.existsSync(file)) return null;
-  const doc = yaml.load(fs.readFileSync(file, "utf8")) as { counter?: Omit<Partial<HomeCounter>, "start_date"> & { start_date?: unknown } } | undefined;
+  const doc = yaml.load(fs.readFileSync(file, "utf8")) as { counter?: Partial<Omit<HomeCounter, "approved">> & { approved?: unknown } } | undefined;
   const c = doc?.counter;
-  if (!c?.start_date || !c.label || !c.source_url) return null;
-  const start = c.start_date instanceof Date ? c.start_date.toISOString().slice(0, 10) : String(c.start_date);
-  return { start_date: start, label: c.label, source_publisher: c.source_publisher ?? "", source_name: c.source_name ?? "", source_url: c.source_url };
+  if (!c || typeof c.budget_year !== "number" || !c.sources?.deadline?.url) return null;
+  const approved = c.approved instanceof Date ? c.approved.toISOString().slice(0, 10) : c.approved ? String(c.approved) : null;
+  return { budget_year: c.budget_year, approved, sources: c.sources, status: c.status ?? {} };
 }
 
 export function clearDataCache(): void {

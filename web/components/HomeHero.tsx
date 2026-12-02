@@ -1,7 +1,7 @@
 "use client";
-import { useSyncExternalStore } from "react";
-import { formatEurMio } from "@/lib/format";
-import { daysSince, type DeficitRate } from "@/lib/home";
+import { useSyncExternalStore, type ReactNode } from "react";
+import { formatDate, formatEurMio } from "@/lib/format";
+import { budgetPhase, type BudgetPhase, type DeficitRate } from "@/lib/home";
 import type { SourceInfo } from "@/lib/data";
 import { useI18n } from "./I18nProvider";
 
@@ -10,32 +10,45 @@ interface Props {
   provisional: boolean;
   sources: SourceInfo[];
   counter: {
-    startDate: string;
-    sourceUrl: string;
+    budgetYear: number;
+    approved: string | null;
+    deadlineUrl: string;
+    status: string | null;
+    statusUrl: string | null;
     /** Value computed at build time; shown until the browser computes today's value. */
-    buildDays: number;
+    build: BudgetPhase;
   } | null;
 }
 
 const noopSubscribe = () => () => {};
 
-/** Intro: site goal + day count since the federal elections in the text, deficit-per-day card underneath. */
+/** Intro: site goal + federal budget deadline counter with context, deficit-per-day card underneath. */
 export function HomeHero({ rate, provisional, sources, counter }: Props) {
   const { t, locale } = useI18n();
   // Server/hydration snapshot = build-time value; the browser then switches to today's value.
-  const days = useSyncExternalStore(
+  // The client snapshot is cached as JSON so useSyncExternalStore sees a stable value.
+  const phaseJson = useSyncExternalStore(
     noopSubscribe,
-    () => (counter ? daysSince(counter.startDate, new Date()) : 0),
-    () => counter?.buildDays ?? 0,
+    () => JSON.stringify(counter ? budgetPhase(counter.budgetYear, counter.approved, new Date()) : null),
+    () => JSON.stringify(counter?.build ?? null),
   );
+  const phase = JSON.parse(phaseJson) as BudgetPhase | null;
   const showRate = !!rate && !rate.surplus;
   const eurostat = sources[0];
 
-  const [beforeN, afterN] = t("home.hero.intro_days").split("{n}");
-  const withLink = (text: string) =>
-    text.split("{elections}").flatMap((part, i) =>
-      i === 0 ? [part] : [<a key="el" href={counter?.sourceUrl} rel="noreferrer">{t("home.hero.cap_elections")}</a>, part],
-    );
+  // Replace {token} placeholders in a translated sentence with React nodes.
+  const render = (text: string, nodes: Record<string, ReactNode>) =>
+    text.split(/(\{\w+\})/).map((part, i) => {
+      const key = /^\{(\w+)\}$/.exec(part)?.[1];
+      return key !== undefined && key in nodes ? <span key={i}>{nodes[key]}</span> : part;
+    });
+
+  const year = String(counter?.budgetYear ?? "");
+  const intro = !phase
+    ? null
+    : phase.phase === "approved"
+      ? t("home.hero.intro_approved", { year, date: formatDate(phase.date, locale) })
+      : t(phase.phase === "before" ? "home.hero.intro_before" : "home.hero.intro_after", { year });
 
   return (
     <section aria-labelledby="about-site" className="space-y-4">
@@ -43,11 +56,29 @@ export function HomeHero({ rate, provisional, sources, counter }: Props) {
         <h1 className="text-3xl font-semibold tracking-tight">{t("site.name")}</h1>
         <h2 id="about-site" className="text-sm font-semibold text-muted">{t("home.purpose_title")}</h2>
         <p className="text-lg">{t("site.tagline")}</p>
-        {counter && (
+        {counter && intro && (
           <p className="text-lg">
-            {withLink(beforeN ?? "")}
-            <strong className="tnum">{days.toLocaleString(locale)}</strong>
-            {withLink(afterN ?? "")}
+            {render(intro, { n: phase && phase.phase !== "approved" ? <strong className="tnum">{phase.days.toLocaleString(locale)}</strong> : null })}
+          </p>
+        )}
+        {counter && (
+          <p className="text-sm text-muted">
+            {render(t("home.hero.context"), {
+              commission: <a href={counter.deadlineUrl} rel="noreferrer">{t("home.hero.cap_commission")}</a>,
+            })}
+            {counter.status && phase?.phase !== "approved" && (
+              <>
+                {" "}
+                {counter.status}
+                {counter.statusUrl && (
+                  <>
+                    {" ("}
+                    <a href={counter.statusUrl} rel="noreferrer">{t("home.hero.cap_status_src")}</a>
+                    {")"}
+                  </>
+                )}
+              </>
+            )}
           </p>
         )}
       </div>

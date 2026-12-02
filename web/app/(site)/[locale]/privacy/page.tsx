@@ -44,6 +44,12 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           <h3 className="font-semibold">{p.analytics_h}</h3>
           <p>{analyticsOn ? p.analytics_p : p.analytics_off}</p>
         </div>
+        {SITE_CONFIG.FEEDBACK_FORM_URL && (
+          <div className="space-y-1">
+            <h3 className="font-semibold">{p.feedback_h}</h3>
+            <p>{p.feedback_p}</p>
+          </div>
+        )}
         {/* Theme toggle (and its localStorage key) exists only in review mode; production is always light. */}
         {reviewMode() && (
           <div className="space-y-1">

@@ -1,0 +1,63 @@
+# Federal budget sections over time: how a section code in an older budget or general account maps to the
+# section used in the per-department history (pipeline/openbudget/history.py).
+#
+# Hand-made, based only on what the source files themselves show (which codes exist in which year and what
+# they are called); no outside claim about reorganisations is made here. Every code found in a source must be
+# either identical to a current section (no entry needed) or listed below; the pipeline fails otherwise.
+#
+# target: the section code in the history; null = the code only carries zero amounts and is dropped
+#         (the pipeline checks that it is zero).
+# years:  the budget years in which the source code was seen.
+mappings:
+  - source: "03"
+    target: "06"
+    years: [2017]
+    label:
+      nl: FOD Budget en Beheerscontrole
+      fr: SPF Budget et Contrôle de la gestion
+      en: FPS Budget and Management Control
+    reason: >-
+      Sections 03, 04 and 05 appear in the 2017 budget and general account only; from budget year 2018 they
+      are gone and section 06 (FOD Beleid en Ondersteuning / SPF Stratégie et Appui, BOSA) appears. They are
+      added to section 06 so the department history is continuous.
+  - source: "04"
+    target: "06"
+    years: [2017]
+    label:
+      nl: FOD Personeel en Organisatie
+      fr: SPF Personnel et Organisation
+      en: FPS Personnel and Organisation
+    reason: See section 03.
+  - source: "05"
+    target: "06"
+    years: [2017]
+    label:
+      nl: FOD Informatie- en Communicatietechnologie
+      fr: SPF Technologie de l'Information et de la Communication
+      en: FPS Information and Communication Technology
+    reason: See section 03.
+  - source: "21"
+    target: null
+    years: [2017]
+    reason: >-
+      Five pension endowment lines (e.g. "Dot. pensioenen overheidssector") with zero credits in the 2017
+      initial budget file; absent from the general account.
+  - source: "67"
+    target: null
+    years: [2017, 2019, 2020]
+    reason: One unlabelled line with zero credits in the 2017 initial and 2019-2020 provisional-credit files.
+
+# Notes shown with a section's history (not mappings).
+notes:
+  "07":
+    nl: Sectie 07 (onafhankelijke organen) bestaat pas vanaf begrotingsjaar 2018.
+    fr: La section 07 (organes indépendants) n'existe qu'à partir de l'année budgétaire 2018.
+    en: Section 07 (independent bodies) only exists from budget year 2018.
+  "06":
+    nl: In 2017 is dit de som van de secties 03 (Budget en Beheerscontrole), 04 (Personeel en Organisatie) en 05 (Informatie- en Communicatietechnologie).
+    fr: En 2017, c'est la somme des sections 03 (Budget et Contrôle de la gestion), 04 (Personnel et Organisation) et 05 (Technologie de l'Information et de la Communication).
+    en: For 2017 this is the sum of sections 03 (Budget and Management Control), 04 (Personnel and Organisation) and 05 (Information and Communication Technology).
+  "62":
+    nl: Sectie 62 (provisies) staat alleen in de begroting; de algemene rekening vermeldt geen uitgaven onder sectie 62.
+    fr: La section 62 (provisions) ne figure qu'au budget ; le compte général ne mentionne aucune dépense sous la section 62.
+    en: Section 62 (provisions) appears only in the budget; the general account lists no spending under section 62.

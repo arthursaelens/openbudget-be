@@ -1,4 +1,5 @@
 import { position } from "@/lib/budget";
+import { rangeBar } from "@/lib/fedRange";
 
 export interface PeerMark {
   geo: string;
@@ -17,16 +18,28 @@ function markClass(p: PeerMark): string {
 }
 
 /** Decorative bar + peer markers on a shared scale. Text equivalents are rendered by the caller. */
-export function Track({ value, peers, domain, highlight = true }: { value: number | null; peers: PeerMark[]; domain: [number, number]; highlight?: boolean }) {
+export function Track({ value, valueHigh, peers, domain, highlight = true }: { value: number | null; valueHigh?: number | null; peers: PeerMark[]; domain: [number, number]; highlight?: boolean }) {
   const zero = position(0, domain);
   const v = value === null ? null : position(value, domain);
+  // range: lighter hatched segment from the lower bound (the solid bar) up to the upper bound
+  const bar = value === null ? null : rangeBar(value, valueHigh, domain);
   return (
     <div className="relative h-6 rounded-sm bg-surface2" aria-hidden="true">
       {domain[0] < 0 && <div className="absolute inset-y-0 w-px bg-muted" style={{ left: `${zero}%` }} />}
-      {v !== null && (
+      {v !== null && bar && (
         <div
           className={`absolute inset-y-1 rounded-sm ${highlight ? "bg-accent" : "bg-bar"}`}
-          style={{ left: `${Math.min(zero, v)}%`, width: `${Math.max(Math.abs(v - zero), 0.4)}%` }}
+          style={{ left: `${bar.solid.left}%`, width: `${bar.solid.width}%` }}
+        />
+      )}
+      {bar?.light && (
+        <div
+          className={`absolute inset-y-1 rounded-sm opacity-45 ${highlight ? "bg-accent" : "bg-bar"}`}
+          style={{
+            left: `${bar.light.left}%`,
+            width: `${bar.light.width}%`,
+            backgroundImage: "repeating-linear-gradient(45deg, transparent 0 3px, var(--color-surface2, #fff) 3px 5px)",
+          }}
         />
       )}
       {peers.map((p) =>
