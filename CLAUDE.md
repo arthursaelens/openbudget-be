@@ -68,34 +68,7 @@ OPENBUDGET_FORCE_FIXTURES=1 npm run build    # build against web/fixtures (ficti
 
 Serve the build locally: `python3 -m http.server 4173 --directory web/out`.
 
-## Existing platforms (competition)
-
-docs/research/01-existing-platforms.md concluded "no integrated Belgian product exists". **That
-was wrong**: the research agents missed **De Begroting** (https://debegroting.be/nl, English
-version at https://visualizethebudget.fly.dev/en/belgium; same app). Found by the user, 2026-11-28.
-
-- Shows: consolidated general government (Eurostat COFOG, 2024): €335.3 bn spending, 10 COFOG
-  divisions with sub-pages, revenue (€308.1 bn), debt, flows, financing law (BFW), 14 budget
-  themes (e.g. pensions), per-inhabitant framing, gross-to-net tax calculator.
-- Sources: Eurostat gov_10a_exp / gov_10a_main / gov_10a_taxag; also lists NBB, Statbel, RSZ,
-  RIZIV, OECD. Its figures match ours (e.g. social protection €126.5 bn, 37.7%), a useful cross-check.
-- Not seen (pages are partly JS-rendered, so unverified): political proposals or parties, FPB /
-  Rekenhof estimates, peer-country comparison, French, GitHub/open-source link, named operator,
-  methodology page.
-
-Consequences:
-- The budget visualisation is **not unique**; it overlaps heavily with De Begroting.
-- Our differentiator is the **proposals tracker** (who proposed what, cost according to whom,
-  independence and sourcing quality), plus peer comparison, French, and open source.
-- Option to consider: contact the maker to collaborate (e.g. our proposals data feeding their
-  site) instead of maintaining a second budget visualisation. Not decided.
-- **Goal: rank above De Begroting in search** (Google, NL/FR/EN) for Belgian budget queries
-  (e.g. "Belgische begroting", "budget belge", "begrotingstekort", "overheidsuitgaven België")
-  and own the proposal queries they don't cover (e.g. "millionairstaks kost", "taxe des
-  millionnaires Bureau du Plan", party + measure names). Current state: no sitemap, robots.txt,
-  hreflang alternates or structured data yet; no own domain yet.
-- Lesson: web-search research can miss new or low-SEO projects; ask the user and check
-  manually before concluding "nothing exists".
+## Existing platforms
 
 Other existing pieces (from the research): BOSA federal-only infographic and subsidy register,
 regional budgets as PDFs, OpenBudgets.brussels (contracts/subsidies), FPB programme costings,
@@ -186,18 +159,14 @@ Examples found in this session:
       /[locale]/unverified/. 6 flagged; the 3 source-support cases now have review_notes.
       **Review mode only** (dev + Amplify `dev` branch with NEXT_PUBLIC_REVIEW_MODE=1); never in
       prod, incl. review_notes callouts. See README "Review mode".
-- [x] Amplify: branch `dev` connected (https://dev.d2eb1uxyvednn0.amplifyapp.com),
+- [x] Amplify: branch `dev` connected,
       NEXT_PUBLIC_REVIEW_MODE = 0 for all branches + override 1 for `dev`; review mode verified
       on dev, absent on prod (2026-11-29).
-- [ ] Amplify: **Access control** (password) on `dev` — dev URL is still public.
 - [ ] Merge `dev` → `main` after checking the dev site (review mode, build log line, 404 docs fix).
 - [ ] Review the 3 new review_notes (le-2024-creches-places, ecolo-2024-allocations-110-pct-seuil-pauvrete,
       mr-2024-defense-2-pct-10-ans), NL/FR/EN; Ecolo source may be only part of the programme.
 - [ ] Decide: review_notes callouts are now dev-only, so prod no longer shows e.g. that the
       defence figure is gross, not net. Keep dev-only, or show reviewed notes in prod?
-- [ ] DNS: some ISP resolvers (e.g. 88.84.38.70) cached the old `ns.zxcs.*` nameservers →
-      HTTPS warning; expires ≈ 2026-11-29 evening. Re-check on Monday from a normal connection
-      (not 1.1.1.1) before Tuesday's press outreach.
 - [ ] **Google Search Console**: submit
       `https://openbudget.be/sitemap.xml` (property via DNS TXT at Cloudflare = domain property),
       request indexing for /nl/, /fr/, /en/ and /nl/budget/; check Coverage + hreflang errors
@@ -211,14 +180,12 @@ Examples found in this session:
       server-rendered explanation answering the query itself, incl. the split across levels of
       government (federal, social security, communities/regions, local; NBB subsectors/BE.json,
       not yet used), ESA vs cash-budget deficit explained (BOSA/AI overview quote the entity I
-      cash figure), every figure sourced. Competitors in the SERP: bosa.belgium.be, debegroting.be.
+      cash figure), every figure sourced.
 - [ ] Federal budget lines below COFOG L2: only from PDFs, manual mapping (not started).
-- [ ] Decide positioning vs De Begroting (compete on proposals, or collaborate); update
-      docs/research/01-existing-platforms.md with it.
-- [ ] SEO (goal: rank above De Begroting). Done 2026-11-28: openbudget.be, sitemap, robots,
+- [ ] SEO. Done 2026-11-28: openbudget.be, sitemap, robots,
       hreflang, unique titles/descriptions (NL/FR/EN), JSON-LD (WebSite, Dataset, BreadcrumbList;
       no ClaimReview: it implies a verdict), fast /budget, page per proposal and party.
-      Open: backlinks (press outreach Tuesday; also civic-tech, universities), Search Console
+      Open: backlinks, Search Console
       (see above), overview page (see above).
 - [ ] Brand/site name: "openbudget" is common in civic tech (OpenBudgets.eu, OpenBudgets.brussels).
 

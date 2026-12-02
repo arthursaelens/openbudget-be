@@ -17,3 +17,6 @@ out/
 # misc
 .DS_Store
 .env
+
+# private Claude notes
+CLAUDE.local.md
