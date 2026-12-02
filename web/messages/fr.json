@@ -314,16 +314,57 @@
       {
         "title": "Budget fédéral",
         "body": [
-          "Périmètre. L'onglet budget fédéral couvre uniquement l'État fédéral : pas la sécurité sociale, les communautés, les régions ni les pouvoirs locaux. Les transferts de l'État fédéral vers ces entités comptent comme dépenses fédérales. Les montants sont en base caisse (crédits de liquidation, c'est-à-dire paiements, dans les comptes budgétaires fédéraux). Ils ne sont pas comparables aux chiffres SEC d'Eurostat des pages sur les finances publiques, et les deux ne sont jamais présentés dans un même graphique.",
-          "Sources. Budgets par allocation de base : les fichiers budgétaires du SPF BOSA (initial, ajusté, provisoire). Lois budgétaires, Exposé général et comptes généraux : documents de la Chambre des représentants. Recettes fiscales brutes : données ouvertes du SPF Finances. Population (au 1er janvier) et PIB : Eurostat, utilisés uniquement comme étalons. Chaque page de l'onglet renvoie au fichier ou au document utilisé.",
-          "Approuvé et réel. « Approuvé » montre une version du budget : le budget initial (le plan d'origine) ou le budget ajusté (la révision en cours d'année). « Réel » montre ce qui a été payé. Dans la vue « réel », les dépenses réelles sont comparées au budget initial. Dans la vue « approuvé », le budget ajusté est comparé au budget initial de la même année, et le budget initial au budget initial de l'année précédente. Un écart entre budget et réel reflète aussi des éléments ponctuels, des provisions, des choix comptables et des changements postérieurs à un ajustement ; ce n'est pas un jugement.",
-          "Dette publique. La section 51 suit la définition officielle « dette de l'État hors refinancement » de l'Exposé général. Les remboursements de dette échue et les achats de titres sont exclus des totaux et montrés séparément, car ils refinancent une dette existante. Les intérêts et tous les autres coûts de la dette (produits dérivés, différences de change, frais, dotation à l'agence de la dette, crédits à des organismes publics) sont inclus.",
-          "Attribution aux gouvernements. Une version du budget est présentée sous le gouvernement en fonction à la date du dépôt du projet de loi à la Chambre, et non celui en fonction lors du vote ou au 1er juillet. Si une version se compose de plusieurs projets déposés par des gouvernements différents, elle figure sous chacun d'eux. Un gouvernement est indiqué comme en affaires courantes à partir de la date donnée par la source. Lorsqu'aucun budget n'a été voté, l'État fonctionne en douzièmes provisoires (au maximum un douzième du dernier budget approuvé par mois) et la page l'indique ; pour 2019 et 2020, le fichier BOSA est le total annuel des crédits provisoires.",
-          "Dépenses réelles 2017–2022. Pour ces années, les dépenses réelles proviennent du compte général approuvé par la Chambre et ne sont connues que par département. Le compte général ne mentionne pas séparément les achats de titres : la ligne de la dette et le total sont donc présentés sous forme de fourchette. La borne basse est la section 51 moins les remboursements moins le code économique 881700 (« autres produits financiers », qui contient les achats de titres et d'autres éléments) ; la borne haute est la section 51 moins les remboursements. Aucune estimation ni valeur médiane n'est donnée. À partir de 2023, les dépenses réelles sont exactes par ligne budgétaire (colonnes « Real T-2 » du fichier BOSA deux ans plus tard).",
-          "Recettes. Les recettes fiscales sont présentées en brut (perçues), reversées à d'autres (UE, régions, communautés, sécurité sociale, autres) et en net (reste fédéral), d'après l'Exposé général et les données du SPF Finances. L'impôt des personnes physiques et l'impôt des sociétés sont des approximations, car les sources ne donnent pas de ventilation exacte par type de contribuable : l'impôt des personnes physiques est le précompte professionnel plus les rôles des personnes physiques ; l'impôt des sociétés est les versements anticipés plus les rôles des sociétés (les versements anticipés comprennent aussi des versements de personnes physiques). Les recettes non fiscales sont présentées en courantes et en capital. Lorsque les documents ne contiennent pas de chiffre réalisé (2023), l'estimation alors qualifiée de « probable » est utilisée et signalée. Lorsqu'il n'existe pas de réestimation complète des recettes pour un budget ajusté, aucune recette ajustée n'est présentée.",
-          "Solde budgétaire. Solde = recettes fiscales nettes + recettes non fiscales − dépenses telles que comptées dans l'onglet (hors remboursements et achats de titres). Il est comparé au solde officiel imprimé dans l'Exposé général (recettes − dépenses, avant les opérations de trésorerie et le passage à la caisse ; ce n'est pas le « solde net à financer »). La page indique l'écart ; la part qui subsiste une fois les définitions alignées n'est pas expliquée.",
-          "Unités. L'unité par défaut est l'euro par habitant (population d'Eurostat au 1er janvier). Les autres unités sont le pourcentage du PIB (PIB nominal, SEC, d'Eurostat ; simple étalon, les montants fédéraux restent en base caisse) et le million d'euros. Si une année n'a pas encore de chiffre de population ou de PIB, la dernière année antérieure disponible est utilisée et la page l'indique ; rien n'est extrapolé.",
-          "Limites connues. Aucun fichier du budget initial 2018 n'est utilisé. Pour 2019 et 2020, il n'y a pas de budget voté, seulement des douzièmes provisoires. Les gouvernements Wilmès I et II partagent un seul fichier budgétaire. Les dates et la composition des gouvernements proviennent de Wikipédia. Les chiffres de recettes n'existent que pour certaines années. Lorsqu'une source n'a pas de libellé français, le libellé néerlandais ou anglais est affiché. Les fichiers budgétaires n'indiquent pas quel ajustement ils contiennent ; lorsqu'une année a connu plusieurs ajustements, tous sont listés."
+          "Périmètre. État fédéral uniquement (pas la sécurité sociale, les communautés, les régions ni les pouvoirs locaux), en base caisse (paiements). Non comparable aux chiffres d'Eurostat des pages Finances publiques ; les deux ne sont jamais présentés dans un même graphique.",
+          "Sources. Fichiers budgétaires du SPF BOSA, documents de la Chambre des représentants (lois budgétaires, Exposé général, comptes généraux) et données ouvertes du SPF Finances. La population et le PIB d'Eurostat ne servent que d'étalons.",
+          "Dette publique. Selon la définition officielle « dette de l'État hors refinancement », les remboursements de dette échue et les achats de titres sont exclus ; les intérêts et les autres coûts de la dette sont inclus.",
+          "Attribution. Une version du budget appartient au gouvernement qui a déposé le projet à la Chambre, et non à celui en fonction lors du vote."
+        ],
+        "bullets_title": "Limites connues",
+        "bullets": [
+          "Les dépenses réelles 2017–2022 ne sont connues que par département ; la ligne de la dette et le total sont des fourchettes.",
+          "Pas de budget voté pour 2019 et 2020 (douzièmes provisoires seulement) ; pas de fichier du budget initial 2018 ; Wilmès I et II partagent un fichier.",
+          "Les chiffres de recettes n'existent que pour certaines années ; les dates et la composition des gouvernements viennent de Wikipédia.",
+          "Un écart entre budget et réel n'est pas un jugement : il reflète aussi des éléments ponctuels, des provisions et des choix comptables."
+        ],
+        "details": [
+          {
+            "title": "Approuvé et réel",
+            "body": [
+              "« Approuvé » montre une version du budget : le budget initial (le plan d'origine) ou le budget ajusté (la révision en cours d'année). « Réel » montre ce qui a été payé.",
+              "Vue réel : dépenses réelles comparées au budget initial. Vue approuvé : le budget ajusté comparé au budget initial de la même année, et le budget initial comparé au budget initial de l'année précédente.",
+              "Sans budget voté, l'État fonctionne en douzièmes provisoires (au maximum un douzième du dernier budget approuvé par mois). Un gouvernement est indiqué en affaires courantes à partir de la date de la source. Les fichiers budgétaires n'indiquent pas quel ajustement ils contiennent ; si une année en a connu plusieurs, tous sont listés."
+            ]
+          },
+          {
+            "title": "Chiffres réels 2017–2022",
+            "body": [
+              "Ils proviennent du compte général approuvé par la Chambre et ne sont connus que par département. Le compte général ne mentionne pas séparément les achats de titres : la ligne de la dette et le total sont donc des fourchettes, sans estimation ni valeur médiane.",
+              "Borne basse : section 51 moins les remboursements moins le code économique 881700 (« autres produits financiers », qui contient entre autres les achats de titres). Borne haute : section 51 moins les remboursements. À partir de 2023, les dépenses réelles sont exactes par ligne budgétaire (colonnes « Real T-2 » du fichier BOSA deux ans plus tard)."
+            ]
+          },
+          {
+            "title": "Recettes",
+            "body": [
+              "Les recettes fiscales sont présentées en brut (perçues), reversées à d'autres (UE, régions, communautés, sécurité sociale, autres) et en net (reste fédéral), d'après l'Exposé général et les données du SPF Finances. Les recettes non fiscales sont présentées en courantes et en capital.",
+              "L'impôt des personnes physiques et l'impôt des sociétés sont des approximations, car les sources ne ventilent pas par type de contribuable : l'impôt des personnes physiques est le précompte professionnel plus les rôles des personnes physiques ; l'impôt des sociétés est les versements anticipés plus les rôles des sociétés (les versements anticipés comprennent aussi une part de personnes physiques).",
+              "Lorsque les documents ne contiennent pas de chiffre réalisé (2023), l'estimation alors qualifiée de « probable » est utilisée et signalée. Lorsqu'il n'existe pas de réestimation complète des recettes pour un budget ajusté, aucune recette ajustée n'est présentée."
+            ]
+          },
+          {
+            "title": "Solde budgétaire",
+            "body": [
+              "Solde = recettes fiscales nettes + recettes non fiscales − dépenses telles que comptées dans l'onglet (hors remboursements et achats de titres).",
+              "Il est confronté au solde officiel de l'Exposé général (recettes − dépenses, avant les opérations de trésorerie et le passage à la caisse ; pas le « solde net à financer »). La page indique l'écart ; ce qui subsiste après alignement des définitions n'est pas expliqué.",
+              "Si les documents ne contiennent pas de solde officiel réalisé, aucun n'est présenté."
+            ]
+          },
+          {
+            "title": "Unités et repli",
+            "body": [
+              "Par défaut : euro par habitant (population d'Eurostat au 1er janvier). Autres unités : pourcentage du PIB (PIB nominal, SEC, Eurostat ; simple étalon, les montants fédéraux restent en base caisse) et million d'euros.",
+              "Si une année n'a pas encore de chiffre de population ou de PIB, la dernière année antérieure disponible est utilisée et la page l'indique ; rien n'est extrapolé."
+            ]
+          }
         ]
       }
     ]
