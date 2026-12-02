@@ -29,7 +29,7 @@ interface RowData extends Fig {
   programme?: FedProgramme;
 }
 
-export function FederalView({ years, governments, revenue, balances, yardstick }: { years: FedYear[]; governments: FedGov[]; revenue: RevenueYear[]; balances: BalanceRaw[]; yardstick: Yardstick }) {
+export function FederalView({ years, governments: governmentsIn, revenue, balances, yardstick }: { years: FedYear[]; governments: FedGov[]; revenue: RevenueYear[]; balances: BalanceRaw[]; yardstick: Yardstick }) {
   const { t, locale } = useI18n();
   // Actual mode only offers years with actual spending; Approved mode offers every budget version
   const actualYears = years.filter((y) => (y.realisedLevel ?? "line") !== "none");
@@ -38,7 +38,9 @@ export function FederalView({ years, governments, revenue, balances, yardstick }
   const [tab, setTab] = useState<"expenditure" | "revenue" | "balance">("expenditure");
   const [mode, setMode] = useState<"approved" | "actual">("actual");
   const [unit, setUnit] = useState<FedUnit>("inhabitant");
-  const lastGov = governments[governments.length - 1];
+  // Most recent government first (dropdown order and default selection)
+  const governments = useMemo(() => [...governmentsIn].sort((a, b) => b.start.localeCompare(a.start)), [governmentsIn]);
+  const lastGov = governments[0];
   const [govId, setGovId] = useState(lastGov?.id ?? "");
   const gov = governments.find((g) => g.id === govId) ?? lastGov;
   const versionKey = (v: { year: number; kind: string }) => `${v.year}-${v.kind}`;
