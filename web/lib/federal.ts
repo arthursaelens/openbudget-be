@@ -38,9 +38,11 @@ export interface FederalRaw {
   sections: (Amounts & {
     code: string;
     label: { nl: string; fr: string; en: string };
-    /** null = counted; "repayment" / "financial" = section 51 parts left out of the totals */
-    excluded: "repayment" | "financial" | null;
+    /** null = counted; "repayment" / "securities" = section 51 parts left out of the totals */
+    excluded: "repayment" | "securities" | null;
     unmatched: Unmatched;
+    /** what the counted public-debt row is made of (section 51 only) */
+    components?: (Amounts & { kind: "interest" | "other"; label: { nl: string; fr: string; en?: string } })[];
     programmes: (Amounts & {
       code: string;
       label: { nl: string; fr: string };
@@ -70,7 +72,8 @@ export interface FedProgramme extends Fig {
 export interface FedSection extends Fig {
   code: string;
   label: { nl: string; fr: string; en?: string };
-  excluded: "repayment" | "financial" | null;
+  excluded: "repayment" | "securities" | null;
+  components?: { kind: "interest" | "other"; label: { nl: string; fr: string; en?: string }; initial: number; adjusted: number; realised: number }[];
   programmes: FedProgramme[];
 }
 export interface FedUnmatchedLine {
@@ -114,6 +117,7 @@ export function toView(raw: FederalRaw): FedYear {
       code: s.code,
       label: s.label,
       excluded: s.excluded,
+      components: s.components?.map((c) => ({ kind: c.kind, label: c.label, initial: mio(c.initial_cl_keur), adjusted: mio(c.adjusted_cl_keur), realised: mio(c.realised_cl_keur) })),
       ...fig(s, s.unmatched),
       programmes: s.programmes.map((p) => ({
         code: p.code,
@@ -164,7 +168,7 @@ export function sortRows<T extends Cmp & { code: string }>(rows: T[], key: SortK
   });
 }
 
-/** Totals of the counted sections (section 51 repayments and financial transactions are left out). */
+/** Totals of the counted sections (section 51 repayments and purchases of securities are left out). */
 export function sumSections(sections: FedSection[]): Fig {
   const used = sections.filter((s) => !s.excluded);
   const add = (k: keyof Fig) => used.reduce((a, s) => a + s[k], 0);
@@ -191,9 +195,9 @@ export function topContributors(programmes: FedProgramme[], n = 3): { programme:
 }
 
 /** Amounts of the sections that are left out of the totals, per kind. */
-export function excludedAmounts(sections: FedSection[]): Record<"repayment" | "financial", Fig> {
+export function excludedAmounts(sections: FedSection[]): Record<"repayment" | "securities", Fig> {
   const zero = (): Fig => ({ initial: 0, adjusted: 0, realised: 0, budgetOnly: 0, realisedOnly: 0 });
-  const out = { repayment: zero(), financial: zero() };
+  const out = { repayment: zero(), securities: zero() };
   for (const s of sections) {
     if (!s.excluded) continue;
     for (const k of ["initial", "adjusted", "realised"] as const) out[s.excluded][k] += s[k];
@@ -234,11 +238,18 @@ export interface FedGov {
   versions: { year: number; kind: Version }[];
 }
 
-/** The programme that makes up most of a department's year-on-year increase in actual spending, if there is one. */
-export function dominantIncrease(section: FedSection, prev: FedSection | undefined): { programme: FedProgramme; increase: number; share: number } | null {
+/** The programme whose own year-on-year change is most of a department's increase in actual spending, if there is one.
+ * A programme missing last year counts as coming from zero (programme codes can change between years). */
+export function dominantIncrease(section: FedSection, prev: FedSection | undefined): { programme: FedProgramme; prevRealised: number; increase: number; share: number } | null {
   if (!prev) return null;
   const increase = section.realised - prev.realised;
-  const top = [...section.programmes].sort((a, b) => b.realised - a.realised)[0];
-  if (!top || increase < 1000 || top.realised / increase < 0.5) return null;
-  return { programme: top, increase, share: top.realised / increase };
+  if (increase < 1000) return null;
+  const prevBy = new Map(prev.programmes.map((p) => [p.code, p.realised]));
+  const ranked = section.programmes
+    .map((programme) => ({ programme, prevRealised: prevBy.get(programme.code) ?? 0 }))
+    .map((c) => ({ ...c, change: c.programme.realised - c.prevRealised }))
+    .sort((x, y) => y.change - x.change);
+  const top = ranked[0];
+  if (!top || top.change / increase < 0.5) return null;
+  return { programme: top.programme, prevRealised: top.prevRealised, increase, share: top.change / increase };
 }

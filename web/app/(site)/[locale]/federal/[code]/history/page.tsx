@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FederalHistoryView } from "@/components/FederalHistoryView";
 import { JsonLd } from "@/components/JsonLd";
-import { getFederal, getFederalHistory, getFederalYears, type Locale } from "@/lib/data";
+import { getFederal, getFederalHistory, getFederalYears, getGdp, getPopulation, type Locale } from "@/lib/data";
 import { fedLabel, sectionSeries, toView } from "@/lib/federal";
 import { historyCodes, mergedPoints } from "@/lib/federalHistory";
 import { formatEurMio, isLocale, LOCALES } from "@/lib/format";
@@ -50,22 +50,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-function notesFor(code: string, locale: Locale, years: number[]): { notes: string[]; sourceNote: string } {
+function notesFor(code: string, locale: Locale, years: number[]): { notes: string[]; info: string[]; sourceNote: string } {
   const t = serverT(locale);
   const hist = getFederalHistory();
   const lineYears = new Set(getFederalYears());
   const sectionYears = (hist?.years ?? []).filter((y) => y.actual && !lineYears.has(y.year) && years.includes(y.year)).map((y) => y.year);
   const notes: string[] = [];
+  const info: string[] = [];
   if (sectionYears.length) {
     const first = Math.min(...sectionYears);
     const last = Math.max(...sectionYears);
     notes.push(t("federal.history_section_level", { first, last }));
     if (code === "51") {
-      notes.push(t("federal.history_debt_note"));
+      info.push(t("federal.history_debt_note"));
       for (const y of hist?.years ?? []) {
         if (!sectionYears.includes(y.year) || !y.actual) continue;
         const m = (k: number) => formatEurMio(k / 1000, locale);
-        notes.push(t("federal.debt_bounds", { year: y.year, low: m(y.actual.debt.included_excl_all_881700_keur), high: m(y.actual.debt.included_incl_securities_keur) }));
+        info.push(t("federal.debt_bounds", { year: y.year, low: m(y.actual.debt.included_excl_all_881700_keur), high: m(y.actual.debt.included_incl_securities_keur) }));
       }
     }
   }
@@ -81,7 +82,7 @@ function notesFor(code: string, locale: Locale, years: number[]): { notes: strin
   const sourceNote = sectionYears.length
     ? t("federal.history_sources_note", { first: Math.min(...sectionYears), last: Math.max(...sectionYears) })
     : t("federal.source_note");
-  return { notes, sourceNote };
+  return { notes, info, sourceNote };
 }
 
 export default async function FederalHistoryPage({ params }: { params: Promise<{ locale: string; code: string }> }) {
@@ -109,7 +110,7 @@ export default async function FederalHistoryPage({ params }: { params: Promise<{
     ]);
   const sources = [...histSources, ...bosaSources];
   if (!sources.length) notFound();
-  const { notes, sourceNote } = notesFor(code, locale, [...shown]);
+  const { notes, info, sourceNote } = notesFor(code, locale, [...shown]);
   const crumbs = [
     { name: t("nav.home"), url: localeUrl(locale) },
     { name: t("nav.federal"), url: localeUrl(locale, "federal/") },
@@ -127,7 +128,7 @@ export default async function FederalHistoryPage({ params }: { params: Promise<{
         </h1>
         <p className="mt-2 max-w-3xl text-muted">{t("federal.history_intro")}</p>
       </header>
-      <FederalHistoryView data={{ name, points, sources, notes, sourceNote }} />
+      <FederalHistoryView data={{ name, points, sources, notes, info, sourceNote, yardstick: { population: getPopulation().values, gdp: getGdp() } }} />
     </div>
   );
 }

@@ -145,7 +145,7 @@ export default async function VersionPage({ params }: { params: Promise<{ locale
             <span className="font-semibold">
               {t("federal.total")}
               <InfoToggle label={t("federal.info_label", { name: t("federal.total") })}>
-                <p>{t("federal.total_info", { repayment: money(ex.repayment[p.version]), financial: money(ex.financial[p.version]) })}</p>
+                <p>{t("federal.total_info", { repayment: money(ex.repayment[p.version]), securities: money(ex.securities[p.version]) })}</p>
               </InfoToggle>
             </span>
             <span />

@@ -28,18 +28,24 @@ BOSA_URL = ("https://bosa.belgium.be/nl/themas/begroting-en-boek-houding/federal
 PUBLISHER = "FOD BOSA / SPF BOSA"
 UNIT = "keur"
 
-# Section 51 (public debt) is split by economic code (SEC1, characters 7-8 of the line code):
-#   21 = interest on the public debt         -> group "51"  (counted as spending)
-#   91 = repayment of maturing debt          -> group "51R" (excluded from totals: refinancing)
-#   other (81 financial transactions, 85 credit to public bodies, 12 fees, 41 endowment) -> group "51F" (excluded)
-EXCLUDED_GROUPS = {"51R": "repayment", "51F": "financial"}
+# Section 51 (public debt) follows the official definition "Rijksschuld zonder herfinanciering" of the toelichting:
+#   group "51"  = everything except the two groups below: interest (SEC1 21) and every other cost (derivatives, exchange
+#                 differences, fees, endowment to the debt agency, credit to public bodies, ...); counted as spending
+#   group "51R" = repayment of maturing debt: SEC1 91 (characters 7-8 of the line code); excluded from the totals
+#   group "51S" = purchases of securities: the allocation labelled "Achat de titres" / "Aankoop van effecten"; excluded
+EXCLUDED_GROUPS = {"51R": "repayment", "51S": "securities"}
+SECURITIES_LABEL = re.compile(r"^(Achat de titres|Aankoop van effecten)$", re.I)
 
 
-def group_of(section: str, key: str) -> str:
+def group_of(section: str, key: str, label: dict | None = None) -> str:
     if section != "51":
         return section
-    sec1 = key[6:8]
-    return "51" if sec1 == "21" else "51R" if sec1 == "91" else "51F"
+    if key[6:8] == "91":
+        return "51R"
+    if label and (SECURITIES_LABEL.match(label.get("fr", "")) or SECURITIES_LABEL.match(label.get("nl", ""))):
+        return "51S"
+    return "51"
+
 
 MEASURES = ["initial_cl", "initial_ce", "adjusted_cl", "adjusted_ce", "realised_cl", "realised_ce"]
 KEY_FIELDS = ["SPF", "DO", "PROG", "ACT", "SEC1", "SEC2", "NO", "LIT"]
@@ -80,12 +86,11 @@ SECTION_LABELS = {
     "33": ("FOD Mobiliteit en Vervoer", "SPF Mobilité et Transports", "FPS Mobility and Transport"),
     "44": ("POD Maatschappelijke Integratie", "SPP Intégration sociale", "PPS Social Integration"),
     "46": ("POD Wetenschapsbeleid", "SPP Politique scientifique", "PPS Science Policy"),
-    "51": ("Intresten op de overheidsschuld", "Intérêts de la dette publique", "Interest on public debt"),
+    "51": ("Intresten en andere kosten van de overheidsschuld", "Intérêts et autres charges de la dette publique",
+           "Interest and other public-debt costs"),
     "51R": ("Aflossingen van de overheidsschuld (herfinanciering)", "Remboursements de la dette publique (refinancement)",
             "Repayments of public debt (refinancing)"),
-    "51F": ("Financiële verrichtingen op de schuld (aankoop effecten, derivaten, wisselkoersen, ...)",
-            "Opérations financières sur la dette (achat de titres, dérivés, change, ...)",
-            "Financial transactions on the debt (securities, derivatives, exchange, ...)"),
+    "51S": ("Aankoop van effecten (herfinanciering)", "Achat de titres (refinancement)", "Purchases of securities (refinancing)"),
     "52": ("Financiering van de Europese Unie", "Financement de l'Union européenne", "Financing of the European Union"),
     "62": ("Provisies", "Provisions", "Provisions"),
 }
@@ -308,7 +313,7 @@ def build_year(year: int, files: list[dict]) -> dict | None:
         line["realised_cl_keur"] = rl["realised_cl"] if rl else 0
         line["realised_ce_keur"] = rl["realised_ce"] if rl else 0
         has_budget = k in bi or k in ba
-        line["group"] = group_of(src["section"], k)
+        line["group"] = group_of(src["section"], k, line["label"])
         line["match"] = "both" if (has_budget and rl) else ("budget_only" if has_budget else "realised_only")
         base[k] = line
 
@@ -405,6 +410,7 @@ def build_year(year: int, files: list[dict]) -> dict | None:
             "excluded": EXCLUDED_GROUPS.get(scode),  # null = counted; "repayment"/"financial" = left out of totals
             **{f"{m}_keur": v for m, v in sums(sec_items).items()},
             "unmatched": unmatched(sec_items),
+            **({"components": _debt_components(sec_items)} if scode == "51" else {}),
             "programmes": progs,
         })
     out_sections.sort(key=lambda s: -max(abs(s["adjusted_cl_keur"]), abs(s["realised_cl_keur"])))
@@ -442,6 +448,22 @@ def build_year(year: int, files: list[dict]) -> dict | None:
                             for x in top_unmatched[:40]],
         "sections": out_sections,
     }
+
+
+def _debt_components(items: list[dict]) -> list[dict]:
+    """What the counted public-debt row is made of: interest (SEC1 21) as one component, every other line by itself."""
+    comps: dict[str, dict] = {}
+    for a in items:
+        interest = a["code"][6:8] == "21"
+        key = "interest" if interest else a["label"]["fr"] + "|" + a["label"]["nl"]
+        c = comps.setdefault(key, {"kind": "interest" if interest else "other",
+                                   "label": {"nl": "Intresten", "fr": "Intérêts", "en": "Interest"} if interest else dict(a["label"]),
+                                   **{f"{m}_keur": 0 for m in MEASURES}})
+        for m in MEASURES:
+            c[f"{m}_keur"] += a[f"{m}_keur"]
+    out = [c for c in comps.values() if any(c[f"{m}_keur"] for m in MEASURES)]
+    out.sort(key=lambda c: (c["kind"] != "interest", -max(abs(c["adjusted_cl_keur"]), abs(c["realised_cl_keur"]))))
+    return out
 
 
 def build_all(files: list[dict]) -> list[dict]:

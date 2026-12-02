@@ -16,7 +16,7 @@ describe.skipIf(!has)("RevenueSection", () => {
   const render = (mode: "actual" | "approved", version: "initial" | "adjusted") =>
     renderToStaticMarkup(
       <I18nProvider locale="en" messages={en as unknown as Messages}>
-        <RevenueSection years={[toRevenueView(raw as RevenueRaw)]} year={2024} mode={mode} version={version} vLabel={(v) => v} legendLink={(v) => v} />
+        <RevenueSection years={[toRevenueView(raw as RevenueRaw)]} year={2024} mode={mode} version={version} vLabel={(v) => v} legendLink={(v) => v} unit="mio" k={1} />
       </I18nProvider>,
     );
   it("shows one row per revenue type plus a total, with the recipient split in the total note", () => {

@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { extent } from "@/lib/budget";
-import { formatEurMio, formatNumber, formatPct, formatSignedAmount } from "@/lib/format";
+import { formatNumber, formatPct } from "@/lib/format";
+import { formatSignedUnit, formatUnit, unitFactor, type FedUnit, type Yardstick } from "@/lib/fedUnits";
+import { pctChange } from "@/lib/history";
 import type { BalanceRaw } from "@/lib/federalBalance";
 import type { RevenueYear } from "@/lib/federalRevenue";
 import { dominantIncrease, excludedAmounts, fedLabel, notableDeviation, realisedVs, sortRows, sumSections, topContributors, versionSlug, type FedGov, type FedProgramme, type FedSection, type FedYear, type Fig, type Version } from "@/lib/federal";
@@ -27,12 +29,13 @@ interface RowData extends Fig {
   programme?: FedProgramme;
 }
 
-export function FederalView({ years, governments, revenue, balances }: { years: FedYear[]; governments: FedGov[]; revenue: RevenueYear[]; balances: BalanceRaw[] }) {
+export function FederalView({ years, governments, revenue, balances, yardstick }: { years: FedYear[]; governments: FedGov[]; revenue: RevenueYear[]; balances: BalanceRaw[]; yardstick: Yardstick }) {
   const { t, locale } = useI18n();
   const latest = years[years.length - 1] as FedYear;
   const [year, setYear] = useState(latest.year);
   const [tab, setTab] = useState<"expenditure" | "revenue" | "balance">("expenditure");
   const [mode, setMode] = useState<"approved" | "actual">("actual");
+  const [unit, setUnit] = useState<FedUnit>("inhabitant");
   const lastGov = governments[governments.length - 1];
   const [govId, setGovId] = useState(lastGov?.id ?? "");
   const gov = governments.find((g) => g.id === govId) ?? lastGov;
@@ -68,10 +71,29 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
   const ex = excludedAmounts(view.sections);
   // the measure drawn as the bar, and the markers
   const barOf = (f: Fig) => (mode === "actual" ? f.realised : f[version]);
-  const base = mode === "actual" ? "adjusted" : version;
-  const basePct = (f: Fig) => realisedVs(f, base);
 
-  const money = (v: number) => formatEurMio(v, locale);
+  // unit: euro per inhabitant (default), % of GDP or million euro; a year without a yardstick value shows "–"
+  const k = unitFactor(unit, view.year, yardstick);
+  const money = (v: number) => (k === null ? "–" : formatUnit(v * k, unit, locale));
+  const signedMoney = (v: number) => (k === null ? "–" : formatSignedUnit(v * k, unit, locale));
+  const sc = (v: number | null) => (k === null || v === null ? null : v * k);
+
+  // comparison under each value. Actual mode: actual vs the initial budget of the same year.
+  // Approved mode: adjusted vs initial of the same year; initial vs initial of the previous year.
+  const prevView = years.find((y) => y.year === view.year - 1);
+  const prevFig = (r: RowData): Fig | null => {
+    if (!prevView) return null;
+    if (r.depth === 0) return sumSections(prevView.sections);
+    if (r.depth === 1) return prevView.sections.find((x) => x.code === r.code) ?? null;
+    const sec = prevView.sections.find((x) => x.code === r.code.split(".")[0]);
+    return sec?.programmes.find((x) => x.code === r.code) ?? null;
+  };
+  const compare = (r: RowData): { pct: number | null; labelKey: string; year?: number } => {
+    if (mode === "actual") return { pct: realisedVs(r, "initial"), labelKey: "federal.vs_initial_budget" };
+    if (version === "adjusted") return { pct: r.initial > 0 ? pctChange(r.adjusted, r.initial) : null, labelKey: "federal.vs_initial_year", year: view.year };
+    const prev = prevFig(r);
+    return { pct: prev && prev.initial > 0 ? pctChange(r.initial, prev.initial) : null, labelKey: "federal.vs_initial_year", year: view.year - 1 };
+  };
   const pct = (v: number | null, digits = 1) => {
     if (v === null) return "–";
     const n = formatNumber(Math.abs(v), locale, digits);
@@ -96,11 +118,29 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
   }
   const domains = new Map<number, [number, number]>();
   for (const d of [0, 1, 2]) {
-    domains.set(d, extent(rows.filter((r) => r.depth === d).flatMap((r) => [r.realised, r.adjusted, r.initial])));
+    domains.set(d, extent(rows.filter((r) => r.depth === d).flatMap((r) => [sc(barOf(r)), sc(mode === "actual" ? r.initial : r.realised)])));
   }
 
   const notes = (r: RowData): ReactNode[] => {
     const out: ReactNode[] = [];
+    if (r.section?.code === "51" && r.section.components?.length) {
+      const key = mode === "actual" ? "realised" : version;
+      out.push(
+        <div key="51">
+          <p>{t("federal.note_51")}</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-4">
+            {r.section.components
+              .filter((c) => Math.abs(c[key]) >= 0.5)
+              .slice(0, 8)
+              .map((c, i) => (
+                <li key={i}>
+                  {fedLabel(c.label, locale)}: {money(c[key])}
+                </li>
+              ))}
+          </ul>
+        </div>,
+      );
+    }
     if (r.section?.code === "01") out.push(<p key="01">{t("federal.note_01")}</p>);
     if (r.section?.code === "06") out.push(<p key="06">{t("federal.note_06")}</p>);
     if (r.section) {
@@ -114,14 +154,22 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
               name: fedLabel(dom.programme.main ?? dom.programme.label, locale),
               budget: money(dom.programme.adjusted),
               actual: money(dom.programme.realised),
+              progPrev: money(dom.prevRealised),
               prev: money(prev.realised),
               prevYear: view.year - 1,
               cur: money(r.section.realised),
-              share: formatPct(dom.share * 100, locale, 0),
+              share: formatPct(Math.min(dom.share, 1) * 100, locale, 0),
             })}
           </p>,
         );
       }
+    }
+    if (r.depth > 0) {
+      out.push(
+        <p key="versions">
+          {t("federal.note_versions", { initial: money(r.initial), adjusted: money(r.adjusted), actual: money(r.realised) })}
+        </p>,
+      );
     }
     const dev = notableDeviation(r);
     if (dev !== null && r.depth > 0) {
@@ -133,7 +181,7 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
               {" "}
               {t("federal.note_contrib")}{" "}
               {topContributors(r.section.programmes)
-                .map((c) => `${fedLabel(c.programme.label, locale)} (${formatSignedAmount(c.diff, locale)})`)
+                .map((c) => `${fedLabel(c.programme.label, locale)} (${signedMoney(c.diff)})`)
                 .join("; ")}
               .
             </>
@@ -154,7 +202,7 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
   const bosa = [src.adjusted, src.initial, src.realised].filter((s, i, a) => s && a.findIndex((x) => x?.file === s.file) === i);
 
   const versionLink = (v: Version) => `/${locale}/federal/versions/${versionSlug(view.year, v)}/`;
-  const vLabel = (v: Version) => t("federal.version_name", { year, kind: t(`federal.kind_${v}`) });
+  const vLabel = (v: Version) => t("federal.version_name", { year: view.year, kind: t(`federal.kind_${v}`) });
   const legendLink = (v: Version, swatch: ReactNode) => (
     <Link href={versionLink(v)} className="inline-flex items-center gap-1 text-muted no-underline hover:text-ink hover:underline" title={t("federal.version_open")}>
       {swatch} {vLabel(v)}
@@ -179,6 +227,22 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
             { value: "approved", label: t("federal.mode_approved") },
           ]}
         />
+        <div className="flex flex-wrap items-end gap-2">
+          <Segmented
+            label={t("federal.unit")}
+            value={unit}
+            onChange={setUnit}
+            options={[
+              { value: "inhabitant", label: t("federal.unit_inhabitant") },
+              { value: "gdp", label: t("federal.unit_gdp") },
+              { value: "mio", label: t("federal.unit_mio") },
+            ]}
+          />
+          <InfoToggle label={t("federal.info_label", { name: t("federal.unit") })}>
+            <p>{t("federal.unit_info")}</p>
+            {k === null && <p>{t("federal.unit_missing", { year: view.year })}</p>}
+          </InfoToggle>
+        </div>
         {mode === "actual" ? (
           <div className="max-w-xs">
             <SelectField label={t("federal.year")} value={String(year)} onChange={(y) => setYear(Number(y))} options={[...years].reverse().map((y) => ({ value: String(y.year), label: String(y.year) }))} />
@@ -225,7 +289,7 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
       </div>
 
       {tab === "balance" ? (
-        <BalanceSection balances={balances} year={shownYear} mode={mode} version={version} vLabel={vLabel} legendLink={legendLink} />
+        <BalanceSection balances={balances} year={shownYear} mode={mode} version={version} vLabel={vLabel} legendLink={legendLink} unit={unit} k={k} />
       ) : tab === "revenue" ? (
         <RevenueSection
           years={revenue}
@@ -234,6 +298,8 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
           version={version}
           vLabel={vLabel}
           legendLink={legendLink}
+          unit={unit}
+          k={k}
         />
       ) : (
         <>
@@ -241,17 +307,27 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
             <h2 id="fed-h" className="text-lg font-semibold">
               {t(mode === "actual" ? "federal.heading_actual" : "federal.heading_approved", { year })}
             </h2>
-            <ul className="mt-3 divide-y divide-line rounded border border-line bg-surface">
+            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+              {mode === "actual" ? (
+                <>
+                  <span className="inline-flex items-center gap-1 text-muted"><span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-accent" /> {t("federal.legend_bar_actual", { year: view.year })}</span>
+                  {legendLink("initial", <span aria-hidden="true" className="inline-block h-3 w-1 bg-ink" />)}
+                </>
+              ) : (
+                <>
+                  {legendLink(version, <span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-accent" />)}
+                  <span className="inline-flex items-center gap-1 text-muted"><span aria-hidden="true" className="inline-block h-3 w-1 bg-ink" /> {t("federal.legend_actual_short")}</span>
+                </>
+              )}
+            </p>
+            <ul className="mt-2 divide-y divide-line rounded border border-line bg-surface">
               {rows.map((r) => {
                 const isRoot = r.depth === 0;
-                const marks: PeerMark[] =
-                  mode === "actual"
-                    ? [
-                        { geo: "ADJ", label: vLabel("adjusted"), value: r.adjusted, text: money(r.adjusted), style: "bar" },
-                        { geo: "INI", label: vLabel("initial"), value: r.initial, text: money(r.initial), style: "bar-light" },
-                      ]
-                    : [{ geo: "ACT", label: t("federal.legend_actual_short"), value: r.realised, text: money(r.realised), style: "bar" }];
-                const dev = basePct(r);
+                const marker = mode === "actual" ? r.initial : r.realised;
+                const marks: PeerMark[] = [
+                  { geo: mode === "actual" ? "INI" : "ACT", label: mode === "actual" ? vLabel("initial") : t("federal.legend_actual_short"), value: sc(marker), text: money(marker), style: "bar" },
+                ];
+                const cmp = compare(r);
                 const n = r.depth === 0 ? [] : notes(r);
                 const bar = barOf(r);
                 const share = total && barOf(total) > 0 && r.depth === 1 ? (bar / barOf(total)) * 100 : null;
@@ -282,7 +358,7 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
                               <p>
                                 {t("federal.total_info", {
                                   repayment: money(mode === "actual" ? ex.repayment.realised : ex.repayment[version]),
-                                  financial: money(mode === "actual" ? ex.financial.realised : ex.financial[version]),
+                                  securities: money(mode === "actual" ? ex.securities.realised : ex.securities[version]),
                                 })}
                               </p>
                             </InfoToggle>
@@ -299,34 +375,18 @@ export function FederalView({ years, governments, revenue, balances }: { years: 
                           )}
                         </span>
                       </div>
-                      <Track value={bar} peers={marks} domain={domains.get(r.depth) ?? [0, 1]} />
+                      <Track value={sc(bar)} peers={marks} domain={domains.get(r.depth) ?? [0, 1]} />
                       <div className="tnum text-sm md:text-right">
                         <span className="font-semibold">{money(bar)}</span>
                         {share !== null && <span className="text-xs text-muted"> · {formatPct(share, locale)}</span>}
-                        <span className="block text-xs text-muted">{t(mode === "actual" ? "federal.vs_budget" : "federal.actual_vs", { pct: pct(dev) })}</span>
-                        <span className="sr-only">
-                          {mode === "actual" ? `${vLabel("adjusted")}: ${money(r.adjusted)}; ${vLabel("initial")}: ${money(r.initial)}` : `${t("federal.legend_actual_short")}: ${money(r.realised)}`}
-                        </span>
+                        {cmp.pct !== null && <span className="block text-xs text-muted">{t(cmp.labelKey, { pct: pct(cmp.pct), year: cmp.year ?? "" })}</span>}
+                        <span className="sr-only">{marks[0]?.label}: {marks[0]?.text}</span>
                       </div>
                     </div>
                   </li>
                 );
               })}
             </ul>
-            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-              {mode === "actual" ? (
-                <>
-                  <span className="inline-flex items-center gap-1 text-muted"><span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-accent" /> {t("federal.legend_actual", { year })}</span>
-                  {legendLink("adjusted", <span aria-hidden="true" className="inline-block h-3 w-1 bg-ink" />)}
-                  {legendLink("initial", <span aria-hidden="true" className="inline-block h-3 w-1 bg-muted/60" />)}
-                </>
-              ) : (
-                <>
-                  {legendLink(version, <span aria-hidden="true" className="inline-block h-3 w-6 rounded-sm bg-accent" />)}
-                  <span className="inline-flex items-center gap-1 text-muted"><span aria-hidden="true" className="inline-block h-3 w-1 bg-ink" /> {t("federal.legend_actual_short")}</span>
-                </>
-              )}
-            </p>
             <SourceNote
               sources={bosa.map((s, i) => ({ id: `bosa${i}`, name: `${s!.publisher}: ${s!.file}`, url: s!.url, updated: s!.reference_date ?? undefined }))}
               year={t("federal.source_years", { year })}

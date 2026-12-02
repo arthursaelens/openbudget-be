@@ -96,9 +96,9 @@ def test_balance_reconciliation():
     from openbudget import balance as B
 
     exp = {"year": 2024, "totals_included": {"initial_cl": 0, "adjusted_cl": 0, "realised_cl": 95_812_000},
-           "sections": [{"code": "51F", "programmes": [{"allocations": [
-               {"label": {"fr": "Achat de titres", "nl": ""}, "realised_cl_keur": 815_000},
-               {"label": {"fr": "Dérivés", "nl": ""}, "realised_cl_keur": 1_320_000}]}]}]}
+           "sections": [{"code": "51S", "programmes": [{"allocations": [
+               {"label": {"fr": "Achat de titres", "nl": ""}, "realised_cl_keur": 815_000}]}]},
+           {"code": "51", "realised_cl_keur": 11_218_000, "programmes": []}]}
     off = {"receipts": 70802.0, "expenditure": 97186.0, "balance": -26384.0, "published_balance": None}
     rev = {"year": 2024, "totals": {"initial": None, "adjusted": None, "actual": {"net": 63699.0}},
            "non_tax": {"initial": None, "adjusted": None, "actual": {"current": 5215.0, "capital": 1888.0, "total": 7103.0},
@@ -108,4 +108,12 @@ def test_balance_reconciliation():
     assert b["initial"] is None
     a = b["actual"]
     assert a["balance"] == -25010.0 and a["official"]["gap"] == 1374.0
-    assert a["official"]["other_debt_costs"] == 1320.0 and a["official"]["gap_unexplained"] == 54.0  # securities purchases are not debt costs
+    assert a["official"]["gap_expenditure"] == 1374.0 and a["official"]["debt_costs_counted"] == 11218.0
+
+
+def test_population_keeps_committed_file_when_offline(tmp_path, monkeypatch):
+    from openbudget import build, config, eurostat
+
+    monkeypatch.setattr(config, "RAW", tmp_path)
+    assert build.do_population(offline=True, out=tmp_path / "out") is None  # not cached -> nothing written
+    assert not (tmp_path / "out").exists()

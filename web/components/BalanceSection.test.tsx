@@ -16,14 +16,14 @@ describe.skipIf(!has)("BalanceSection", () => {
   const render = (mode: "actual" | "approved", version: "initial" | "adjusted") =>
     renderToStaticMarkup(
       <I18nProvider locale="en" messages={en as unknown as Messages}>
-        <BalanceSection balances={[raw as BalanceRaw]} year={2024} mode={mode} version={version} vLabel={(v) => v} legendLink={(v) => v} />
+        <BalanceSection balances={[raw as BalanceRaw]} year={2024} mode={mode} version={version} vLabel={(v) => v} legendLink={(v) => v} unit="mio" k={1} />
       </I18nProvider>,
     );
   it("shows the computed balance and the official figure side by side in the note", () => {
     const html = render("actual", "adjusted");
     expect(html).toContain("Budget balance 2024");
     expect(html).toContain("Official budget balance");
-    expect(html).toContain("other debt costs");
+    expect(html).toContain("same definition of debt costs");
   });
   it("has no figure for the adjusted 2024 budget (no revenue re-estimate)", () => {
     expect(render("approved", "adjusted")).toContain("no full revenue re-estimate");

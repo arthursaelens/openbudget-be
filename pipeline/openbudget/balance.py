@@ -4,10 +4,8 @@ operations and the passage to cash, which are not part of this view). Million eu
 from __future__ import annotations
 
 import datetime as dt
-import re
 
 KINDS = ("initial", "adjusted", "actual")
-SECURITIES = re.compile(r"^(Achat de titres|Aankoop van (effecten|titels))", re.I)
 
 
 def expenditure_counted(exp: dict, kind: str) -> float:
@@ -15,19 +13,10 @@ def expenditure_counted(exp: dict, kind: str) -> float:
     return exp["totals_included"][f"{key}_cl"] / 1000
 
 
-def other_debt_costs(exp: dict, kind: str) -> float:
-    """Section 51 lines that are neither interest, repayments nor purchases of securities (derivatives, exchange
-    differences, fees, credit to public bodies...). The official 'debt (excluding refinancing)' counts them."""
+def debt_costs_counted(exp: dict, kind: str) -> float:
+    """The counted section-51 row ('interest and other public-debt costs'), for the reconciliation note."""
     key = "realised" if kind == "actual" else kind
-    total = 0.0
-    for s in exp["sections"]:
-        if s["code"] != "51F":
-            continue
-        for p in s["programmes"]:
-            for a in p["allocations"]:
-                if not SECURITIES.search(a["label"].get("fr", "")) and not SECURITIES.search(a["label"].get("nl", "")):
-                    total += a[f"{key}_cl_keur"] / 1000
-    return total
+    return sum(s[f"{key}_cl_keur"] for s in exp["sections"] if s["code"] == "51") / 1000
 
 
 def build_balance(rev: dict, exp: dict) -> dict:
@@ -51,7 +40,6 @@ def build_balance(rev: dict, exp: dict) -> dict:
         if off and off.get("estimate"):
             item["official_estimate"] = {"receipts": off["receipts"], "expenditure": off["expenditure"], "balance": off["balance"]}
         elif off:
-            odc = other_debt_costs(exp, kind)
             diff_exp = off["expenditure"] - exp_c
             item["official"] = {
                 "receipts": off["receipts"], "expenditure": off["expenditure"], "balance": off["balance"],
@@ -59,8 +47,7 @@ def build_balance(rev: dict, exp: dict) -> dict:
                 "gap": round(bal - off["balance"], 1),
                 "gap_receipts": round(tot["net"] + nt["total"] - off["receipts"], 1),
                 "gap_expenditure": round(diff_exp, 1),
-                "other_debt_costs": round(odc, 1),
-                "gap_unexplained": round(diff_exp - odc, 1),
+                "debt_costs_counted": round(debt_costs_counted(exp, kind), 1),
             }
         out[kind] = item
     return {

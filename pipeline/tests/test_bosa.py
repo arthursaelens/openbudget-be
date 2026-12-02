@@ -43,6 +43,8 @@ INI = [leg_line(2024, "12", "21", "1", "1", "Wedden", "Traitements", 100, 100),
        leg_line(2024, "12", "21", "1", "2", "Werking", "Fonct.", 50, 50),
        leg_line(2024, "51", "10", "1", "1", "Rente", "Intérêts", 900, 900, sec1="21"),
        leg_line(2024, "51", "10", "1", "3", "Aflossing", "Amort.", 5000, 5000, sec1="91"),
+       leg_line(2024, "51", "10", "1", "4", "Aankoop van effecten", "Achat de titres", 700, 700, sec1="81"),
+       leg_line(2024, "51", "10", "1", "5", "Derivaten", "Dérivés", 60, 60, sec1="81"),
        leg_line(2024, "25", "22", "1", "1", "Vaccins", "Vaccins", 40, 40),   # budget only
        leg_line(2024, "25", "22", "1", "2", "Nul", "Zéro", 0, 0)]
 ADJ = [leg_line(2024, "12", "21", "1", "1", "Wedden", "Traitements", 110, 110),
@@ -68,20 +70,24 @@ def test_layouts_and_cycles_detected():
     assert (ini["layout"], ini["cycle"], ini["year"]) == ("legacy", 0, 2024)
     assert (adj["layout"], adj["cycle"]) == ("legacy", 1)
     assert (real["layout"], real["year"], real["report_totals_checked"]) == ("rich", 2026, True)
-    assert ini["sums"] == {"budget_cl": 6090, "budget_ce": 6090}
+    assert ini["sums"] == {"budget_cl": 6850, "budget_ce": 6850}
     assert real["sums"]["realised_cl"] == 5765
 
 
 def test_join_totals_and_match():
     d = bosa.build_year(2024, files())
-    assert d["totals"] == {"initial_cl": 6090, "initial_ce": 6090, "adjusted_cl": 6140, "adjusted_ce": 6140,
+    assert d["totals"] == {"initial_cl": 6850, "initial_ce": 6850, "adjusted_cl": 6140, "adjusted_ce": 6140,
                            "realised_cl": 5765, "realised_ce": 5775}
     # interest (51) is counted, repayment (51R) is left out of the included totals
-    assert d["totals_included"]["initial_cl"] == 1090 and d["totals_included"]["realised_cl"] == 965
+    assert d["totals_included"]["initial_cl"] == 1150 and d["totals_included"]["realised_cl"] == 965
     assert d["control"]["ok"]
     secs = {s["code"]: s for s in d["sections"]}
     assert secs["51"]["excluded"] is None and secs["51R"]["excluded"] == "repayment" and secs["12"]["excluded"] is None
-    assert secs["51"]["label"]["en"] == "Interest on public debt"
+    assert secs["51"]["label"]["en"] == "Interest and other public-debt costs"
+    assert secs["51S"]["excluded"] == "securities" and secs["51S"]["initial_cl_keur"] == 700
+    comps = {c["kind"]: c for c in secs["51"]["components"] if c["kind"] == "interest"}
+    assert comps["interest"]["initial_cl_keur"] == 900
+    assert [c["label"]["fr"] for c in secs["51"]["components"] if c["kind"] == "other"] == ["Dérivés"]
     assert secs["51R"]["adjusted_cl_keur"] == 5000 and secs["51R"]["realised_cl_keur"] == 4800
     p = secs["12"]["programmes"][0]
     assert p["code"] == "12.21.1" and p["label"]["nl"] == "Prog nl" and p["label_basis"] == "source"

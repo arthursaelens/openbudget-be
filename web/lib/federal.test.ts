@@ -88,9 +88,12 @@ describe("versions", () => {
 import { dominantIncrease } from "./federal";
 describe("dominant increase", () => {
   const base = { initial: 0, adjusted: 0, budgetOnly: 0, realisedOnly: 0, label: { nl: "", fr: "" }, division: null, main: null };
-  const sec = (realised: number, progs: number[]) => ({ code: "18", label: { nl: "", fr: "" }, excluded: null, initial: 0, adjusted: 0, realised, budgetOnly: 0, realisedOnly: 0, programmes: progs.map((p, i) => ({ ...base, code: `18.${i}`, realised: p })) });
-  it("names a programme that is most of the increase, and nothing otherwise", () => {
-    expect(dominantIncrease(sec(9000, [6800, 2200]), sec(2400, [2400]))?.programme.code).toBe("18.0");
-    expect(dominantIncrease(sec(9000, [3000, 3000, 3000]), sec(2400, [2400]))).toBeNull();
+  const sec = (realised: number, progs: [string, number][]) => ({ code: "18", label: { nl: "", fr: "" }, excluded: null, initial: 0, adjusted: 0, realised, budgetOnly: 0, realisedOnly: 0, programmes: progs.map(([code, p]) => ({ ...base, code, realised: p })) });
+  it("names a programme whose own change is most of the increase, and nothing otherwise", () => {
+    const d = dominantIncrease(sec(9000, [["18.61.0", 6800], ["18.40.0", 2200]]), sec(2400, [["18.40.0", 2400]]));
+    expect(d?.programme.code).toBe("18.61.0");
+    expect(d?.prevRealised).toBe(0);
+    expect(dominantIncrease(sec(9000, [["a", 3000], ["b", 3000], ["c", 3000]]), sec(2400, [["a", 800], ["b", 800], ["c", 800]]))).toBeNull();
+    expect(dominantIncrease(sec(2500, [["a", 2500]]), sec(2400, [["a", 2400]]))).toBeNull(); // increase below 1 bn
   });
 });
