@@ -270,6 +270,13 @@
     "title": "Méthodologie",
     "sources": "Sources de données",
     "licence": "licence",
+    "sources_intro": "Toutes les sources sur lesquelles reposent les chiffres et les textes de ce site. Chaque chiffre renvoie aussi à sa source précise.",
+    "sources_datasets": "Statistiques (Eurostat, Banque nationale)",
+    "sources_federal": "Budget fédéral (base caisse)",
+    "sources_governments": "Gouvernements et lois budgétaires",
+    "sources_home": "Page d'accueil (compteur budgétaire)",
+    "sources_proposals": "Propositions et estimations de coût",
+    "documents": "{n} documents",
     "intro": "Cette page explique l'origine des chiffres, leurs définitions et la manière dont les propositions sont sélectionnées.",
     "sections": [
       {

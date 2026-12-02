@@ -270,6 +270,13 @@
     "title": "Methodology",
     "sources": "Data sources",
     "licence": "licence",
+    "sources_intro": "Every source the figures and texts on this site rely on. Each figure also links to its exact source.",
+    "sources_datasets": "Statistics (Eurostat, National Bank)",
+    "sources_federal": "Federal budget (cash basis)",
+    "sources_governments": "Governments and budget laws",
+    "sources_home": "Home page (budget counter)",
+    "sources_proposals": "Proposals and cost estimates",
+    "documents": "{n} documents",
     "intro": "This page explains where the figures come from, how they are defined and how proposals are selected.",
     "sections": [
       {
