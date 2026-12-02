@@ -1,7 +1,8 @@
 "use client";
 import type { ReactNode } from "react";
 import { extent } from "@/lib/budget";
-import type { BalanceItem, BalanceKind, BalanceRaw } from "@/lib/federalBalance";
+import { balanceDelta, type BalanceDelta, type BalanceItem, type BalanceKind, type BalanceRaw } from "@/lib/federalBalance";
+import { formatNumber } from "@/lib/format";
 import { formatSignedUnit, formatUnit, type FedUnit } from "@/lib/fedUnits";
 import { InfoToggle } from "./InfoToggle";
 import { useI18n } from "./I18nProvider";
@@ -41,23 +42,28 @@ export function BalanceSection({ balances, year, mode, version, vLabel, legendLi
     },
   ];
   const domain = extent([sc(item?.balance ?? null), ...marks.map((m) => m.value)]);
-  // difference (not %): actual vs initial; approved: adjusted vs initial of the year, initial vs initial of the previous year
+  // change in the size of the deficit in % (plain difference for a surplus / sign flip): actual vs initial; approved: adjusted vs initial of the year, initial vs initial of the previous year
   const prevInitial = balances.find((b) => b.year === year - 1)?.kinds.initial ?? null;
-  let delta: number | null = null;
-  let deltaKey = "federal.balance_vs_initial";
+  let delta: BalanceDelta | null = null;
+  let deltaSuffix = "";
   let deltaYear: number | undefined;
   if (item) {
-    if (mode === "actual") delta = bal.kinds.initial ? item.balance - bal.kinds.initial.balance : null;
+    if (mode === "actual") delta = balanceDelta(item.balance, bal.kinds.initial?.balance);
     else if (version === "adjusted") {
-      delta = bal.kinds.initial ? item.balance - bal.kinds.initial.balance : null;
-      deltaKey = "federal.balance_vs_initial_year";
+      delta = balanceDelta(item.balance, bal.kinds.initial?.balance);
+      deltaSuffix = "_year";
       deltaYear = year;
     } else {
-      delta = prevInitial ? item.balance - prevInitial.balance : null;
-      deltaKey = "federal.balance_vs_initial_year";
+      delta = balanceDelta(item.balance, prevInitial?.balance);
+      deltaSuffix = "_year";
       deltaYear = year - 1;
     }
   }
+  const deltaText = (d: BalanceDelta) => {
+    const base = d.kind === "diff" ? "balance_vs_initial" : `balance_deficit_${d.kind}_vs_initial`;
+    const pct = d.kind === "diff" ? "" : `${formatNumber(d.pct, locale, 1)}${locale === "en" ? "%" : " %"}`;
+    return t(`federal.${base}${deltaSuffix}`, { delta: d.kind === "diff" ? signed(d.delta) : "", pct, year: deltaYear ?? "" });
+  };
   const doc = (k: BalanceKind) => (k === "actual" ? (bal.sources[bal.actual_non_tax_basis === "probable" ? "actual_non_tax" : "actual"]?.doc ?? "") : (bal.sources[k]?.doc ?? ""));
 
   const info = (b: BalanceItem, k: BalanceKind) => (
@@ -116,7 +122,7 @@ export function BalanceSection({ balances, year, mode, version, vLabel, legendLi
               <div className="tnum text-sm md:text-right">
                 <span className="font-semibold">{money(item.balance)}</span>
                 {delta !== null && (
-                  <span className="block text-xs text-muted">{t(deltaKey, { delta: signed(delta), year: deltaYear ?? "" })}</span>
+                  <span className="block text-xs text-muted">{deltaText(delta)}</span>
                 )}
               </div>
             </div>

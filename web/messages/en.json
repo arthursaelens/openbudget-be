@@ -496,6 +496,10 @@
     "legend_bar_actual": "Actual {year}",
     "note_versions": "Initial: {initial}; adjusted: {adjusted}; actual: {actual}.",
     "balance_vs_initial": "{delta} vs initial budget",
-    "balance_vs_initial_year": "{delta} vs initial {year}"
+    "balance_vs_initial_year": "{delta} vs initial {year}",
+    "balance_deficit_smaller_vs_initial": "deficit {pct} smaller than initial budget",
+    "balance_deficit_larger_vs_initial": "deficit {pct} larger than initial budget",
+    "balance_deficit_smaller_vs_initial_year": "deficit {pct} smaller than initial {year}",
+    "balance_deficit_larger_vs_initial_year": "deficit {pct} larger than initial {year}"
   }
 }

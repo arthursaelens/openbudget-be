@@ -496,6 +496,10 @@
     "legend_bar_actual": "Werkelijk {year}",
     "note_versions": "Initieel: {initial}; aangepast: {adjusted}; werkelijk: {actual}.",
     "balance_vs_initial": "{delta} t.o.v. initiële begroting",
-    "balance_vs_initial_year": "{delta} t.o.v. initieel {year}"
+    "balance_vs_initial_year": "{delta} t.o.v. initieel {year}",
+    "balance_deficit_smaller_vs_initial": "tekort {pct} kleiner t.o.v. initiële begroting",
+    "balance_deficit_larger_vs_initial": "tekort {pct} groter t.o.v. initiële begroting",
+    "balance_deficit_smaller_vs_initial_year": "tekort {pct} kleiner t.o.v. initieel {year}",
+    "balance_deficit_larger_vs_initial_year": "tekort {pct} groter t.o.v. initieel {year}"
   }
 }
