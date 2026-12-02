@@ -470,8 +470,9 @@
     "vs_initial_budget": "{pct} vs initial budget",
     "rev_source_note": "cash basis, million euro; actual gross: FPS Finance (open data, CC0) and the toelichting; budget and the passed-on/net split: Algemene toelichting / Exposé général (Chamber)",
     "note_dominant": "Programme {code} ({name}) went from {progPrev} in {prevYear} to {actual} (budgeted at {budget}, adjusted). The department went from {prev} to {cur}; this programme is {share} of that increase.",
-    "versions_hidden": "Not available for revenue and balance: {versions}.",
-    "versions_hidden_info": "For this budget version we found no full re-estimate of revenue, only a targeted adjustment. It is therefore left out here; it stays available for expenditure. No figures were added or estimated.",
+    "norev_provisional": "No budget was approved for {year} (provisional twelfths), so there is no approved revenue budget for that year.",
+    "norev_targeted": "The {year} adjustment only changed the transfers to the communities and regions; there is no full revenue re-estimate. No figures were added or estimated.",
+    "norev_pending": "The revenue for this budget has not been processed into our data yet. The figures are public (General explanatory memorandum to the budget, Chamber), but we have not yet imported and checked them. This is planned. Chamber dossier:",
     "versions_hidden_quote": "What the document says it adjusts: “{quote}” We found no re-estimate of total tax revenue in it.",
     "rev_non_tax_current": "Non-tax revenue, current",
     "rev_non_tax_capital": "Non-tax revenue, capital",
@@ -493,6 +494,8 @@
     "unit_mio": "€ million",
     "unit_info": "GDP is an ESA (Eurostat) figure used here only as a yardstick for these federal cash amounts; population (1 January) also comes from Eurostat. The federal amounts themselves stay on a cash basis and are never combined with Eurostat spending.",
     "unit_missing": "No population or GDP is available for {year}: nothing is extrapolated.",
+    "unit_fallback_population": "Population on 1 January {used} used ({year} not yet published by Eurostat).",
+    "unit_fallback_gdp": "GDP of {used} used ({year} not yet published by Eurostat).",
     "vs_initial_year": "{pct} vs initial {year}",
     "legend_bar_actual": "Actual {year}",
     "note_versions": "Initial: {initial}; adjusted: {adjusted}; actual: {actual}.",
@@ -550,6 +553,13 @@
     "balance_deficit_smaller_vs_initial": "deficit {pct} smaller than initial budget",
     "balance_deficit_larger_vs_initial": "deficit {pct} larger than initial budget",
     "balance_deficit_smaller_vs_initial_year": "deficit {pct} smaller than initial {year}",
-    "balance_deficit_larger_vs_initial_year": "deficit {pct} larger than initial {year}"
+    "balance_deficit_larger_vs_initial_year": "deficit {pct} larger than initial {year}",
+    "vs_initial_budget_range": "{low} to {high} vs initial budget",
+    "range_aria": "between {low} and {high}",
+    "range_info_debt": "The general account does not report purchases of securities separately; the actual is between {low} and {high}. The lighter part of the bar runs from the lower to the upper bound.",
+    "range_info_total": "This total is the sum of the other rows plus the debt row, which is only known between two bounds: the actual total is between {low} and {high}. Shares of the total are computed against that range, not against a midpoint.",
+    "legend_actual_low": "Actual (lower bound)",
+    "legend_actual_high": "Actual (upper bound)",
+    "range_pct": "{low} to {high}"
   }
 }

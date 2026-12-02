@@ -44,6 +44,28 @@ const current = [
   },
 ] as unknown as FedYear[];
 
+describe("debt row: range only where just the general account exists", () => {
+  const bounds = { ...act.debt, included_excl_all_881700_keur: 9_000_000, included_incl_securities_keur: 18_000_000 };
+  const info = (year: number) => ({ year, budget: {}, actual: { ...act, debt: bounds }, gaps: [], government_mid_year: null });
+  const h: FederalHistoryRaw = {
+    generated_at: "",
+    years: [info(2022), info(2023)],
+    sections: [{ code: "51", label: L, excluded: null, note: null, years: { "2022": { actual_cl_keur: null }, "2023": { actual_cl_keur: null } } }],
+  };
+  it("2022 (general account only): range", () => {
+    const p = mergedPoints([], h, "51").find((x) => x.year === 2022)!;
+    expect(p.realised).toBe(9000);
+    expect(p.realisedHigh).toBe(18000);
+  });
+  it("2023 (BOSA line-level actual exists): exact value, no upper bound", () => {
+    const cur = [{ year: 2023, sources: { initial: {}, adjusted: {}, realised: {} }, sections: [{ code: "51", initial: 1, adjusted: 1, realised: 9840 }] }] as unknown as FedYear[];
+    const p = mergedPoints(cur, h, "51").find((x) => x.year === 2023)!;
+    expect(p.realised).toBe(9840);
+    expect(p.realisedHigh ?? null).toBeNull();
+    expect(p.detail).toBe("line");
+  });
+});
+
 describe("federal history", () => {
   it("merges years, BOSA line files win, gaps stay null", () => {
     const p = mergedPoints(current, hist, "12");
@@ -77,7 +99,7 @@ describe("federal history", () => {
       sections: [{ code: "12", label: L, excluded: null, source_sections: ["12"], adjusted_cl_keur: 2_000_000 }],
     } as unknown as FederalBudgetRaw;
     expect(budgetVersionSections(b, "adjusted", hist)).toEqual([
-      { code: "12", label: L, excluded: null, amount: 2000, realised: 1800, sourceSections: ["12"] },
+      { code: "12", label: L, excluded: null, amount: 2000, realised: 1800, realisedHigh: null, sourceSections: ["12"] },
     ]);
   });
 });
@@ -92,15 +114,26 @@ const read = <T,>(f: string): T | null => (fs.existsSync(path.join(gen, f)) ? (J
 
 describe.skipIf(!read("history.json"))("budget years on the federal tab (generated data)", () => {
   const h = read<FederalHistoryRaw>("history.json");
-  it("2019: provisional credits, actual per department, debt row and total unknown", () => {
+  it("2019: provisional credits, actual per department, debt row and total as ranges", () => {
     const v = budgetYearView(read<FederalBudgetRaw>("budget-2019.json")!, h);
     expect(v.realisedLevel).toBe("section");
     expect(v.sources.provisional).toBeTruthy();
     expect(v.sources.initial).toBeNull();
-    expect(v.sections.find((s) => s.code === "51")?.realisedUnknown).toBe(true);
+    const debt = v.sections.find((s) => s.code === "51")!;
+    expect(debt.realisedUnknown).toBeUndefined();
+    expect(debt.realised).toBeLessThan(debt.realisedHigh!);
     expect(v.sections.find((s) => s.code === "12")?.realised).toBeGreaterThan(1000);
-    expect(sumSections(v.sections).realisedUnknown).toBe(true);
+    const tot = sumSections(v.sections);
+    expect(tot.realisedUnknown).toBeUndefined();
+    expect(tot.realisedHigh! - tot.realised).toBeCloseTo(debt.realisedHigh! - debt.realised, 6);
     expect(sumSections(v.sections).provisional).toBeGreaterThan(60000);
+  });
+  it("2023 and 2024 have line-level actuals: never turned into budget-year views with ranges", () => {
+    const years = [2023, 2024].map((y) => read<unknown>(`expenditure-${y}.json`));
+    expect(years.every((y) => y !== null)).toBe(true);
+    // the page builds budgetYearView only for years without expenditure-<year>.json
+    const ranged = h!.years.filter((y) => y.actual && ![2023, 2024].includes(y.year)).map((y) => y.year);
+    expect(ranged).toEqual([2017, 2018, 2019, 2020, 2021, 2022]);
   });
   it("2026: budget only, no actuals", () => {
     const v = budgetYearView(read<FederalBudgetRaw>("budget-2026.json")!, h);

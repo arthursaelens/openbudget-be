@@ -470,8 +470,9 @@
     "vs_initial_budget": "{pct} t.o.v. initiële begroting",
     "rev_source_note": "kasbasis, miljoen euro; werkelijk bruto: FOD Financiën (open data, CC0) en toelichting; begroting en splitsing doorgestort/netto: Algemene toelichting (Kamer)",
     "note_dominant": "Programma {code} ({name}) ging van {progPrev} in {prevYear} naar {actual} (begroot op {budget}, aangepast). Het departement ging van {prev} naar {cur}; dit programma is {share} van die stijging.",
-    "versions_hidden": "Niet beschikbaar voor ontvangsten en saldo: {versions}.",
-    "versions_hidden_info": "Voor deze begrotingsversie vonden we geen volledige herraming van de ontvangsten, alleen een gerichte aanpassing. Daarom ontbreekt ze hier; voor de uitgaven blijft ze beschikbaar. We hebben geen cijfers toegevoegd of ingeschat.",
+    "norev_provisional": "Voor {year} werd geen begroting goedgekeurd (voorlopige twaalfden). Er is dus geen goedgekeurde ontvangstenbegroting voor dat jaar.",
+    "norev_targeted": "De aanpassing van {year} wijzigde alleen de overdrachten aan gemeenschappen en gewesten; er is geen volledige herraming van de ontvangsten. Er zijn geen cijfers toegevoegd of ingeschat.",
+    "norev_pending": "De ontvangsten voor deze begroting zijn nog niet in onze gegevens verwerkt. De cijfers zijn openbaar (Algemene toelichting bij de begroting, Kamer), maar we hebben ze nog niet ingelezen en nagekeken. Dat staat gepland. Kamerdossier:",
     "versions_hidden_quote": "Het document zegt over wat het aanpast: “{quote}” We vonden er geen herraming van de totale belastingontvangsten in.",
     "rev_non_tax_current": "Niet-fiscale ontvangsten, lopend",
     "rev_non_tax_capital": "Niet-fiscale ontvangsten, kapitaal",
@@ -493,6 +494,8 @@
     "unit_mio": "€ miljoen",
     "unit_info": "Het bbp is een ESR-cijfer (Eurostat) en dient hier enkel als maatstaf voor deze federale kasbedragen; de bevolking (1 januari) komt ook van Eurostat. De federale bedragen zelf blijven kasbasis en worden niet met Eurostat-uitgaven gecombineerd.",
     "unit_missing": "Voor {year} is er geen inwonersaantal of bbp beschikbaar: er wordt niets geëxtrapoleerd.",
+    "unit_fallback_population": "Bevolking op 1 januari {used} gebruikt ({year} nog niet beschikbaar bij Eurostat).",
+    "unit_fallback_gdp": "Bbp van {used} gebruikt ({year} nog niet beschikbaar bij Eurostat).",
     "vs_initial_year": "{pct} t.o.v. initieel {year}",
     "legend_bar_actual": "Werkelijk {year}",
     "note_versions": "Initieel: {initial}; aangepast: {adjusted}; werkelijk: {actual}.",
@@ -550,6 +553,13 @@
     "balance_deficit_smaller_vs_initial": "tekort {pct} kleiner t.o.v. initiële begroting",
     "balance_deficit_larger_vs_initial": "tekort {pct} groter t.o.v. initiële begroting",
     "balance_deficit_smaller_vs_initial_year": "tekort {pct} kleiner t.o.v. initieel {year}",
-    "balance_deficit_larger_vs_initial_year": "tekort {pct} groter t.o.v. initieel {year}"
+    "balance_deficit_larger_vs_initial_year": "tekort {pct} groter t.o.v. initieel {year}",
+    "vs_initial_budget_range": "{low} tot {high} t.o.v. initiële begroting",
+    "range_aria": "tussen {low} en {high}",
+    "range_info_debt": "De algemene rekening vermeldt aankopen van effecten niet apart; het werkelijke bedrag ligt tussen {low} en {high}. Het lichtere deel van de balk loopt van de ondergrens tot de bovengrens.",
+    "range_info_total": "Dit totaal is de som van de andere lijnen plus de schuldlijn, die alleen tussen twee grenzen bekend is: het werkelijke totaal ligt tussen {low} en {high}. De aandelen van de totalen zijn berekend tegen dat bereik, niet tegen een middelpunt.",
+    "legend_actual_low": "Werkelijk (ondergrens)",
+    "legend_actual_high": "Werkelijk (bovengrens)",
+    "range_pct": "{low} tot {high}"
   }
 }

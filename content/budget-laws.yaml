@@ -198,6 +198,62 @@ budget_laws:
         law_date: 2022-07-03
         url: https://www.dekamer.be/kvvcr/showpage.cfm?section=/flwb&language=nl&cfm=/site/wwwcfm/flwb/flwbn.cfm?lang=N&legislat=55&dossierID=2643
         accessed: 2026-12-02
+  - year: 2023
+    kind: initial
+    laws:
+      - dossier: DOC 55 2932
+        title: Wetsontwerp houdende de Algemene uitgavenbegroting voor het begrotingsjaar 2023
+        submitted: 2022-11-10
+        chamber_vote: 2022-12-22
+        law_date: 2022-12-26
+        url: https://www.dekamer.be/kvvcr/showpage.cfm?section=/flwb&language=nl&cfm=/site/wwwcfm/flwb/flwbn.cfm?lang=N&legislat=55&dossierID=2932
+        accessed: 2026-12-02
+  - year: 2023
+    kind: adjusted
+    note: The BOSA file does not say which adjustment it holds; both 2023 adjustments were tabled under the same government.
+    laws:
+      - dossier: DOC 55 3273
+        title: Wetsontwerp houdende de eerste aanpassing van de Algemene uitgavenbegroting voor het begrotingsjaar 2023
+        submitted: 2023-04-26
+        chamber_vote: 2023-06-29
+        law_date: 2023-07-09
+        url: https://www.dekamer.be/kvvcr/showpage.cfm?section=/flwb&language=nl&cfm=/site/wwwcfm/flwb/flwbn.cfm?lang=N&legislat=55&dossierID=3273
+        accessed: 2026-12-02
+      - dossier: DOC 55 3652
+        title: Wetsontwerp houdende de tweede aanpassing van de Algemene uitgavenbegroting voor het begrotingsjaar 2023
+        submitted: 2023-10-26
+        chamber_vote: 2023-11-23
+        law_date: 2023-11-30
+        url: https://www.dekamer.be/kvvcr/showpage.cfm?section=/flwb&language=nl&cfm=/site/wwwcfm/flwb/flwbn.cfm?lang=N&legislat=55&dossierID=3652
+        accessed: 2026-12-02
+  - year: 2024
+    kind: initial
+    laws:
+      - dossier: DOC 55 3647
+        title: Wetsontwerp houdende de Algemene uitgavenbegroting voor het begrotingsjaar 2024
+        submitted: 2023-11-10
+        chamber_vote: 2023-12-21
+        law_date: 2023-12-22
+        url: https://www.dekamer.be/kvvcr/showpage.cfm?section=/flwb&language=nl&cfm=/site/wwwcfm/flwb/flwbn.cfm?lang=N&legislat=55&dossierID=3647
+        accessed: 2026-12-02
+  - year: 2024
+    kind: adjusted
+    note: The BOSA file does not say which adjustment it holds. The first (DOC 55 3801) is titled as an amendment of the 2024 budget law; the second (DOC 56 0450, autumn 2024) was tabled under the caretaker government.
+    laws:
+      - dossier: DOC 55 3801
+        title: Wetsontwerp tot wijziging van de wet van 22 december 2023 houdende de algemene uitgavenbegroting voor het begrotingsjaar 2024
+        submitted: 2024-02-02
+        chamber_vote: 2024-03-28
+        law_date: 2024-04-09
+        url: https://www.dekamer.be/kvvcr/showpage.cfm?section=/flwb&language=nl&cfm=/site/wwwcfm/flwb/flwbn.cfm?lang=N&legislat=55&dossierID=3801
+        accessed: 2026-12-02
+      - dossier: DOC 56 0450
+        title: Wetsontwerp houdende de tweede aanpassing van de Algemene Uitgavenbegroting voor het begrotingsjaar 2024
+        submitted: 2024-11-04
+        chamber_vote: 2024-11-28
+        law_date: 2024-11-29
+        url: https://www.dekamer.be/kvvcr/showpage.cfm?section=/flwb&language=nl&cfm=/site/wwwcfm/flwb/flwbn.cfm?lang=N&legislat=56&dossierID=450
+        accessed: 2026-12-02
   - year: 2025
     kind: initial
     note: 2025 started on provisional twelfths (context_laws); the budget itself was tabled later.
