@@ -44,7 +44,7 @@
     "language": "Langue",
     "home": "Accueil",
     "budget": "Finances publiques",
-    "proposals": "Propositions",
+    "proposals": "Proposition du gouvernement",
     "methodology": "Méthodologie",
     "federal": "Budget fédéral"
   },
@@ -91,7 +91,7 @@
   "home": {
     "key_numbers": "Chiffres clés",
     "key_numbers_hint": "Belgique, administrations publiques, dernière année disponible, en part du PIB.",
-    "deficit": "Solde des administrations publiques (capacité/besoin de financement)",
+    "deficit": "Solde budgétaire",
     "debt": "Dette publique brute",
     "vs_peers": "Comparé aux autres pays",
     "hero": {
@@ -101,11 +101,11 @@
       "context": "Le budget fédéral doit être approuvé par la Chambre avant le début de l'année budgétaire (1er janvier) ; la {commission} attend le projet de plan budgétaire dès le 15 octobre. Sans budget au 1er janvier, le gouvernement fonctionne en douzièmes provisoires : chaque mois, un douzième du budget de l'année précédente.",
       "cap_commission": "Commission européenne",
       "cap_status_src": "source",
-      "deficit_title": "Déficit par jour",
-      "deficit_sub": "Ensemble des administrations publiques",
+      "deficit_title": "Intérêts par jour",
+      "deficit_sub": "Ce que l'ensemble des administrations paie chaque jour en intérêts sur la dette existante ({year} par an)",
       "cap_src": "Eurostat, {year}",
       "info": "Plus d'explications sur ces chiffres",
-      "note": "Le déficit couvre tous les niveaux de pouvoir (fédéral, régions, communautés, sécurité sociale, local) et existe indépendamment des négociations budgétaires. Le montant par jour est le déficit annuel divisé par le nombre de jours de cette année."
+      "note": "Intérêts sur la dette publique de l'ensemble des niveaux de pouvoir (fédéral, régions, communautés, sécurité sociale, pouvoirs locaux), selon Eurostat (D41, intérêts payés). Le montant par jour est le montant annuel divisé par le nombre de jours de l'année. Le déficit budgétaire est plus élevé : il comprend ces intérêts plus l'écart entre les autres dépenses et les recettes."
     },
     "purpose_title": "Notre objectif"
   },
@@ -150,7 +150,7 @@
     "no_data": "Aucune donnée disponible pour cette sélection."
   },
   "proposals": {
-    "title": "Propositions",
+    "title": "Proposition du gouvernement",
     "intro": "Propositions politiques à impact budgétaire, sélectionnées selon les règles publiées dans la méthodologie. Chaque estimation de coût indique qui l'a réalisée et si cette source est indépendante.",
     "count": "{n} propositions sur {total}",
     "empty": "Aucune proposition ne correspond à ces filtres.",
@@ -158,7 +158,7 @@
     "soon_label": "Bientôt",
     "soon_body": "Nous rassemblons actuellement tous les chiffres et sources pertinents pour les propositions politiques.",
     "soon_next": "Vous trouverez bientôt ici un aperçu des chiffres et propositions actuels, chacun avec des montants concrets et la source de chaque estimation.",
-    "soon_link": "En attendant, consultez les finances publiques →"
+    "soon_link": "En attendant, consultez le budget fédéral convenu l'an dernier (2026) →"
   },
   "filters": {
     "label": "Filtrer les propositions",

@@ -28,7 +28,7 @@ export default async function ProposalsPage({ params }: { params: Promise<{ loca
         <p>{t("proposals.soon_body")}</p>
         <p className="text-muted">{t("proposals.soon_next")}</p>
         <p>
-          <Link href={`/${locale}/budget/`}>{t("proposals.soon_link")}</Link>
+          <Link href={`/${locale}/federal/versions/2026-initial/`}>{t("proposals.soon_link")}</Link>
         </p>
       </section>
     </div>

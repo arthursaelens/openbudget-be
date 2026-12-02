@@ -44,7 +44,7 @@
     "language": "Language",
     "home": "Home",
     "budget": "Public finances",
-    "proposals": "Proposals",
+    "proposals": "Government proposal",
     "methodology": "Methodology",
     "federal": "Federal budget"
   },
@@ -91,7 +91,7 @@
   "home": {
     "key_numbers": "Key figures",
     "key_numbers_hint": "Belgium, general government, latest available year, as a share of GDP.",
-    "deficit": "Government balance (net lending / borrowing)",
+    "deficit": "Budget balance",
     "debt": "Gross government debt",
     "vs_peers": "Compared with peers",
     "hero": {
@@ -101,11 +101,11 @@
       "context": "The federal budget must be approved by the Chamber before the budget year starts (1 January); the {commission} expects the draft budgetary plan as early as 15 October. Without a budget on 1 January, the government runs on provisional twelfths: each month, one twelfth of the previous year's budget.",
       "cap_commission": "European Commission",
       "cap_status_src": "source",
-      "deficit_title": "Deficit per day",
-      "deficit_sub": "All government levels combined",
+      "deficit_title": "Interest per day",
+      "deficit_sub": "What all government levels together pay each day in interest on the existing debt ({year} a year)",
       "cap_src": "Eurostat, {year}",
       "info": "More about these figures",
-      "note": "The deficit covers all levels of government (federal, regions, communities, social security, local) and exists regardless of the budget negotiations. The amount per day is the annual deficit divided by the number of days in that year."
+      "note": "Interest on the public debt of all government levels together (federal, regions, communities, social security, local), according to Eurostat (D41, interest paid). The amount per day is the yearly amount divided by the number of days in that year. The budget deficit is larger: it includes this interest plus the gap between other spending and revenue."
     },
     "purpose_title": "Our goal"
   },
@@ -150,7 +150,7 @@
     "no_data": "No data available for this selection."
   },
   "proposals": {
-    "title": "Proposals",
+    "title": "Government proposal",
     "intro": "Political proposals with a budget impact, selected by the published rules in the methodology. Each cost estimate is labelled by who made it and whether that source is independent.",
     "count": "{n} of {total} proposals",
     "empty": "No proposals match these filters.",
@@ -158,7 +158,7 @@
     "soon_label": "Coming soon",
     "soon_body": "We are currently gathering all the relevant figures and sources for political proposals.",
     "soon_next": "Soon this page will list the current figures and proposals, each with concrete amounts and the source of every estimate.",
-    "soon_link": "Meanwhile, explore the public finances →"
+    "soon_link": "Meanwhile, see the federal budget agreed last year (2026) →"
   },
   "filters": {
     "label": "Filter proposals",

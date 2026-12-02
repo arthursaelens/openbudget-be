@@ -7,7 +7,7 @@ import { isProvisional, label, metric } from "@/lib/budget";
 import { serverT } from "@/lib/i18n";
 import { SourceNote } from "@/components/uiClient";
 import { HomeHero } from "@/components/HomeHero";
-import { budgetPhase, deficitRate } from "@/lib/home";
+import { budgetPhase, interestRate } from "@/lib/home";
 import { JsonLd } from "@/components/JsonLd";
 import { homeJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
@@ -39,10 +39,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   };
   const fiscalSources = getSources(be?.source ?? "");
 
-  const b9Years = Object.keys(be?.values.S13?.B9 ?? {}).filter((y) => metric(be?.values.S13?.B9?.[y], "mio_eur") !== null).sort();
-  const hy = b9Years[b9Years.length - 1];
-  const b9 = hy ? metric(be?.values.S13?.B9?.[hy], "mio_eur") : null;
-  const rate = hy && b9 !== null ? deficitRate(hy, b9) : null;
+  // Interest paid by all government levels (Eurostat D41PAY, S13), latest year
+  const intYears = Object.keys(be?.values.S13?.D41PAY ?? {}).filter((y) => metric(be?.values.S13?.D41PAY?.[y], "mio_eur") !== null).sort();
+  const hy = intYears[intYears.length - 1];
+  const d41 = hy ? metric(be?.values.S13?.D41PAY?.[hy], "mio_eur") : null;
+  const rate = hy && d41 !== null ? interestRate(hy, d41) : null;
   const home = getHomeCounter();
   const counter = home
     ? {
@@ -58,7 +59,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <div className="space-y-10">
       <JsonLd data={homeJsonLd(locale, t("seo.home_desc"))} />
-      <HomeHero rate={rate} provisional={!!hy && isProvisional(be?.flags, "S13", "B9", hy)} sources={fiscalSources} counter={counter} />
+      <HomeHero rate={rate} provisional={!!hy && isProvisional(be?.flags, "S13", "D41PAY", hy)} sources={fiscalSources} counter={counter} />
 
       <section aria-labelledby="key-numbers">
         <h2 id="key-numbers" className="mb-1 text-xl font-semibold">{t("home.key_numbers")}</h2>

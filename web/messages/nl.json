@@ -44,7 +44,7 @@
     "language": "Taal",
     "home": "Home",
     "budget": "Overheidsfinanciën",
-    "proposals": "Voorstellen",
+    "proposals": "Regeringsvoorstel",
     "methodology": "Methodologie",
     "federal": "Federale begroting"
   },
@@ -91,7 +91,7 @@
   "home": {
     "key_numbers": "Kerncijfers",
     "key_numbers_hint": "België, algemene overheid, laatst beschikbare jaar, als aandeel van het bbp.",
-    "deficit": "Overheidssaldo (netto-lenen / -uitlenen)",
+    "deficit": "Begrotingssaldo",
     "debt": "Bruto overheidsschuld",
     "vs_peers": "Vergeleken met andere landen",
     "hero": {
@@ -101,11 +101,11 @@
       "context": "De federale begroting moet vóór het begin van het begrotingsjaar (1 januari) door de Kamer zijn goedgekeurd; de {commission} verwacht het ontwerpbegrotingsplan al tegen 15 oktober. Is er op 1 januari geen begroting, dan werkt de regering met voorlopige twaalfden: per maand een twaalfde van de begroting van het vorige jaar.",
       "cap_commission": "Europese Commissie",
       "cap_status_src": "bron",
-      "deficit_title": "Tekort per dag",
-      "deficit_sub": "Alle overheden samen",
+      "deficit_title": "Intresten per dag",
+      "deficit_sub": "Wat alle overheden samen elke dag betalen aan intresten op de bestaande schuld ({year} per jaar)",
       "cap_src": "Eurostat, {year}",
       "info": "Meer uitleg over deze cijfers",
-      "note": "Het tekort omvat alle overheidsniveaus (federaal, gewesten, gemeenschappen, sociale zekerheid, lokaal) en bestaat los van de begrotingsonderhandelingen. Het bedrag per dag is het jaartekort gedeeld door het aantal dagen van dat jaar."
+      "note": "Intresten op de overheidsschuld van alle overheidsniveaus samen (federaal, gewesten, gemeenschappen, sociale zekerheid, lokaal), volgens Eurostat (D41, betaalde intresten). Het bedrag per dag is het jaarbedrag gedeeld door het aantal dagen van dat jaar. Het begrotingstekort is groter: het omvat deze intresten plus het verschil tussen de overige uitgaven en de ontvangsten."
     },
     "purpose_title": "Ons doel"
   },
@@ -150,7 +150,7 @@
     "no_data": "Geen gegevens beschikbaar voor deze selectie."
   },
   "proposals": {
-    "title": "Voorstellen",
+    "title": "Regeringsvoorstel",
     "intro": "Politieke voorstellen met budgettaire impact, geselecteerd volgens de gepubliceerde regels in de methodologie. Elke kostenraming vermeldt wie ze maakte en of die bron onafhankelijk is.",
     "count": "{n} van {total} voorstellen",
     "empty": "Geen voorstellen voldoen aan deze filters.",
@@ -158,7 +158,7 @@
     "soon_label": "Binnenkort",
     "soon_body": "We verzamelen momenteel alle relevante cijfers en bronnen voor de politieke voorstellen.",
     "soon_next": "Binnenkort vind je hier een overzicht van de actuele cijfers en voorstellen, telkens met concrete bedragen en de bron van elke raming.",
-    "soon_link": "Bekijk intussen de overheidsfinanciën →"
+    "soon_link": "Bekijk intussen de federale begroting die vorig jaar werd afgesproken (2026) →"
   },
   "filters": {
     "label": "Voorstellen filteren",

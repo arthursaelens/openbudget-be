@@ -22,6 +22,13 @@ export function deficitRate(year: string, b9Mio: number): DeficitRate {
   return { year, days, perDayMio: deficit / days, perMonthMio: deficit / 12, surplus: b9Mio >= 0 };
 }
 
+/** D41PAY (interest paid, MIO_EUR, positive) -> interest per day (÷ days in year) and per month. */
+export function interestRate(year: string, d41Mio: number): DeficitRate {
+  const days = daysInYear(Number(year));
+  const v = Math.max(0, d41Mio);
+  return { year, days, perDayMio: v / days, perMonthMio: v / 12, surplus: false };
+}
+
 /** Whole days between an ISO start date (yyyy-mm-dd) and `now`, both as Brussels calendar dates. */
 export function daysSince(startIso: string, now: Date): number {
   const brussels = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Brussels", dateStyle: "short" }).format(now);
