@@ -2,16 +2,15 @@ import type { MetadataRoute } from "next";
 import { getActorIds, getCofogCodes, getFederal, getFederalYears, getMeta, getProposalsData } from "@/lib/data";
 import { LOCALES } from "@/lib/format";
 import { reviewMode } from "@/lib/review";
-import { absoluteUrl, languageAlternates, localeUrl } from "@/lib/seo";
+import { languageAlternates, localeUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const generated = new Date(getMeta().generated_at);
   const pd = getProposalsData();
-  const entries: MetadataRoute.Sitemap = [
-    { url: absoluteUrl(), lastModified: generated, alternates: { languages: languageAlternates("") } },
-  ];
+  // No entry for `/`: it redirects to /en/ (#19).
+  const entries: MetadataRoute.Sitemap = [];
   const add = (path: string, lastModified: Date, priority: number) => {
     for (const l of LOCALES) {
       entries.push({ url: localeUrl(l, path), lastModified, priority, alternates: { languages: languageAlternates(path) } });
