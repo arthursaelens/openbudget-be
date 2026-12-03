@@ -1,18 +1,18 @@
-import { LangRedirect } from "@/components/LangRedirect";
+import { LangSuggestion } from "@/components/LangSuggestion";
 import { LOCALES } from "@/lib/format";
 import { serverT } from "@/lib/i18n";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /**
- * Language chooser and x-default page. A client-side redirect sends visitors to their
- * browser language; the trilingual content below is what crawlers (and no-JS users) see.
+ * Language chooser and x-default page. No redirect (see issue #19): visitors get a link to
+ * their browser language on top; crawlers and no-JS users see the multilingual chooser.
  */
 export default function Home() {
   return (
     <main className="mx-auto max-w-3xl space-y-8">
-      <LangRedirect />
       <h1 className="text-2xl font-semibold">openbudget.be</h1>
+      <LangSuggestion labels={Object.fromEntries(LOCALES.map((l) => [l, serverT(l)("site.lang_name")]))} />
       {LOCALES.map((l) => {
         const t = serverT(l);
         return (

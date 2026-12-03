@@ -92,7 +92,7 @@ Notes:
 - The 404 rule must be last: an unknown path returns the exported `404.html` with HTTP status 404 (not 200).
 - Trailing slash: the export produces `/nl/budget/index.html`; Amplify serves `/nl/budget` and `/nl/budget/` both. Internal links and canonical URLs use the trailing slash. No extra rule is needed; do not add a catch-all SPA rewrite to `/index.html`.
 - www to apex is a placeholder; replace `<DOMAIN>` (or reverse it if you prefer www) and attach both domains in Domain management.
-- The root `/` is handled by the app (language redirect page); add `{ "source": "/", "target": "/nl/", "status": "302" }` only if you want a server-side default.
+- The root `/` is the language chooser and x-default page (no redirect; it only suggests the browser language). Do not add a `/` redirect: it would make `/` unindexable as x-default (issue #19).
 
 ## Security contact and monitoring
 

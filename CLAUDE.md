@@ -150,8 +150,9 @@ Examples found in this session:
 - [ ] German (#67): agent-written DE texts (web/messages/de.json, content `de:` fields, pipeline
       labels) need native-speaker review. Federal BOSA labels have no DE: they fall back to FR,
       with the same fallback note as EN.
-- [ ] Root `/` is a JS language redirect; Googlebot may follow it to /en/ instead of indexing
-      the root (x-default). Consider a server-side default or leaving the chooser without redirect.
+- [ ] Root `/` no longer redirects (#19; Google had picked `/` as canonical for /en/). It is a
+      plain chooser that suggests the browser language. After deploy: GSC "Validate fix" on the
+      duplicate-canonical report and request indexing for /en/.
 - [ ] CSP needs 'unsafe-inline' for scripts (Next RSC inline payload); revisit if Next supports
       nonces/hashes for static export.
 - [x] Proposals needing a manual check (verify status needs-manual-check/fail, or review_notes;
