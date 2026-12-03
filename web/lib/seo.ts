@@ -51,11 +51,11 @@ export function localeUrl(locale: Locale, path = ""): string {
   return absoluteUrl(`${locale}/${path.replace(/^\/+/, "")}`);
 }
 
-/** hreflang map for a page that exists in every locale, plus x-default -> site root (language chooser). */
+/** hreflang map for a page that exists in every locale, plus x-default -> the English version (#19). */
 export function languageAlternates(path = ""): Record<string, string> {
   const out: Record<string, string> = {};
   for (const l of LOCALES) out[l] = localeUrl(l, path);
-  out["x-default"] = absoluteUrl();
+  out["x-default"] = localeUrl("en", path);
   return out;
 }
 
@@ -112,9 +112,12 @@ export function pageMetadata({ locale, path, title, description, noSuffix }: Pag
   };
 }
 
-/** Metadata for the root language chooser (`/`): canonical to itself, x-default. */
+/**
+ * Metadata for the root `/`. Amplify 301-redirects `/` to `/en/`; this page is only the static
+ * fallback (instant meta refresh), so it is canonical to `/en/` (#19).
+ */
 export function rootMetadata(title: string, description: string): Metadata {
-  const url = absoluteUrl();
+  const url = localeUrl("en");
   return {
     metadataBase: new URL(siteOrigin()),
     title: { absolute: title },
