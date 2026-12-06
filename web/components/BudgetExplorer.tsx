@@ -103,6 +103,7 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
     if (view === "revenue" && u === "pc_tot") return shareOf(cell, treeFor(geo)?.[sec]?.[rootCode]?.[y]);
     return metric(cell, u);
   };
+  const amount = (geo: string, code: string): number | null => metric(treeFor(geo)?.[effSector]?.[code]?.[year], "mio_eur");
   const fmt = (v: number | null) => (effUnit === "mio_eur" ? formatEurBn(v, locale) : formatPct(v, locale));
   const nodeLabel = (code: string) => {
     if (view === "expenditure") return code === "TOTAL" ? t("explorer.total_exp") : label(data.labels.cofog, code, locale);
@@ -193,6 +194,9 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
           {t(`explorer.view_${view}`)} – {year}
         </h2>
         <p className="mb-3 text-sm text-muted">{t(`explorer.hint_${view}`)}</p>
+        {view !== "balance" && effUnit === "pc_gdp" && (
+          <p className="mb-3 text-sm text-muted">{t("explorer.gdp_sum_note", { total: fmt(value("BE", rootCode)) })}</p>
+        )}
         <ul className="divide-y divide-line rounded border border-line bg-surface">
           {rowsVisible.map((r) => {
             const be = value("BE", r.code);
@@ -202,6 +206,8 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
             const eu = value("EU27_2020", r.code);
             const prov = isProvisional(flagsFor("BE"), effSector, r.code, year);
             const isRoot = r.depth === 0 && view !== "balance";
+            // In "% of total" mode the root row is the 100 % base: show its amount, with % of GDP as context.
+            const shareRoot = isRoot && rowUnit(r.code) !== effUnit;
             const href = view === "expenditure" && r.code !== "TOTAL" ? `/${locale}/budget/${r.code}/` : undefined;
             return (
               <li key={r.code} className={`px-3 py-2 ${isRoot ? "bg-surface2" : ""}`} style={{ paddingLeft: `${0.75 + Math.max(r.depth - 1, 0) * 1.25}rem` }}>
@@ -227,13 +233,28 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
                     </span>
                   </div>
                   <Track value={be} peers={peerMarks} domain={domains.get(r.depth) ?? [0, 1]} />
-                  <div className="tnum text-sm md:text-right">
-                    <span className="font-semibold">{t("explorer.be_short")} {fmt(be)}</span>
-                    {prov && <Provisional />}
-                    {relative && data.geos.includes("EU27_2020") && (
-                      <span className="block text-xs text-muted">{geoLabel("EU27_2020")}: {fmt(eu)}</span>
-                    )}
-                  </div>
+                  {shareRoot ? (
+                    <div className="tnum text-sm md:text-right">
+                      <span className="font-semibold">
+                        {t("explorer.be_short")} {formatPct(100, locale, 0)} = {formatEurBn(amount("BE", r.code), locale)}
+                      </span>
+                      {prov && <Provisional />}
+                      <span className="block text-xs text-muted">{t("explorer.gdp_value", { value: fmt(be) })}</span>
+                      {data.geos.includes("EU27_2020") && (
+                        <span className="block text-xs text-muted">
+                          {geoLabel("EU27_2020")}: {t("explorer.gdp_value", { value: fmt(eu) })}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="tnum text-sm md:text-right">
+                      <span className="font-semibold">{t("explorer.be_short")} {fmt(be)}</span>
+                      {prov && <Provisional />}
+                      {relative && data.geos.includes("EU27_2020") && (
+                        <span className="block text-xs text-muted">{geoLabel("EU27_2020")}: {fmt(eu)}</span>
+                      )}
+                    </div>
+                  )}
                 </div>
                 {view === "expenditure" && (
                   <Link

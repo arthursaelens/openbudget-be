@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const generated = new Date(getMeta().generated_at);
   const pd = getProposalsData();
-  // No entry for `/`: it redirects to /en/ (#19).
+  // No entry for `/`: it redirects to /nl/ (#94).
   const entries: MetadataRoute.Sitemap = [];
   const add = (path: string, lastModified: Date, priority: number) => {
     for (const l of LOCALES) {

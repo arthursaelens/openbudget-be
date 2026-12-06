@@ -27,7 +27,7 @@ describe("seo", () => {
       fr: "https://example.be/fr/budget/",
       de: "https://example.be/de/budget/",
       en: "https://example.be/en/budget/",
-      "x-default": "https://example.be/en/budget/",
+      "x-default": "https://example.be/nl/budget/",
     });
   });
   it("truncates at a word boundary", () => {
