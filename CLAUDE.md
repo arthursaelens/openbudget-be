@@ -150,10 +150,11 @@ Examples found in this session:
 - [ ] German (#67): agent-written DE texts (web/messages/de.json, content `de:` fields, pipeline
       labels) need native-speaker review. Federal BOSA labels have no DE: they fall back to FR,
       with the same fallback note as EN.
-- [ ] Root `/` → `/en/` (#19; Google had picked `/` as canonical for /en/ because of the JS
-      language redirect). English is the neutral default; x-default hreflang = /en/; no hint bar
-      (decided 2026-12-03). Amplify console needs the `/` → `/en/` 301 rule (docs/DEPLOYMENT.md).
-      After deploy: GSC "Validate fix" on the duplicate-canonical report, request indexing for /en/.
+- [ ] Root `/` → `/nl/` (#19, #94; Google had picked `/` as canonical for /en/ because of the JS
+      language redirect). Dutch is the default since 2026-12-06 (English looked AI-made);
+      x-default hreflang = /nl/; no hint bar. Amplify console needs the `/` → `/nl/` 301 rule
+      (docs/DEPLOYMENT.md).
+      After deploy: GSC "Validate fix" on the duplicate-canonical report, request indexing for /nl/.
 - [ ] CSP needs 'unsafe-inline' for scripts (Next RSC inline payload); revisit if Next supports
       nonces/hashes for static export.
 - [x] Proposals needing a manual check (verify status needs-manual-check/fail, or review_notes;
