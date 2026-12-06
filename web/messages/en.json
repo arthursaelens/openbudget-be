@@ -127,6 +127,8 @@
     "unit": "Unit",
     "total_exp": "Total expenditure",
     "be_short": "BE",
+    "gdp_value": "{value} of GDP",
+    "gdp_sum_note": "The items add up to the total ({total} of GDP), not to 100%. GDP is the size of the whole Belgian economy: government spending and revenue are compared with it, not a slice of it. Transfers such as pensions are not even part of GDP.",
     "expand": "Show sub-items",
     "collapse": "Hide sub-items",
     "trend": "Trend over time",

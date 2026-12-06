@@ -127,6 +127,8 @@
     "unit": "Einheit",
     "total_exp": "Gesamtausgaben",
     "be_short": "BE",
+    "gdp_value": "{value} des BIP",
+    "gdp_sum_note": "Die Posten ergeben zusammen die Gesamtsumme ({total} des BIP), nicht 100 %. Das BIP ist die Größe der gesamten belgischen Wirtschaft: Staatsausgaben und -einnahmen werden damit verglichen, sie sind kein Teil davon. Transfers wie Renten sind nicht einmal Teil des BIP.",
     "expand": "Unterposten anzeigen",
     "collapse": "Unterposten ausblenden",
     "trend": "Entwicklung im Zeitverlauf",

@@ -127,6 +127,8 @@
     "unit": "Unité",
     "total_exp": "Dépenses totales",
     "be_short": "BE",
+    "gdp_value": "{value} du PIB",
+    "gdp_sum_note": "Les postes s'additionnent pour donner le total ({total} du PIB), pas 100 %. Le PIB mesure la taille de toute l'économie belge : les dépenses et recettes publiques y sont comparées, elles n'en sont pas une part. Les transferts comme les pensions ne font même pas partie du PIB.",
     "expand": "Afficher le détail",
     "collapse": "Masquer le détail",
     "trend": "Évolution dans le temps",
