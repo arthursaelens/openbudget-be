@@ -84,7 +84,7 @@ Notes:
 ```json
 [
   { "source": "https://www.<DOMAIN>", "target": "https://<DOMAIN>", "status": "301", "condition": null },
-  { "source": "/", "target": "/en/", "status": "301", "condition": null },
+  { "source": "/", "target": "/nl/", "status": "301", "condition": null },
   { "source": "/<*>", "target": "/404.html", "status": "404-200", "condition": null }
 ]
 ```
@@ -93,7 +93,7 @@ Notes:
 - The 404 rule must be last: an unknown path returns the exported `404.html` with HTTP status 404 (not 200).
 - Trailing slash: the export produces `/nl/budget/index.html`; Amplify serves `/nl/budget` and `/nl/budget/` both. Internal links and canonical URLs use the trailing slash. No extra rule is needed; do not add a catch-all SPA rewrite to `/index.html`.
 - www to apex is a placeholder; replace `<DOMAIN>` (or reverse it if you prefer www) and attach both domains in Domain management.
-- The root `/` redirects to the English version (301); x-default hreflang points to `/en/` (issue #19). The exported `index.html` is only a fallback (meta refresh to `/en/`, canonical `/en/`). Never redirect `/` with JavaScript or by browser language: Googlebot then flagged `/en/` as a duplicate of `/`.
+- The root `/` redirects to the Dutch version (301); x-default hreflang points to `/nl/` (issues #19, #94). The exported `index.html` is only a fallback (meta refresh to `/nl/`, canonical `/nl/`). Never redirect `/` with JavaScript or by browser language: Googlebot then flagged `/en/` as a duplicate of `/`.
 
 ## Security contact and monitoring
 

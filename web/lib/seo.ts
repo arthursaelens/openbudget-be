@@ -4,7 +4,7 @@
  */
 import type { Metadata } from "next";
 import type { Locale } from "./data";
-import { LOCALES } from "./format";
+import { DEFAULT_LOCALE, LOCALES } from "./format";
 import { serverT } from "./i18n";
 
 export const GITHUB_URL = "https://github.com/arthursaelens/openbudget-be";
@@ -51,11 +51,11 @@ export function localeUrl(locale: Locale, path = ""): string {
   return absoluteUrl(`${locale}/${path.replace(/^\/+/, "")}`);
 }
 
-/** hreflang map for a page that exists in every locale, plus x-default -> the English version (#19). */
+/** hreflang map for a page that exists in every locale, plus x-default -> the default (Dutch) version (#94). */
 export function languageAlternates(path = ""): Record<string, string> {
   const out: Record<string, string> = {};
   for (const l of LOCALES) out[l] = localeUrl(l, path);
-  out["x-default"] = localeUrl("en", path);
+  out["x-default"] = localeUrl(DEFAULT_LOCALE, path);
   return out;
 }
 
@@ -113,11 +113,11 @@ export function pageMetadata({ locale, path, title, description, noSuffix }: Pag
 }
 
 /**
- * Metadata for the root `/`. Amplify 301-redirects `/` to `/en/`; this page is only the static
- * fallback (instant meta refresh), so it is canonical to `/en/` (#19).
+ * Metadata for the root `/`. Amplify 301-redirects `/` to `/nl/`; this page is only the static
+ * fallback (instant meta refresh), so it is canonical to `/nl/` (#19, #94).
  */
 export function rootMetadata(title: string, description: string): Metadata {
-  const url = localeUrl("en");
+  const url = localeUrl(DEFAULT_LOCALE);
   return {
     metadataBase: new URL(siteOrigin()),
     title: { absolute: title },
@@ -129,8 +129,8 @@ export function rootMetadata(title: string, description: string): Metadata {
       title,
       description,
       url,
-      locale: "en_GB",
-      alternateLocale: ["nl_BE", "fr_BE"],
+      locale: OG_LOCALE[DEFAULT_LOCALE],
+      alternateLocale: LOCALES.filter((l) => l !== DEFAULT_LOCALE).map((l) => OG_LOCALE[l]),
     },
     twitter: { card: "summary_large_image", title, description },
   };
