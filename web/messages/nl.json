@@ -127,6 +127,8 @@
     "unit": "Eenheid",
     "total_exp": "Totale uitgaven",
     "be_short": "BE",
+    "gdp_value": "{value} van het bbp",
+    "gdp_sum_note": "De onderdelen tellen op tot het totaal ({total} van het bbp), niet tot 100 %. Het bbp is de omvang van de hele Belgische economie: overheidsuitgaven en -ontvangsten worden ermee vergeleken, ze zijn er geen deel van. Overdrachten zoals pensioenen zitten zelfs niet in het bbp.",
     "expand": "Toon onderdelen",
     "collapse": "Verberg onderdelen",
     "trend": "Evolutie in de tijd",
