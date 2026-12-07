@@ -31,7 +31,7 @@ interface RowData extends Fig {
   programme?: FedProgramme;
 }
 
-export function FederalView({ years, governments: governmentsIn, revenue, balances, yardstick }: { years: FedYear[]; governments: FedGov[]; revenue: RevenueYear[]; balances: BalanceRaw[]; yardstick: Yardstick }) {
+export function FederalView({ years, governments: governmentsIn, revenue, balances, yardstick, defaultMode = "approved" }: { years: FedYear[]; governments: FedGov[]; revenue: RevenueYear[]; balances: BalanceRaw[]; yardstick: Yardstick; defaultMode?: "approved" | "actual" }) {
   const { t, locale } = useI18n();
   // Actual mode only offers years with actual spending; Approved mode offers every budget version
   const actualYears = years.filter((y) => (y.realisedLevel ?? "line") !== "none");
@@ -39,7 +39,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   const latest = (actualYears[actualYears.length - 1] ?? years[years.length - 1]) as FedYear;
   const [year, setYear] = useState(latest.year);
   const [tab, setTab] = useState<"expenditure" | "revenue" | "balance">("expenditure");
-  const [mode, setMode] = useState<"approved" | "actual">("actual");
+  const [mode, setMode] = useState<"approved" | "actual">(defaultMode);
   const [unit, setUnit] = useState<FedUnit>("inhabitant");
   // Most recent government first (dropdown order and default selection)
   const governments = useMemo(() => [...governmentsIn].sort((a, b) => b.start.localeCompare(a.start)), [governmentsIn]);
@@ -331,8 +331,8 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
           value={mode}
           onChange={setMode}
           options={[
-            { value: "actual", label: t("federal.mode_actual") },
             { value: "approved", label: t("federal.mode_approved") },
+            { value: "actual", label: t("federal.mode_actual") },
           ]}
         />
         <div className="flex flex-wrap items-end gap-2">

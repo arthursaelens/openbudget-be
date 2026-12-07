@@ -8,8 +8,8 @@ import { reviewMode } from "@/lib/review";
 
 const NAV = [
   { href: "", key: "nav.home" },
-  { href: "/budget", key: "nav.budget" },
   { href: "/federal", key: "nav.federal" },
+  { href: "/budget", key: "nav.budget" },
   { href: "/proposals", key: "nav.proposals" },
 ];
 
