@@ -19,7 +19,7 @@ describe.skipIf(!has)("FederalView with an older year", () => {
     const y26 = budgetYearView(read<FederalBudgetRaw>("budget-2026.json"), h);
     const html = renderToStaticMarkup(
       <I18nProvider locale="en" messages={en as unknown as Messages}>
-        <FederalView years={[y19, y26]} governments={[]} revenue={[]} balances={[]} yardstick={{ population: {}, gdp: {} }} />
+        <FederalView years={[y19, y26]} governments={[]} revenue={[]} balances={[]} yardstick={{ population: {}, gdp: {} }} defaultMode="actual" />
       </I18nProvider>,
     );
     expect(html).toContain('<option value="2019"');
