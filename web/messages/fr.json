@@ -103,6 +103,9 @@
       "cap_status_src": "source",
       "deficit_title": "Intérêts par jour",
       "deficit_sub": "Ce que l'ensemble des administrations paie chaque jour en intérêts sur la dette existante ({year} par an)",
+      "federal_share": "des dépenses fédérales vont aux intérêts et autres charges de la dette publique",
+      "federal_src_adjusted": "SPF BOSA, budget ajusté {year}",
+      "federal_src_initial": "SPF BOSA, budget initial {year}",
       "cap_src": "Eurostat, {year}",
       "info": "Plus d'explications sur ces chiffres",
       "note": "Intérêts sur la dette publique de l'ensemble des niveaux de pouvoir (fédéral, régions, communautés, sécurité sociale, pouvoirs locaux), selon Eurostat (D41, intérêts payés). Le montant par jour est le montant annuel divisé par le nombre de jours de l'année. Le déficit budgétaire est plus élevé : il comprend ces intérêts plus l'écart entre les autres dépenses et les recettes."

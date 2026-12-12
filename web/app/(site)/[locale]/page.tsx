@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PeerList } from "@/components/PeerList";
-import { getFiscal, getHomeCounter, getLabels, getMeta, getSources } from "@/lib/data";
+import { getFederalBudget, getFiscal, getHomeCounter, getLabels, getMeta, getSources } from "@/lib/data";
 import { formatDate, formatEurBn, formatPct, isLocale } from "@/lib/format";
 import { isProvisional, label, metric } from "@/lib/budget";
 import { serverT } from "@/lib/i18n";
@@ -44,6 +44,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const hy = intYears[intYears.length - 1];
   const d41 = hy ? metric(be?.values.S13?.D41PAY?.[hy], "mio_eur") : null;
   const rate = hy && d41 !== null ? interestRate(hy, d41) : null;
+  const federalDebt = federalDebtShare();
   const home = getHomeCounter();
   const counter = home
     ? {
@@ -59,7 +60,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <div className="space-y-10">
       <JsonLd data={homeJsonLd(locale, t("seo.home_desc"))} />
-      <HomeHero rate={rate} provisional={!!hy && isProvisional(be?.flags, "S13", "D41PAY", hy)} sources={fiscalSources} counter={counter} />
+      <HomeHero rate={rate} federalDebt={federalDebt} provisional={!!hy && isProvisional(be?.flags, "S13", "D41PAY", hy)} sources={fiscalSources} counter={counter} />
 
       <section aria-labelledby="key-numbers">
         <h2 id="key-numbers" className="mb-1 text-xl font-semibold">{t("home.key_numbers")}</h2>
@@ -96,4 +97,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <p className="text-xs text-muted">{t("footer.data_updated", { date: formatDate(meta.generated_at, locale) })}</p>
     </div>
   );
+}
+
+/**
+ * Share of federal spending that goes to interest and other public-debt costs (section 51),
+ * latest federal budget (BOSA, cash basis, liquidation credits; adjusted budget if available).
+ * Separate from the Eurostat figure: different scope (federal state only) and basis (cash, not ESA).
+ */
+function federalDebtShare(): { year: number; kind: "initial" | "adjusted"; share: number; url: string } | null {
+  const year = new Date().getFullYear() + 1;
+  for (const y of [year, year - 1, year - 2]) {
+    const b = getFederalBudget(y) as (ReturnType<typeof getFederalBudget> & { totals_included?: Record<string, number> }) | null;
+    if (!b) continue;
+    for (const kind of ["adjusted", "initial"] as const) {
+      const total = b.totals_included?.[`${kind}_cl_keur`];
+      const debt = b.sections.find((s) => s.code === "51")?.[`${kind}_cl_keur`];
+      const src = b.sources[kind];
+      if (typeof total === "number" && total > 0 && typeof debt === "number" && src) {
+        return { year: y, kind, share: (100 * debt) / total, url: src.page };
+      }
+    }
+  }
+  return null;
 }
