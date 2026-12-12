@@ -9,7 +9,7 @@ import { formatRange, isRange, pctRange, shareRange } from "@/lib/fedRange";
 import type { BalanceRaw } from "@/lib/federalBalance";
 import { lineDetailPending } from "@/lib/federalHistory";
 import type { RevenueYear } from "@/lib/federalRevenue";
-import { budgetOf, dominantIncrease, excludedAmounts, fedLabel, notableDeviation, realisedVs, sortRows, sumSections, topContributors, versionSlug, type FedGov, type FedGovVersion, type FedLawRef, type FedProgramme, type FedSection, type FedYear, type Fig, type Version } from "@/lib/federal";
+import { budgetOf, dominantIncrease, excludedAmounts, fedLabel, notableDeviation, realisedVs, sumSections, topContributors, versionSlug, type FedGov, type FedGovVersion, type FedLawRef, type FedProgramme, type FedSection, type FedYear, type Fig, type Version } from "@/lib/federal";
 import { InfoToggle } from "./InfoToggle";
 import { useI18n } from "./I18nProvider";
 import { Track, type PeerMark } from "./Track";
@@ -20,7 +20,6 @@ import { ViewTabs } from "./ViewTabs";
 import { SourceNote } from "./uiClient";
 
 /** Fixed order: actual spending, largest first. */
-const SORT = { key: "realised", dir: "desc" } as const;
 
 interface RowData extends Fig {
   code: string;
@@ -68,12 +67,8 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   const [open, setOpen] = useState<Set<string>>(new Set());
   const shownYear = mode === "actual" ? year : (chosenV?.year ?? year);
   const view = years.find((y) => y.year === shownYear) ?? latest;
-  const sort = SORT;
 
-  const sections = useMemo(
-    () => sortRows(view.sections.filter((s) => !s.excluded), sort.key, sort.dir, (s) => fedLabel(s.label, locale), locale),
-    [view, locale, sort.key, sort.dir],
-  );
+
   const total = sumSections(view.sections);
   const ex = excludedAmounts(view.sections);
   // the measure drawn as the bar, and the markers
@@ -88,6 +83,16 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
     return lo !== null && isRange(lo, f.realisedHigh) ? f.realisedHigh : null;
   };
   const barHighOf = (f: Fig, depth = 1): number | null => (mode === "actual" ? actualHighOf(f, depth) : null);
+  // Largest first, on the measure drawn as the bar (actual or the chosen budget version); rows without it fall back to the budget.
+  const sizeOf = (f: Fig, depth: number): number | null => barOf(f, depth) ?? budgetOf(f, version);
+  const bySize = <T extends Fig & { code: string }>(list: T[], depth: number): T[] =>
+    [...list].sort((a, b) => {
+      const x = sizeOf(a, depth);
+      const y = sizeOf(b, depth);
+      if (x === null || y === null) return x === y ? a.code.localeCompare(b.code) : x === null ? 1 : -1;
+      return y - x || a.code.localeCompare(b.code);
+    });
+  const sections = bySize(view.sections.filter((s) => !s.excluded), 1);
 
   // unit: euro per inhabitant (default), % of GDP or million euro; a year without a yardstick value shows "–"
   const yUse = yardstickUse(unit, view.year, yardstick);
@@ -139,7 +144,7 @@ export function FederalView({ years, governments: governmentsIn, revenue, balanc
   for (const s of sections) {
     rows.push({ ...s, code: s.code, name: fedLabel(s.label, locale), depth: 1, section: s });
     if (open.has(s.code) && (mode === "approved" || level === "line")) {
-      for (const p of sortRows(s.programmes, sort.key, sort.dir, (x) => fedLabel(x.label, locale), locale)) {
+      for (const p of bySize(s.programmes, 2)) {
         rows.push({ ...p, name: fedLabel(p.label, locale), sub: p.division ? fedLabel(p.division, locale) : null, depth: 2, programme: p });
       }
     }

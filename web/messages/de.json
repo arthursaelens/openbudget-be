@@ -103,6 +103,9 @@
       "cap_status_src": "Quelle",
       "deficit_title": "Zinsen pro Tag",
       "deficit_sub": "Was alle staatlichen Ebenen zusammen jeden Tag an Zinsen auf die bestehende Schuld zahlen ({year} pro Jahr)",
+      "federal_share": "der föderalen Ausgaben fließen in Zinsen und andere Kosten der Staatsschuld",
+      "federal_src_adjusted": "FÖD BOSA, angepasster Haushalt {year}",
+      "federal_src_initial": "FÖD BOSA, ursprünglicher Haushalt {year}",
       "cap_src": "Eurostat, {year}",
       "info": "Mehr zu diesen Zahlen",
       "note": "Zinsen auf die Staatsschuld aller staatlichen Ebenen zusammen (Föderalstaat, Regionen, Gemeinschaften, Sozialversicherung, lokale Ebene) laut Eurostat (D41, gezahlte Zinsen). Der Betrag pro Tag ist der Jahresbetrag geteilt durch die Anzahl der Tage des Jahres. Das Haushaltsdefizit ist größer: Es umfasst diese Zinsen plus die Lücke zwischen den übrigen Ausgaben und den Einnahmen."
