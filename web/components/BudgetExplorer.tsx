@@ -113,8 +113,18 @@ export function BudgetExplorer({ data }: { data: ExplorerData }) {
 
   // visible rows with depth
   const rows: { code: string; depth: number; expandable: boolean }[] = [];
+  // Largest first (Belgian amount in euro, so the order is the same in every unit); balance keeps its fixed order.
+  const bySize = (list: TreeNode[]) =>
+    view === "balance"
+      ? list
+      : [...list].sort((a, b) => {
+          const x = amount("BE", a.code);
+          const y = amount("BE", b.code);
+          if (x === null || y === null) return x === y ? a.code.localeCompare(b.code) : x === null ? 1 : -1;
+          return y - x || a.code.localeCompare(b.code);
+        });
   const walk = (list: TreeNode[], depth: number) => {
-    for (const n of list) {
+    for (const n of bySize(list)) {
       const kids = children(n.code);
       rows.push({ code: n.code, depth, expandable: kids.length > 0 && depth > 0 });
       if (open.has(n.code) || depth === 0) walk(kids, depth + 1);

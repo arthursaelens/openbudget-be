@@ -1,12 +1,14 @@
 "use client";
 import { useSyncExternalStore, type ReactNode } from "react";
-import { formatDate, formatEurMio } from "@/lib/format";
+import { formatDate, formatEurMio, formatPct } from "@/lib/format";
 import { budgetPhase, type BudgetPhase, type DeficitRate } from "@/lib/home";
 import type { SourceInfo } from "@/lib/data";
 import { useI18n } from "./I18nProvider";
 
 interface Props {
   rate: DeficitRate | null;
+  /** Federal debt costs (section 51) as % of federal spending, BOSA cash budget; null if unknown. */
+  federalDebt: { year: number; kind: "initial" | "adjusted"; share: number; url: string } | null;
   provisional: boolean;
   sources: SourceInfo[];
   counter: {
@@ -23,7 +25,7 @@ interface Props {
 const noopSubscribe = () => () => {};
 
 /** Intro: site goal + federal budget deadline counter with context, deficit-per-day card underneath. */
-export function HomeHero({ rate, provisional, sources, counter }: Props) {
+export function HomeHero({ rate, federalDebt, provisional, sources, counter }: Props) {
   const { t, locale } = useI18n();
   // Server/hydration snapshot = build-time value; the browser then switches to today's value.
   // The client snapshot is cached as JSON so useSyncExternalStore sees a stable value.
@@ -98,6 +100,16 @@ export function HomeHero({ rate, provisional, sources, counter }: Props) {
               <span className="mt-1 block">{t("home.hero.note")}</span>
             </details>
           </div>
+          {federalDebt && (
+            <p className="mt-3 border-l-4 border-accent bg-surface2 px-3 py-2 text-sm">
+              <strong className="tnum text-xl">{formatPct(federalDebt.share, locale)}</strong>{" "}
+              {t("home.hero.federal_share", { year: String(federalDebt.year) })}
+              {" · "}
+              <a href={federalDebt.url} rel="noreferrer">
+                {t(federalDebt.kind === "adjusted" ? "home.hero.federal_src_adjusted" : "home.hero.federal_src_initial", { year: String(federalDebt.year) })}
+              </a>
+            </p>
+          )}
         </article>
       )}
     </section>

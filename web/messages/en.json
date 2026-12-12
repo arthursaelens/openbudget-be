@@ -103,6 +103,9 @@
       "cap_status_src": "source",
       "deficit_title": "Interest per day",
       "deficit_sub": "What all government levels together pay each day in interest on the existing debt ({year} a year)",
+      "federal_share": "of federal spending goes to interest and other public-debt costs",
+      "federal_src_adjusted": "FPS BOSA, adjusted budget {year}",
+      "federal_src_initial": "FPS BOSA, initial budget {year}",
       "cap_src": "Eurostat, {year}",
       "info": "More about these figures",
       "note": "Interest on the public debt of all government levels together (federal, regions, communities, social security, local), according to Eurostat (D41, interest paid). The amount per day is the yearly amount divided by the number of days in that year. The budget deficit is larger: it includes this interest plus the gap between other spending and revenue."

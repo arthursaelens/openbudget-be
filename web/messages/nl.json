@@ -103,6 +103,9 @@
       "cap_status_src": "bron",
       "deficit_title": "Intresten per dag",
       "deficit_sub": "Wat alle overheden samen elke dag betalen aan intresten op de bestaande schuld ({year} per jaar)",
+      "federal_share": "van de federale uitgaven gaat naar intresten en andere kosten van de overheidsschuld",
+      "federal_src_adjusted": "FOD BOSA, aangepaste begroting {year}",
+      "federal_src_initial": "FOD BOSA, initiële begroting {year}",
       "cap_src": "Eurostat, {year}",
       "info": "Meer uitleg over deze cijfers",
       "note": "Intresten op de overheidsschuld van alle overheidsniveaus samen (federaal, gewesten, gemeenschappen, sociale zekerheid, lokaal), volgens Eurostat (D41, betaalde intresten). Het bedrag per dag is het jaarbedrag gedeeld door het aantal dagen van dat jaar. Het begrotingstekort is groter: het omvat deze intresten plus het verschil tussen de overige uitgaven en de ontvangsten."
