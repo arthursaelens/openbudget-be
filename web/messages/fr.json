@@ -482,6 +482,7 @@
     "title": "Budget fédéral vs dépenses réelles par département",
     "intro": "Ce que l'État fédéral a budgété par département et ce qu'il a réellement dépensé, la même année.",
     "scope_line": "État fédéral uniquement, base caisse : non comparable aux chiffres Eurostat ailleurs sur le site.",
+    "compare_europe": "Envie de comparer nos dépenses avec le reste de l'Europe ?",
     "scope_1": "État fédéral uniquement : ni la sécurité sociale, ni les communautés, régions ou pouvoirs locaux. Les transferts vers ces entités figurent bien comme dépenses du budget fédéral (p. ex. les dotations de la section 01).",
     "scope_2": "Base caisse : crédits de liquidation (paiements) selon la comptabilité budgétaire fédérale, et non la méthode SEC d'Eurostat. Les deux séries ne figurent volontairement jamais dans le même graphique.",
     "scope_3": "Budgété et réalisé concernent la même année. Le budget initial est le plan d'origine, le budget ajusté la révision en cours d'année (la comparaison la plus équitable avec le réalisé).",

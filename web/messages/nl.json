@@ -482,6 +482,7 @@
     "title": "Federale begroting vs werkelijke uitgaven per departement",
     "intro": "Wat de federale staat per departement begrootte en wat hij werkelijk uitgaf, in hetzelfde jaar.",
     "scope_line": "Enkel de federale staat, kasbasis: niet vergelijkbaar met de Eurostat-cijfers elders op de site.",
+    "compare_europe": "Wil je onze uitgaven vergelijken met de rest van Europa?",
     "scope_1": "Enkel de federale staat: niet de sociale zekerheid, gemeenschappen, gewesten of lokale besturen. Overdrachten aan die entiteiten staan wel als uitgave in de federale begroting (bv. dotaties in sectie 01).",
     "scope_2": "Kasbasis: vereffeningskredieten (betalingen) volgens de federale begrotingsboekhouding, niet de ESR-methode van Eurostat. Beide reeksen staan bewust nooit in dezelfde grafiek.",
     "scope_3": "Begroot en werkelijk horen bij hetzelfde jaar. De initiële begroting is het oorspronkelijke plan, de aangepaste begroting de herziening tijdens het jaar (de eerlijkere vergelijking met werkelijk).",

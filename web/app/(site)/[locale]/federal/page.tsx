@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FederalView } from "@/components/FederalView";
 import { InfoToggle } from "@/components/InfoToggle";
@@ -103,6 +104,9 @@ export default async function FederalPage({ params }: { params: Promise<{ locale
             <p>{t("federal.scope_4")}</p>
           </InfoToggle>
         </div>
+        <p className="mt-2 max-w-3xl text-sm">
+          <Link href={`/${locale}/budget/`}>{t("federal.compare_europe")}</Link>
+        </p>
       </header>
       <FederalView years={years} governments={govsFor(years, revenueKinds, locale)} revenue={revenueRaw.map(toRevenueView)} balances={years.map((y) => getFederalBalance(y.year)).filter((b) => b !== null)} yardstick={{ population: getPopulation().values, gdp: getGdp() }} />
     </div>
