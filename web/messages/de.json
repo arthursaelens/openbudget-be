@@ -482,6 +482,7 @@
     "title": "Föderaler Haushalt und tatsächliche Ausgaben nach Ministerium",
     "intro": "Was der Föderalstaat pro Ministerium veranschlagt und was er im selben Jahr tatsächlich ausgegeben hat.",
     "scope_line": "Nur Föderalstaat, Kassenbasis: nicht vergleichbar mit den Eurostat-Zahlen an anderer Stelle der Website.",
+    "compare_europe": "Möchten Sie unsere Ausgaben mit dem Rest Europas vergleichen?",
     "scope_1": "Nur Föderalstaat: nicht Sozialversicherung, Gemeinschaften, Regionen oder lokale Ebene. Transfers an diese Stellen zählen als föderale Ausgaben (z. B. die Dotationen in Abschnitt 01).",
     "scope_2": "Kassenbasis: Auszahlungsermächtigungen (Zahlungen) in den föderalen Haushaltsrechnungen, nicht die von Eurostat verwendete ESVG-Methode. Beide Reihen werden bewusst nie im selben Diagramm gezeigt.",
     "scope_3": "Veranschlagt und tatsächlich beziehen sich auf dasselbe Jahr. Der ursprüngliche Haushalt ist der erste Plan; der angepasste Haushalt ist die Überarbeitung im Laufe des Jahres (der fairere Vergleich mit den tatsächlichen Ausgaben).",

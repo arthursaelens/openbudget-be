@@ -482,6 +482,7 @@
     "title": "Federal budget vs actual spending by department",
     "intro": "What the federal state budgeted per department and what it actually spent, in the same year.",
     "scope_line": "Federal state only, cash basis: not comparable with the Eurostat figures elsewhere on the site.",
+    "compare_europe": "Want to compare our spending with the rest of Europe?",
     "scope_1": "Federal state only: not social security, communities, regions or local government. Transfers to those entities do count as federal spending (e.g. the endowments in section 01).",
     "scope_2": "Cash basis: liquidation credits (payments) in the federal budget accounts, not the ESA method used by Eurostat. The two series are deliberately never shown in the same chart.",
     "scope_3": "Budgeted and actual refer to the same year. The initial budget is the original plan; the adjusted budget is the revision during the year (the fairer comparison with actual spending).",
